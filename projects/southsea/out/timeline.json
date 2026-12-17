@@ -1,0 +1,1665 @@
+{
+ "meta": {
+  "topic": "How the South Sea Bubble Burst",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "duration_ms": 44808,
+  "demo": false,
+  "style_tokens": "config/style_tokens.json",
+  "resolution_label": "1080p"
+ },
+ "audio": {
+  "master": "audio/master_audio.wav",
+  "music": "audio/music.wav",
+  "narration": "audio/narration.wav",
+  "words": "audio/words.json",
+  "lufs": -14,
+  "silences": [
+   {
+    "start_ms": 6188,
+    "end_ms": 7088
+   },
+   {
+    "start_ms": 35928,
+    "end_ms": 36828
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "s000",
+   "start_ms": 0,
+   "end_ms": 1380,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "dinner",
+   "transition": "cut",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "In London, the south sea bubble is about to become the most expensive thing anyone has ever held.",
+   "props": [
+    {
+     "kind": "ScaleProp",
+     "id": "a1b0_ScaleProp_0",
+     "in_ms": 60,
+     "out_ms": 1340,
+     "position": "center",
+     "text": "LONDON SOUTH",
+     "impact_ms": 690,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "point",
+     "x_pct": 74,
+     "head": "heads/char_authority_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s001",
+   "start_ms": 1380,
+   "end_ms": 3080,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "street",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "In London, the south sea bubble is about to become the most expensive thing anyone has ever held.",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "hold",
+     "x_pct": 30,
+     "head": "heads/char_insider_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s002",
+   "start_ms": 3080,
+   "end_ms": 4300,
+   "act": 1,
+   "stage": "Stage3DTrack",
+   "room": "dinner",
+   "transition": "cut",
+   "camera": {
+    "move": "spline",
+    "scale": 1.0,
+    "spline": [
+     [
+      0,
+      1.2,
+      4.2
+     ],
+     [
+      0.6,
+      1.0,
+      3.0
+     ],
+     [
+      0.2,
+      0.8,
+      2.2
+     ]
+    ]
+   },
+   "subtitle": "In London, the south sea bubble is about to become the most expensive thing anyone has ever held.",
+   "props": [
+    {
+     "kind": "ChartTrack",
+     "id": "a1b0_ChartTrack_2",
+     "in_ms": 3140,
+     "out_ms": 4260,
+     "position": "center",
+     "text": "THE CURVE",
+     "impact_ms": 3690,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "LowerThird",
+     "id": "lt2",
+     "in_ms": 3200,
+     "out_ms": 4300,
+     "name": "IN LONDON, THE SOUTH SEA",
+     "pose": "hold",
+     "sub": "HOW THE SOUTH SEA BUBBLE BURST"
+    }
+   ],
+   "characters": [],
+   "splits": []
+  },
+  {
+   "id": "s003",
+   "start_ms": 4300,
+   "end_ms": 6188,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "skyline",
+   "transition": "cut",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "In London, the south sea bubble is about to become the most expensive thing anyone has ever held.",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_ANALYST",
+     "name": "Analyst",
+     "voice": "CHAR_ANALYST",
+     "pose": "point",
+     "x_pct": 70,
+     "head": "heads/char_analyst_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s004",
+   "start_ms": 6188,
+   "end_ms": 7988,
+   "act": 1,
+   "stage": "BlackTitleCard",
+   "room": "none",
+   "transition": "BlackTitleCard",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "and then nobody wanted it",
+   "props": [],
+   "overlays": [],
+   "characters": []
+  },
+  {
+   "id": "s005",
+   "start_ms": 7988,
+   "end_ms": 10216,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "office",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "Wait. Say that again.",
+   "props": [
+    {
+     "kind": "ReceiptMachine",
+     "id": "a1b2_ReceiptMachine_5",
+     "in_ms": 8048,
+     "out_ms": 9916,
+     "position": "center",
+     "text": "THE BET",
+     "series": [
+      3,
+      5,
+      8,
+      12,
+      19,
+      28,
+      41,
+      63,
+      88,
+      71,
+      44,
+      22
+     ],
+     "impact_ms": 8972,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_EVERYMAN",
+     "name": "Everyman",
+     "voice": "CHAR_EVERYMAN",
+     "x_pct": 66,
+     "head": "heads/char_everyman_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": true,
+     "lines": [
+      {
+       "text": "Wait. Say that again.",
+       "start_ms": 7988,
+       "end_ms": 9956
+      }
+     ]
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s006",
+   "start_ms": 10216,
+   "end_ms": 11760,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "street",
+   "transition": "cut",
+   "camera": {
+    "move": "pull_back",
+    "scale": 1.0
+   },
+   "subtitle": "This is not a story about greed. It is a story about a number everyone agreed to believe.",
+   "props": [],
+   "overlays": [
+    {
+     "kind": "SpeedParticles",
+     "id": "sp6",
+     "in_ms": 10216,
+     "out_ms": 11760,
+     "mode": "speedlines"
+    }
+   ],
+   "characters": [
+    {
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "cross",
+     "x_pct": 74,
+     "head": "heads/char_authority_closed.png",
+     "glasses": true,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s007",
+   "start_ms": 11760,
+   "end_ms": 13160,
+   "act": 1,
+   "stage": "Stage3DVault",
+   "room": "office",
+   "transition": "cut",
+   "camera": {
+    "move": "orbit",
+    "scale": 1.0
+   },
+   "subtitle": "This is not a story about greed. It is a story about a number everyone agreed to believe.",
+   "props": [
+    {
+     "kind": "ScaleProp",
+     "id": "a1b3_ScaleProp_7",
+     "in_ms": 11820,
+     "out_ms": 13120,
+     "position": "center",
+     "text": "THIS STORY",
+     "impact_ms": 12460,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [],
+   "splits": []
+  },
+  {
+   "id": "s008",
+   "start_ms": 13160,
+   "end_ms": 14840,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "street",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "This is not a story about greed. It is a story about a number everyone agreed to believe.",
+   "props": [],
+   "overlays": [
+    {
+     "kind": "LowerThird",
+     "id": "lt8",
+     "in_ms": 13280,
+     "out_ms": 14840,
+     "name": "THIS IS NOT A STORY ABOUT",
+     "pose": "hold",
+     "sub": "HOW THE SOUTH SEA BUBBLE BURST"
+    }
+   ],
+   "characters": [
+    {
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "hold",
+     "x_pct": 70,
+     "head": "heads/char_insider_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s009",
+   "start_ms": 14840,
+   "end_ms": 16536,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "office",
+   "transition": "cut",
+   "camera": {
+    "move": "pull_back",
+    "scale": 1.0
+   },
+   "subtitle": "This is not a story about greed. It is a story about a number everyone agreed to believe.",
+   "props": [
+    {
+     "kind": "ChartTrack",
+     "id": "a1b3_ChartTrack_9",
+     "in_ms": 14900,
+     "out_ms": 16296,
+     "position": "center",
+     "text": "THE PEAK",
+     "impact_ms": 15588,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_ANALYST",
+     "name": "Analyst",
+     "voice": "CHAR_ANALYST",
+     "pose": "point",
+     "x_pct": 26,
+     "head": "heads/char_analyst_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s010",
+   "start_ms": 16536,
+   "end_ms": 18740,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "street",
+   "transition": "cut",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "Thirty days.",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "x_pct": 34,
+     "head": "heads/char_insider_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": true,
+     "lines": [
+      {
+       "text": "Thirty days.",
+       "start_ms": 16536,
+       "end_ms": 18480
+      }
+     ]
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s011",
+   "start_ms": 18740,
+   "end_ms": 22260,
+   "act": 5,
+   "stage": "Stage3DTrack",
+   "room": "dinner",
+   "transition": "NestedZoomOut",
+   "camera": {
+    "move": "spline",
+    "scale": 1.0,
+    "spline": [
+     [
+      0,
+      1.2,
+      4.2
+     ],
+     [
+      0.6,
+      1.0,
+      3.0
+     ],
+     [
+      0.2,
+      0.8,
+      2.2
+     ]
+    ]
+   },
+   "subtitle": "And when it broke, it did not break slowly.",
+   "props": [
+    {
+     "kind": "DestructibleBeam",
+     "id": "a5b0_DestructibleBeam_11",
+     "in_ms": 18800,
+     "out_ms": 22060,
+     "position": "center",
+     "text": "WHEN BROKE",
+     "impact_ms": 20420,
+     "accent": "#944F3D"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "PolaroidSnap",
+     "id": "ps11",
+     "in_ms": 18940,
+     "out_ms": 20740,
+     "caption": "WHEN"
+    }
+   ],
+   "characters": [],
+   "splits": []
+  },
+  {
+   "id": "s012",
+   "start_ms": 22260,
+   "end_ms": 24060,
+   "act": 5,
+   "stage": "Stage25D",
+   "room": "office",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "pull_back",
+    "scale": 1.0
+   },
+   "subtitle": "Marketing was handled by members of the Sword Blade syndicate, Gibbon selling \u00a3200,000 of tickets and earning",
+   "props": [
+    {
+     "kind": "CounterBoard",
+     "id": "a5b1_CounterBoard_12",
+     "in_ms": 22320,
+     "out_ms": 24020,
+     "position": "top",
+     "text": "THE PRICE",
+     "impact_ms": 23160,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "SpeedParticles",
+     "id": "sp12",
+     "in_ms": 22260,
+     "out_ms": 24060,
+     "mode": "speedlines"
+    }
+   ],
+   "characters": [
+    {
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "cross",
+     "x_pct": 74,
+     "head": "heads/char_authority_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s013",
+   "start_ms": 24060,
+   "end_ms": 25620,
+   "act": 5,
+   "stage": "Stage25D",
+   "room": "dinner",
+   "transition": "cut",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "Marketing was handled by members of the Sword Blade syndicate, Gibbon selling \u00a3200,000 of tickets and earning",
+   "props": [
+    {
+     "kind": "GaugeProp",
+     "id": "a5b1_GaugeProp_13",
+     "in_ms": 24120,
+     "out_ms": 25580,
+     "position": "top",
+     "text": "RISK",
+     "impact_ms": 24840,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "LowerThird",
+     "id": "lt13",
+     "in_ms": 24180,
+     "out_ms": 25620,
+     "name": "MARKETING WAS HANDLED",
+     "pose": "hold",
+     "sub": "HOW THE SOUTH SEA BUBBLE BURST"
+    }
+   ],
+   "characters": [
+    {
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "cross",
+     "x_pct": 26,
+     "head": "heads/char_insider_closed.png",
+     "glasses": true,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s014",
+   "start_ms": 25620,
+   "end_ms": 27300,
+   "act": 5,
+   "stage": "Stage25D",
+   "room": "office",
+   "transition": "NestedZoomOut",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "Marketing was handled by members of the Sword Blade syndicate, Gibbon selling \u00a3200,000 of tickets and earning",
+   "props": [
+    {
+     "kind": "CounterBoard",
+     "id": "a5b1_CounterBoard_14",
+     "in_ms": 25680,
+     "out_ms": 27260,
+     "position": "top",
+     "text": "THE PEAK",
+     "impact_ms": 26460,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_ANALYST",
+     "name": "Analyst",
+     "voice": "CHAR_ANALYST",
+     "pose": "hold",
+     "x_pct": 74,
+     "head": "heads/char_analyst_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s015",
+   "start_ms": 27300,
+   "end_ms": 29040,
+   "act": 5,
+   "stage": "Stage3DVault",
+   "room": "dinner",
+   "transition": "cut",
+   "camera": {
+    "move": "orbit",
+    "scale": 1.0
+   },
+   "subtitle": "Marketing was handled by members of the Sword Blade syndicate, Gibbon selling \u00a3200,000 of tickets and earning",
+   "props": [
+    {
+     "kind": "ChartTrack",
+     "id": "a5b1_ChartTrack_15",
+     "in_ms": 27360,
+     "out_ms": 29000,
+     "position": "top",
+     "text": "THE FALL",
+     "impact_ms": 28170,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [],
+   "splits": []
+  },
+  {
+   "id": "s016",
+   "start_ms": 29040,
+   "end_ms": 30880,
+   "act": 5,
+   "stage": "Stage25D",
+   "room": "office",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "Marketing was handled by members of the Sword Blade syndicate, Gibbon selling \u00a3200,000 of tickets and earning",
+   "props": [
+    {
+     "kind": "CounterBoard",
+     "id": "a5b1_CounterBoard_16",
+     "in_ms": 29100,
+     "out_ms": 30840,
+     "position": "top",
+     "text": "THE FALL",
+     "impact_ms": 29960,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "point",
+     "x_pct": 26,
+     "head": "heads/char_authority_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s017",
+   "start_ms": 30880,
+   "end_ms": 32360,
+   "act": 5,
+   "stage": "Stage25D",
+   "room": "dinner",
+   "transition": "push_in",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "Marketing was handled by members of the Sword Blade syndicate, Gibbon selling \u00a3200,000 of tickets and earning",
+   "props": [
+    {
+     "kind": "GaugeProp",
+     "id": "a5b1_GaugeProp_17",
+     "in_ms": 30940,
+     "out_ms": 32320,
+     "position": "top",
+     "text": "FEVER",
+     "impact_ms": 31620,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "cross",
+     "x_pct": 74,
+     "head": "heads/char_insider_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s018",
+   "start_ms": 32360,
+   "end_ms": 34220,
+   "act": 5,
+   "stage": "Stage25D",
+   "room": "office",
+   "transition": "NestedZoomOut",
+   "camera": {
+    "move": "pull_back",
+    "scale": 1.0
+   },
+   "subtitle": "Marketing was handled by members of the Sword Blade syndicate, Gibbon selling \u00a3200,000 of tickets and earning",
+   "props": [
+    {
+     "kind": "CounterBoard",
+     "id": "a5b1_CounterBoard_18",
+     "in_ms": 32420,
+     "out_ms": 34180,
+     "position": "top",
+     "text": "THE PRICE",
+     "impact_ms": 33290,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "LowerThird",
+     "id": "lt18",
+     "in_ms": 32480,
+     "out_ms": 34220,
+     "name": "MARKETING WAS HANDLED",
+     "pose": "hold",
+     "sub": "HOW THE SOUTH SEA BUBBLE BURST"
+    },
+    {
+     "kind": "PolaroidSnap",
+     "id": "ps18",
+     "in_ms": 32560,
+     "out_ms": 34220,
+     "caption": "BLUNT"
+    },
+    {
+     "kind": "SpeedParticles",
+     "id": "sp18",
+     "in_ms": 32360,
+     "out_ms": 34220,
+     "mode": "speedlines"
+    }
+   ],
+   "characters": [
+    {
+     "id": "CHAR_ANALYST",
+     "name": "Analyst",
+     "voice": "CHAR_ANALYST",
+     "pose": "point",
+     "x_pct": 74,
+     "head": "heads/char_analyst_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s019",
+   "start_ms": 34220,
+   "end_ms": 35928,
+   "act": 5,
+   "stage": "Stage3DTrack",
+   "room": "dinner",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "spline",
+    "scale": 1.0,
+    "spline": [
+     [
+      0,
+      1.2,
+      4.2
+     ],
+     [
+      0.6,
+      1.0,
+      3.0
+     ],
+     [
+      0.2,
+      0.8,
+      2.2
+     ]
+    ]
+   },
+   "subtitle": "Marketing was handled by members of the Sword Blade syndicate, Gibbon selling \u00a3200,000 of tickets and earning",
+   "props": [
+    {
+     "kind": "ChartTrack",
+     "id": "a5b1_ChartTrack_19",
+     "in_ms": 34280,
+     "out_ms": 35708,
+     "position": "top",
+     "text": "THE CURVE",
+     "impact_ms": 34984,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [],
+   "splits": []
+  },
+  {
+   "id": "s020",
+   "start_ms": 35928,
+   "end_ms": 37528,
+   "act": 1,
+   "stage": "BlackTitleCard",
+   "room": "none",
+   "transition": "BlackTitleCard",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "the number was never real",
+   "props": [],
+   "overlays": [],
+   "characters": []
+  },
+  {
+   "id": "s021",
+   "start_ms": 37528,
+   "end_ms": 39080,
+   "act": 5,
+   "stage": "Stage25D",
+   "room": "office",
+   "transition": "cut",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "the south sea bubble did not disappear. Only the price did.",
+   "props": [
+    {
+     "kind": "ReceiptMachine",
+     "id": "a5b3_ReceiptMachine_21",
+     "in_ms": 37588,
+     "out_ms": 39040,
+     "position": "center",
+     "text": "THE SALE",
+     "series": [
+      4,
+      6,
+      9,
+      14,
+      22,
+      35,
+      58,
+      91,
+      120,
+      96,
+      61,
+      33
+     ],
+     "impact_ms": 38304,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "point",
+     "x_pct": 74,
+     "head": "heads/char_authority_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s022",
+   "start_ms": 39080,
+   "end_ms": 40720,
+   "act": 5,
+   "stage": "Stage25D",
+   "room": "dinner",
+   "transition": "NestedZoomOut",
+   "camera": {
+    "move": "pull_back",
+    "scale": 1.0
+   },
+   "subtitle": "the south sea bubble did not disappear. Only the price did.",
+   "props": [
+    {
+     "kind": "ChartTrack",
+     "id": "a5b3_ChartTrack_22",
+     "in_ms": 39140,
+     "out_ms": 40680,
+     "position": "center",
+     "text": "THE PEAK",
+     "series": [
+      4,
+      6,
+      9,
+      14,
+      22,
+      35,
+      58,
+      91,
+      120,
+      96,
+      61,
+      33
+     ],
+     "impact_ms": 39900,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "cross",
+     "x_pct": 26,
+     "head": "heads/char_insider_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s023",
+   "start_ms": 40720,
+   "end_ms": 42604,
+   "act": 5,
+   "stage": "Stage25D",
+   "room": "office",
+   "transition": "cut",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "the south sea bubble did not disappear. Only the price did.",
+   "props": [
+    {
+     "kind": "GaugeProp",
+     "id": "a5b3_GaugeProp_23",
+     "in_ms": 40780,
+     "out_ms": 42264,
+     "position": "center",
+     "text": "SOUTH BUBBLE",
+     "series": [
+      4,
+      6,
+      9,
+      14,
+      22,
+      35,
+      58,
+      91,
+      120,
+      96,
+      61,
+      33
+     ],
+     "impact_ms": 41512,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_ANALYST",
+     "name": "Analyst",
+     "voice": "CHAR_ANALYST",
+     "pose": "hold",
+     "x_pct": 74,
+     "head": "heads/char_analyst_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s024",
+   "start_ms": 42604,
+   "end_ms": 44548,
+   "act": 5,
+   "stage": "Stage3DVault",
+   "room": "skyline",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "orbit",
+    "scale": 1.0
+   },
+   "subtitle": "Thirty days.",
+   "props": [
+    {
+     "kind": "ChartTrack",
+     "id": "a5b4_ChartTrack_24",
+     "in_ms": 42664,
+     "out_ms": 44508,
+     "position": "right",
+     "text": "THE FALL",
+     "impact_ms": 43576,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "LowerThird",
+     "id": "lt24",
+     "in_ms": 42724,
+     "out_ms": 44548,
+     "name": "THIRTY DAYS.",
+     "pose": "hold",
+     "sub": "HOW THE SOUTH SEA BUBBLE BURST"
+    }
+   ],
+   "characters": [
+    {
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "x_pct": 34,
+     "head": "heads/char_insider_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": true,
+     "lines": [
+      {
+       "text": "Thirty days.",
+       "start_ms": 42604,
+       "end_ms": 44548
+      }
+     ]
+    }
+   ],
+   "splits": []
+  }
+ ],
+ "sfx": [
+  {
+   "t_ms": 0,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 60,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 690,
+   "file": "thud_slam.wav",
+   "db": -7.0,
+   "event": "prop_impact"
+  },
+  {
+   "t_ms": 750,
+   "file": "dust_puff.wav",
+   "db": -14.0,
+   "event": "prop_impact"
+  },
+  {
+   "t_ms": 1380,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 1380,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 3080,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 3140,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 4300,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 6188,
+   "file": "thud_slam.wav",
+   "db": -8.0,
+   "event": "black_card"
+  },
+  {
+   "t_ms": 7988,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 7988,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 8048,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 10216,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 11760,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 11820,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 12460,
+   "file": "thud_slam.wav",
+   "db": -7.0,
+   "event": "prop_impact"
+  },
+  {
+   "t_ms": 12520,
+   "file": "dust_puff.wav",
+   "db": -14.0,
+   "event": "prop_impact"
+  },
+  {
+   "t_ms": 13160,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 13160,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 14840,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 14900,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 16536,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 18740,
+   "file": "whoosh_whip.wav",
+   "db": -11.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 18740,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 18800,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 18940,
+   "file": "shutter.wav",
+   "db": -8.0,
+   "event": "overlay"
+  },
+  {
+   "t_ms": 20420,
+   "file": "thud_slam.wav",
+   "db": -7.0,
+   "event": "prop_impact"
+  },
+  {
+   "t_ms": 20480,
+   "file": "dust_puff.wav",
+   "db": -14.0,
+   "event": "prop_impact"
+  },
+  {
+   "t_ms": 22260,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 22260,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 22320,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 22320,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 22410,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 22500,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 22590,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 22680,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 22770,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 24060,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 24120,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 25620,
+   "file": "whoosh_whip.wav",
+   "db": -11.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 25620,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 25680,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 25680,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 25770,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 25860,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 25950,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 26040,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 26130,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 27300,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 27360,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 29040,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 29040,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 29100,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 29100,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 29190,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 29280,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 29370,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 29460,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 29550,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 30880,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 30940,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 32360,
+   "file": "whoosh_whip.wav",
+   "db": -11.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 32360,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 32420,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 32420,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 32510,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 32560,
+   "file": "shutter.wav",
+   "db": -8.0,
+   "event": "overlay"
+  },
+  {
+   "t_ms": 32600,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 32690,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 32780,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 32870,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 34220,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 34220,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 34280,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 35928,
+   "file": "thud_slam.wav",
+   "db": -8.0,
+   "event": "black_card"
+  },
+  {
+   "t_ms": 37528,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 37588,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 39080,
+   "file": "whoosh_whip.wav",
+   "db": -11.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 39080,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 39140,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 40720,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 40780,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 42604,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 42604,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 42664,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  }
+ ],
+ "title_cards": [
+  {
+   "id": "card4",
+   "text": "and then nobody wanted it",
+   "in_ms": 6188,
+   "out_ms": 7088,
+   "style": "brush"
+  },
+  {
+   "id": "card20",
+   "text": "the number was never real",
+   "in_ms": 35928,
+   "out_ms": 36828,
+   "style": "brush"
+  }
+ ],
+ "chapters": [
+  {
+   "t_ms": 0,
+   "title": "Cold open"
+  },
+  {
+   "t_ms": 18740,
+   "title": "Payoff"
+  }
+ ]
+}

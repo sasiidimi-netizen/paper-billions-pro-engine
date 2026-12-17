@@ -1,0 +1,366 @@
+{
+ "source": "/tmp/pbpro/projects/southsea/out/timeline.json",
+ "shots_in": 25,
+ "briefs_out": 25,
+ "sets": [
+  "restaurant",
+  "den",
+  "boardroom",
+  "desk",
+  "server",
+  "vault",
+  "stage",
+  "map_room",
+  "city"
+ ],
+ "cast": [
+  "dot",
+  "gus",
+  "tech"
+ ],
+ "audit": [
+  {
+   "shot": "s000",
+   "kind": "picture",
+   "from": "Stage25D/dinner",
+   "to": "restaurant",
+   "subjects": [
+    "gus"
+   ],
+   "props": [
+    "scale"
+   ],
+   "overlays": [],
+   "camera": "push_in"
+  },
+  {
+   "shot": "s001",
+   "kind": "picture",
+   "from": "Stage25D/street",
+   "to": "restaurant",
+   "subjects": [
+    "dot"
+   ],
+   "props": [],
+   "overlays": [],
+   "camera": "static"
+  },
+  {
+   "shot": "s002",
+   "kind": "picture",
+   "from": "Stage3DTrack/dinner",
+   "to": "den",
+   "subjects": [
+    "dot"
+   ],
+   "props": [
+    "chart",
+    "lowerthird"
+   ],
+   "overlays": [
+    "LowerThird"
+   ],
+   "camera": "spline"
+  },
+  {
+   "shot": "s003",
+   "kind": "picture",
+   "from": "Stage25D/skyline",
+   "to": "den",
+   "subjects": [
+    "dot"
+   ],
+   "props": [],
+   "overlays": [],
+   "camera": "push_in"
+  },
+  {
+   "shot": "s004",
+   "kind": "card",
+   "from": "BlackTitleCard",
+   "to": "typing card"
+  },
+  {
+   "shot": "s005",
+   "kind": "picture",
+   "from": "Stage25D/office",
+   "to": "boardroom",
+   "subjects": [
+    "dot"
+   ],
+   "props": [
+    "receipt"
+   ],
+   "overlays": [],
+   "camera": "static"
+  },
+  {
+   "shot": "s006",
+   "kind": "picture",
+   "from": "Stage25D/street",
+   "to": "boardroom",
+   "subjects": [
+    "gus"
+   ],
+   "props": [],
+   "overlays": [],
+   "camera": "pull_back"
+  },
+  {
+   "shot": "s007",
+   "kind": "picture",
+   "from": "Stage3DVault/office",
+   "to": "desk",
+   "subjects": [
+    "dot"
+   ],
+   "props": [
+    "scale"
+   ],
+   "overlays": [],
+   "camera": "orbit"
+  },
+  {
+   "shot": "s008",
+   "kind": "picture",
+   "from": "Stage25D/street",
+   "to": "desk",
+   "subjects": [
+    "dot"
+   ],
+   "props": [
+    "lowerthird"
+   ],
+   "overlays": [
+    "LowerThird"
+   ],
+   "camera": "static"
+  },
+  {
+   "shot": "s009",
+   "kind": "picture",
+   "from": "Stage25D/office",
+   "to": "boardroom",
+   "subjects": [
+    "dot"
+   ],
+   "props": [
+    "chart"
+   ],
+   "overlays": [],
+   "camera": "pull_back"
+  },
+  {
+   "shot": "s010",
+   "kind": "picture",
+   "from": "Stage25D/street",
+   "to": "boardroom",
+   "subjects": [
+    "dot"
+   ],
+   "props": [],
+   "overlays": [],
+   "camera": "push_in"
+  },
+  {
+   "shot": "s011",
+   "kind": "picture",
+   "from": "Stage3DTrack/dinner",
+   "to": "restaurant",
+   "subjects": [
+    "dot"
+   ],
+   "props": [
+    "gauge",
+    "polaroid"
+   ],
+   "overlays": [
+    "PolaroidSnap"
+   ],
+   "camera": "spline"
+  },
+  {
+   "shot": "s012",
+   "kind": "picture",
+   "from": "Stage25D/office",
+   "to": "restaurant",
+   "subjects": [
+    "gus"
+   ],
+   "props": [
+    "counter"
+   ],
+   "overlays": [],
+   "camera": "pull_back"
+  },
+  {
+   "shot": "s013",
+   "kind": "picture",
+   "from": "Stage25D/dinner",
+   "to": "den",
+   "subjects": [
+    "dot"
+   ],
+   "props": [
+    "gauge",
+    "lowerthird"
+   ],
+   "overlays": [
+    "LowerThird"
+   ],
+   "camera": "push_in"
+  },
+  {
+   "shot": "s014",
+   "kind": "picture",
+   "from": "Stage25D/office",
+   "to": "den",
+   "subjects": [
+    "dot"
+   ],
+   "props": [
+    "counter"
+   ],
+   "overlays": [],
+   "camera": "static"
+  },
+  {
+   "shot": "s015",
+   "kind": "picture",
+   "from": "Stage3DVault/dinner",
+   "to": "server",
+   "subjects": [
+    "tech"
+   ],
+   "props": [
+    "chart"
+   ],
+   "overlays": [],
+   "camera": "orbit"
+  },
+  {
+   "shot": "s016",
+   "kind": "picture",
+   "from": "Stage25D/office",
+   "to": "server",
+   "subjects": [
+    "tech"
+   ],
+   "props": [
+    "counter"
+   ],
+   "overlays": [],
+   "camera": "push_in"
+  },
+  {
+   "shot": "s017",
+   "kind": "picture",
+   "from": "Stage25D/dinner",
+   "to": "vault",
+   "subjects": [
+    "gus"
+   ],
+   "props": [
+    "gauge"
+   ],
+   "overlays": [],
+   "camera": "static"
+  },
+  {
+   "shot": "s018",
+   "kind": "picture",
+   "from": "Stage25D/office",
+   "to": "vault",
+   "subjects": [
+    "dot"
+   ],
+   "props": [
+    "counter",
+    "lowerthird",
+    "polaroid"
+   ],
+   "overlays": [
+    "LowerThird",
+    "PolaroidSnap"
+   ],
+   "camera": "pull_back"
+  },
+  {
+   "shot": "s019",
+   "kind": "picture",
+   "from": "Stage3DTrack/dinner",
+   "to": "stage",
+   "subjects": [
+    "dot"
+   ],
+   "props": [
+    "chart"
+   ],
+   "overlays": [],
+   "camera": "spline"
+  },
+  {
+   "shot": "s020",
+   "kind": "card",
+   "from": "BlackTitleCard",
+   "to": "typing card"
+  },
+  {
+   "shot": "s021",
+   "kind": "picture",
+   "from": "Stage25D/office",
+   "to": "stage",
+   "subjects": [
+    "gus"
+   ],
+   "props": [
+    "receipt"
+   ],
+   "overlays": [],
+   "camera": "static"
+  },
+  {
+   "shot": "s022",
+   "kind": "picture",
+   "from": "Stage25D/dinner",
+   "to": "map_room",
+   "subjects": [
+    "gus"
+   ],
+   "props": [
+    "chart"
+   ],
+   "overlays": [],
+   "camera": "pull_back"
+  },
+  {
+   "shot": "s023",
+   "kind": "picture",
+   "from": "Stage25D/office",
+   "to": "map_room",
+   "subjects": [
+    "dot"
+   ],
+   "props": [
+    "gauge"
+   ],
+   "overlays": [],
+   "camera": "push_in"
+  },
+  {
+   "shot": "s024",
+   "kind": "picture",
+   "from": "Stage3DVault/skyline",
+   "to": "city",
+   "subjects": [],
+   "props": [
+    "chart",
+    "lowerthird"
+   ],
+   "overlays": [
+    "LowerThird"
+   ],
+   "camera": "orbit"
+  }
+ ]
+}

@@ -1,0 +1,238 @@
+{
+ "topic": "How One Trader Destroyed Britain's Oldest Bank",
+ "concept_class": "money",
+ "place": "the room where it started",
+ "thing": "one trader destroyed britain's oldest bank",
+ "wpm": 160,
+ "acts": [
+  {
+   "act": 1,
+   "title": "Cold open",
+   "beats": [
+    {
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "cold_open",
+     "text": "In the room where it started, one trader destroyed britain's oldest bank is about to become the most expensive thing anyone has ever held.",
+     "gap_after_ms": 140,
+     "id": "a1b0",
+     "act": 1,
+     "on_screen": {
+      "stage": "Stage25D",
+      "props": [
+       {
+        "kind": "ScaleProp",
+        "position": "center"
+       }
+      ],
+      "overlay": null,
+      "camera": "push_in",
+      "transition": "cut"
+     }
+    },
+    {
+     "kind": "black_card",
+     "text": "the most expensive thing anyone held",
+     "gap_after_ms": 900,
+     "id": "a1b1",
+     "act": 1,
+     "on_screen": {
+      "stage": "BlackTitleCard",
+      "props": [],
+      "overlay": null,
+      "camera": "static",
+      "transition": "BlackTitleCard"
+     }
+    },
+    {
+     "kind": "dialogue",
+     "voice": "CHAR_EVERYMAN",
+     "prosody": "standard",
+     "text": "Who was buying?",
+     "gap_after_ms": 260,
+     "id": "a1b2",
+     "act": 1,
+     "on_screen": {
+      "stage": "Stage25D",
+      "props": [
+       {
+        "kind": "ChartTrack",
+        "position": "center",
+        "series": [
+         3,
+         5,
+         8,
+         12,
+         19,
+         28,
+         41,
+         63,
+         88,
+         71,
+         44,
+         22
+        ]
+       }
+      ],
+      "overlay": null,
+      "camera": "pull_back",
+      "transition": "cut"
+     }
+    },
+    {
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "cold_open",
+     "text": "This is not a story about greed. It is a story about a number everyone agreed to believe.",
+     "gap_after_ms": 200,
+     "id": "a1b3",
+     "act": 1,
+     "on_screen": {
+      "stage": "Stage25D",
+      "props": [
+       {
+        "kind": "ScaleProp",
+        "position": "center"
+       }
+      ],
+      "overlay": null,
+      "camera": "push_in",
+      "transition": "cut"
+     }
+    },
+    {
+     "kind": "dialogue",
+     "voice": "CHAR_ANALYST",
+     "prosody": "standard",
+     "text": "That is the whole trade.",
+     "gap_after_ms": 260,
+     "id": "a1b4",
+     "act": 1,
+     "on_screen": {
+      "stage": "Stage25D",
+      "props": [
+       {
+        "kind": "GaugeProp",
+        "position": "right"
+       }
+      ],
+      "overlay": null,
+      "camera": "static",
+      "transition": "cut"
+     }
+    }
+   ]
+  },
+  {
+   "act": 5,
+   "title": "Payoff",
+   "beats": [
+    {
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "payoff",
+     "text": "And when it broke, it did not break slowly.",
+     "gap_after_ms": 160,
+     "id": "a5b0",
+     "act": 5,
+     "on_screen": {
+      "stage": "Stage25D",
+      "props": [
+       {
+        "kind": "DestructibleBeam",
+        "position": "center"
+       }
+      ],
+      "overlay": null,
+      "camera": "push_in",
+      "transition": "cut"
+     }
+    },
+    {
+     "kind": "black_card",
+     "text": "the number was never real",
+     "gap_after_ms": 700,
+     "id": "a5b1",
+     "act": 5,
+     "on_screen": {
+      "stage": "BlackTitleCard",
+      "props": [],
+      "overlay": null,
+      "camera": "static",
+      "transition": "BlackTitleCard"
+     }
+    },
+    {
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "payoff",
+     "text": "one trader destroyed britain's oldest bank did not disappear. Only the price did.",
+     "gap_after_ms": 300,
+     "id": "a5b2",
+     "act": 5,
+     "on_screen": {
+      "stage": "Stage25D",
+      "props": [
+       {
+        "kind": "ChartTrack",
+        "position": "center",
+        "series": [
+         4,
+         6,
+         9,
+         14,
+         22,
+         35,
+         58,
+         91,
+         120,
+         96,
+         61,
+         33
+        ]
+       }
+      ],
+      "overlay": null,
+      "camera": "pull_back",
+      "transition": "cut"
+     }
+    }
+   ]
+  }
+ ],
+ "word_count": 83,
+ "est_narration_s": 31.1,
+ "sources": [
+  "https://en.wikipedia.org/wiki/List_of_oldest_continuously_inhabited_cities"
+ ],
+ "facts_used": [
+  {
+   "text": "This is a list of present-day cities by the time period over which they have been continuously inhabited as a city.",
+   "score": 0.0,
+   "money": [],
+   "years": [],
+   "numbers": []
+  },
+  {
+   "text": "The age claims listed are generally disputed.",
+   "score": 0.0,
+   "money": [],
+   "years": [],
+   "numbers": []
+  },
+  {
+   "text": "Differences in opinion can result from different definitions of \"city\" as well as \"continuous habitation\", and historical evidence is often disputed.",
+   "score": 0.0,
+   "money": [],
+   "years": [],
+   "numbers": []
+  },
+  {
+   "text": "Caveats to the validity of each claim are discussed in the \"Notes\" column.",
+   "score": 0.0,
+   "money": [],
+   "years": [],
+   "numbers": []
+  }
+ ]
+}

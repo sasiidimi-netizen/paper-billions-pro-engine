@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""run.py - the $0 pipeline, one command per stage or all of them.
+
+  python run.py --project projects/tulip --topic "How Tulip Mania Crashed" --chapters 2 --stages all
+  python run.py --project projects/tulip --stages render --budget 95     # resumable, repeat until it prints DONE
+  python run.py --project projects/tulip --stages encode,checks
+
+stages: research, tts, director, briefs, voice, mouths, mix, render, encode, checks
+  research  Wikipedia research + chapter script            (pipeline/1)
+  tts       edge-tts multi-voice + faster-whisper words    (pipeline/2)
+  director  beats + word times -> cut sheet timeline.json  (pipeline/3)
+  briefs    cut sheet -> three.js shot briefs + project    (pipeline/4)
+  voice     words.json -> the engine's voice timeline      (tools/make_voice_timeline.py)
+  mouths    per-frame mouth shapes from the letters + audio (tools/visemes.py)
+  mix       ducking, hard cuts, -14 LUFS mastering         (pipeline/5)
+  render    chunked resumable frames, one JPEG per frame    (tools/render_chunks.mjs)
+  encode    frames -> chunks -> lossless stitch -> mux       (tools/encode.py)
+  checks    editcheck + audiocheck + stillcheck stats
+"""
+import argparse, json, os, shutil, subprocess, sys
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+PY = sys.executable
+TOOLS = os.path.join(ROOT, "tools")
+PIPE = os.path.join(ROOT, "pipeline")
+FFMPEG = os.environ.get("FFMPEG", "/opt/instinct/media/bin/ffmpeg")
+if not os.path.exists(FFMPEG):
+    FFMPEG = "ffmpeg"
+os.environ["FFMPEG"] = FFMPEG
+
+
+def run(cmd, cwd=ROOT, allow_fail=False):
+    print(f"\n== {' '.join(os.path.basename(c) if i == 0 else c for i, c in enumerate(cmd))}")
+    r = subprocess.run(cmd, cwd=cwd)
+    if r.returncode != 0 and not allow_fail:
+        sys.exit(f"error: stage failed ({cmd[1] if len(cmd) > 1 else cmd[0]})")
+    return r.returncode
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--project", required=True)
+    ap.add_argument("--topic", default=None)
+    ap.add_argument("--chapters", type=int, default=5)
+    ap.add_argument("--stages", default="all")
+    ap.add_argument("--size", default="960x540")
+    ap.add_argument("--budget", type=float, default=90.0)
+    ap.add_argument("--chunk", type=int, default=55, help="frames per browser session")
+    ap.add_argument("--fps", type=int, default=30)
+    a = ap.parse_args()
+    proj = os.path.abspath(a.project)
+    out = os.path.join(proj, "out")
+    os.makedirs(os.path.join(out, "timeline"), exist_ok=True)
+    os.makedirs(os.path.join(out, "audio"), exist_ok=True)
+    stages = ["research", "tts", "director", "briefs", "voice", "mouths", "mix", "render", "encode", "checks"] \
+        if a.stages == "all" else [s.strip() for s in a.stages.split(",")]
+    py = lambda *x: [PY, *x]
+
+    for st in stages:
+        if st == "research":
+            if not a.topic:
+                sys.exit("error: --topic is needed for the research stage")
+            run(py(os.path.join(PIPE, "1_research_and_script.py"), "--topic", a.topic,
+                   "--chapters", str(a.chapters), "--out", out))
+        elif st == "tts":
+            run(py(os.path.join(PIPE, "2_tts_and_align.py"), "--script", os.path.join(out, "script.json"),
+                   "--voices", os.path.join(ROOT, "config", "voices.json"), "--out", out, "--model", "base"))
+        elif st == "director":
+            run(py(os.path.join(PIPE, "3_director_compiler.py"), "--script", os.path.join(out, "script.json"),
+                   "--spans", os.path.join(out, "beat_spans.json"), "--words", os.path.join(out, "words.json"),
+                   "--tokens", os.path.join(ROOT, "config", "style_tokens.json"),
+                   "--out", os.path.join(out, "timeline.json"), "--res", "1080p"))
+        elif st == "briefs":
+            run(py(os.path.join(PIPE, "4_shot_briefs.py"), "--timeline", os.path.join(out, "timeline.json"),
+                   "--project", proj, "--size", a.size))
+        elif st == "voice":
+            run(py(os.path.join(TOOLS, "make_voice_timeline.py"), proj))
+        elif st == "mouths":
+            run(py(os.path.join(TOOLS, "visemes.py"), proj))
+        elif st == "mix":
+            # the master audio path the timeline advertises, plus a copy at out/ so the encode step finds it
+            run(py(os.path.join(PIPE, "5_audio_mixer.py"), "--timeline", os.path.join(out, "timeline.json"),
+                   "--assets", os.path.join(ROOT, "assets"), "--work", out,
+                   "--sfx-map", os.path.join(ROOT, "config", "sfx_map.json"),
+                   "--sfx-dir", os.path.join(ROOT, "assets", "sfx"),
+                   "--music-dir", os.path.join(ROOT, "assets", "music")))
+            os.makedirs(os.path.join(out, "audio"), exist_ok=True)
+            for f in ("master_audio.wav", "music.wav", "narration.wav", "words.json"):
+                src = os.path.join(out, f)
+                if os.path.exists(src):
+                    shutil.copyfile(src, os.path.join(out, "audio", f))
+            ma = os.path.join(out, "master_audio.wav")
+            if os.path.exists(ma):
+                shutil.copyfile(ma, os.path.join(out, "mix.wav"))   # the checks read out/mix.wav
+        elif st == "render":
+            run(["node", os.path.join(TOOLS, "render_chunks.mjs"), "--project", proj,
+                 "--out", os.path.join(out, "frames"), "--chunk", str(a.chunk), "--budget", str(a.budget),
+                 "--size", a.size])
+        elif st == "encode":
+            run(py(os.path.join(TOOLS, "encode.py"), proj, "--fps", str(a.fps)))
+        elif st == "checks":
+            run(py(os.path.join(TOOLS, "editcheck.py"), proj), allow_fail=True)
+            run(py(os.path.join(TOOLS, "audiocheck.py"), proj, os.path.join(out, "film.mp4")), allow_fail=True)
+            fr = os.path.join(out, "frames")
+            stills = sorted(f for f in os.listdir(fr) if f.endswith(".jpg")) if os.path.isdir(fr) else []
+            pick = stills[::max(1, len(stills) // 6)][:6]
+            if pick:
+                run(py(os.path.join(TOOLS, "stillcheck.py"), "stats", *[os.path.join(fr, f) for f in pick]), allow_fail=True)
+        else:
+            sys.exit(f"error: unknown stage {st}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

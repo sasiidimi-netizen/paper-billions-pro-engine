@@ -1,0 +1,14 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+# rendered media and per-frame output stay out of the repo: a film is an artifact, not source
+projects/*/out/frames/
+projects/*/out/chunks/
+projects/*/out/*.mp4
+projects/*/out/*.wav
+projects/*/out/audio/
+projects/*/out/ssml/
+projects/*/out/tts/
+.cache/
+*.log

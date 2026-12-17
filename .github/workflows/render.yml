@@ -1,0 +1,107 @@
+name: render
+
+# Runs the whole pipeline on a GitHub runner and uploads the film.
+# mode=smoke : 30 frames at 1920x1080, to prove headless Chrome can do software WebGL here at all.
+# mode=film  : research -> tts -> director -> briefs -> voice -> mouths -> mix -> render -> encode -> checks,
+#              at 1920x1080, uploading out/film.mp4 as an artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "smoke | film"
+        required: true
+        default: smoke
+      topic:
+        description: "story topic (film mode)"
+        required: false
+        default: "How Barings Bank Collapsed"
+      chapters:
+        description: "chapters (film mode)"
+        required: false
+        default: "3"
+      size:
+        description: "frame size"
+        required: false
+        default: "1920x1080"
+  push:
+    branches: [main]
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      CHROME_PATH: /usr/bin/google-chrome
+      FFMPEG: /usr/bin/ffmpeg
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: toolchain
+        run: |
+          node -v; python3 -V; ffmpeg -version | head -1
+          google-chrome --version || echo "no system chrome"
+          npm install --no-audit --no-fund
+
+      - name: python deps
+        run: pip install -r requirements.txt
+
+      - name: webgl smoke test (30 frames at the requested size)
+        if: github.event_name == 'push' || inputs.mode == 'smoke'
+        run: |
+          set -o pipefail
+          node tools/render_chunks.mjs --project projects/southsea --out /tmp/smoke \
+            --from 0 --to 30 --chunk 30 --budget 900 --size "${{ inputs.size || '1920x1080' }}" 2>&1 | tail -20
+          ls -la /tmp/smoke | head -5
+          du -sh /tmp/smoke
+
+      - name: upload smoke frames
+        if: github.event_name == 'push' || inputs.mode == 'smoke'
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-frames
+          path: /tmp/smoke
+          if-no-files-found: error
+
+      - name: pipeline (research -> mix)
+        if: inputs.mode == 'film'
+        run: |
+          python run.py --project projects/barings --topic "${{ inputs.topic }}" --chapters "${{ inputs.chapters }}" \
+            --size "${{ inputs.size }}" --stages research,tts,director,briefs,voice,mouths,mix
+
+      - name: render frames (resumable, repeated until done)
+        if: inputs.mode == 'film'
+        run: |
+          for i in $(seq 1 40); do
+            out=$(node tools/render_chunks.mjs --project projects/barings --out projects/barings/out/frames \
+              --chunk 120 --budget 1200 --size "${{ inputs.size }}" 2>&1)
+            echo "$out" | tail -3
+            echo "$out" | grep -q "^DONE" && break
+          done
+          ls projects/barings/out/frames | wc -l
+
+      - name: encode, mux, checks
+        if: inputs.mode == 'film'
+        run: |
+          python run.py --project projects/barings --stages encode
+          python run.py --project projects/barings --stages checks || true
+
+      - name: upload film
+        if: inputs.mode == 'film'
+        uses: actions/upload-artifact@v4
+        with:
+          name: film
+          path: |
+            projects/barings/out/film.mp4
+            projects/barings/out/frames/f00000.jpg
+            projects/barings/out/frames/f00060.jpg
+            projects/barings/out/timeline/shots.json
+            projects/barings/out/mix_report.json
+          if-no-files-found: error

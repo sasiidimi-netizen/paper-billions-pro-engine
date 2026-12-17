@@ -1,0 +1,206 @@
+# paper-billions-pro-engine
+
+One engine for full-length, $0 Paper Billions–style documentaries: the **look** of `animated-money-docs`
+(three.js sets, brush ink, cel shading, drawn characters, real foley) driven by the **automation** of
+`paper-billions-engine` (Wikipedia research, edge-tts narration, faster-whisper word alignment, a word-timed
+director, ducked music and -14 LUFS mastering).
+
+No paid API, no key, no cloud render. Everything here runs on a laptop-class CPU.
+
+```
+python run.py --project projects/myfilm --topic "How the South Sea Bubble Burst" --chapters 5 --stages all
+python run.py --project projects/myfilm --stages render --budget 100     # repeat until it prints DONE
+python run.py --project projects/myfilm --stages encode,checks
+```
+
+---
+
+## 1. What is merged, and where the seam is
+
+| Stage | Comes from | What it does |
+|---|---|---|
+| 1 research + script | paper-billions-engine | Wikipedia REST + search → scored facts → a chapter script (2–8 chapters) |
+| 2 tts + align | paper-billions-engine | edge-tts multi-voice, one call per beat; faster-whisper `base` int8 word timestamps |
+| 3 director | paper-billions-engine | beats + word times → `out/timeline.json`: cuts on words, props per beat, title cards, SFX cues |
+| **4 shot briefs** | **new, this merge** | `timeline.json` → **three.js shot briefs** (`shots.json`) + `project.json` |
+| 5 audio mix | paper-billions-engine | music ducked to -22 dB under speech / -14 dB in pauses, hard cut to silence on cards, -14 LUFS / -1.5 dBTP |
+| render | animated-money-docs engine, chunked renderer new | one JPEG per frame, browser restarted per chunk, resumable |
+| encode | new | frames → h264 chunks → **lossless concat** → mux with the master, true-peak walk |
+| checks | animated-money-docs | `editcheck.py` (cut grammar), `audiocheck.py` (sound numbers), `stillcheck.py` (grade stats) |
+
+### The seam: the director emits shot briefs, not Remotion props
+
+This is the one architectural decision the merge needed. `paper-billions-engine`'s stage 3 emits a timeline
+of **Remotion** shots (`stage: Stage3DTrack`, `room: office`, `props: [CounterBoard]`, `transition: WhipPan`).
+`animated-money-docs` renders shots as `{set, cam, move, act, cue, fg, tag, counter}` and owns its own frame
+loop, camera grammar and acting system.
+
+So stage 4 does not translate React props into three.js props. It **re-directs**:
+
+- the cut times survive (every cut still lands on a spoken word),
+- the chapter structure survives as chapter cards and marker tags,
+- the black title cards survive as the engine's typing cards,
+- the per-beat prop hint is re-cast into the reference's data-prop vocabulary, drawn by the engine's own
+  brush-ink overlay (`engine/js/props2d.js`: tipping scale, analog gauge, rolling counter, glowing area chart,
+  receipt printer, polaroid, lower-third),
+- the SFX cue list survives untouched for stage 5,
+- the "no empty shot" rule survives: a picture with no character gets a character, a set that places no cast
+  gets a data prop, and every shot is checked for an object before it is written.
+
+### Dropped, on purpose
+
+- `remotion/src/` in full: `MainVideo`, the 3 transitions, the 5 stages, `CharacterRig`, `FacialStates`,
+  the 8 SVG props, the generated `timeline.generated.ts` / `props.generated.ts`.
+- The generated head PNGs and the `rembg`/Wikimedia prop art (replaced by drawn three.js sets and brush-inked
+  overlay props).
+- `Stage25D` / `Stage3DTrack` / `Stage3DVault` / `WindowBackdrop`, `x_pct` character placement, and the
+  `WhipPan` / `NestedZoomOut` / `SplitScreen3Col` transition names. The engine has its own camera grammar
+  (push, pan, static, whip-in) and its own depth cues (foreground groups + depth of field).
+- ElevenLabs: the voice path is edge-tts only. `tts.py`, `voice_build.py`, `voices.py` and the ElevenLabs
+  key handling from `animated-money-docs` are not used.
+
+## 2. Sets
+
+The shipped seven (`city`, `floor`, `server`, `rack`, `desk`, `den`, `court`) plus five new dressed sets written
+for long-form (`engine/js/sets/pro.js`):
+
+| Set | What is in it | Foreground groups |
+|---|---|---|
+| `boardroom` | long table, glass wall over a night city, wall screen, brass pendants, chairs, papers, water | `boardFgWide`, `boardFgScreen` |
+| `vault` | steel door with its wheel, deposit boxes, ledgers, counting table under a brass lamp | `vaultFgDoor`, `vaultFgTable` |
+| `stage` | red curtains, mic stand, spotlight cones, audience heads in the dark, boards | `stageFgMic`, `stageFgWide` |
+| `restaurant` | bistro table with candle, wine, window bokeh, hanging lamps, bottle shelf | `restFgTwo`, `restFgTable` |
+| `map_room` | wall map with pins and strings, glowing light table, binder shelves, stool | `mapFgTable`, `mapFgWall` |
+
+Each places its own cast, has warm practicals, far bokeh, something that moves in every shot, and its own ink
+distance (`INK_FAR` in `engine/js/main.js`).
+
+## 3. What this machine can render, and in how long
+
+Measured on the box this was built on (1 core, 2 GB RAM, no GPU, software WebGL):
+
+| | measured |
+|---|---|
+| 960x540, JPEG frame | **0.40–0.54 s/frame** |
+| engine boot per browser session | **0.7 s** |
+| headless Chrome lifetime | killed between 40 and 110 frames (hence the chunking) |
+| 1080p | **does not render here**: the browser process is killed before the first frame |
+| 44.8 s film (1,344 frames) | **~11 minutes** |
+
+So, honestly, in one line: **this box gives 960x540 upscaled, not 1080p and not 4K.** The code takes
+`--size 1920x1080` and works unchanged, but on 1 core / 2 GB with software WebGL the browser is killed before the
+first 1080p frame; a machine with a GPU renders 1080p with the same commands.
+
+- **960x540 overnight (8 h)**: about 55,000 frames = **30 minutes of film at 30 fps**. A 20–30 minute episode
+  fits in one night, with the render resumable across as many runs as you like.
+- **1080p on this box**: not possible. The code is resolution-agnostic (`project.json → size`, the renderer's
+  `--size`, and the overlay scales itself), so 1080p works on a machine with a GPU or more RAM. Nothing else
+  changes.
+- **The three.js path is ~3x the cost of the Remotion path** the original engine used (0.5 s vs 0.16 s/frame at
+  these sizes), and that is the price of the drawn look: 5 extra scene passes (ink pre-pass, normal/depth,
+  grade, whip) per frame.
+
+## 4. Known environment issue (fix included)
+
+The Chrome that `npm install` downloads (`chrome-headless-shell`) **segfaults on this image**:
+`./chrome-headless-shell --dump-dom about:blank` → exit 139. The pack therefore cannot render at all as
+delivered here. The renderer takes `CHROME_PATH` and defaults to the system browser:
+
+```bash
+export CHROME_PATH=/usr/bin/google-chrome   # Chrome 159 on this box
+```
+
+That is the only environment change the engine needs.
+
+## 5. Where the two codebases did not fit cleanly
+
+1. **Mouths.** `animated-money-docs` builds mouths from ElevenLabs *character* timestamps. edge-tts gives no
+   character times, and faster-whisper gives word times only. `tools/make_voice_timeline.py` spreads each
+   word's characters across its span weighted by letter type (vowels held, stops short), and
+   `tools/visemes.py` still gates every shape on the track's own loudness. The mouths are word-accurate, not
+   phoneme-accurate: at 30 fps a three-letter word is two frames, so the difference is small but real.
+2. **Character identity.** The director speaks as `CHAR_AUTHORITY` / `CHAR_INSIDER` / `CHAR_ANALYST`; the engine
+   only animates a mouth for a cast id it knows. `tools/make_voice_timeline.py` maps voice → cast
+   (`dot`, `gus`, `tech`). A voice with no cast member is narration and moves no mouth.
+3. **Props.** The Remotion props are React components with real data binding; the engine has no React. They
+   are re-drawn as canvas overlays, so a chart animates from a `series` array and a counter from `from`/`to`,
+   but there is no per-prop layout engine: placement comes from fixed safe bands chosen by shot layout
+   (`BAND` in `pipeline/4_shot_briefs.py`), not from a flex layout.
+4. **Placement.** `x_pct` has no meaning in a 3D set. Who is on screen is decided by `hide` and by the set's
+   own cast config; where they stand is the set's business.
+5. **Transitions.** `WhipPan` and `NestedZoomOut` do not exist in the engine. Whip-in exists (`whipIn`), and
+   stage 4 maps a whip to it; the others become hard cuts. The cut rate is preserved, the transition style is
+   not.
+6. **Style tokens.** `config/style_tokens.json` still carries paper-billions measurements (cut gap 1.6 s, the
+   chroma palette, luminance bands). The engine's grade does not read that file; its grade defaults are the
+   animated-money-docs ones. The numbers are used by the director (cut targets) and the checks only.
+7. **`editcheck.py` is a cold-open checker.** Its bands are the 30–40 s cold-open bands (skit at 19–29 s, a
+   "So…" title question, one chapter card). On a multi-chapter film many lines print `!!` because the grammar
+   is different, not because the cut is wrong. Read the numbers, not the marks.
+8. **The script writer is a template compiler.** It cannot write like a person; it fills researched slots.
+   It generalises (two topics through stages 1–3 here), but a 20-minute film from it reads thinner than the
+   reference. This is the biggest quality gap and it is in the writer, not in the merge.
+9. **Music.** One real bed (`assets/music/bed.mp3`) plus three synthesised stems. It ducks and cuts correctly;
+   it is not a score.
+
+## 6. Audio
+
+- edge-tts, one call per beat, so each beat carries its own voice and rate. Numbers must be spelled out in the
+  script (the writer does this).
+- faster-whisper `base`, int8, CPU: absolute word times over the assembled master.
+- Music ducked to **-22 dB** under speech, **-14 dB** in pauses, **hard cut to silence** on every black card
+  (measured: 2 silence windows in the test cut), mastered to **-14 LUFS / -1.5 dBTP** (two-pass loudnorm plus a
+  measured corrective gain, then a limiter).
+- SFX: the pack's 18 real foley files, matched to the director's cues through `config/sfx_events.json`, with the
+  synthesised WAVs kept as the fallback for cues with no real sound (whoosh, shutter, pen, tick).
+
+## 7. Checks
+
+```bash
+python tools/editcheck.py  projects/myfilm      # cut grammar: cuts/min, median shot, cut-on-word %, push/pan mix
+python tools/audiocheck.py projects/myfilm projects/myfilm/out/film.mp4   # speech RMS, floor, LUFS, true peak
+python tools/stillcheck.py stats projects/myfilm/out/frames/f00100.jpg     # luma, black/white point, saturation
+node tools/render_chunks.mjs --project projects/myfilm --still 30,120,700  # frames to look at
+```
+
+Nothing in this engine decides a frame is right from a config value. Every claim about a frame in the
+development report came from opening that frame.
+
+## 8. Layout
+
+```
+run.py                       orchestrator (one stage or all of them)
+pipeline/1..5_*.py           research, tts+align, director, shot briefs, mixer
+engine/index.html            page: #gl canvas + #ov overlay canvas
+engine/js/main.js            frame loop, ink pass, grade, camera, acting, overlay dispatch
+engine/js/props2d.js         brush-inked data props (scale, gauge, counter, chart, receipt, polaroid, lower-third)
+engine/js/sets/pro.js        the five new sets
+engine/js/sets/*.js          the shipped seven sets + dressing
+cast/default.json            Dot, Gus, the technician, the background trader
+assets/sfx, assets/music     real foley + music bed, synthesised fallbacks
+tools/render_chunks.mjs      chunked, resumable frame renderer
+tools/encode.py              frames → chunks → lossless stitch → mux → true-peak walk
+tools/make_voice_timeline.py words.json → the engine's voice timeline (words + character times)
+tools/visemes.py             per-frame mouth shapes from letters + loudness
+tools/{editcheck,audiocheck,stillcheck}.py
+config/                      voices, style tokens, sfx map, real-sfx map
+docs/references/             the animated-money-docs format references (cut grammar, sets, acting, sound)
+projects/<film>/             one film: project.json, shots.json, out/
+```
+
+## 9. Requirements
+
+Node 22, Python 3.10+, ffmpeg with libx264, a Chrome (`CHROME_PATH`), then:
+
+```bash
+npm install
+python3 -m venv .venv && . .venv/bin/pip install -r requirements.txt
+```
+
+`requirements.txt`: edge-tts, faster-whisper, numpy, soundfile. No ElevenLabs, no paid key.
+
+## 10. Licences
+
+animated-money-docs is MIT. paper-billions-engine's own assets (synthesised SFX/music, generated heads, fonts
+from the Google Fonts repository) are covered by its own README. The real foley in `assets/sfx` comes from
+animated-money-docs and was generated for that project.

@@ -1,0 +1,351 @@
+{
+ "total": 1344,
+ "shots": [
+  {
+   "id": "s000",
+   "start": 0,
+   "end": 1.3666666666666667,
+   "f0": 0,
+   "f1": 41,
+   "type": "pic",
+   "set": "restaurant",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "wide",
+   "mood": "warm_amber"
+  },
+  {
+   "id": "s001",
+   "start": 1.3666666666666667,
+   "end": 3.066666666666667,
+   "f0": 41,
+   "f1": 92,
+   "type": "pic",
+   "set": "restaurant",
+   "move": {
+    "push": 0.045
+   },
+   "preset": "over_shoulder",
+   "mood": "warm_amber"
+  },
+  {
+   "id": "s002",
+   "start": 3.066666666666667,
+   "end": 4.3,
+   "f0": 92,
+   "f1": 129,
+   "type": "pic",
+   "set": "den",
+   "move": {
+    "push": 0.04
+   },
+   "preset": "wide",
+   "mood": "warm_amber"
+  },
+  {
+   "id": "s003",
+   "start": 4.3,
+   "end": 6.2,
+   "f0": 129,
+   "f1": 186,
+   "type": "pic",
+   "set": "den",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "over_shoulder",
+   "mood": "cold_blue"
+  },
+  {
+   "id": "s004",
+   "start": 6.2,
+   "end": 8,
+   "f0": 186,
+   "f1": 240,
+   "type": "card",
+   "set": null,
+   "move": {},
+   "preset": null,
+   "mood": null
+  },
+  {
+   "id": "s005",
+   "start": 8,
+   "end": 10.2,
+   "f0": 240,
+   "f1": 306,
+   "type": "pic",
+   "set": "boardroom",
+   "move": {
+    "push": 0.045
+   },
+   "preset": "wide",
+   "mood": "cold_blue"
+  },
+  {
+   "id": "s006",
+   "start": 10.2,
+   "end": 11.766666666666667,
+   "f0": 306,
+   "f1": 353,
+   "type": "pic",
+   "set": "boardroom",
+   "move": {
+    "push": -0.035
+   },
+   "preset": "over_shoulder",
+   "mood": "crisis_red"
+  },
+  {
+   "id": "s007",
+   "start": 11.766666666666667,
+   "end": 13.166666666666666,
+   "f0": 353,
+   "f1": 395,
+   "type": "pic",
+   "set": "desk",
+   "move": {
+    "push": 0.04
+   },
+   "preset": "wide",
+   "mood": "crisis_red"
+  },
+  {
+   "id": "s008",
+   "start": 13.166666666666666,
+   "end": 14.833333333333334,
+   "f0": 395,
+   "f1": 445,
+   "type": "pic",
+   "set": "desk",
+   "move": {
+    "push": 0.045
+   },
+   "preset": "over_shoulder",
+   "mood": "crisis_red"
+  },
+  {
+   "id": "s009",
+   "start": 14.833333333333334,
+   "end": 16.533333333333335,
+   "f0": 445,
+   "f1": 496,
+   "type": "pic",
+   "set": "boardroom",
+   "move": {
+    "push": -0.035
+   },
+   "preset": "wide",
+   "mood": "warm_amber"
+  },
+  {
+   "id": "s010",
+   "start": 16.533333333333335,
+   "end": 18.733333333333334,
+   "f0": 496,
+   "f1": 562,
+   "type": "pic",
+   "set": "boardroom",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "over_shoulder",
+   "mood": "warm_amber"
+  },
+  {
+   "id": "s011",
+   "start": 18.733333333333334,
+   "end": 22.266666666666666,
+   "f0": 562,
+   "f1": 668,
+   "type": "pic",
+   "set": "restaurant",
+   "move": {
+    "push": 0.04
+   },
+   "preset": "wide",
+   "mood": "warm_amber"
+  },
+  {
+   "id": "s012",
+   "start": 22.266666666666666,
+   "end": 24.066666666666666,
+   "f0": 668,
+   "f1": 722,
+   "type": "pic",
+   "set": "restaurant",
+   "move": {
+    "push": -0.035
+   },
+   "preset": "over_shoulder",
+   "mood": "cold_blue"
+  },
+  {
+   "id": "s013",
+   "start": 24.066666666666666,
+   "end": 25.633333333333333,
+   "f0": 722,
+   "f1": 769,
+   "type": "pic",
+   "set": "den",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "wide",
+   "mood": "cold_blue"
+  },
+  {
+   "id": "s014",
+   "start": 25.633333333333333,
+   "end": 27.3,
+   "f0": 769,
+   "f1": 819,
+   "type": "pic",
+   "set": "den",
+   "move": {
+    "push": 0.045
+   },
+   "preset": "over_shoulder",
+   "mood": "cold_blue"
+  },
+  {
+   "id": "s015",
+   "start": 27.3,
+   "end": 29.033333333333335,
+   "f0": 819,
+   "f1": 871,
+   "type": "pic",
+   "set": "server",
+   "move": {
+    "push": 0.04
+   },
+   "preset": "wide",
+   "mood": "crisis_red"
+  },
+  {
+   "id": "s016",
+   "start": 29.033333333333335,
+   "end": 30.866666666666667,
+   "f0": 871,
+   "f1": 926,
+   "type": "pic",
+   "set": "server",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "over_shoulder",
+   "mood": "crisis_red"
+  },
+  {
+   "id": "s017",
+   "start": 30.866666666666667,
+   "end": 32.36666666666667,
+   "f0": 926,
+   "f1": 971,
+   "type": "pic",
+   "set": "vault",
+   "move": {
+    "push": 0.045
+   },
+   "preset": "wide",
+   "mood": "crisis_red"
+  },
+  {
+   "id": "s018",
+   "start": 32.36666666666667,
+   "end": 34.233333333333334,
+   "f0": 971,
+   "f1": 1027,
+   "type": "pic",
+   "set": "vault",
+   "move": {
+    "push": -0.035
+   },
+   "preset": "over_shoulder",
+   "mood": "warm_amber"
+  },
+  {
+   "id": "s019",
+   "start": 34.233333333333334,
+   "end": 35.93333333333333,
+   "f0": 1027,
+   "f1": 1078,
+   "type": "pic",
+   "set": "stage",
+   "move": {
+    "push": 0.04
+   },
+   "preset": "wide",
+   "mood": "warm_amber"
+  },
+  {
+   "id": "s020",
+   "start": 35.93333333333333,
+   "end": 37.53333333333333,
+   "f0": 1078,
+   "f1": 1126,
+   "type": "card",
+   "set": null,
+   "move": {},
+   "preset": null,
+   "mood": null
+  },
+  {
+   "id": "s021",
+   "start": 37.53333333333333,
+   "end": 39.06666666666667,
+   "f0": 1126,
+   "f1": 1172,
+   "type": "pic",
+   "set": "stage",
+   "move": {
+    "push": 0.045
+   },
+   "preset": "over_shoulder",
+   "mood": "cold_blue"
+  },
+  {
+   "id": "s022",
+   "start": 39.06666666666667,
+   "end": 40.733333333333334,
+   "f0": 1172,
+   "f1": 1222,
+   "type": "pic",
+   "set": "map_room",
+   "move": {
+    "push": -0.035
+   },
+   "preset": "wide",
+   "mood": "cold_blue"
+  },
+  {
+   "id": "s023",
+   "start": 40.733333333333334,
+   "end": 42.6,
+   "f0": 1222,
+   "f1": 1278,
+   "type": "pic",
+   "set": "map_room",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "over_shoulder",
+   "mood": "cold_blue"
+  },
+  {
+   "id": "s024",
+   "start": 42.6,
+   "end": 44.8,
+   "f0": 1278,
+   "f1": 1344,
+   "type": "pic",
+   "set": "city",
+   "move": {
+    "push": 0.04
+   },
+   "preset": "wide",
+   "mood": "crisis_red"
+  }
+ ]
+}
