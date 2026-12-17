@@ -169,7 +169,8 @@ def main(argv=None):
             pieces.append(("file", f))
             spans.append({"id": b["id"], "kind": b["kind"], "voice": b.get("voice", "narrator"),
                           "start_ms": cursor, "end_ms": cursor + n, "text": b.get("text", ""),
-                          "prosody": b.get("prosody", "standard"), "on_screen": b.get("on_screen", {})})
+                          "prosody": b.get("prosody", "standard"), "on_screen": b.get("on_screen", {}),
+                          "card": b.get("card", "")})
             cursor += n
         gap = int(b.get("gap_after_ms", 0))
         if gap:

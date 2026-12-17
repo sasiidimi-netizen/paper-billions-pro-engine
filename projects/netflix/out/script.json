@@ -14,6 +14,7 @@
      "kind": "narration",
      "voice": "narrator",
      "prosody": "standard",
+     "card": "",
      "text": "In 2000, a small DVD-by-mail company offered to sell itself to Blockbuster for fifty million dollars. Blockbuster said no.",
      "act": 1,
      "on_screen": {
@@ -32,6 +33,7 @@
      "kind": "narration",
      "voice": "narrator",
      "prosody": "standard",
+     "card": "",
      "text": "Blockbuster had thousands of stores. Netflix had a website and a few red envelopes.",
      "act": 1,
      "on_screen": {
@@ -50,6 +52,7 @@
      "kind": "narration",
      "voice": "narrator",
      "prosody": "standard",
+     "card": "",
      "text": "But Netflix kept going. It moved to monthly subscriptions, then to streaming.",
      "act": 1,
      "on_screen": {
@@ -68,6 +71,7 @@
      "kind": "narration",
      "voice": "narrator",
      "prosody": "standard",
+     "card": "",
      "text": "In 2010, Blockbuster filed for bankruptcy.",
      "act": 1,
      "on_screen": {
@@ -86,6 +90,7 @@
      "kind": "narration",
      "voice": "narrator",
      "prosody": "standard",
+     "card": "",
      "text": "Today, Netflix is one of the biggest entertainment companies in the world.",
      "act": 1,
      "on_screen": {
@@ -104,6 +109,7 @@
      "kind": "narration",
      "voice": "narrator",
      "prosody": "standard",
+     "card": "It's the one too small to matter",
      "text": "The biggest threat is rarely a rival that looks like you. It's the one that looks too small to matter.",
      "act": 1,
      "on_screen": {

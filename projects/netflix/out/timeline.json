@@ -218,7 +218,8 @@
    "props": [],
    "overlays": [],
    "characters": [],
-   "splits": []
+   "splits": [],
+   "card_declared": false
   },
   {
    "id": "s004",
@@ -436,7 +437,8 @@
    "props": [],
    "overlays": [],
    "characters": [],
-   "splits": []
+   "splits": [],
+   "card_declared": false
   },
   {
    "id": "s010",
@@ -644,11 +646,12 @@
     "move": "static",
     "scale": 1.0
    },
-   "subtitle": "The biggest threat is rarely",
+   "subtitle": "It's the one too small to matter",
    "props": [],
    "overlays": [],
    "characters": [],
-   "splits": []
+   "splits": [],
+   "card_declared": true
   },
   {
    "id": "s016",

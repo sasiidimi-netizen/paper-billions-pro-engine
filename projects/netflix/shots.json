@@ -68,6 +68,24 @@
     "io"
    ],
    [
+    20.86,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    21.332,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    22.09,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
     26.38,
     "readScreen",
     0.18,
@@ -75,7 +93,7 @@
    ],
    [
     26.765,
-    "pointAt",
+    "doubleTake",
     0.22,
     "back"
    ],
@@ -142,26 +160,14 @@
     "io"
    ],
    [
-    20.86,
+    22.21,
     "mugIdle",
     0.18,
     "io"
    ],
    [
-    21.332,
-    "sweatDrop",
-    0.22,
-    "back"
-   ],
-   [
-    22.09,
-    "mugIdle",
-    0.25,
-    "io"
-   ],
-   [
     22.76,
-    "facepalm",
+    "sweatDrop",
     0.22,
     "back"
    ],
@@ -496,19 +502,19 @@
   },
   {
    "id": "s007",
-   "set": "stage",
+   "set": "den",
    "start": 15.08,
    "beat": "act1",
    "cam": {
     "pos": [
-     0.34,
-     1.74,
-     4.28
+     0.4,
+     1.7,
+     3.8
     ],
     "look": [
      0.2,
      1.2,
-     -0.3
+     -0.35
     ],
     "fov": 52
    },
@@ -516,7 +522,7 @@
     "push": -0.035
    },
    "fg": [
-    "stageFgWide"
+    "denFgTwo"
    ],
    "armW": {
     "gus": 2.7
@@ -537,19 +543,19 @@
   },
   {
    "id": "s008",
-   "set": "stage",
+   "set": "den",
    "start": 16.44,
    "beat": "act1",
    "cam": {
     "pos": [
-     0.62,
-     1.78,
-     2.03
+     0.67,
+     1.74,
+     1.76
     ],
     "look": [
      0.0,
      1.2,
-     -0.3
+     -0.35
     ],
     "fov": 41
    },
@@ -557,7 +563,7 @@
     "push": 0.05
    },
    "fg": [
-    "stageFgWide"
+    "denFgTwo"
    ],
    "armW": {
     "dot": 2.7
@@ -592,19 +598,19 @@
   },
   {
    "id": "s010",
-   "set": "den",
+   "set": "desk",
    "start": 20.86,
    "beat": "act1",
    "cam": {
     "pos": [
-     0.36,
-     1.7,
-     3.8
+     0.48,
+     1.52,
+     2.83
     ],
     "look": [
      0.18,
-     1.2,
-     -0.35
+     1.12,
+     0.15
     ],
     "fov": 52
    },
@@ -612,10 +618,10 @@
     "push": 0.05
    },
    "fg": [
-    "denFgTwo"
+    "deskFgWide"
    ],
    "armW": {
-    "gus": 2.7
+    "dot": 2.7
    },
    "preset": "wide",
    "mood": "warm_amber",
@@ -625,11 +631,8 @@
     "lift": 0.0
    },
    "act": {
-    "gus": "gusKeys"
-   },
-   "hide": [
-    "dot"
-   ]
+    "dot": "dotKeys"
+   }
   },
   {
    "id": "s011",
@@ -823,7 +826,7 @@
    "beat": "card",
    "segs": [
     [
-     "The biggest threat is rarely",
+     "It's the one too small to matter",
      31.8,
      34.95
     ]

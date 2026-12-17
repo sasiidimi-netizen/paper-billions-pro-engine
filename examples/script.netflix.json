@@ -34,7 +34,8 @@
     {
      "kind": "narration",
      "text": "The biggest threat is rarely a rival that looks like you. It's the one that looks too small to matter.",
-     "gap_after_ms": 220
+     "gap_after_ms": 220,
+     "card": "It's the one too small to matter"
     }
    ]
   }

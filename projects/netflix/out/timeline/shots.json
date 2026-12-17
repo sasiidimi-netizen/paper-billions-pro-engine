@@ -110,7 +110,7 @@
    "f0": 452,
    "f1": 493,
    "type": "pic",
-   "set": "stage",
+   "set": "den",
    "move": {
     "push": -0.035
    },
@@ -124,7 +124,7 @@
    "f0": 493,
    "f1": 555,
    "type": "pic",
-   "set": "stage",
+   "set": "den",
    "move": {
     "push": 0.05
    },
@@ -150,7 +150,7 @@
    "f0": 626,
    "f1": 666,
    "type": "pic",
-   "set": "den",
+   "set": "desk",
    "move": {
     "push": 0.05
    },

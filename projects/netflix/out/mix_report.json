@@ -6,12 +6,12 @@
  "silence_windows": 3,
  "lufs_before": {
   "input_i": -26.16,
-  "input_tp": -4.81,
+  "input_tp": -4.78,
   "input_lra": 2.6
  },
  "lufs_after": {
-  "input_i": -14.14,
-  "input_tp": -1.14,
+  "input_i": -14.15,
+  "input_tp": -1.16,
   "input_lra": 1.9
  },
  "speech_ratio": 0.743,

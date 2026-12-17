@@ -125,6 +125,7 @@ def main(argv=None):
             if prop == "none":
                 on_screen = {}
             beats.append({"id": f"c{ci + 1}b{bi}", "kind": kind, "voice": voice, "prosody": prosody,
+                          "card": (b.get("card") or "").strip(),
                           "text": text, "act": ci + 1, "on_screen": on_screen,
                           "gap_after_ms": int(b.get("gap_after_ms", 140 if kind == "black_card" else 120))})
             wid += 1

@@ -477,7 +477,15 @@ def main(argv=None):
             sh["transition"] = "cut"
             sh["room"] = "none"
             sh["props"], sh["overlays"], sh["characters"], sh["splits"] = [], [], [], []
-            sh["subtitle"] = hook_words(txt) or txt
+            # a card line the script declares wins over the hook the compiler would invent: the author's words.
+            # The line belongs to the beat this shot sits in, so it is looked up by time, not by loop variable.
+            declared = ""
+            for _sp in spans:
+                if _sp["start_ms"] <= sh["start_ms"] < _sp["end_ms"]:
+                    declared = (_sp.get("card") or "").strip()
+                    break
+            sh["subtitle"] = declared or hook_words(txt) or txt
+            sh["card_declared"] = bool(declared)
             sh["camera"] = {"move": "static", "scale": 1.0}
 
     for s in shots:

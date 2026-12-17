@@ -85,7 +85,9 @@ ROOM_SETS = {
     "office": ["boardroom", "desk", "map_room"],
     "screen": ["den", "desk", "server"],
     "vault": ["vault", "map_room", "boardroom"],
-    "street": ["city", "stage"],
+    # a street beat is about a place full of people and things; when the city set is barred by the
+    # anti-repeat rule the fallback is a room with something in it, never the empty stage
+    "street": ["city", "den"],
     "dinner": ["restaurant", "den", "boardroom"],
     "skyline": ["city", "map_room"],
     "none": ["map_room"],
@@ -453,7 +455,8 @@ def main(argv=None):
             continue
         # ---- black title card: a typing card, silent, black
         if sh["stage"] == "BlackTitleCard":
-            txt = hook_words(sh.get("subtitle") or "")
+            # a declared card line is the author's words: it is typed as written, never re-trimmed
+            txt = (sh.get("subtitle") or "") if sh.get("card_declared") else hook_words(sh.get("subtitle") or "")
             shots.append({"id": sh["id"], "type": "card", "start": round(s0, 3), "beat": "card",
                           "segs": [[txt, round(s0 + 0.1, 3), round(max(s0 + 0.5, s1 - 0.35), 3)]],
                           "size": 108})

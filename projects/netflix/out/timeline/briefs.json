@@ -6,7 +6,6 @@
   "boardroom",
   "desk",
   "city",
-  "stage",
   "den",
   "vault",
   "server",
@@ -98,7 +97,7 @@
    "shot": "s007",
    "kind": "picture",
    "from": "Stage25D/street",
-   "to": "stage",
+   "to": "den",
    "subjects": [
     "gus"
    ],
@@ -110,7 +109,7 @@
    "shot": "s008",
    "kind": "picture",
    "from": "Stage25D/screen",
-   "to": "stage",
+   "to": "den",
    "subjects": [
     "dot"
    ],
@@ -128,9 +127,9 @@
    "shot": "s010",
    "kind": "picture",
    "from": "Stage3DTrack/screen",
-   "to": "den",
+   "to": "desk",
    "subjects": [
-    "gus"
+    "dot"
    ],
    "props": [],
    "overlays": [],
