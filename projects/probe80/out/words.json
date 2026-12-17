@@ -1,0 +1,486 @@
+{
+ "audio": "narration.wav",
+ "duration_ms": 28435,
+ "words": [
+  {
+   "word": "The",
+   "start_ms": 0,
+   "end_ms": 380,
+   "prob": 0.899
+  },
+  {
+   "word": "company",
+   "start_ms": 380,
+   "end_ms": 780,
+   "prob": 0.998
+  },
+  {
+   "word": "put",
+   "start_ms": 780,
+   "end_ms": 1040,
+   "prob": 0.997
+  },
+  {
+   "word": "the",
+   "start_ms": 1040,
+   "end_ms": 1180,
+   "prob": 0.992
+  },
+  {
+   "word": "satellites",
+   "start_ms": 1180,
+   "end_ms": 1580,
+   "prob": 0.994
+  },
+  {
+   "word": "in",
+   "start_ms": 1580,
+   "end_ms": 1820,
+   "prob": 0.996
+  },
+  {
+   "word": "the",
+   "start_ms": 1820,
+   "end_ms": 1940,
+   "prob": 0.998
+  },
+  {
+   "word": "sky",
+   "start_ms": 1940,
+   "end_ms": 2200,
+   "prob": 0.993
+  },
+  {
+   "word": "and",
+   "start_ms": 2200,
+   "end_ms": 2580,
+   "prob": 0.917
+  },
+  {
+   "word": "it.",
+   "start_ms": 2580,
+   "end_ms": 2720,
+   "prob": 0.995
+  },
+  {
+   "word": "A",
+   "start_ms": 3600,
+   "end_ms": 3840,
+   "prob": 0.969
+  },
+  {
+   "word": "single",
+   "start_ms": 3840,
+   "end_ms": 4160,
+   "prob": 0.998
+  },
+  {
+   "word": "order",
+   "start_ms": 4160,
+   "end_ms": 4540,
+   "prob": 0.992
+  },
+  {
+   "word": "went",
+   "start_ms": 4540,
+   "end_ms": 4740,
+   "prob": 0.997
+  },
+  {
+   "word": "through",
+   "start_ms": 4740,
+   "end_ms": 4960,
+   "prob": 0.996
+  },
+  {
+   "word": "that",
+   "start_ms": 4960,
+   "end_ms": 5160,
+   "prob": 0.997
+  },
+  {
+   "word": "morning",
+   "start_ms": 5160,
+   "end_ms": 5500,
+   "prob": 0.982
+  },
+  {
+   "word": "and",
+   "start_ms": 5500,
+   "end_ms": 5940,
+   "prob": 0.682
+  },
+  {
+   "word": "it",
+   "start_ms": 5940,
+   "end_ms": 6080,
+   "prob": 0.997
+  },
+  {
+   "word": "is.",
+   "start_ms": 6080,
+   "end_ms": 6360,
+   "prob": 0.994
+  },
+  {
+   "word": "The",
+   "start_ms": 7280,
+   "end_ms": 7480,
+   "prob": 0.995
+  },
+  {
+   "word": "price",
+   "start_ms": 7480,
+   "end_ms": 7700,
+   "prob": 0.995
+  },
+  {
+   "word": "moved",
+   "start_ms": 7700,
+   "end_ms": 8140,
+   "prob": 0.993
+  },
+  {
+   "word": "before",
+   "start_ms": 8140,
+   "end_ms": 8480,
+   "prob": 0.993
+  },
+  {
+   "word": "anyone",
+   "start_ms": 8480,
+   "end_ms": 8860,
+   "prob": 0.996
+  },
+  {
+   "word": "could",
+   "start_ms": 8860,
+   "end_ms": 9020,
+   "prob": 0.995
+  },
+  {
+   "word": "react",
+   "start_ms": 9020,
+   "end_ms": 9360,
+   "prob": 0.997
+  },
+  {
+   "word": "and",
+   "start_ms": 9360,
+   "end_ms": 9860,
+   "prob": 0.847
+  },
+  {
+   "word": "it",
+   "start_ms": 9860,
+   "end_ms": 9960,
+   "prob": 0.997
+  },
+  {
+   "word": "is.",
+   "start_ms": 9960,
+   "end_ms": 10220,
+   "prob": 0.996
+  },
+  {
+   "word": "One",
+   "start_ms": 11320,
+   "end_ms": 11500,
+   "prob": 0.949
+  },
+  {
+   "word": "desk",
+   "start_ms": 11500,
+   "end_ms": 11780,
+   "prob": 0.965
+  },
+  {
+   "word": "held",
+   "start_ms": 11780,
+   "end_ms": 12080,
+   "prob": 0.993
+  },
+  {
+   "word": "all",
+   "start_ms": 12080,
+   "end_ms": 12340,
+   "prob": 0.993
+  },
+  {
+   "word": "of",
+   "start_ms": 12340,
+   "end_ms": 12460,
+   "prob": 0.997
+  },
+  {
+   "word": "it",
+   "start_ms": 12460,
+   "end_ms": 12520,
+   "prob": 0.999
+  },
+  {
+   "word": "at",
+   "start_ms": 12520,
+   "end_ms": 12620,
+   "prob": 0.998
+  },
+  {
+   "word": "the",
+   "start_ms": 12620,
+   "end_ms": 12680,
+   "prob": 0.995
+  },
+  {
+   "word": "close",
+   "start_ms": 12680,
+   "end_ms": 12920,
+   "prob": 0.807
+  },
+  {
+   "word": "and",
+   "start_ms": 12920,
+   "end_ms": 13400,
+   "prob": 0.86
+  },
+  {
+   "word": "the",
+   "start_ms": 13940,
+   "end_ms": 14460,
+   "prob": 0.374
+  },
+  {
+   "word": "report",
+   "start_ms": 14460,
+   "end_ms": 14740,
+   "prob": 0.994
+  },
+  {
+   "word": "landed",
+   "start_ms": 14740,
+   "end_ms": 15240,
+   "prob": 0.997
+  },
+  {
+   "word": "on",
+   "start_ms": 15240,
+   "end_ms": 15420,
+   "prob": 0.999
+  },
+  {
+   "word": "a",
+   "start_ms": 15420,
+   "end_ms": 15500,
+   "prob": 0.993
+  },
+  {
+   "word": "Friday",
+   "start_ms": 15500,
+   "end_ms": 15780,
+   "prob": 0.967
+  },
+  {
+   "word": "afternoon",
+   "start_ms": 15780,
+   "end_ms": 16360,
+   "prob": 0.985
+  },
+  {
+   "word": "and",
+   "start_ms": 16360,
+   "end_ms": 16920,
+   "prob": 0.953
+  },
+  {
+   "word": "it",
+   "start_ms": 16920,
+   "end_ms": 17100,
+   "prob": 0.998
+  },
+  {
+   "word": "is.",
+   "start_ms": 17100,
+   "end_ms": 17400,
+   "prob": 0.997
+  },
+  {
+   "word": "Nobody",
+   "start_ms": 18340,
+   "end_ms": 18700,
+   "prob": 0.976
+  },
+  {
+   "word": "asked",
+   "start_ms": 18700,
+   "end_ms": 19040,
+   "prob": 0.993
+  },
+  {
+   "word": "the",
+   "start_ms": 19040,
+   "end_ms": 19260,
+   "prob": 0.999
+  },
+  {
+   "word": "obvious",
+   "start_ms": 19260,
+   "end_ms": 19640,
+   "prob": 0.999
+  },
+  {
+   "word": "question",
+   "start_ms": 19640,
+   "end_ms": 20080,
+   "prob": 0.998
+  },
+  {
+   "word": "then",
+   "start_ms": 20080,
+   "end_ms": 20380,
+   "prob": 0.976
+  },
+  {
+   "word": "and",
+   "start_ms": 20380,
+   "end_ms": 20880,
+   "prob": 0.887
+  },
+  {
+   "word": "it",
+   "start_ms": 20880,
+   "end_ms": 21020,
+   "prob": 0.998
+  },
+  {
+   "word": "is",
+   "start_ms": 21020,
+   "end_ms": 21120,
+   "prob": 0.996
+  },
+  {
+   "word": "still.",
+   "start_ms": 21120,
+   "end_ms": 21420,
+   "prob": 0.999
+  },
+  {
+   "word": "The",
+   "start_ms": 22300,
+   "end_ms": 22620,
+   "prob": 0.995
+  },
+  {
+   "word": "tape",
+   "start_ms": 22620,
+   "end_ms": 22840,
+   "prob": 0.997
+  },
+  {
+   "word": "kept",
+   "start_ms": 22840,
+   "end_ms": 23080,
+   "prob": 0.999
+  },
+  {
+   "word": "running",
+   "start_ms": 23080,
+   "end_ms": 23400,
+   "prob": 0.999
+  },
+  {
+   "word": "through",
+   "start_ms": 23400,
+   "end_ms": 23660,
+   "prob": 0.996
+  },
+  {
+   "word": "the",
+   "start_ms": 23660,
+   "end_ms": 23800,
+   "prob": 0.999
+  },
+  {
+   "word": "night",
+   "start_ms": 23800,
+   "end_ms": 23980,
+   "prob": 0.999
+  },
+  {
+   "word": "and",
+   "start_ms": 23980,
+   "end_ms": 24420,
+   "prob": 0.974
+  },
+  {
+   "word": "it",
+   "start_ms": 24420,
+   "end_ms": 24580,
+   "prob": 0.996
+  },
+  {
+   "word": "is.",
+   "start_ms": 24580,
+   "end_ms": 24840,
+   "prob": 0.998
+  },
+  {
+   "word": "And",
+   "start_ms": 25740,
+   "end_ms": 26000,
+   "prob": 0.989
+  },
+  {
+   "word": "that",
+   "start_ms": 26000,
+   "end_ms": 26180,
+   "prob": 0.994
+  },
+  {
+   "word": "was",
+   "start_ms": 26180,
+   "end_ms": 26360,
+   "prob": 0.997
+  },
+  {
+   "word": "the",
+   "start_ms": 26360,
+   "end_ms": 26520,
+   "prob": 0.996
+  },
+  {
+   "word": "whole",
+   "start_ms": 26520,
+   "end_ms": 26720,
+   "prob": 0.949
+  },
+  {
+   "word": "of",
+   "start_ms": 26720,
+   "end_ms": 26900,
+   "prob": 0.995
+  },
+  {
+   "word": "the",
+   "start_ms": 26900,
+   "end_ms": 27000,
+   "prob": 0.994
+  },
+  {
+   "word": "story",
+   "start_ms": 27000,
+   "end_ms": 27300,
+   "prob": 0.999
+  },
+  {
+   "word": "and",
+   "start_ms": 27300,
+   "end_ms": 27540,
+   "prob": 0.977
+  },
+  {
+   "word": "it.",
+   "start_ms": 27540,
+   "end_ms": 27700,
+   "prob": 0.995
+  }
+ ]
+}

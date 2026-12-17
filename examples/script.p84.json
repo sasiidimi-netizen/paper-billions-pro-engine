@@ -1,0 +1,36 @@
+{
+ "topic": "Duration probe p84",
+ "notes": "probe only, discarded",
+ "chapters": [
+  {
+   "title": "probe",
+   "beats": [
+    {
+     "kind": "narration",
+     "text": "1946, Gujarat.",
+     "gap_after_ms": 220
+    },
+    {
+     "kind": "narration",
+     "text": "One dairy, Polson, bought their milk at low prices and sold it to Bombay. The farmers owned the cows. Someone else owned the market.",
+     "gap_after_ms": 220
+    },
+    {
+     "kind": "narration",
+     "text": "So they stopped selling. Then they formed their own cooperative. Every village collected its own milk, and the union in Anand processed and sold it.",
+     "gap_after_ms": 220
+    },
+    {
+     "kind": "narration",
+     "text": "With H.M. Dalaya's milk powder breakthrough, buffalo milk could be stored and sold anywhere.",
+     "gap_after_ms": 220
+    },
+    {
+     "kind": "narration",
+     "text": "Today, millions of farmers own that company. The brand people pay for it is the one the farmers built.",
+     "gap_after_ms": 220
+    }
+   ]
+  }
+ ]
+}

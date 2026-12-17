@@ -1,0 +1,36 @@
+{
+ "topic": "Duration probe p94",
+ "notes": "probe only, discarded",
+ "chapters": [
+  {
+   "title": "probe",
+   "beats": [
+    {
+     "kind": "narration",
+     "text": "1946, Gujarat. Farmers poured their milk onto the road instead of selling it to one company.",
+     "gap_after_ms": 220
+    },
+    {
+     "kind": "narration",
+     "text": "One dairy, Polson, bought their milk at low prices and sold it to Bombay. The farmers owned the cows. Someone else owned the market.",
+     "gap_after_ms": 220
+    },
+    {
+     "kind": "narration",
+     "text": "So they stopped selling. Then they formed their own cooperative.",
+     "gap_after_ms": 220
+    },
+    {
+     "kind": "narration",
+     "text": "A young engineer from Kerala, Verghese Kurien, joined them in 1949. With H.M. Dalaya's milk powder breakthrough, buffalo milk could be stored and sold anywhere.",
+     "gap_after_ms": 220
+    },
+    {
+     "kind": "narration",
+     "text": "Today, millions of farmers own that company. The brand people pay for it is the one the farmers built.",
+     "gap_after_ms": 220
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "topic": "Duration probe probe80",
+ "notes": "duration probe: 8 beats, fixed words per beat",
+ "chapters": [
+  {
+   "title": "Cold open",
+   "beats": [
+    {
+     "kind": "narration",
+     "text": "The company put the satellites in the sky and it.",
+     "gap_after_ms": 120
+    },
+    {
+     "kind": "narration",
+     "text": "A single order went through that morning and it is.",
+     "gap_after_ms": 120
+    }
+   ]
+  },
+  {
+   "title": "The fact",
+   "beats": [
+    {
+     "kind": "narration",
+     "text": "The price moved before anyone could react and it is.",
+     "gap_after_ms": 120
+    },
+    {
+     "kind": "narration",
+     "text": "One desk held all of it at the close and.",
+     "gap_after_ms": 120
+    },
+    {
+     "kind": "narration",
+     "text": "The report landed on a Friday afternoon and it is.",
+     "gap_after_ms": 120
+    }
+   ]
+  },
+  {
+   "title": "The turn",
+   "beats": [
+    {
+     "kind": "narration",
+     "text": "Nobody asked the obvious question then and it is still.",
+     "gap_after_ms": 120
+    },
+    {
+     "kind": "narration",
+     "text": "The tape kept running through the night and it is.",
+     "gap_after_ms": 120
+    },
+    {
+     "kind": "narration",
+     "text": "And that was the whole of the story and it.",
+     "gap_after_ms": 120
+    }
+   ]
+  }
+ ]
+}

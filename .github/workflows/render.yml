@@ -105,6 +105,13 @@ jobs:
               --size "${{ inputs.size }}" --stages research,tts,director,briefs,voice,mouths,mix
           fi
 
+      - name: slotcheck (every placed head fits its frame)
+        if: inputs.mode == 'film'
+        run: |
+          # A person the briefs placed who is clipped by the frame edge, or too big or too small to read,
+          # fails the build here instead of surviving into the film. Four conditions, see tools/slotcheck.mjs.
+          node tools/slotcheck.mjs --project "${{ inputs.project }}" --size "${{ inputs.size }}"
+
       - name: render frames (resumable, repeated until done)
         if: inputs.mode == 'film'
         run: |

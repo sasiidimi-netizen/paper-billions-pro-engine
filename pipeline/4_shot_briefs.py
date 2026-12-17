@@ -67,6 +67,16 @@ TOPIC_FAMILIES = [
 # that can show them; this list is what keeps a generated farmer from being parked out of shot.
 NO_CAST_SETS = {"city"}
 
+# Where a generated person can stand in each set and still read: solved by tools/cast_slots.py, which projects a
+# head through every camera preset the set answers. Data beats a guess, so the briefs read it before falling back
+# to the set's own cast positions; a set with no solved slots and no cast of its own gets no invented person.
+SET_SLOTS = {}
+try:
+    _sl = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config", "set_slots.json")
+    SET_SLOTS = json.load(open(_sl)).get("sets", {})
+except Exception:
+    SET_SLOTS = {}
+
 # room names the director emits -> the set that carries that meaning, in preference order
 ROOM_SETS = {
     "office": ["boardroom", "desk", "map_room"],
@@ -649,7 +659,10 @@ def main(argv=None):
             # stand the topic's people where this set's own cast already stands: those positions are known
             # to be in frame for this camera, so a generated person lands in shot instead of beside it
             builtin = SETS[name]["cast"]
-            if builtin:
+            solved = (SET_SLOTS.get(name) or {}).get("slots")
+            if solved:
+                slots = [{"pos": list(sl["pos"]), "rotY": sl.get("rotY", 0.0)} for sl in solved]
+            elif builtin:
                 base = sorted(builtin.values(), key=lambda p: p["pos"][0])
                 slots = []
                 for k in range(4):
@@ -659,6 +672,7 @@ def main(argv=None):
                                   "rotY": side * 0.18})
             else:
                 slots = cast_builder.slots_for(SETS[name]["cam"])
+                print(f"[4] WARNING: {name} has no solved slots in config/set_slots.json; cast positions are a guess")
             members, k = {}, 0
             for role in ranked:
                 for cid in (roles.get(role) or []):

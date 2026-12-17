@@ -18,6 +18,9 @@ const hexToRgb = (h) => { h = h.replace('#', ''); return [0, 2, 4].map((i) => pa
 const rgbToHex = (c) => '#' + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
 export const mix = (a, b, t) => { const A = hexToRgb(a), B = hexToRgb(b); return rgbToHex(A.map((v, i) => v + (B[i] - v) * t)); };
 export const shade = (c, t) => (t >= 0 ? mix(c, '#ffffff', t) : mix(c, '#000000', -t));
+// A face smaller than this on screen (projected head height, output pixels) cannot carry spectacles: the lens ring
+// and its glare cover most of the eye and read as a googly eyeball. One threshold gates both the lens and the glare.
+export const GLASS_MIN_HEAD_PX = 90;
 
 // ------------------------------------------------------------------ primitives
 function inkStroke(g, lw) { g.lineWidth = lw; g.strokeStyle = INK; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(); }
@@ -366,7 +369,7 @@ export function drawPerson(g, D, S) {
   if (!D.back) {
     for (const s of [-1, 1]) { g.globalAlpha = 0.2 + (S.blush || 0) * 0.4; g.beginPath(); g.ellipse(hx + s * r * 0.52, hy + r * 0.28, r * 0.13, r * 0.08, 0, 0, Math.PI * 2); g.fillStyle = '#e0605a'; g.fill(); g.globalAlpha = 1; }
     eyes(g, hx, hy, r, S, D);
-    if (D.glasses) {
+    if (D.glasses && !S.smallHead) {
       for (const s of [-1, 1]) {
         const x = hx + s * r * (D.eyeX ?? 0.3) + (S.look?.[0] || 0) * r * 0.03, y = hy - r * 0.02 - (S.glassesUp || 0) * r * 0.2;
         g.beginPath(); g.arc(x, y, r * 0.25, 0, Math.PI * 2); g.fillStyle = 'rgba(255,255,255,0.10)'; g.fill();
@@ -488,6 +491,16 @@ export class Card {
     this.group.add(this.shadow);
     this.key = null;
     this.headY = def && def.headY ? worldH * (footY - def.headY) / ch : worldH * 0.55;
+  }
+  // the head's height in output pixels for this camera: what decides whether fine face detail can be drawn at all
+  headPixels(camera, screenH) {
+    const worldH = this.mesh.geometry.parameters.height;
+    const r = worldH * ((this.def?.headR ?? 205) / this.canvas.height);
+    const base = new THREE.Vector3(); this.group.getWorldPosition(base);
+    const cy = base.y + (this.headY ?? worldH * 0.55);
+    const a = new THREE.Vector3(base.x, cy + r, base.z).project(camera);
+    const b = new THREE.Vector3(base.x, cy - r, base.z).project(camera);
+    return Math.abs(a.y - b.y) / 2 * screenH;
   }
   set(state, tint = 1) {
     const key = JSON.stringify(state);

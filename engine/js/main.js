@@ -11,7 +11,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { Pass, FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { SETS } from './sets/index.js';
 import { interp } from './anim.js';
-import { bgPerson } from './chars.js';
+import { bgPerson, GLASS_MIN_HEAD_PX } from './chars.js';
 import { FPS, clamp, easeOut, fmtInt, noise1 } from './util.js';
 import * as OV from './overlay.js';
 import { drawProps } from './props2d.js';
@@ -265,7 +265,8 @@ async function main() {
         const stretch = Math.sin(tq * 0.5 + ph) > 0.93;
         c.set({ light: P.bgLight || { x: 0.0, y: -1.0, color: '#ffd090', rim: 0.5, dark: 0.3 }, noLegs: true, t: tq, headDx: Math.round(turn * 22), tilt: turn * 0.06, bob: Math.round(Math.abs(k) * 4),
           armL: stretch ? { e: [300, 800], h: [330, 560], hand: 'open' } : { e: [340, 1000], h: [420 + k * 14, 1100 - Math.abs(k) * 10], hand: 'open' },
-          armR: stretch ? { e: [724, 800], h: [694, 560], hand: 'open' } : { e: [684, 1000], h: [600 - k * 14, 1100 - Math.abs(Math.cos(tq * 9 + ph)) * 10], hand: 'open' } }, 0.78);
+          armR: stretch ? { e: [724, 800], h: [694, 560], hand: 'open' } : { e: [684, 1000], h: [600 - k * 14, 1100 - Math.abs(Math.cos(tq * 9 + ph)) * 10], hand: 'open' },
+          smallHead: c.headPixels(camera, H) < GLASS_MIN_HEAD_PX }, 0.78);
         continue;
       }
       const C = CAST[c.castId || name]; if (!C) continue;
@@ -281,6 +282,8 @@ async function main() {
       } else if (C.happyMouth) st.mouth = Pz.restMouth || (Pz.eyes === 'happy' ? C.happyMouth : 'X');
       if (C.blink) st.blink = !speaking(name, T) && (Math.floor(T * FPS + (C.blink.offset || 0)) % 79) < 3 && Pz.eyes !== 'happy';
       if (C.breath) st.bob = (Pz.bob || 0) + Math.round(Math.sin(T * C.breath.rate + (C.breath.phase || 0)) * C.breath.amp);
+      // fine face detail only where the face is big enough to hold it (see GLASS_MIN_HEAD_PX)
+      st.smallHead = c.headPixels(camera, H) < GLASS_MIN_HEAD_PX;
       c.set(st, C.tint ?? 1);
     }
     showCutout(sh.set, S, sh);

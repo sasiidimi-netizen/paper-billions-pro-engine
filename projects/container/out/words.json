@@ -1,0 +1,762 @@
+{
+ "audio": "narration.wav",
+ "duration_ms": 52525,
+ "words": [
+  {
+   "word": "1956,",
+   "start_ms": 0,
+   "end_ms": 940,
+   "prob": 0.102
+  },
+  {
+   "word": "New",
+   "start_ms": 1880,
+   "end_ms": 2000,
+   "prob": 0.934
+  },
+  {
+   "word": "Jersey,",
+   "start_ms": 2000,
+   "end_ms": 2420,
+   "prob": 0.999
+  },
+  {
+   "word": "a",
+   "start_ms": 2760,
+   "end_ms": 3320,
+   "prob": 0.933
+  },
+  {
+   "word": "trucker",
+   "start_ms": 3320,
+   "end_ms": 3700,
+   "prob": 0.977
+  },
+  {
+   "word": "named",
+   "start_ms": 3700,
+   "end_ms": 4020,
+   "prob": 0.979
+  },
+  {
+   "word": "Malcolm",
+   "start_ms": 4020,
+   "end_ms": 4500,
+   "prob": 0.668
+  },
+  {
+   "word": "McLean",
+   "start_ms": 4500,
+   "end_ms": 5140,
+   "prob": 0.91
+  },
+  {
+   "word": "watched",
+   "start_ms": 5140,
+   "end_ms": 5620,
+   "prob": 0.949
+  },
+  {
+   "word": "dockworkers",
+   "start_ms": 5620,
+   "end_ms": 6280,
+   "prob": 0.401
+  },
+  {
+   "word": "lift",
+   "start_ms": 6280,
+   "end_ms": 6640,
+   "prob": 0.832
+  },
+  {
+   "word": "crates",
+   "start_ms": 6640,
+   "end_ms": 7120,
+   "prob": 0.993
+  },
+  {
+   "word": "one",
+   "start_ms": 7120,
+   "end_ms": 7480,
+   "prob": 0.797
+  },
+  {
+   "word": "by",
+   "start_ms": 7480,
+   "end_ms": 7660,
+   "prob": 0.86
+  },
+  {
+   "word": "one",
+   "start_ms": 7660,
+   "end_ms": 8000,
+   "prob": 0.999
+  },
+  {
+   "word": "onto",
+   "start_ms": 8000,
+   "end_ms": 8400,
+   "prob": 0.936
+  },
+  {
+   "word": "a",
+   "start_ms": 8400,
+   "end_ms": 8600,
+   "prob": 0.996
+  },
+  {
+   "word": "ship",
+   "start_ms": 8600,
+   "end_ms": 8940,
+   "prob": 0.999
+  },
+  {
+   "word": "and",
+   "start_ms": 8940,
+   "end_ms": 9580,
+   "prob": 0.873
+  },
+  {
+   "word": "counted",
+   "start_ms": 9580,
+   "end_ms": 9960,
+   "prob": 0.977
+  },
+  {
+   "word": "the",
+   "start_ms": 9960,
+   "end_ms": 10120,
+   "prob": 0.998
+  },
+  {
+   "word": "cost",
+   "start_ms": 10120,
+   "end_ms": 10400,
+   "prob": 0.987
+  },
+  {
+   "word": "of",
+   "start_ms": 10400,
+   "end_ms": 10680,
+   "prob": 0.991
+  },
+  {
+   "word": "every",
+   "start_ms": 10680,
+   "end_ms": 11040,
+   "prob": 0.995
+  },
+  {
+   "word": "hand",
+   "start_ms": 11040,
+   "end_ms": 11420,
+   "prob": 0.996
+  },
+  {
+   "word": "that",
+   "start_ms": 11420,
+   "end_ms": 11640,
+   "prob": 0.994
+  },
+  {
+   "word": "touched",
+   "start_ms": 11640,
+   "end_ms": 11960,
+   "prob": 0.99
+  },
+  {
+   "word": "them.",
+   "start_ms": 11960,
+   "end_ms": 12320,
+   "prob": 0.998
+  },
+  {
+   "word": "Loading",
+   "start_ms": 13320,
+   "end_ms": 13780,
+   "prob": 0.969
+  },
+  {
+   "word": "a",
+   "start_ms": 13780,
+   "end_ms": 13940,
+   "prob": 0.998
+  },
+  {
+   "word": "ship",
+   "start_ms": 13940,
+   "end_ms": 14180,
+   "prob": 1.0
+  },
+  {
+   "word": "that",
+   "start_ms": 14180,
+   "end_ms": 14420,
+   "prob": 0.996
+  },
+  {
+   "word": "way",
+   "start_ms": 14420,
+   "end_ms": 14740,
+   "prob": 0.912
+  },
+  {
+   "word": "took",
+   "start_ms": 14740,
+   "end_ms": 15060,
+   "prob": 0.973
+  },
+  {
+   "word": "days",
+   "start_ms": 15060,
+   "end_ms": 15420,
+   "prob": 0.999
+  },
+  {
+   "word": "and",
+   "start_ms": 15420,
+   "end_ms": 15900,
+   "prob": 0.978
+  },
+  {
+   "word": "cost",
+   "start_ms": 15900,
+   "end_ms": 16140,
+   "prob": 0.961
+  },
+  {
+   "word": "$58",
+   "start_ms": 16140,
+   "end_ms": 16840,
+   "prob": 0.887
+  },
+  {
+   "word": "a",
+   "start_ms": 16840,
+   "end_ms": 17340,
+   "prob": 0.856
+  },
+  {
+   "word": "ton,",
+   "start_ms": 17340,
+   "end_ms": 17560,
+   "prob": 0.998
+  },
+  {
+   "word": "McLean",
+   "start_ms": 18320,
+   "end_ms": 19000,
+   "prob": 0.992
+  },
+  {
+   "word": "had",
+   "start_ms": 19000,
+   "end_ms": 19160,
+   "prob": 0.999
+  },
+  {
+   "word": "a",
+   "start_ms": 19160,
+   "end_ms": 19260,
+   "prob": 0.999
+  },
+  {
+   "word": "different",
+   "start_ms": 19260,
+   "end_ms": 19480,
+   "prob": 0.999
+  },
+  {
+   "word": "idea,",
+   "start_ms": 19480,
+   "end_ms": 19920,
+   "prob": 1.0
+  },
+  {
+   "word": "put",
+   "start_ms": 20460,
+   "end_ms": 20560,
+   "prob": 0.984
+  },
+  {
+   "word": "the",
+   "start_ms": 20560,
+   "end_ms": 20680,
+   "prob": 0.993
+  },
+  {
+   "word": "whole",
+   "start_ms": 20680,
+   "end_ms": 20860,
+   "prob": 0.981
+  },
+  {
+   "word": "truck",
+   "start_ms": 20860,
+   "end_ms": 21160,
+   "prob": 0.996
+  },
+  {
+   "word": "body",
+   "start_ms": 21160,
+   "end_ms": 21540,
+   "prob": 0.991
+  },
+  {
+   "word": "on",
+   "start_ms": 21540,
+   "end_ms": 21740,
+   "prob": 0.998
+  },
+  {
+   "word": "the",
+   "start_ms": 21740,
+   "end_ms": 21840,
+   "prob": 0.997
+  },
+  {
+   "word": "deck.",
+   "start_ms": 21840,
+   "end_ms": 22220,
+   "prob": 0.998
+  },
+  {
+   "word": "An",
+   "start_ms": 22720,
+   "end_ms": 23440,
+   "prob": 0.979
+  },
+  {
+   "word": "engineer",
+   "start_ms": 23440,
+   "end_ms": 23820,
+   "prob": 0.994
+  },
+  {
+   "word": "named",
+   "start_ms": 23820,
+   "end_ms": 24360,
+   "prob": 0.996
+  },
+  {
+   "word": "Keith",
+   "start_ms": 24360,
+   "end_ms": 24620,
+   "prob": 0.988
+  },
+  {
+   "word": "Tantlinger",
+   "start_ms": 24620,
+   "end_ms": 25360,
+   "prob": 0.958
+  },
+  {
+   "word": "designed",
+   "start_ms": 25360,
+   "end_ms": 25980,
+   "prob": 0.958
+  },
+  {
+   "word": "a",
+   "start_ms": 25980,
+   "end_ms": 26180,
+   "prob": 0.997
+  },
+  {
+   "word": "steel",
+   "start_ms": 26180,
+   "end_ms": 26520,
+   "prob": 0.868
+  },
+  {
+   "word": "box",
+   "start_ms": 26520,
+   "end_ms": 26780,
+   "prob": 0.969
+  },
+  {
+   "word": "with",
+   "start_ms": 26780,
+   "end_ms": 27160,
+   "prob": 0.998
+  },
+  {
+   "word": "a",
+   "start_ms": 27160,
+   "end_ms": 27280,
+   "prob": 0.996
+  },
+  {
+   "word": "twist",
+   "start_ms": 27280,
+   "end_ms": 27620,
+   "prob": 0.975
+  },
+  {
+   "word": "lock",
+   "start_ms": 27620,
+   "end_ms": 27940,
+   "prob": 0.987
+  },
+  {
+   "word": "at",
+   "start_ms": 27940,
+   "end_ms": 28180,
+   "prob": 0.985
+  },
+  {
+   "word": "each",
+   "start_ms": 28180,
+   "end_ms": 28380,
+   "prob": 0.999
+  },
+  {
+   "word": "corner,",
+   "start_ms": 28380,
+   "end_ms": 28740,
+   "prob": 0.999
+  },
+  {
+   "word": "so",
+   "start_ms": 28740,
+   "end_ms": 29540,
+   "prob": 0.157
+  },
+  {
+   "word": "a",
+   "start_ms": 29540,
+   "end_ms": 29700,
+   "prob": 0.981
+  },
+  {
+   "word": "crane",
+   "start_ms": 29700,
+   "end_ms": 30060,
+   "prob": 0.965
+  },
+  {
+   "word": "could",
+   "start_ms": 30060,
+   "end_ms": 30280,
+   "prob": 0.998
+  },
+  {
+   "word": "lift",
+   "start_ms": 30280,
+   "end_ms": 30520,
+   "prob": 0.998
+  },
+  {
+   "word": "it",
+   "start_ms": 30520,
+   "end_ms": 30800,
+   "prob": 0.999
+  },
+  {
+   "word": "and",
+   "start_ms": 30800,
+   "end_ms": 31320,
+   "prob": 0.799
+  },
+  {
+   "word": "a",
+   "start_ms": 31320,
+   "end_ms": 31440,
+   "prob": 0.996
+  },
+  {
+   "word": "truck",
+   "start_ms": 31440,
+   "end_ms": 31660,
+   "prob": 0.996
+  },
+  {
+   "word": "could",
+   "start_ms": 31660,
+   "end_ms": 31900,
+   "prob": 0.997
+  },
+  {
+   "word": "carry",
+   "start_ms": 31900,
+   "end_ms": 32220,
+   "prob": 0.997
+  },
+  {
+   "word": "it",
+   "start_ms": 32220,
+   "end_ms": 32400,
+   "prob": 0.995
+  },
+  {
+   "word": "without",
+   "start_ms": 32400,
+   "end_ms": 32680,
+   "prob": 0.994
+  },
+  {
+   "word": "unpacking",
+   "start_ms": 32680,
+   "end_ms": 33500,
+   "prob": 0.996
+  },
+  {
+   "word": "a",
+   "start_ms": 33500,
+   "end_ms": 33620,
+   "prob": 0.998
+  },
+  {
+   "word": "thing.",
+   "start_ms": 33620,
+   "end_ms": 34000,
+   "prob": 0.998
+  },
+  {
+   "word": "Ports",
+   "start_ms": 35140,
+   "end_ms": 35340,
+   "prob": 0.852
+  },
+  {
+   "word": "that",
+   "start_ms": 35340,
+   "end_ms": 35560,
+   "prob": 0.998
+  },
+  {
+   "word": "refused",
+   "start_ms": 35560,
+   "end_ms": 35960,
+   "prob": 0.844
+  },
+  {
+   "word": "the",
+   "start_ms": 35960,
+   "end_ms": 36300,
+   "prob": 0.995
+  },
+  {
+   "word": "box",
+   "start_ms": 36300,
+   "end_ms": 36520,
+   "prob": 0.994
+  },
+  {
+   "word": "lost",
+   "start_ms": 36520,
+   "end_ms": 36900,
+   "prob": 0.89
+  },
+  {
+   "word": "their",
+   "start_ms": 36900,
+   "end_ms": 37180,
+   "prob": 0.998
+  },
+  {
+   "word": "trade",
+   "start_ms": 37180,
+   "end_ms": 37580,
+   "prob": 0.997
+  },
+  {
+   "word": "and",
+   "start_ms": 37580,
+   "end_ms": 38200,
+   "prob": 0.7
+  },
+  {
+   "word": "ports",
+   "start_ms": 38200,
+   "end_ms": 38440,
+   "prob": 0.955
+  },
+  {
+   "word": "that",
+   "start_ms": 38440,
+   "end_ms": 38700,
+   "prob": 0.995
+  },
+  {
+   "word": "rebuilt",
+   "start_ms": 38700,
+   "end_ms": 39000,
+   "prob": 0.98
+  },
+  {
+   "word": "for",
+   "start_ms": 39000,
+   "end_ms": 39340,
+   "prob": 0.984
+  },
+  {
+   "word": "it",
+   "start_ms": 39340,
+   "end_ms": 39440,
+   "prob": 0.998
+  },
+  {
+   "word": "took",
+   "start_ms": 39440,
+   "end_ms": 39600,
+   "prob": 0.994
+  },
+  {
+   "word": "the",
+   "start_ms": 39600,
+   "end_ms": 39780,
+   "prob": 0.997
+  },
+  {
+   "word": "world's",
+   "start_ms": 39780,
+   "end_ms": 40220,
+   "prob": 0.947
+  },
+  {
+   "word": "cargo.",
+   "start_ms": 40220,
+   "end_ms": 40520,
+   "prob": 0.997
+  },
+  {
+   "word": "Loading",
+   "start_ms": 41440,
+   "end_ms": 41680,
+   "prob": 0.958
+  },
+  {
+   "word": "costs",
+   "start_ms": 41680,
+   "end_ms": 42120,
+   "prob": 0.993
+  },
+  {
+   "word": "fell",
+   "start_ms": 42120,
+   "end_ms": 42500,
+   "prob": 0.997
+  },
+  {
+   "word": "by",
+   "start_ms": 42500,
+   "end_ms": 42780,
+   "prob": 0.997
+  },
+  {
+   "word": "90%.",
+   "start_ms": 42780,
+   "end_ms": 44280,
+   "prob": 0.881
+  },
+  {
+   "word": "Today,",
+   "start_ms": 44280,
+   "end_ms": 45160,
+   "prob": 0.996
+  },
+  {
+   "word": "millions",
+   "start_ms": 45640,
+   "end_ms": 45880,
+   "prob": 0.997
+  },
+  {
+   "word": "of",
+   "start_ms": 45880,
+   "end_ms": 46140,
+   "prob": 0.999
+  },
+  {
+   "word": "containers",
+   "start_ms": 46140,
+   "end_ms": 46640,
+   "prob": 0.992
+  },
+  {
+   "word": "crossed",
+   "start_ms": 46640,
+   "end_ms": 47120,
+   "prob": 0.637
+  },
+  {
+   "word": "the",
+   "start_ms": 47120,
+   "end_ms": 47420,
+   "prob": 0.999
+  },
+  {
+   "word": "sea",
+   "start_ms": 47420,
+   "end_ms": 47640,
+   "prob": 0.792
+  },
+  {
+   "word": "each",
+   "start_ms": 47640,
+   "end_ms": 47960,
+   "prob": 0.993
+  },
+  {
+   "word": "year",
+   "start_ms": 47960,
+   "end_ms": 48200,
+   "prob": 0.999
+  },
+  {
+   "word": "and",
+   "start_ms": 48200,
+   "end_ms": 48780,
+   "prob": 0.588
+  },
+  {
+   "word": "almost",
+   "start_ms": 48780,
+   "end_ms": 49100,
+   "prob": 0.999
+  },
+  {
+   "word": "everything",
+   "start_ms": 49100,
+   "end_ms": 49700,
+   "prob": 0.994
+  },
+  {
+   "word": "you",
+   "start_ms": 49700,
+   "end_ms": 49920,
+   "prob": 0.994
+  },
+  {
+   "word": "own",
+   "start_ms": 49920,
+   "end_ms": 50160,
+   "prob": 0.795
+  },
+  {
+   "word": "spent",
+   "start_ms": 50160,
+   "end_ms": 50440,
+   "prob": 0.976
+  },
+  {
+   "word": "weeks",
+   "start_ms": 50440,
+   "end_ms": 50760,
+   "prob": 0.984
+  },
+  {
+   "word": "inside",
+   "start_ms": 50760,
+   "end_ms": 51260,
+   "prob": 0.978
+  },
+  {
+   "word": "one.",
+   "start_ms": 51260,
+   "end_ms": 51620,
+   "prob": 0.965
+  }
+ ]
+}

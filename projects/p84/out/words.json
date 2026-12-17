@@ -1,0 +1,510 @@
+{
+ "audio": "narration.wav",
+ "duration_ms": 35750,
+ "words": [
+  {
+   "word": "1946,",
+   "start_ms": 0,
+   "end_ms": 1020,
+   "prob": 0.08
+  },
+  {
+   "word": "Gujarat.",
+   "start_ms": 1620,
+   "end_ms": 2140,
+   "prob": 0.697
+  },
+  {
+   "word": "One",
+   "start_ms": 3240,
+   "end_ms": 3380,
+   "prob": 0.802
+  },
+  {
+   "word": "dairy,",
+   "start_ms": 3380,
+   "end_ms": 3720,
+   "prob": 0.953
+  },
+  {
+   "word": "Paulson,",
+   "start_ms": 3960,
+   "end_ms": 4340,
+   "prob": 0.694
+  },
+  {
+   "word": "bought",
+   "start_ms": 4740,
+   "end_ms": 4840,
+   "prob": 0.991
+  },
+  {
+   "word": "their",
+   "start_ms": 4840,
+   "end_ms": 5060,
+   "prob": 0.995
+  },
+  {
+   "word": "milk",
+   "start_ms": 5060,
+   "end_ms": 5300,
+   "prob": 0.996
+  },
+  {
+   "word": "at",
+   "start_ms": 5300,
+   "end_ms": 5500,
+   "prob": 0.996
+  },
+  {
+   "word": "low",
+   "start_ms": 5500,
+   "end_ms": 5700,
+   "prob": 0.993
+  },
+  {
+   "word": "prices",
+   "start_ms": 5700,
+   "end_ms": 6120,
+   "prob": 0.977
+  },
+  {
+   "word": "and",
+   "start_ms": 6120,
+   "end_ms": 6440,
+   "prob": 0.959
+  },
+  {
+   "word": "sold",
+   "start_ms": 6440,
+   "end_ms": 6700,
+   "prob": 0.996
+  },
+  {
+   "word": "it",
+   "start_ms": 6700,
+   "end_ms": 6920,
+   "prob": 0.998
+  },
+  {
+   "word": "to",
+   "start_ms": 6920,
+   "end_ms": 7040,
+   "prob": 0.998
+  },
+  {
+   "word": "Bombay,",
+   "start_ms": 7040,
+   "end_ms": 7520,
+   "prob": 0.982
+  },
+  {
+   "word": "the",
+   "start_ms": 7960,
+   "end_ms": 8260,
+   "prob": 0.98
+  },
+  {
+   "word": "farmers",
+   "start_ms": 8260,
+   "end_ms": 8580,
+   "prob": 0.938
+  },
+  {
+   "word": "owned",
+   "start_ms": 8580,
+   "end_ms": 8900,
+   "prob": 0.721
+  },
+  {
+   "word": "the",
+   "start_ms": 8900,
+   "end_ms": 9080,
+   "prob": 0.998
+  },
+  {
+   "word": "cows,",
+   "start_ms": 9080,
+   "end_ms": 9300,
+   "prob": 0.989
+  },
+  {
+   "word": "someone",
+   "start_ms": 9860,
+   "end_ms": 10240,
+   "prob": 0.984
+  },
+  {
+   "word": "else",
+   "start_ms": 10240,
+   "end_ms": 10480,
+   "prob": 0.998
+  },
+  {
+   "word": "owned",
+   "start_ms": 10480,
+   "end_ms": 10700,
+   "prob": 0.979
+  },
+  {
+   "word": "the",
+   "start_ms": 10700,
+   "end_ms": 10780,
+   "prob": 0.999
+  },
+  {
+   "word": "market.",
+   "start_ms": 10780,
+   "end_ms": 11080,
+   "prob": 0.999
+  },
+  {
+   "word": "So",
+   "start_ms": 11960,
+   "end_ms": 12440,
+   "prob": 0.976
+  },
+  {
+   "word": "they",
+   "start_ms": 12440,
+   "end_ms": 12560,
+   "prob": 0.956
+  },
+  {
+   "word": "stopped",
+   "start_ms": 12560,
+   "end_ms": 12880,
+   "prob": 0.997
+  },
+  {
+   "word": "selling,",
+   "start_ms": 12880,
+   "end_ms": 13220,
+   "prob": 0.999
+  },
+  {
+   "word": "then",
+   "start_ms": 13720,
+   "end_ms": 14040,
+   "prob": 0.995
+  },
+  {
+   "word": "they",
+   "start_ms": 14040,
+   "end_ms": 14240,
+   "prob": 0.995
+  },
+  {
+   "word": "formed",
+   "start_ms": 14240,
+   "end_ms": 14540,
+   "prob": 0.988
+  },
+  {
+   "word": "their",
+   "start_ms": 14540,
+   "end_ms": 14680,
+   "prob": 0.998
+  },
+  {
+   "word": "own",
+   "start_ms": 14680,
+   "end_ms": 15040,
+   "prob": 0.997
+  },
+  {
+   "word": "cooperative.",
+   "start_ms": 15040,
+   "end_ms": 15620,
+   "prob": 0.975
+  },
+  {
+   "word": "Every",
+   "start_ms": 16320,
+   "end_ms": 16660,
+   "prob": 0.994
+  },
+  {
+   "word": "village",
+   "start_ms": 16660,
+   "end_ms": 16940,
+   "prob": 0.991
+  },
+  {
+   "word": "collected",
+   "start_ms": 16940,
+   "end_ms": 17400,
+   "prob": 0.995
+  },
+  {
+   "word": "its",
+   "start_ms": 17400,
+   "end_ms": 17720,
+   "prob": 0.952
+  },
+  {
+   "word": "own",
+   "start_ms": 17720,
+   "end_ms": 17920,
+   "prob": 0.996
+  },
+  {
+   "word": "milk",
+   "start_ms": 17920,
+   "end_ms": 18260,
+   "prob": 0.997
+  },
+  {
+   "word": "and",
+   "start_ms": 18260,
+   "end_ms": 18700,
+   "prob": 0.597
+  },
+  {
+   "word": "the",
+   "start_ms": 18700,
+   "end_ms": 18820,
+   "prob": 0.996
+  },
+  {
+   "word": "union",
+   "start_ms": 18820,
+   "end_ms": 19140,
+   "prob": 0.683
+  },
+  {
+   "word": "and",
+   "start_ms": 19140,
+   "end_ms": 19440,
+   "prob": 0.738
+  },
+  {
+   "word": "annand",
+   "start_ms": 19440,
+   "end_ms": 19780,
+   "prob": 0.62
+  },
+  {
+   "word": "processed",
+   "start_ms": 19780,
+   "end_ms": 20260,
+   "prob": 0.976
+  },
+  {
+   "word": "and",
+   "start_ms": 20260,
+   "end_ms": 20680,
+   "prob": 0.987
+  },
+  {
+   "word": "sold",
+   "start_ms": 20680,
+   "end_ms": 20960,
+   "prob": 0.998
+  },
+  {
+   "word": "it.",
+   "start_ms": 20960,
+   "end_ms": 21280,
+   "prob": 0.995
+  },
+  {
+   "word": "With",
+   "start_ms": 22140,
+   "end_ms": 22460,
+   "prob": 0.987
+  },
+  {
+   "word": "HM",
+   "start_ms": 22460,
+   "end_ms": 23000,
+   "prob": 0.733
+  },
+  {
+   "word": "Dahlia's",
+   "start_ms": 23000,
+   "end_ms": 23580,
+   "prob": 0.722
+  },
+  {
+   "word": "milk",
+   "start_ms": 23580,
+   "end_ms": 23780,
+   "prob": 0.954
+  },
+  {
+   "word": "powder",
+   "start_ms": 23780,
+   "end_ms": 24140,
+   "prob": 0.991
+  },
+  {
+   "word": "breakthrough,",
+   "start_ms": 24140,
+   "end_ms": 24640,
+   "prob": 0.985
+  },
+  {
+   "word": "buffalo",
+   "start_ms": 25320,
+   "end_ms": 25500,
+   "prob": 0.451
+  },
+  {
+   "word": "milk",
+   "start_ms": 25500,
+   "end_ms": 25900,
+   "prob": 0.997
+  },
+  {
+   "word": "could",
+   "start_ms": 25900,
+   "end_ms": 26080,
+   "prob": 0.996
+  },
+  {
+   "word": "be",
+   "start_ms": 26080,
+   "end_ms": 26220,
+   "prob": 0.999
+  },
+  {
+   "word": "stored",
+   "start_ms": 26220,
+   "end_ms": 26540,
+   "prob": 0.992
+  },
+  {
+   "word": "and",
+   "start_ms": 26540,
+   "end_ms": 26900,
+   "prob": 0.992
+  },
+  {
+   "word": "sold",
+   "start_ms": 26900,
+   "end_ms": 27180,
+   "prob": 0.997
+  },
+  {
+   "word": "anywhere.",
+   "start_ms": 27180,
+   "end_ms": 27660,
+   "prob": 0.985
+  },
+  {
+   "word": "Today,",
+   "start_ms": 28520,
+   "end_ms": 29100,
+   "prob": 0.758
+  },
+  {
+   "word": "millions",
+   "start_ms": 29580,
+   "end_ms": 29840,
+   "prob": 0.993
+  },
+  {
+   "word": "of",
+   "start_ms": 29840,
+   "end_ms": 30140,
+   "prob": 0.998
+  },
+  {
+   "word": "farmers",
+   "start_ms": 30140,
+   "end_ms": 30460,
+   "prob": 0.989
+  },
+  {
+   "word": "own",
+   "start_ms": 30460,
+   "end_ms": 30740,
+   "prob": 0.94
+  },
+  {
+   "word": "that",
+   "start_ms": 30740,
+   "end_ms": 30920,
+   "prob": 0.996
+  },
+  {
+   "word": "company.",
+   "start_ms": 30920,
+   "end_ms": 31360,
+   "prob": 0.999
+  },
+  {
+   "word": "The",
+   "start_ms": 31920,
+   "end_ms": 32100,
+   "prob": 0.995
+  },
+  {
+   "word": "brand",
+   "start_ms": 32100,
+   "end_ms": 32360,
+   "prob": 0.991
+  },
+  {
+   "word": "people",
+   "start_ms": 32360,
+   "end_ms": 32720,
+   "prob": 0.864
+  },
+  {
+   "word": "pay",
+   "start_ms": 32720,
+   "end_ms": 33040,
+   "prob": 0.991
+  },
+  {
+   "word": "for",
+   "start_ms": 33040,
+   "end_ms": 33260,
+   "prob": 0.999
+  },
+  {
+   "word": "it",
+   "start_ms": 33260,
+   "end_ms": 33420,
+   "prob": 0.997
+  },
+  {
+   "word": "is",
+   "start_ms": 33420,
+   "end_ms": 33700,
+   "prob": 0.858
+  },
+  {
+   "word": "the",
+   "start_ms": 33700,
+   "end_ms": 33840,
+   "prob": 0.987
+  },
+  {
+   "word": "one",
+   "start_ms": 33840,
+   "end_ms": 34000,
+   "prob": 0.961
+  },
+  {
+   "word": "the",
+   "start_ms": 34000,
+   "end_ms": 34160,
+   "prob": 0.964
+  },
+  {
+   "word": "farmers",
+   "start_ms": 34160,
+   "end_ms": 34520,
+   "prob": 0.886
+  },
+  {
+   "word": "built.",
+   "start_ms": 34520,
+   "end_ms": 34880,
+   "prob": 0.927
+  }
+ ]
+}

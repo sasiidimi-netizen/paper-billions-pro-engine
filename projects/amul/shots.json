@@ -1,0 +1,756 @@
+{
+ "acting": {
+  "dotKeys": [],
+  "gusKeys": [],
+  "techKeys": []
+ },
+ "shots": [
+  {
+   "id": "s000",
+   "set": "village_road",
+   "start": 0.0,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.0,
+     1.6,
+     7.0
+    ],
+    "look": [
+     0.0,
+     1.5,
+     -10.0
+    ],
+    "fov": 47
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "villageFgRoad"
+   ],
+   "armW": {},
+   "preset": "wide",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "hide": [
+    "engineer1",
+    "engineer2"
+   ],
+   "props2d": [
+    {
+     "kind": "counter",
+     "id": "yr0",
+     "in": 0.05,
+     "out": 3.15,
+     "x": 960,
+     "y": 235,
+     "size": 130,
+     "plain": true,
+     "from": 1946,
+     "to": 1946,
+     "prefix": "",
+     "suffix": "",
+     "text": "",
+     "color": "#ffd34a"
+    }
+   ],
+   "tag": {
+    "text": "1946",
+    "t0": 0.05,
+    "t1": 0.45,
+    "x": 110,
+    "y": 165,
+    "size": 62
+   }
+  },
+  {
+   "id": "s001",
+   "set": "bombay",
+   "start": 3.2,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     -0.38,
+     1.6,
+     7.0
+    ],
+    "look": [
+     -0.23,
+     1.5,
+     -10.0
+    ],
+    "fov": 48
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "bombayFgWater"
+   ],
+   "armW": {},
+   "preset": "wide",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "hide": [
+    "engineer1",
+    "engineer2"
+   ]
+  },
+  {
+   "id": "s002",
+   "set": "bombay",
+   "start": 6.62,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     1.2,
+     1.6,
+     6.2
+    ],
+    "look": [
+     0.18,
+     1.5,
+     -10.0
+    ],
+    "fov": 45
+   },
+   "move": {
+    "pan": [
+     0.35,
+     0,
+     0
+    ]
+   },
+   "fg": [
+    "bombayFgWater"
+   ],
+   "armW": {},
+   "preset": "over_shoulder",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "hide": [
+    "engineer1",
+    "engineer2"
+   ]
+  },
+  {
+   "id": "s003",
+   "type": "card",
+   "start": 8.045,
+   "beat": "card",
+   "segs": [
+    [
+     "One dairy, Polson",
+     8.145,
+     9.79
+    ]
+   ],
+   "size": 108
+  },
+  {
+   "id": "s005",
+   "set": "village_road",
+   "start": 10.14,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.68,
+     1.6,
+     6.2
+    ],
+    "look": [
+     -0.13,
+     1.5,
+     -10.0
+    ],
+    "fov": 44
+   },
+   "move": {
+    "pan": [
+     0,
+     0.28,
+     0
+    ]
+   },
+   "fg": [
+    "villageFgRoad"
+   ],
+   "armW": {},
+   "preset": "over_shoulder",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "hide": [
+    "engineer1",
+    "engineer2"
+   ]
+  },
+  {
+   "id": "s006",
+   "set": "village_road",
+   "start": 12.48,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.16,
+     1.6,
+     7.0
+    ],
+    "look": [
+     0.1,
+     1.5,
+     -10.0
+    ],
+    "fov": 49
+   },
+   "move": {},
+   "fg": [
+    "villageFgRoad"
+   ],
+   "armW": {},
+   "preset": "wide",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "hide": [
+    "engineer1",
+    "engineer2"
+   ]
+  },
+  {
+   "id": "s007",
+   "set": "collection",
+   "start": 13.84,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     -0.48,
+     1.6,
+     7.0
+    ],
+    "look": [
+     -0.29,
+     1.5,
+     -10.0
+    ],
+    "fov": 47
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "collFgScale"
+   ],
+   "armW": {},
+   "preset": "wide",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   },
+   "hide": [
+    "engineer1",
+    "engineer2"
+   ]
+  },
+  {
+   "id": "s008",
+   "set": "dairy",
+   "start": 15.84,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.34,
+     1.6,
+     7.0
+    ],
+    "look": [
+     0.2,
+     1.5,
+     -10.0
+    ],
+    "fov": 48
+   },
+   "move": {
+    "push": -0.035
+   },
+   "fg": [
+    "dairyFgPipe"
+   ],
+   "armW": {},
+   "preset": "wide",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   }
+  },
+  {
+   "id": "s009",
+   "set": "bombay",
+   "start": 19.38,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.0,
+     1.6,
+     7.0
+    ],
+    "look": [
+     0.0,
+     1.5,
+     -10.0
+    ],
+    "fov": 49
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "bombayFgWater"
+   ],
+   "armW": {},
+   "preset": "wide",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   },
+   "hide": [
+    "engineer1",
+    "engineer2"
+   ]
+  },
+  {
+   "id": "s010",
+   "set": "bombay",
+   "start": 20.59,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.52,
+     1.6,
+     6.2
+    ],
+    "look": [
+     -0.23,
+     1.5,
+     -10.0
+    ],
+    "fov": 43
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "bombayFgWater"
+   ],
+   "armW": {},
+   "preset": "over_shoulder",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "hide": [
+    "engineer1",
+    "engineer2"
+   ]
+  },
+  {
+   "id": "s011",
+   "type": "card",
+   "start": 21.81,
+   "beat": "card",
+   "segs": [
+    [
+     "A young engineer from Kerala",
+     21.91,
+     23.91
+    ]
+   ],
+   "size": 108
+  },
+  {
+   "id": "s012",
+   "set": "dairy",
+   "start": 24.26,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     1.36,
+     1.6,
+     6.2
+    ],
+    "look": [
+     0.28,
+     1.5,
+     -10.0
+    ],
+    "fov": 45
+   },
+   "move": {
+    "pan": [
+     0.35,
+     0,
+     0
+    ]
+   },
+   "fg": [
+    "dairyFgPipe"
+   ],
+   "armW": {},
+   "preset": "over_shoulder",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "hide": [
+    "farmer1",
+    "farmer2"
+   ],
+   "props2d": [
+    {
+     "kind": "counter",
+     "id": "c1b3_ReceiptMachine_12",
+     "in": 24.32,
+     "out": 25.66,
+     "x": 1490,
+     "y": 560,
+     "text": "",
+     "lines": [
+      "1949"
+     ],
+     "plain": true,
+     "from": 1949.0,
+     "to": 1949.0,
+     "prefix": "",
+     "suffix": ""
+    }
+   ]
+  },
+  {
+   "id": "s013",
+   "set": "dairy",
+   "start": 25.7,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     -0.22,
+     1.6,
+     7.0
+    ],
+    "look": [
+     -0.13,
+     1.5,
+     -10.0
+    ],
+    "fov": 47
+   },
+   "move": {
+    "pan": [
+     0,
+     0.28,
+     0
+    ]
+   },
+   "fg": [
+    "dairyFgPipe"
+   ],
+   "armW": {},
+   "preset": "wide",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "hide": [
+    "farmer1",
+    "farmer2"
+   ],
+   "props2d": [
+    {
+     "kind": "counter",
+     "id": "yr9",
+     "in": 25.75,
+     "out": 27.25,
+     "x": 960,
+     "y": 235,
+     "size": 130,
+     "plain": true,
+     "from": 1949,
+     "to": 1949,
+     "prefix": "",
+     "suffix": "",
+     "text": "",
+     "color": "#ffd34a"
+    }
+   ]
+  },
+  {
+   "id": "s014",
+   "set": "village_morning",
+   "start": 27.3,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.16,
+     1.6,
+     7.0
+    ],
+    "look": [
+     0.1,
+     1.5,
+     -10.0
+    ],
+    "fov": 48
+   },
+   "move": {},
+   "fg": [
+    "villageFgWell"
+   ],
+   "armW": {},
+   "preset": "wide",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "hide": [
+    "farmer1",
+    "farmer2"
+   ]
+  },
+  {
+   "id": "s015",
+   "set": "village_morning",
+   "start": 30.3,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.42,
+     1.6,
+     6.2
+    ],
+    "look": [
+     -0.29,
+     1.5,
+     -10.0
+    ],
+    "fov": 45
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "villageFgWell"
+   ],
+   "armW": {},
+   "preset": "over_shoulder",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "hide": [
+    "farmer1",
+    "farmer2"
+   ]
+  },
+  {
+   "id": "s016",
+   "set": "milk_train",
+   "start": 31.56,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.34,
+     1.6,
+     7.0
+    ],
+    "look": [
+     0.2,
+     1.5,
+     -10.0
+    ],
+    "fov": 47
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "trainFgRail"
+   ],
+   "armW": {},
+   "preset": "wide",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   },
+   "hide": [
+    "farmer1",
+    "farmer2"
+   ]
+  },
+  {
+   "id": "s017",
+   "set": "dairy",
+   "start": 33.56,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.9,
+     1.6,
+     6.2
+    ],
+    "look": [
+     0.0,
+     1.5,
+     -10.0
+    ],
+    "fov": 44
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "dairyFgPipe"
+   ],
+   "armW": {},
+   "preset": "over_shoulder",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   },
+   "hide": [
+    "farmer1",
+    "farmer2"
+   ]
+  },
+  {
+   "id": "s018",
+   "type": "card",
+   "start": 35.08,
+   "beat": "card",
+   "segs": [
+    [
+     "Today, millions of farmers",
+     35.18,
+     35.73
+    ]
+   ],
+   "size": 108
+  },
+  {
+   "id": "s019",
+   "set": "collection",
+   "start": 36.08,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.3,
+     1.6,
+     7.0
+    ],
+    "look": [
+     0.18,
+     1.5,
+     -10.0
+    ],
+    "fov": 47
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "collFgScale"
+   ],
+   "armW": {},
+   "preset": "wide",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "hide": [
+    "engineer1",
+    "engineer2"
+   ]
+  },
+  {
+   "id": "s020",
+   "set": "milk_train",
+   "start": 39.38,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     1.36,
+     1.6,
+     6.2
+    ],
+    "look": [
+     0.28,
+     1.5,
+     -10.0
+    ],
+    "fov": 44
+   },
+   "move": {
+    "pan": [
+     0.35,
+     0,
+     0
+    ]
+   },
+   "fg": [
+    "trainFgRail"
+   ],
+   "armW": {},
+   "preset": "over_shoulder",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "hide": [
+    "engineer1",
+    "engineer2"
+   ]
+  }
+ ],
+ "end": 40.65
+}

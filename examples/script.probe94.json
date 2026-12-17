@@ -1,0 +1,81 @@
+{
+ "topic": "Duration probe 93",
+ "notes": "duration probe",
+ "chapters": [
+  {
+   "title": "Cold open",
+   "beats": [
+    {
+     "kind": "narration",
+     "text": "Cold open line one is short and plain.",
+     "gap_after_ms": 120
+    },
+    {
+     "kind": "narration",
+     "text": "A second line carries the first idea home.",
+     "gap_after_ms": 120
+    }
+   ]
+  },
+  {
+   "title": "The fact",
+   "beats": [
+    {
+     "kind": "narration",
+     "text": "Chapter two starts with a fact you can hold.",
+     "gap_after_ms": 120
+    },
+    {
+     "kind": "narration",
+     "text": "Then a number makes the fact feel real.",
+     "gap_after_ms": 120
+    },
+    {
+     "kind": "narration",
+     "text": "A third line explains why any of it matters.",
+     "gap_after_ms": 120
+    }
+   ]
+  },
+  {
+   "title": "The turn",
+   "beats": [
+    {
+     "kind": "narration",
+     "text": "Chapter three turns the corner toward the end.",
+     "gap_after_ms": 120
+    },
+    {
+     "kind": "narration",
+     "text": "The last idea lands without a wasted word.",
+     "gap_after_ms": 120
+    },
+    {
+     "kind": "narration",
+     "text": "It keeps going for one more beat.",
+     "gap_after_ms": 120
+    },
+    {
+     "kind": "narration",
+     "text": "There is more to say than that.",
+     "gap_after_ms": 120
+    },
+    {
+     "kind": "narration",
+     "text": "So the story takes another step.",
+     "gap_after_ms": 120
+    },
+    {
+     "kind": "narration",
+     "text": "And the point becomes plain to see.",
+     "gap_after_ms": 120
+    },
+    {
+     "kind": "narration",
+     "text": "And then the film simply stops right there.",
+     "gap_after_ms": 120
+    }
+   ]
+  }
+ ]
+}

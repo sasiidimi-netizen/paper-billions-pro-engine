@@ -1,0 +1,1193 @@
+{
+ "acting": {
+  "dotKeys": [
+   [
+    9.88,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    10.43,
+    "lookLeft",
+    0.22,
+    "back"
+   ],
+   [
+    11.78,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    12.327,
+    "browUp",
+    0.22,
+    "back"
+   ],
+   [
+    13.0,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    16.72,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    17.27,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    18.2,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    18.87,
+    "facepalm",
+    0.22,
+    "back"
+   ],
+   [
+    20.34,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    23.015,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    23.565,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    26.4,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    28.74,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    29.29,
+    "doubleTake",
+    0.22,
+    "back"
+   ],
+   [
+    32.22,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    32.778,
+    "frozen",
+    0.22,
+    "back"
+   ],
+   [
+    33.47,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    34.81,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    35.36,
+    "sweatDrop",
+    0.22,
+    "back"
+   ],
+   [
+    38.29,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    38.96,
+    "sparkle",
+    0.22,
+    "back"
+   ],
+   [
+    41.32,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    41.909,
+    "sweatDrop",
+    0.22,
+    "back"
+   ],
+   [
+    42.66,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    43.33,
+    "browUp",
+    0.22,
+    "back"
+   ],
+   [
+    44.46,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    44.951,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    45.52,
+    "readScreen",
+    0.25,
+    "io"
+   ]
+  ],
+  "gusKeys": [
+   [
+    21.795,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    22.222,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    22.895,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    26.52,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    27.07,
+    "browUp",
+    0.22,
+    "back"
+   ],
+   [
+    28.62,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    49.1,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    49.65,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    51.14,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    51.626,
+    "facepalm",
+    0.22,
+    "back"
+   ],
+   [
+    52.185,
+    "mugIdle",
+    0.25,
+    "io"
+   ]
+  ],
+  "techKeys": []
+ },
+ "shots": [
+  {
+   "id": "s000",
+   "set": "city",
+   "start": 0.0,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     1.83,
+     0.78,
+     18.16
+    ],
+    "look": [
+     0.0,
+     13.5,
+     -16.0
+    ],
+    "fov": 51
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "cityFg"
+   ],
+   "armW": {},
+   "preset": "wide",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "hide": [
+    "engineer1",
+    "engineer2"
+   ],
+   "props2d": [
+    {
+     "kind": "counter",
+     "id": "c1b0_GaugeProp_0",
+     "in": 0.06,
+     "out": 2.72,
+     "x": 960,
+     "y": 235,
+     "text": "",
+     "from": 1956.0,
+     "to": 1956.0,
+     "prefix": "",
+     "suffix": "",
+     "size": 130,
+     "color": "#ffd34a",
+     "plain": true
+    }
+   ],
+   "tag": {
+    "text": "1956",
+    "t0": 0.05,
+    "t1": 0.45,
+    "x": 110,
+    "y": 165,
+    "size": 62
+   }
+  },
+  {
+   "id": "s001",
+   "set": "city",
+   "start": 2.76,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     1.74,
+     0.82,
+     1.36
+    ],
+    "look": [
+     -0.23,
+     13.5,
+     -16.0
+    ],
+    "fov": 40
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "cityFg"
+   ],
+   "armW": {},
+   "preset": "over_shoulder",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "hide": [
+    "engineer1",
+    "engineer2"
+   ]
+  },
+  {
+   "id": "s002",
+   "type": "card",
+   "start": 6.28,
+   "beat": "card",
+   "segs": [
+    [
+     "1956, New Jersey. A trucker named",
+     6.38,
+     9.53
+    ]
+   ],
+   "size": 108
+  },
+  {
+   "id": "s003",
+   "set": "desk",
+   "start": 9.88,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.64,
+     1.52,
+     2.83
+    ],
+    "look": [
+     0.28,
+     1.12,
+     0.15
+    ],
+    "fov": 51
+   },
+   "move": {
+    "pan": [
+     0.35,
+     0,
+     0
+    ]
+   },
+   "fg": [
+    "deskFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "engineer1",
+    "engineer2"
+   ]
+  },
+  {
+   "id": "s004",
+   "set": "desk",
+   "start": 11.9,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.55,
+     1.56,
+     1.51
+    ],
+    "look": [
+     -0.13,
+     1.12,
+     0.15
+    ],
+    "fov": 40
+   },
+   "move": {
+    "pan": [
+     0,
+     0.28,
+     0
+    ]
+   },
+   "fg": [
+    "deskFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "engineer1",
+    "engineer2"
+   ]
+  },
+  {
+   "id": "s005",
+   "set": "city",
+   "start": 13.12,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     1.99,
+     0.78,
+     18.16
+    ],
+    "look": [
+     0.1,
+     13.5,
+     -16.0
+    ],
+    "fov": 53
+   },
+   "move": {},
+   "fg": [
+    "cityFg"
+   ],
+   "armW": {},
+   "preset": "wide",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "hide": [
+    "engineer1",
+    "engineer2"
+   ],
+   "props2d": [
+    {
+     "kind": "counter",
+     "id": "c1b1_CounterBoard_5",
+     "in": 13.18,
+     "out": 16.68,
+     "x": 960,
+     "y": 235,
+     "text": "",
+     "from": 0,
+     "to": 58.0,
+     "prefix": "$",
+     "suffix": "",
+     "size": 130,
+     "color": "#ffd34a"
+    }
+   ]
+  },
+  {
+   "id": "s006",
+   "set": "boardroom",
+   "start": 16.72,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     -0.48,
+     1.72,
+     4.38
+    ],
+    "look": [
+     -0.29,
+     1.18,
+     0.6
+    ],
+    "fov": 51
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "boardFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "gus",
+    "engineer1",
+    "engineer2"
+   ]
+  },
+  {
+   "id": "s007",
+   "set": "boardroom",
+   "start": 18.32,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.96,
+     1.76,
+     2.52
+    ],
+    "look": [
+     0.2,
+     1.18,
+     0.6
+    ],
+    "fov": 40
+   },
+   "move": {
+    "push": -0.035
+   },
+   "fg": [
+    "boardFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "gus",
+    "engineer1",
+    "engineer2"
+   ]
+  },
+  {
+   "id": "s008",
+   "type": "card",
+   "start": 20.46,
+   "beat": "card",
+   "segs": [
+    [
+     "Loading a ship that way",
+     20.56,
+     21.445
+    ]
+   ],
+   "size": 108
+  },
+  {
+   "id": "s009",
+   "set": "map_room",
+   "start": 21.795,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     -0.02,
+     1.68,
+     4.0
+    ],
+    "look": [
+     0.07,
+     1.14,
+     0.4
+    ],
+    "fov": 51
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "mapFgTable"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "wide",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "act": {
+    "gus": "gusKeys"
+   },
+   "hide": [
+    "dot"
+   ],
+   "props2d": [
+    {
+     "kind": "counter",
+     "id": "int21",
+     "in": 21.845,
+     "out": 22.965,
+     "x": 960,
+     "y": 520,
+     "w": 760,
+     "h": 420,
+     "size": 96,
+     "from": 0,
+     "to": 58.0,
+     "prefix": "$",
+     "suffix": "",
+     "text": "$58",
+     "color": "#ffd34a"
+    }
+   ],
+   "interrupt": "counter"
+  },
+  {
+   "id": "s010",
+   "set": "map_room",
+   "start": 23.015,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     1.27,
+     1.72,
+     2.23
+    ],
+    "look": [
+     0.48,
+     1.14,
+     0.4
+    ],
+    "fov": 40
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "mapFgTable"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "gus",
+    "worker1",
+    "worker2"
+   ]
+  },
+  {
+   "id": "s011",
+   "set": "den",
+   "start": 26.52,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.52,
+     1.7,
+     3.8
+    ],
+    "look": [
+     0.28,
+     1.2,
+     -0.35
+    ],
+    "fov": 53
+   },
+   "move": {
+    "pan": [
+     0.35,
+     0,
+     0
+    ]
+   },
+   "fg": [
+    "denFgTwo"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "wide",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "act": {
+    "gus": "gusKeys"
+   },
+   "hide": [
+    "dot",
+    "worker1",
+    "worker2"
+   ]
+  },
+  {
+   "id": "s012",
+   "set": "den",
+   "start": 28.74,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.45,
+     1.74,
+     1.76
+    ],
+    "look": [
+     -0.13,
+     1.2,
+     -0.35
+    ],
+    "fov": 39
+   },
+   "move": {
+    "pan": [
+     0,
+     0.28,
+     0
+    ]
+   },
+   "fg": [
+    "denFgTwo"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "gus",
+    "worker1",
+    "worker2"
+   ]
+  },
+  {
+   "id": "s013",
+   "set": "stage",
+   "start": 32.34,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.16,
+     1.74,
+     4.28
+    ],
+    "look": [
+     0.1,
+     1.2,
+     -0.3
+    ],
+    "fov": 52
+   },
+   "move": {},
+   "fg": [
+    "stageFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "gus",
+    "worker1",
+    "worker2"
+   ]
+  },
+  {
+   "id": "s014",
+   "type": "card",
+   "start": 33.59,
+   "beat": "card",
+   "segs": [
+    [
+     "An engineer named Keith Tantlinger designed",
+     33.69,
+     34.46
+    ]
+   ],
+   "size": 108
+  },
+  {
+   "id": "s015",
+   "set": "stage",
+   "start": 34.81,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.96,
+     1.78,
+     2.03
+    ],
+    "look": [
+     0.2,
+     1.2,
+     -0.3
+    ],
+    "fov": 39
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "stageFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "gus"
+   ],
+   "props2d": [
+    {
+     "kind": "counter",
+     "id": "c1b3_ChartTrack_15",
+     "in": 34.87,
+     "out": 38.37,
+     "x": 960,
+     "y": 235,
+     "text": "",
+     "from": 0,
+     "to": 90.0,
+     "prefix": "",
+     "suffix": "%",
+     "size": 130,
+     "color": "#ffd34a"
+    }
+   ]
+  },
+  {
+   "id": "s016",
+   "set": "desk",
+   "start": 38.41,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.18,
+     1.52,
+     2.83
+    ],
+    "look": [
+     0.0,
+     1.12,
+     0.15
+    ],
+    "fov": 52
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "deskFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "engineer1",
+    "engineer2"
+   ]
+  },
+  {
+   "id": "s017",
+   "set": "desk",
+   "start": 41.44,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.39,
+     1.56,
+     1.51
+    ],
+    "look": [
+     -0.23,
+     1.12,
+     0.15
+    ],
+    "fov": 41
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "deskFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "engineer1",
+    "engineer2"
+   ]
+  },
+  {
+   "id": "s018",
+   "set": "boardroom",
+   "start": 42.78,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.3,
+     1.72,
+     4.38
+    ],
+    "look": [
+     0.18,
+     1.18,
+     0.6
+    ],
+    "fov": 51
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "boardFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "gus",
+    "engineer1",
+    "engineer2"
+   ]
+  },
+  {
+   "id": "s019",
+   "set": "boardroom",
+   "start": 44.58,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     1.08,
+     1.76,
+     2.52
+    ],
+    "look": [
+     0.28,
+     1.18,
+     0.6
+    ],
+    "fov": 40
+   },
+   "move": {
+    "pan": [
+     0.35,
+     0,
+     0
+    ]
+   },
+   "fg": [
+    "boardFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "gus",
+    "engineer1",
+    "engineer2"
+   ]
+  },
+  {
+   "id": "s020",
+   "type": "card",
+   "start": 45.64,
+   "beat": "card",
+   "segs": [
+    [
+     "Today, millions of containers cross",
+     45.74,
+     48.75
+    ]
+   ],
+   "size": 108
+  },
+  {
+   "id": "s021",
+   "set": "map_room",
+   "start": 49.1,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.52,
+     1.68,
+     4.0
+    ],
+    "look": [
+     0.4,
+     1.14,
+     0.4
+    ],
+    "fov": 51
+   },
+   "move": {
+    "pan": [
+     0,
+     0.28,
+     0
+    ]
+   },
+   "fg": [
+    "mapFgTable"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "wide",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "act": {
+    "gus": "gusKeys"
+   },
+   "hide": [
+    "dot"
+   ]
+  },
+  {
+   "id": "s022",
+   "set": "map_room",
+   "start": 51.26,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.49,
+     1.72,
+     2.23
+    ],
+    "look": [
+     0.01,
+     1.14,
+     0.4
+    ],
+    "fov": 40
+   },
+   "move": {},
+   "fg": [
+    "mapFgTable"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "act": {
+    "gus": "gusKeys"
+   },
+   "hide": [
+    "dot"
+   ]
+  }
+ ],
+ "end": 52.525
+}
