@@ -195,6 +195,32 @@ def structured_label(sh, nums):
     return ""
 
 
+HOOK_TAIL = {"was", "is", "are", "were", "the", "a", "an", "of", "to", "and", "in", "on", "that", "which",
+             "had", "has", "have", "for", "with", "at", "by", "as", "its", "it", "but", "then", "rarely",
+             "very", "too", "so", "not"}
+
+
+def hook_words(text, lo=3, hi=6):
+    """The 3-6 word hook a black card types: the beat's own first whole clause, never a slice.
+
+    A card that stops mid-clause ("...a small DVD-by-mail") reads as a fault, and one that runs past the
+    clause ("...kept going. It moved") reads as a paragraph. The first clause is a hook when it fits; when
+    it is too long it is trimmed at a word boundary and never left ending on a function word.
+    """
+    t = " ".join((text or "").split())
+    if not t:
+        return ""
+    first = re.split(r"(?<=[.!?;])\s+|,\s+", t)[0].rstrip(" ,.;:-")
+    words = first.split()
+    if lo <= len(words) <= hi:
+        return first
+    pool = words if len(words) > hi else t.split()
+    cut = pool[:hi]
+    while len(cut) > lo and cut[-1].lower().strip(",.;:-") in HOOK_TAIL:
+        cut.pop()
+    return " ".join(cut).rstrip(" ,.;:-")
+
+
 def dodge_heads(shots, sets_cfg, W=1920, H=1080):
     """Move an overlay off a face. The counter, gauge and chart are drawn in overlay space; the cast stand in
     world space, so nothing in the pipeline noticed them landing on each other. This projects each placed head
@@ -427,7 +453,7 @@ def main(argv=None):
             continue
         # ---- black title card: a typing card, silent, black
         if sh["stage"] == "BlackTitleCard":
-            txt = sh.get("subtitle") or ""
+            txt = hook_words(sh.get("subtitle") or "")
             shots.append({"id": sh["id"], "type": "card", "start": round(s0, 3), "beat": "card",
                           "segs": [[txt, round(s0 + 0.1, 3), round(max(s0 + 0.5, s1 - 0.35), 3)]],
                           "size": 108})
@@ -548,15 +574,18 @@ def main(argv=None):
             props2d.append(spec)
         for o in sh.get("overlays") or []:
             if o["kind"] == "LowerThird":
-                # one stamp per chapter, and a stamp needs a name: a lower-third that repeats four times in
-                # forty seconds is a loop, not a caption, and a bare number is not a name
-                _key = (chap_i, (o.get("name") or "").strip().upper(), (o.get("sub") or "").strip().upper())
-                if _key in seen_lt or re.fullmatch(r"[\d.,%$]+", (o.get("name") or "").strip()):
+                # A lower third is only ever a field the script declares ({name, role} or {value, unit}); the
+                # director's slice of the sentence is not a label, so a script that declares nothing gets none.
+                lab = structured_label(sh, sh.get("numbers") or [])
+                if not lab or re.fullmatch(r"[\d.,%$]+", lab):
+                    continue
+                _key = (chap_i, lab)
+                if _key in seen_lt:
                     continue
                 seen_lt.add(_key)
                 props2d.append({"kind": "lowerthird", "id": o["id"], "in": round(o["in_ms"] / 1000.0, 3),
                                 "out": round(o["out_ms"] / 1000.0, 3), "x": 60, "y": 858,
-                                "name": (o.get("name") or "")[:26], "sub": (o.get("sub") or "")[:40]})
+                                "name": lab[:26], "sub": ""})
                 overlays_out.append(o["kind"])
             # (PolaroidSnap dropped: no photo content exists for it, and a blank card is a fault)
         # A year the voice says on this shot gets its own plain counter: it prints at its value from the first

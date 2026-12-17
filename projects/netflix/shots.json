@@ -372,19 +372,7 @@
    },
    "act": {
     "dot": "dotKeys"
-   },
-   "props2d": [
-    {
-     "kind": "lowerthird",
-     "id": "lt2",
-     "in": 5.3,
-     "out": 7.38,
-     "x": 60,
-     "y": 858,
-     "name": "NETFLIX",
-     "sub": "NETFLIX"
-    }
-   ]
+   }
   },
   {
    "id": "s003",
@@ -595,7 +583,7 @@
    "beat": "card",
    "segs": [
     [
-     "But Netflix kept going. It moved",
+     "But Netflix kept going",
      18.6,
      20.51
     ]
