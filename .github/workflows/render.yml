@@ -66,8 +66,11 @@ jobs:
 
       - name: python deps
         run: |
-          # the CPU wheel keeps the local voice (kokoro) install small; the default wheel drags in CUDA
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          # the CPU wheel keeps the local voice (kokoro) install small; the default wheel drags in CUDA.
+          # pinned to the versions the voice was proved on locally: newer torch drops torch.jit.script,
+          # which curated-transformers (a kokoro dependency) imports at module load.
+          pip install "torch==2.14.1" --index-url https://download.pytorch.org/whl/cpu
+          pip install "kokoro==0.9.4" "misaki==0.9.4" "curated-transformers==0.1.1"
           pip install -r requirements.txt
 
       - name: webgl smoke test (30 frames at the requested size)
