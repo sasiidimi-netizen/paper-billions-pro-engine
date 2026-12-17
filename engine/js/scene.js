@@ -417,7 +417,11 @@ function buildGrid(it, C, ctx = {}) {
       if (tones && tones.length) tpl.tone = tones[Math.floor(h(k * 5 + 2) * tones.length) % tones.length];
       const child = buildItemGeom(tpl, C, ctx);
       const jx = (h(k * 7 + 3) - 0.5) * jitter * sx, jy = (h(k * 11 + 4) - 0.5) * jitter * sy;
-      child.position.set((c - (cols - 1) / 2) * sx + jx, r * sy + jy, (h(k * 13 + 5) - 0.5) * jitter * 0.2);
+      // A grid cell is a place on the shelf, and a box, cylinder or cone is built centred on its own origin, so each
+      // child is lifted by half its height to stand ON the cell rather than be half buried in it. The top-level item
+      // loop already does this; the grid did not, so a grid of jars sat halfway through its own shelf.
+      const lift = (tpl.type === 'slab' || tpl.type === 'cyl' || tpl.type === 'cone') ? (tpl.h ?? 0) / 2 : 0;
+      child.position.set((c - (cols - 1) / 2) * sx + jx, r * sy + jy + lift, (h(k * 13 + 5) - 0.5) * jitter * 0.2);
       if (it.face) child.rotation.y = it.face;
       g.add(child);
     }
