@@ -172,7 +172,18 @@ ctx.fillText('v6 primitives: ' + SPLIT_LAYOUT_IDS.length + ' split-panel layouts
 grainAndVignette(ctx, ${W}, ${H}, 0.06);
 window.__ready = true;
 </script></body></html>`;
-const html = sheetArg === 'props' ? PROPS_HTML : sheetArg === 'bodies' ? BODIES_HTML : sheetArg === 'primitives' ? PRIM_HTML : BUILDS_HTML;
+const SCENE_HTML = `<!doctype html><html><body style="margin:0;background:#000">
+<canvas id="c" width="${W}" height="${H}"></canvas>
+<script type="module">
+import { drawScene, setPropRenderer } from '/engine/js/v6/scene2d.js';
+import { drawProp } from '/engine/js/v6/props.js';
+setPropRenderer(drawProp);
+const c = document.getElementById('c'); const ctx = c.getContext('2d');
+const scene = ${JSON.stringify(scene)};
+drawScene(ctx, ${W}, ${H}, scene);
+window.__ready = true;
+</script></body></html>`;
+const html = sheetArg === 'props' ? PROPS_HTML : sheetArg === 'bodies' ? BODIES_HTML : sheetArg === 'primitives' ? PRIM_HTML : sheetArg === 'builds' ? BUILDS_HTML : SCENE_HTML;
 const srv = http.createServer((req, rsp) => {
   const url = req.url.split('?')[0];
   if (url === '/' || url === '/index.html') { rsp.writeHead(200, { 'Content-Type': 'text/html' }); return rsp.end(html); }

@@ -207,6 +207,17 @@ export function drawFigure(ctx, x, groundY, h, desc, pose = {}) {
     ctx.closePath(); fillInk(ctx, d.skin, INNER + 1.5);
     ctx.beginPath(); ctx.ellipse(-hr * 1.02, hr * 0.62, hr * 0.40, hr * 0.60, -0.5, 0, Math.PI * 2);
     fillInk(ctx, d.skin, INNER);
+    // a crease across the palm and a line under the thumb: without them a pale shape at film scale is a mitten,
+    // and the hand is the smallest thing a viewer still reads as a hand
+    ink(ctx, Math.max(1.6, hr * 0.18));
+    ctx.beginPath();
+    ctx.moveTo(-hr * 0.58, hr * 1.12);
+    ctx.quadraticCurveTo(0, hr * 1.46, hr * 0.58, hr * 1.08);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-hr * 0.62, hr * 0.05);
+    ctx.quadraticCurveTo(-hr * 0.86, hr * 0.72, -hr * 0.44, hr * 1.22);
+    ctx.stroke();
     ctx.restore();
   }
 

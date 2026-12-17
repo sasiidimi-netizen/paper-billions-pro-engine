@@ -41,7 +41,6 @@ export function buildFor(roleName, family = 'office', avoid = []) {
       shirtStyle: pick(rule.shirtStyles, h >>> 17),
       build: 0.92 + ((h >>> 19) % 5) * 0.04,
       silhouette: pick(BODY_TYPE_IDS, h >>> 21),
-      pose: pick(POSE_IDS, h >>> 25),
       hat: pick(rule.hats, h >>> 23),
       hatColor: PALETTE.accent[(h >>> 27) % PALETTE.accent.length],
       moustache: ((h >>> 29) % 4) === 0,
@@ -51,6 +50,28 @@ export function buildFor(roleName, family = 'office', avoid = []) {
     h = Math.imul(h + 2654435761, 2246822519) >>> 0;   // a different descriptor on the next attempt
   }
   return { ...buildFor(roleName + '#', family, avoid) };
+}
+
+/**
+ * Poses for the cast of ONE shot. A pose is not identity - it is what a character is doing in this shot - so it
+ * belongs to the shot, not to the descriptor. Picking it from the descriptor hash meant two characters could
+ * land on the same stance by chance, which is the twin-clone defect coming back through a different door. This
+ * hands out distinct poses for the characters in one shot, deterministically from the shot id, and wraps only
+ * when there are more characters than poses.
+ */
+export function posesFor(castIds, shotId = '', available = POSE_IDS) {
+  const out = {};
+  let h = hash(String(shotId) + '|poses');
+  const used = new Set();
+  castIds.forEach((cid, i) => {
+    let pose = available[(h >>> (i % 13)) % available.length];
+    let guard = 0;
+    while (used.has(pose) && guard++ < available.length) pose = available[(available.indexOf(pose) + 1) % available.length];
+    used.add(pose);
+    out[cid] = pose;
+    h = Math.imul(h + 2654435761, 2246822519) >>> 0;
+  });
+  return out;
 }
 
 export function descriptorKey(d) {
