@@ -1,0 +1,47 @@
+{
+ "first": {
+  "room": {
+   "warm": true
+  },
+  "cam": {
+   "zoom": 1.0
+  },
+  "figures": [
+   {
+    "x": 640,
+    "groundY": 880,
+    "h": 700,
+    "design": {
+     "skin": "#f0c9a4",
+     "hair": "#241c16",
+     "hairStyle": "short",
+     "glasses": true,
+     "shirt": "#4a6f96",
+     "shirtStyle": "tie",
+     "build": 1.0
+    },
+    "pose": {
+     "arms": 0.08
+    }
+   },
+   {
+    "x": 1180,
+    "groundY": 900,
+    "h": 690,
+    "design": {
+     "skin": "#c88a58",
+     "hair": "#4a3524",
+     "hairStyle": "bob",
+     "glasses": false,
+     "shirt": "#8a5a3a",
+     "shirtStyle": "shirt",
+     "build": 0.96
+    },
+    "pose": {
+     "arms": -0.05
+    }
+   }
+  ],
+  "grain": 0.05
+ }
+}

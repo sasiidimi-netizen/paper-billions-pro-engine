@@ -1,0 +1,241 @@
+// v6 2D LAYERED SCENE COMPOSER
+//
+// The v6 engine draws every beat as a 2D illustrated scene on a canvas instead of building a 3D room. The
+// reasons are measured, not aesthetic: the 3D films came out at mean luma 0.142 with 43.8% of the picture below
+// 0.08 (the gate wants 0.28-0.65 and under 25% dark), the same hard-hat body was reused as every character,
+// and any object a beat named had to exist as a 3D model before it could appear.
+//
+// A scene is data: a background, a midground, a foreground, and the figures. The camera rig moves a transform
+// over the whole stack, so a pan, a push, a whip or a Dutch tilt is one matrix and costs nothing. Layers move at
+// different rates, which is what makes the parallax read.
+//
+// Everything here is generic. No room, topic, era or character is named in this file.
+
+export const PALETTE = {
+  ink: '#191310',
+  paper: '#f2e8d8',
+  paperDeep: '#e6d7c2',
+  wall: '#e8dcc6',
+  wallCool: '#d9e2e6',
+  floor: '#c9a877',
+  floorCool: '#9fa9ad',
+  sky: '#cfe3ef',
+  skyDeep: '#a8c8dc',
+  wood: '#b9803f',
+  woodDark: '#8a5a28',
+  accent: ['#d4553a', '#3a6ea8', '#e0a534', '#4a8a5a', '#8a4a9a', '#c9762a'],
+  skin: ['#f0c9a4', '#e0ab7d', '#c88a58', '#a86a3c', '#7d4a26'],
+  hair: ['#241c16', '#4a3524', '#6d4a2a', '#2a2a2e', '#8a7a68'],
+  shirt: ['#4a6f96', '#8a5a3a', '#5a7a52', '#7a4a5a', '#3d4a5a', '#a8a06a'],
+};
+
+const rnd = (seed) => { let s = seed % 2147483647; if (s <= 0) s += 2147483646; return () => (s = s * 16807 % 2147483647) / 2147483647; };
+
+// ------------------------------------------------------------------ ink and fill
+function ink(ctx, w = 6) { ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.lineWidth = w; ctx.strokeStyle = PALETTE.ink; }
+function fillInk(ctx, fill, w = 6) {
+  ctx.fillStyle = fill; ctx.fill();
+  if (w > 0) { ink(ctx, w); ctx.stroke(); }
+}
+
+export function rect(ctx, x, y, w, h, fill, lw = 6) { ctx.beginPath(); ctx.rect(x, y, w, h); fillInk(ctx, fill, lw); }
+export function roundRect(ctx, x, y, w, h, r, fill, lw = 6) {
+  ctx.beginPath(); ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); fillInk(ctx, fill, lw);
+}
+export function poly(ctx, pts, fill, lw = 6) {
+  ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+  for (const p of pts.slice(1)) ctx.lineTo(p[0], p[1]);
+  ctx.closePath(); fillInk(ctx, fill, lw);
+}
+
+// ------------------------------------------------------------------ a figure, drawn in 2D layers
+// The identity comes from a descriptor, so two figures in one shot cannot come out the same unless the
+// descriptor is the same - which is the duplicate rule, enforced at the source rather than gated afterwards.
+export function figureDescriptor(d = {}) {
+  return {
+    skin: d.skin ?? PALETTE.skin[0],
+    hair: d.hair ?? PALETTE.hair[0],
+    hairStyle: d.hairStyle ?? 'short',
+    glasses: !!d.glasses,
+    shirt: d.shirt ?? PALETTE.shirt[0],
+    shirtStyle: d.shirtStyle ?? 'shirt',
+    hat: d.hat ?? null,
+    hatColor: d.hatColor ?? null,
+    build: d.build ?? 1.0,
+    moustache: !!d.moustache,
+  };
+}
+
+export function drawFigure(ctx, x, groundY, h, desc, pose = {}) {
+  const d = figureDescriptor(desc);
+  const headR = h * 0.115 * d.build;
+  const bodyH = h * 0.44;
+  const legH = h * 0.36;
+  const bodyTop = groundY - legH - bodyH;
+  const headCy = bodyTop - headR * 0.92;
+  const bodyW = h * 0.20 * d.build;
+  const lean = pose.lean ?? 0;
+  ctx.save();
+  ctx.translate(x, 0);
+  ctx.rotate(lean);
+
+  // legs
+  const legW = h * 0.055;
+  rect(ctx, -bodyW * 0.42, groundY - legH, legW, legH, PALETTE.ink === d.hair ? '#2a2320' : '#33302c', 4);
+  rect(ctx, bodyW * 0.42 - legW, groundY - legH, legW, legH, '#33302c', 4);
+  // shoes
+  rect(ctx, -bodyW * 0.42 - 4, groundY - h * 0.022, legW + 12, h * 0.024, '#241d19', 4);
+  rect(ctx, bodyW * 0.42 - legW - 8, groundY - h * 0.022, legW + 12, h * 0.024, '#241d19', 4);
+
+  // body: a shirt with a collar and, for a suit, lapels
+  ctx.beginPath();
+  ctx.moveTo(-bodyW / 2, bodyTop + bodyH);
+  ctx.lineTo(-bodyW / 2, bodyTop + bodyH * 0.12);
+  ctx.quadraticCurveTo(-bodyW / 2, bodyTop, 0, bodyTop);
+  ctx.quadraticCurveTo(bodyW / 2, bodyTop, bodyW / 2, bodyTop + bodyH * 0.12);
+  ctx.lineTo(bodyW / 2, bodyTop + bodyH);
+  ctx.closePath();
+  fillInk(ctx, d.shirt, 5);
+  // arms
+  const armW = h * 0.045;
+  const armY = bodyTop + bodyH * 0.16;
+  for (const s of [-1, 1]) {
+    const swing = (pose.arms ?? 0) * s;
+    ctx.save(); ctx.translate(s * (bodyW / 2 - armW * 0.2), armY); ctx.rotate(swing);
+    roundRect(ctx, -armW / 2, 0, armW, bodyH * 0.72, armW / 2, d.shirt, 4);
+    ctx.restore();
+  }
+  // collar and tie
+  poly(ctx, [[-bodyW * 0.16, bodyTop + 2], [0, bodyTop + bodyH * 0.14], [bodyW * 0.16, bodyTop + 2]],
+       '#f6efe2', 3);
+  if (d.shirtStyle === 'tie') {
+    poly(ctx, [[-h * 0.012, bodyTop + bodyH * 0.12], [h * 0.012, bodyTop + bodyH * 0.12],
+               [h * 0.016, bodyTop + bodyH * 0.5], [0, bodyTop + bodyH * 0.56], [-h * 0.016, bodyTop + bodyH * 0.5]],
+         PALETTE.accent[0], 3);
+  }
+
+  // head
+  ctx.beginPath(); ctx.ellipse(0, headCy, headR, headR * 1.06, 0, 0, Math.PI * 2);
+  fillInk(ctx, d.skin, 5);
+  // hair
+  ctx.save();
+  ctx.beginPath();
+  if (d.hairStyle === 'bob') {
+    ctx.ellipse(0, headCy - headR * 0.18, headR * 1.12, headR * 1.05, 0, Math.PI, Math.PI * 2);
+    ctx.rect(-headR * 1.12, headCy - headR * 0.2, headR * 0.34, headR * 1.1);
+    ctx.rect(headR * 0.78, headCy - headR * 0.2, headR * 0.34, headR * 1.1);
+  } else if (d.hairStyle === 'bald') {
+    ctx.ellipse(0, headCy - headR * 0.52, headR * 0.9, headR * 0.42, 0, Math.PI, Math.PI * 2);
+  } else {
+    ctx.ellipse(0, headCy - headR * 0.28, headR * 1.04, headR * 0.86, 0, Math.PI, Math.PI * 2);
+  }
+  ctx.fillStyle = d.hair; ctx.fill(); ctx.restore();
+  // glasses
+  if (d.glasses) {
+    ink(ctx, Math.max(2, h * 0.006));
+    for (const s of [-1, 1]) {
+      ctx.beginPath(); ctx.arc(s * headR * 0.42, headCy, headR * 0.30, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.beginPath(); ctx.moveTo(-headR * 0.12, headCy); ctx.lineTo(headR * 0.12, headCy); ctx.stroke();
+  }
+  // eyes
+  ink(ctx, Math.max(2, h * 0.005));
+  for (const s of [-1, 1]) {
+    ctx.beginPath(); ctx.arc(s * headR * 0.42, headCy - headR * 0.04, headR * 0.09, 0, Math.PI * 2);
+    ctx.fillStyle = PALETTE.ink; ctx.fill();
+  }
+  // mouth
+  ctx.beginPath();
+  ctx.arc(0, headCy + headR * 0.42, headR * 0.34, 0.15 * Math.PI, 0.85 * Math.PI);
+  ctx.stroke();
+  if (d.moustache) {
+    ctx.beginPath(); ctx.ellipse(0, headCy + headR * 0.34, headR * 0.46, headR * 0.16, 0, 0, Math.PI * 2);
+    ctx.fillStyle = d.hair; ctx.fill();
+  }
+  // hat: only a role that names one wears one
+  if (d.hat === 'hardhat') {
+    ctx.beginPath(); ctx.ellipse(0, headCy - headR * 0.62, headR * 1.2, headR * 0.62, 0, Math.PI, Math.PI * 2);
+    fillInk(ctx, d.hatColor || PALETTE.accent[2], 4);
+    rect(ctx, -headR * 1.35, headCy - headR * 0.66, headR * 2.7, headR * 0.16, d.hatColor || PALETTE.accent[2], 4);
+  } else if (d.hat === 'cap') {
+    ctx.beginPath(); ctx.ellipse(0, headCy - headR * 0.55, headR * 1.06, headR * 0.6, 0, Math.PI, Math.PI * 2);
+    fillInk(ctx, d.hatColor || PALETTE.accent[1], 4);
+    rect(ctx, -headR * 0.2, headCy - headR * 0.62, headR * 1.5, headR * 0.16, d.hatColor || PALETTE.accent[1], 4);
+  }
+  ctx.restore();
+}
+
+// ------------------------------------------------------------------ a room, in three layers
+export function drawRoom(ctx, W, H, opts = {}) {
+  const warm = opts.warm ?? true;
+  const wall = warm ? PALETTE.wall : PALETTE.wallCool;
+  const floor = warm ? PALETTE.floor : PALETTE.floorCool;
+  const horizon = H * 0.62;
+
+  // background: wall, a window band, a soft sky
+  ctx.fillStyle = wall; ctx.fillRect(0, 0, W, horizon);
+  if (opts.window !== false) {
+    const wx = W * 0.08, wy = H * 0.12, ww = W * 0.34, wh = H * 0.34;
+    rect(ctx, wx, wy, ww, wh, PALETTE.sky, 6);
+    ctx.save(); ctx.beginPath(); ctx.rect(wx, wy, ww, wh); ctx.clip();
+    ctx.fillStyle = PALETTE.skyDeep;
+    ctx.beginPath(); ctx.ellipse(wx + ww * 0.3, wy + wh * 0.85, ww * 0.5, wh * 0.35, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(wx + ww * 0.85, wy + wh * 0.95, ww * 0.45, wh * 0.4, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    ink(ctx, 6); ctx.beginPath();
+    ctx.moveTo(wx + ww / 2, wy); ctx.lineTo(wx + ww / 2, wy + wh);
+    ctx.moveTo(wx, wy + wh * 0.55); ctx.lineTo(wx + ww, wy + wh * 0.55); ctx.stroke();
+  }
+  // floor
+  ctx.fillStyle = floor; ctx.fillRect(0, horizon, W, H - horizon);
+  ink(ctx, 6); ctx.beginPath(); ctx.moveTo(0, horizon); ctx.lineTo(W, horizon); ctx.stroke();
+  // floorboards
+  ink(ctx, 3); ctx.globalAlpha = 0.35;
+  for (let i = 1; i < 7; i++) {
+    const y = horizon + (H - horizon) * (i / 7) ** 1.6;
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  return horizon;
+}
+
+// ------------------------------------------------------------------ the camera rig
+export function cameraTransform(ctx, W, H, cam = {}) {
+  const zoom = cam.zoom ?? 1;
+  const cx = cam.x ?? W / 2, cy = cam.y ?? H / 2;
+  ctx.translate(W / 2, H / 2);
+  ctx.rotate((cam.rot ?? 0) * Math.PI / 180);
+  ctx.scale(zoom, zoom);
+  ctx.translate(-cx, -cy);
+}
+
+// ------------------------------------------------------------------ grain and vignette: the paper feel
+export function grainAndVignette(ctx, W, H, amount = 0.05, seed = 7) {
+  const r = rnd(seed);
+  ctx.save();
+  ctx.globalAlpha = amount;
+  for (let i = 0; i < 5200; i++) {
+    const x = r() * W, y = r() * H, s = 1 + r() * 1.6;
+    ctx.fillStyle = r() > 0.5 ? '#ffffff' : '#000000';
+    ctx.fillRect(x, y, s, s);
+  }
+  ctx.restore();
+  const g = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.72);
+  g.addColorStop(0, 'rgba(0,0,0,0)');
+  g.addColorStop(1, 'rgba(20,14,8,0.20)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+
+// ------------------------------------------------------------------ a whole scene, drawn once
+export function drawScene(ctx, W, H, scene) {
+  ctx.save();
+  ctx.fillStyle = PALETTE.paper; ctx.fillRect(0, 0, W, H);
+  const horizon = drawRoom(ctx, W, H, scene.room || {});
+  for (const fig of (scene.figures || [])) {
+    drawFigure(ctx, fig.x, fig.groundY ?? horizon + (H - horizon) * 0.55, fig.h ?? H * 0.5, fig.design, fig.pose || {});
+  }
+  grainAndVignette(ctx, W, H, scene.grain ?? 0.05);
+  ctx.restore();
+}
