@@ -63,7 +63,7 @@ def main():
     out = os.path.join(proj, "out")
     os.makedirs(os.path.join(out, "timeline"), exist_ok=True)
     os.makedirs(os.path.join(out, "audio"), exist_ok=True)
-    stages = ["research", "facts", "tts", "director", "briefs", "visualqa", "voice", "sectionqa", "figcheck", "mouths",
+    stages = ["research", "facts", "tts", "director", "briefs", "voice", "visualqa", "sectionqa", "figcheck", "mouths",
               "mix", "render", "encode", "checks"] \
         if a.stages == "all" else [s.strip() for s in a.stages.split(",")]
     py = lambda *x: [PY, *x]
@@ -107,7 +107,8 @@ def main():
             run(["node", os.path.join(TOOLS, "figcheck.mjs"), "--project", proj])
         elif st == "visualqa":
             # the resolved cut has to exist before the checks can measure it: resolve it from the briefs first
-            if not os.path.exists(os.path.join(out, "timeline", "shots.json")):
+            if (not os.path.exists(os.path.join(out, "timeline", "shots.json"))
+                    and os.path.exists(os.path.join(out, "timeline", "voice.json"))):
                 run(["node", os.path.join(TOOLS, "resolve_shots.mjs"), proj])
             # the gate the film has to pass before anyone sees it. Data level first: a build that fails here is
             # wrong before a single frame is rendered, so it stops here rather than after a 20-minute render.

@@ -1,0 +1,1444 @@
+{
+ "meta": {
+  "topic": "The Radium Girls",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "duration_ms": 66870,
+  "demo": false,
+  "style_tokens": "config/style_tokens.json",
+  "resolution_label": "1080p"
+ },
+ "audio": {
+  "master": "audio/master_audio.wav",
+  "music": "audio/music.wav",
+  "narration": "audio/narration.wav",
+  "words": "audio/words.json",
+  "lufs": -14,
+  "silences": [
+   {
+    "start_ms": 6476,
+    "end_ms": 7376
+   },
+   {
+    "start_ms": 44676,
+    "end_ms": 45576
+   },
+   {
+    "start_ms": 57966,
+    "end_ms": 58866
+   },
+   {
+    "start_ms": 6476,
+    "end_ms": 8276
+   },
+   {
+    "start_ms": 32164,
+    "end_ms": 33344
+   },
+   {
+    "start_ms": 44676,
+    "end_ms": 46226
+   },
+   {
+    "start_ms": 57966,
+    "end_ms": 59566
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "s000",
+   "start_ms": 0,
+   "end_ms": 1400,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "office",
+   "transition": "cut",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "In Radium Dial, the radium girls is about to become the most expensive thing anyone has ever held.",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "cross",
+     "x_pct": 70,
+     "head": "heads/char_authority_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s001",
+   "start_ms": 1400,
+   "end_ms": 5000,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "street",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "In Radium Dial, the radium girls is about to become the most expensive thing anyone has ever held.",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "hold",
+     "x_pct": 30,
+     "head": "heads/char_insider_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s002",
+   "start_ms": 5000,
+   "end_ms": 6476,
+   "act": 1,
+   "stage": "Stage3DTrack",
+   "room": "vault",
+   "transition": "cut",
+   "camera": {
+    "move": "pan_lr",
+    "scale": 1.0
+   },
+   "subtitle": "In Radium Dial, the radium girls is about to become the most expensive thing anyone has ever held.",
+   "props": [],
+   "overlays": [
+    {
+     "kind": "LowerThird",
+     "id": "lt2",
+     "in_ms": 5120,
+     "out_ms": 6336,
+     "name": "COLD OPEN",
+     "pose": "hold",
+     "sub": "THE RADIUM GIRLS"
+    }
+   ],
+   "characters": [
+    {
+     "id": "CHAR_ANALYST",
+     "name": "Analyst",
+     "voice": "CHAR_ANALYST",
+     "pose": "point",
+     "x_pct": 70,
+     "head": "heads/char_analyst_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s003",
+   "start_ms": 6476,
+   "end_ms": 8276,
+   "act": 1,
+   "stage": "BlackTitleCard",
+   "room": "none",
+   "transition": "BlackTitleCard",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "the number stopped being real",
+   "props": [],
+   "overlays": [],
+   "characters": []
+  },
+  {
+   "id": "s004",
+   "start_ms": 8276,
+   "end_ms": 10408,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "dinner",
+   "transition": "cut",
+   "camera": {
+    "move": "pan_ud",
+    "scale": 1.0
+   },
+   "subtitle": "And then what?",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_EVERYMAN",
+     "name": "Everyman",
+     "voice": "CHAR_EVERYMAN",
+     "x_pct": 34,
+     "head": "heads/char_everyman_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": true,
+     "lines": [
+      {
+       "text": "And then what?",
+       "start_ms": 8276,
+       "end_ms": 10148
+      }
+     ]
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s005",
+   "start_ms": 10408,
+   "end_ms": 13000,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "street",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "This is not a story about greed. It is a story about a number everyone agreed to believe.",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "cross",
+     "x_pct": 30,
+     "head": "heads/char_authority_closed.png",
+     "glasses": true,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s006",
+   "start_ms": 13000,
+   "end_ms": 15528,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "office",
+   "transition": "cut",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "This is not a story about greed. It is a story about a number everyone agreed to believe.",
+   "props": [],
+   "overlays": [
+    {
+     "kind": "SpeedParticles",
+     "id": "sp6",
+     "in_ms": 13000,
+     "out_ms": 15528,
+     "mode": "speedlines"
+    }
+   ],
+   "characters": [
+    {
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "hold",
+     "x_pct": 74,
+     "head": "heads/char_insider_closed.png",
+     "glasses": true,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s007",
+   "start_ms": 15528,
+   "end_ms": 16728,
+   "act": 1,
+   "stage": "Stage3DVault",
+   "room": "street",
+   "transition": "cut",
+   "camera": {
+    "move": "pull_back",
+    "scale": 1.0
+   },
+   "subtitle": "This is not a story about greed. It is a story about a number everyone agreed to believe.",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_ANALYST",
+     "name": "Analyst",
+     "voice": "CHAR_ANALYST",
+     "pose": "point",
+     "x_pct": 30,
+     "head": "heads/char_analyst_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s008",
+   "start_ms": 16728,
+   "end_ms": 18980,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "vault",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "Then we hold.",
+   "props": [],
+   "overlays": [
+    {
+     "kind": "LowerThird",
+     "id": "lt8",
+     "in_ms": 16848,
+     "out_ms": 18720,
+     "name": "COLD OPEN",
+     "pose": "hold",
+     "sub": "THE RADIUM GIRLS"
+    }
+   ],
+   "characters": [
+    {
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "x_pct": 34,
+     "head": "heads/char_authority_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": true,
+     "lines": [
+      {
+       "text": "Then we hold.",
+       "start_ms": 16728,
+       "end_ms": 18720
+      }
+     ]
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s009",
+   "start_ms": 18980,
+   "end_ms": 22244,
+   "act": 2,
+   "stage": "Stage25D",
+   "room": "screen",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "Start with what the radium girls actually was.",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "cross",
+     "x_pct": 26,
+     "head": "heads/char_authority_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s010",
+   "start_ms": 22244,
+   "end_ms": 25844,
+   "act": 2,
+   "stage": "Stage25D",
+   "room": "dinner",
+   "transition": "push_in",
+   "camera": {
+    "move": "pan_lr",
+    "scale": 1.0
+   },
+   "subtitle": "Employees at Radium Dial began showing signs of radium poisoning in 1926 and 1927 and were unaware",
+   "props": [
+    {
+     "kind": "ReceiptMachine",
+     "id": "a2b1_ReceiptMachine_10",
+     "in_ms": 22304,
+     "out_ms": 25804,
+     "position": "right",
+     "text": "1926",
+     "value": 1926.0,
+     "unit": "year",
+     "nums": [
+      {
+       "value": 1926.0,
+       "unit": "year",
+       "text": "1926",
+       "noun": ""
+      },
+      {
+       "value": 1927.0,
+       "unit": "year",
+       "text": "1927",
+       "noun": "unaware"
+      }
+     ],
+     "impact_ms": 24044,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "cross",
+     "x_pct": 26,
+     "head": "heads/char_insider_closed.png",
+     "glasses": true,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s011",
+   "start_ms": 25844,
+   "end_ms": 29444,
+   "act": 2,
+   "stage": "Stage3DTrack",
+   "room": "skyline",
+   "transition": "NestedZoomOut",
+   "camera": {
+    "move": "pan_ud",
+    "scale": 1.0
+   },
+   "subtitle": "Employees at Radium Dial began showing signs of radium poisoning in 1926 and 1927 and were unaware",
+   "props": [
+    {
+     "kind": "ChartTrack",
+     "id": "a2b1_ChartTrack_11",
+     "in_ms": 25904,
+     "out_ms": 29404,
+     "position": "right",
+     "text": "1926",
+     "value": 1926.0,
+     "unit": "year",
+     "nums": [
+      {
+       "value": 1926.0,
+       "unit": "year",
+       "text": "1926",
+       "noun": ""
+      },
+      {
+       "value": 1927.0,
+       "unit": "year",
+       "text": "1927",
+       "noun": "unaware"
+      }
+     ],
+     "impact_ms": 27644,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [],
+   "splits": []
+  },
+  {
+   "id": "s012",
+   "start_ms": 29444,
+   "end_ms": 32164,
+   "act": 2,
+   "stage": "Stage25D",
+   "room": "office",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "Employees at Radium Dial began showing signs of radium poisoning in 1926 and 1927 and were unaware",
+   "props": [
+    {
+     "kind": "ReceiptMachine",
+     "id": "a2b1_ReceiptMachine_12",
+     "in_ms": 29504,
+     "out_ms": 32124,
+     "position": "right",
+     "text": "1926",
+     "value": 1926.0,
+     "unit": "year",
+     "nums": [
+      {
+       "value": 1926.0,
+       "unit": "year",
+       "text": "1926",
+       "noun": ""
+      },
+      {
+       "value": 1927.0,
+       "unit": "year",
+       "text": "1927",
+       "noun": "unaware"
+      }
+     ],
+     "impact_ms": 30804,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "SpeedParticles",
+     "id": "sp12",
+     "in_ms": 29444,
+     "out_ms": 32164,
+     "mode": "speedlines"
+    }
+   ],
+   "characters": [
+    {
+     "id": "CHAR_ANALYST",
+     "name": "Analyst",
+     "voice": "CHAR_ANALYST",
+     "pose": "point",
+     "x_pct": 74,
+     "head": "heads/char_analyst_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s013",
+   "start_ms": 32164,
+   "end_ms": 33344,
+   "act": 2,
+   "stage": "BlackTitleCard",
+   "room": "none",
+   "transition": "cut",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "Employees at Radium Dial began showing",
+   "props": [],
+   "overlays": [],
+   "characters": [],
+   "splits": [],
+   "card_declared": false
+  },
+  {
+   "id": "s014",
+   "start_ms": 33344,
+   "end_ms": 35596,
+   "act": 2,
+   "stage": "Stage25D",
+   "room": "vault",
+   "transition": "NestedZoomOut",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "Then we hold.",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "x_pct": 34,
+     "head": "heads/char_authority_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": true,
+     "lines": [
+      {
+       "text": "Then we hold.",
+       "start_ms": 33344,
+       "end_ms": 35336
+      }
+     ]
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s015",
+   "start_ms": 35596,
+   "end_ms": 39196,
+   "act": 2,
+   "stage": "Stage3DVault",
+   "room": "office",
+   "transition": "cut",
+   "camera": {
+    "move": "orbit",
+    "scale": 1.0
+   },
+   "subtitle": "A company is a machine that turns confidence into payroll. When the confidence stops",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "hold",
+     "x_pct": 70,
+     "head": "heads/char_insider_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s016",
+   "start_ms": 39196,
+   "end_ms": 41260,
+   "act": 2,
+   "stage": "Stage25D",
+   "room": "dinner",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "A company is a machine that turns confidence into payroll. When the confidence stops",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_ANALYST",
+     "name": "Analyst",
+     "voice": "CHAR_ANALYST",
+     "pose": "point",
+     "x_pct": 30,
+     "head": "heads/char_analyst_closed.png",
+     "glasses": true,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s017",
+   "start_ms": 41260,
+   "end_ms": 43400,
+   "act": 2,
+   "stage": "Stage25D",
+   "room": "office",
+   "transition": "push_in",
+   "camera": {
+    "move": "pan_lr",
+    "scale": 1.0
+   },
+   "subtitle": "A company is a machine that turns confidence into payroll. When the confidence stops",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "cross",
+     "x_pct": 70,
+     "head": "heads/char_authority_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s018",
+   "start_ms": 43400,
+   "end_ms": 44676,
+   "act": 2,
+   "stage": "Stage25D",
+   "room": "street",
+   "transition": "NestedZoomOut",
+   "camera": {
+    "move": "pan_ud",
+    "scale": 1.0
+   },
+   "subtitle": "A company is a machine that turns confidence into payroll. When the confidence stops",
+   "props": [],
+   "overlays": [
+    {
+     "kind": "LowerThird",
+     "id": "lt18",
+     "in_ms": 43520,
+     "out_ms": 44476,
+     "name": "SETUP",
+     "pose": "hold",
+     "sub": "THE RADIUM GIRLS"
+    },
+    {
+     "kind": "SpeedParticles",
+     "id": "sp18",
+     "in_ms": 43400,
+     "out_ms": 44476,
+     "mode": "speedlines"
+    }
+   ],
+   "characters": [
+    {
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "hold",
+     "x_pct": 74,
+     "head": "heads/char_insider_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s019",
+   "start_ms": 44676,
+   "end_ms": 46226,
+   "act": 1,
+   "stage": "BlackTitleCard",
+   "room": "none",
+   "transition": "BlackTitleCard",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "the price stopped describing the thing",
+   "props": [],
+   "overlays": [],
+   "characters": []
+  },
+  {
+   "id": "s020",
+   "start_ms": 46226,
+   "end_ms": 49746,
+   "act": 5,
+   "stage": "Stage3DTrack",
+   "room": "vault",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "And when it broke, it did not break slowly.",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_ANALYST",
+     "name": "Analyst",
+     "voice": "CHAR_ANALYST",
+     "pose": "point",
+     "x_pct": 70,
+     "head": "heads/char_analyst_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s021",
+   "start_ms": 49746,
+   "end_ms": 51720,
+   "act": 5,
+   "stage": "Stage25D",
+   "room": "screen",
+   "transition": "cut",
+   "camera": {
+    "move": "pull_back",
+    "scale": 1.0
+   },
+   "subtitle": "By 1927, more than 50 of the female factory workers had died from radium poisoning caused by the paint used.",
+   "props": [
+    {
+     "kind": "ScaleProp",
+     "id": "a5b1_ScaleProp_21",
+     "in_ms": 49806,
+     "out_ms": 51680,
+     "position": "center",
+     "text": "1927",
+     "value": 1927.0,
+     "unit": "year",
+     "nums": [
+      {
+       "value": 1927.0,
+       "unit": "year",
+       "text": "1927",
+       "noun": ""
+      },
+      {
+       "value": 50.0,
+       "unit": "",
+       "text": "50",
+       "noun": "female"
+      }
+     ],
+     "impact_ms": 50733,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "point",
+     "x_pct": 26,
+     "head": "heads/char_authority_closed.png",
+     "glasses": true,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s022",
+   "start_ms": 51720,
+   "end_ms": 55320,
+   "act": 5,
+   "stage": "Stage25D",
+   "room": "dinner",
+   "transition": "NestedZoomOut",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "By 1927, more than 50 of the female factory workers had died from radium poisoning caused by the paint used.",
+   "props": [
+    {
+     "kind": "ChartTrack",
+     "id": "a5b1_ChartTrack_22",
+     "in_ms": 51780,
+     "out_ms": 55280,
+     "position": "center",
+     "text": "1927",
+     "value": 1927.0,
+     "unit": "year",
+     "nums": [
+      {
+       "value": 1927.0,
+       "unit": "year",
+       "text": "1927",
+       "noun": ""
+      },
+      {
+       "value": 50.0,
+       "unit": "",
+       "text": "50",
+       "noun": "female"
+      }
+     ],
+     "impact_ms": 53520,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "cross",
+     "x_pct": 74,
+     "head": "heads/char_insider_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s023",
+   "start_ms": 55320,
+   "end_ms": 57966,
+   "act": 5,
+   "stage": "Stage25D",
+   "room": "skyline",
+   "transition": "cut",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "By 1927, more than 50 of the female factory workers had died from radium poisoning caused by the paint used.",
+   "props": [
+    {
+     "kind": "ChartTrack",
+     "id": "a5b1_ChartTrack_23",
+     "in_ms": 55380,
+     "out_ms": 57746,
+     "position": "center",
+     "text": "1927",
+     "value": 1927.0,
+     "unit": "year",
+     "nums": [
+      {
+       "value": 1927.0,
+       "unit": "year",
+       "text": "1927",
+       "noun": ""
+      },
+      {
+       "value": 50.0,
+       "unit": "",
+       "text": "50",
+       "noun": "female"
+      }
+     ],
+     "impact_ms": 56553,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_ANALYST",
+     "name": "Analyst",
+     "voice": "CHAR_ANALYST",
+     "pose": "hold",
+     "x_pct": 26,
+     "head": "heads/char_analyst_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s024",
+   "start_ms": 57966,
+   "end_ms": 59566,
+   "act": 1,
+   "stage": "BlackTitleCard",
+   "room": "none",
+   "transition": "BlackTitleCard",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "the number was never real",
+   "props": [],
+   "overlays": [],
+   "characters": []
+  },
+  {
+   "id": "s025",
+   "start_ms": 59566,
+   "end_ms": 62700,
+   "act": 5,
+   "stage": "Stage3DVault",
+   "room": "screen",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "orbit",
+    "scale": 1.0
+   },
+   "subtitle": "the radium girls did not disappear. Only the price did.",
+   "props": [],
+   "overlays": [
+    {
+     "kind": "LowerThird",
+     "id": "lt25",
+     "in_ms": 59686,
+     "out_ms": 61766,
+     "name": "PAYOFF",
+     "pose": "hold",
+     "sub": "THE RADIUM GIRLS"
+    }
+   ],
+   "characters": [
+    {
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "cross",
+     "x_pct": 70,
+     "head": "heads/char_authority_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s026",
+   "start_ms": 62700,
+   "end_ms": 64642,
+   "act": 5,
+   "stage": "Stage25D",
+   "room": "office",
+   "transition": "push_in",
+   "camera": {
+    "move": "pan_lr",
+    "scale": 1.0
+   },
+   "subtitle": "the radium girls did not disappear. Only the price did.",
+   "props": [],
+   "overlays": [
+    {
+     "kind": "SpeedParticles",
+     "id": "sp26",
+     "in_ms": 62700,
+     "out_ms": 64342,
+     "mode": "speedlines"
+    }
+   ],
+   "characters": [
+    {
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "hold",
+     "x_pct": 74,
+     "head": "heads/char_insider_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s027",
+   "start_ms": 64642,
+   "end_ms": 66610,
+   "act": 5,
+   "stage": "Stage25D",
+   "room": "screen",
+   "transition": "NestedZoomOut",
+   "camera": {
+    "move": "pan_ud",
+    "scale": 1.0
+   },
+   "subtitle": "Not possible.",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "x_pct": 66,
+     "head": "heads/char_authority_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": true,
+     "lines": [
+      {
+       "text": "Not possible.",
+       "start_ms": 64642,
+       "end_ms": 66610
+      }
+     ]
+    }
+   ],
+   "splits": []
+  }
+ ],
+ "sfx": [
+  {
+   "t_ms": 0,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 1400,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 1400,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 5000,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 6476,
+   "file": "thud_slam.wav",
+   "db": -8.0,
+   "event": "black_card"
+  },
+  {
+   "t_ms": 8276,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 10408,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 10408,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 13000,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 15528,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 16728,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 16728,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 18980,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 18980,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 22244,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 22304,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 25844,
+   "file": "whoosh_whip.wav",
+   "db": -11.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 25844,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 25904,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 29444,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 29444,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 29504,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 32164,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 32224,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 33344,
+   "file": "whoosh_whip.wav",
+   "db": -11.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 33344,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 35596,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 39196,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 39196,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 41260,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 43400,
+   "file": "whoosh_whip.wav",
+   "db": -11.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 43400,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 44676,
+   "file": "thud_slam.wav",
+   "db": -8.0,
+   "event": "black_card"
+  },
+  {
+   "t_ms": 46226,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 46226,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 49746,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 49806,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 50733,
+   "file": "thud_slam.wav",
+   "db": -7.0,
+   "event": "prop_impact"
+  },
+  {
+   "t_ms": 50793,
+   "file": "dust_puff.wav",
+   "db": -14.0,
+   "event": "prop_impact"
+  },
+  {
+   "t_ms": 51720,
+   "file": "whoosh_whip.wav",
+   "db": -11.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 51720,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 51780,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 55320,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 55380,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 57966,
+   "file": "thud_slam.wav",
+   "db": -8.0,
+   "event": "black_card"
+  },
+  {
+   "t_ms": 59566,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 59566,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 62700,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 64642,
+   "file": "whoosh_whip.wav",
+   "db": -11.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 64642,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  }
+ ],
+ "title_cards": [
+  {
+   "id": "card3",
+   "text": "the number stopped being real",
+   "in_ms": 6476,
+   "out_ms": 7376,
+   "style": "brush"
+  },
+  {
+   "id": "card19",
+   "text": "the price stopped describing the thing",
+   "in_ms": 44676,
+   "out_ms": 45576,
+   "style": "brush"
+  },
+  {
+   "id": "card24",
+   "text": "the number was never real",
+   "in_ms": 57966,
+   "out_ms": 58866,
+   "style": "brush"
+  }
+ ],
+ "chapters": [
+  {
+   "t_ms": 0,
+   "title": "Cold open"
+  },
+  {
+   "t_ms": 18980,
+   "title": "Setup"
+  },
+  {
+   "t_ms": 46226,
+   "title": "Payoff"
+  }
+ ]
+}
