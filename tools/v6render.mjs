@@ -128,9 +128,15 @@ function drawShot(ctx, s) {
     return;
   }
   if (s.primitive === 'doc_ui_zoom') {
-    ctx.fillStyle = PALETTE.paper; ctx.fillRect(0, 0, W, H);
-    drawProp(ctx, 'document', W * 0.18, H * 0.10, W * 0.64, H * 0.80, {});
-    grainAndVignette(ctx, W, H, 0.10);
+    // the document is ON something. A white page filling the frame measured 0.821 mean luma - the brightest shot
+    // in the film by a mile, and outside the band his acceptance test sets. The desk and the room around it are
+    // what a document zoom looks like when it belongs to a film rather than to a filing cabinet.
+    drawRoom(ctx, W, H, { window: true, picture: false });
+    ctx.fillStyle = 'rgba(60,40,20,0.18)';
+    ctx.fillRect(0, 0, W, H);
+    const dw = W * 0.42, dh = dw * 1.3;
+    drawProp(ctx, 'document', (W - dw) / 2, H * 0.16, dw, dh, {});
+    grainAndVignette(ctx, W, H, 0.11);
     return;
   }
   drawScene(ctx, W, H, { room: s.room, figures: s.figures, props: s.props, grain: 0.11 });
