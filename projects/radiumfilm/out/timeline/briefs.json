@@ -1,7 +1,7 @@
 {
- "source": "projects/radiumfilm/out/timeline.json",
+ "source": "/tmp/pbpro/projects/radiumfilm/out/timeline.json",
  "shots_in": 17,
- "briefs_out": 17,
+ "briefs_out": 21,
  "sets": [
   "city",
   "workshop",

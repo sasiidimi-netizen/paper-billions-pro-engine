@@ -2,22 +2,128 @@
  "section": 2,
  "shots": [
   {
-   "id": "s003",
-   "set": "desk",
-   "start": 7.992,
-   "beat": "act1",
+   "id": "s009",
+   "set": "map_room",
+   "text": "The company's own chemists had known for years what radium does.",
+   "start": 24.792,
+   "beat": "act2",
    "cam": {
     "pos": [
-     0.64,
-     1.52,
-     2.83
+     -0.17,
+     1.68,
+     4.0
+    ],
+    "look": [
+     0.07,
+     1.14,
+     0.4
+    ],
+    "fov": 57
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "mapFgTable"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "historical_sepia",
+   "grade": {
+    "warm": 0.055,
+    "sat": 0.72,
+    "lift": 0.16,
+    "gam": 0.84,
+    "con": 1.1,
+    "vig": 0.28,
+    "flrMin": 0.085,
+    "flrTint": [
+     0.105,
+     0.088,
+     0.066
+    ]
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "gus",
+    "obj_four"
+   ]
+  },
+  {
+   "id": "s009_2",
+   "set": "map_room",
+   "text": "The company's own chemists had known for years what radium does.",
+   "start": 26.38,
+   "beat": "act2",
+   "cam": {
+    "pos": [
+     -0.17,
+     1.68,
+     4.0
+    ],
+    "look": [
+     0.07,
+     1.14,
+     0.4
+    ],
+    "fov": 57
+   },
+   "move": {
+    "push": -0.045
+   },
+   "fg": [
+    "mapFgTable"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "historical_sepia",
+   "grade": {
+    "warm": 0.055,
+    "sat": 0.72,
+    "lift": 0.16,
+    "gam": 0.84,
+    "con": 1.1,
+    "vig": 0.28,
+    "flrMin": 0.085,
+    "flrTint": [
+     0.105,
+     0.088,
+     0.066
+    ]
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "gus",
+    "obj_four"
+   ],
+   "split_of": "s009"
+  },
+  {
+   "id": "s011",
+   "set": "den",
+   "text": "The women sued, and they won.",
+   "start": 29.088,
+   "beat": "act3",
+   "cam": {
+    "pos": [
+     0.52,
+     1.7,
+     3.8
     ],
     "look": [
      0.28,
-     1.12,
-     0.15
+     1.2,
+     -0.35
     ],
-    "fov": 51
+    "fov": 53
    },
    "move": {
     "pan": [
@@ -27,51 +133,62 @@
     ]
    },
    "fg": [
-    "deskFgWide"
+    "denFgTwo"
    ],
    "armW": {
     "dot": 2.7
    },
    "preset": "wide",
-   "mood": "cold_blue",
+   "mood": "crisis_red",
    "grade": {
-    "warm": -0.035,
-    "sat": 1.14,
-    "lift": 0.006,
-    "gam": 1.15,
-    "con": 1.15,
-    "vig": 0.44,
-    "flrMin": 0.08,
+    "warm": 0.1,
+    "sat": 1.42,
+    "lift": 0.03,
+    "gam": 1.1,
+    "con": 1.09,
+    "vig": 0.4,
+    "flrMin": 0.105,
     "flrTint": [
-     0.06,
-     0.072,
-     0.092
+     0.105,
+     0.082,
+     0.07
     ]
    },
+   "whipIn": true,
    "act": {
     "dot": "dotKeys"
    },
    "hide": [
+    "gus",
     "obj_four"
-   ]
+   ],
+   "tag": {
+    "text": "THE PAYOFF",
+    "t0": 29.14,
+    "t1": 29.54,
+    "x": 110,
+    "y": 165,
+    "size": 62
+   }
   },
   {
-   "id": "s004",
-   "set": "desk",
-   "start": 11.58,
-   "beat": "act1",
+   "id": "s012",
+   "set": "workshop",
+   "text": "What the hearings changed is what a factory owes the people inside it.",
+   "start": 31.488,
+   "beat": "act3",
    "cam": {
     "pos": [
-     0.55,
-     1.56,
-     1.51
+     -0.265,
+     1.53,
+     4.125
     ],
     "look": [
      -0.13,
-     1.12,
-     0.15
+     0.96,
+     -0.9
     ],
-    "fov": 40
+    "fov": 52
    },
    "move": {
     "pan": [
@@ -80,257 +197,133 @@
      0
     ]
    },
-   "fg": [
-    "deskFgWide"
-   ],
+   "fg": [],
    "armW": {
-    "dot": 2.7
+    "worker": 2.7
    },
-   "preset": "over_shoulder",
-   "mood": "cold_blue",
+   "preset": "wide",
+   "mood": "warm_amber",
    "grade": {
-    "warm": -0.035,
-    "sat": 1.14,
-    "lift": 0.006,
-    "gam": 1.15,
-    "con": 1.15,
-    "vig": 0.44,
-    "flrMin": 0.08,
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.17,
+    "gam": 0.78,
+    "con": 1.09,
+    "vig": 0.24,
+    "flrMin": 0.105,
     "flrTint": [
-     0.06,
-     0.072,
-     0.092
+     0.09,
+     0.078,
+     0.066
     ]
    },
-   "whipIn": true,
-   "act": {
-    "dot": "dotKeys"
-   },
+   "act": {},
    "hide": [
-    "obj_four"
+    "obj_four",
+    "painter"
    ]
   },
   {
-   "id": "s005",
-   "set": "boardroom",
-   "start": 12.768,
-   "beat": "act2",
+   "id": "s012_2",
+   "set": "workshop",
+   "text": "What the hearings changed is what a factory owes the people inside it.",
+   "start": 33.004,
+   "beat": "act3",
    "cam": {
     "pos": [
-     0.16,
-     1.72,
-     4.38
+     -0.265,
+     1.53,
+     4.125
     ],
     "look": [
-     0.1,
-     1.18,
-     0.6
+     -0.13,
+     0.96,
+     -0.9
     ],
-    "fov": 53
+    "fov": 52
+   },
+   "move": {
+    "push": -0.04
+   },
+   "fg": [],
+   "armW": {
+    "worker": 2.7
+   },
+   "preset": "wide",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.17,
+    "gam": 0.78,
+    "con": 1.09,
+    "vig": 0.24,
+    "flrMin": 0.105,
+    "flrTint": [
+     0.09,
+     0.078,
+     0.066
+    ]
+   },
+   "act": {},
+   "hide": [
+    "obj_four",
+    "painter"
+   ],
+   "split_of": "s012"
+  },
+  {
+   "set": "workshop",
+   "text": "What the hearings changed is what a factory owes the people inside it.",
+   "cam": {
+    "pos": [
+     1.686,
+     1.858,
+     1.772
+    ],
+    "look": [
+     -1.05,
+     1.06,
+     -1.0
+    ],
+    "fov": 48
    },
    "move": {},
-   "fg": [
-    "boardFgWide"
-   ],
+   "fg": [],
    "armW": {
-    "dot": 2.7
-   },
-   "preset": "wide",
-   "mood": "crisis_red",
-   "grade": {
-    "warm": 0.1,
-    "sat": 1.42,
-    "lift": 0.03,
-    "gam": 1.1,
-    "con": 1.09,
-    "vig": 0.4,
-    "flrMin": 0.105,
-    "flrTint": [
-     0.105,
-     0.082,
-     0.07
-    ]
-   },
-   "act": {
-    "dot": "dotKeys"
-   },
-   "hide": [
-    "gus",
-    "obj_four"
-   ],
-   "props2d": [],
-   "tag": {
-    "text": "THE TURN",
-    "t0": 12.82,
-    "t1": 13.22,
-    "x": 110,
-    "y": 165,
-    "size": 62
-   }
-  },
-  {
-   "id": "s006",
-   "set": "boardroom",
-   "start": 16.656,
-   "beat": "act2",
-   "cam": {
-    "pos": [
-     0.8,
-     1.82,
-     2.71
-    ],
-    "look": [
-     -0.29,
-     1.18,
-     0.6
-    ],
-    "fov": 42
-   },
-   "move": {
-    "push": 0.05
-   },
-   "fg": [
-    "boardFgWide"
-   ],
-   "armW": {
-    "dot": 2.7
+    "worker": 2.7
    },
    "preset": "over_shoulder",
-   "mood": "crisis_red",
+   "mood": "warm_amber",
    "grade": {
-    "warm": 0.1,
-    "sat": 1.42,
-    "lift": 0.03,
-    "gam": 1.1,
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.17,
+    "gam": 0.78,
     "con": 1.09,
-    "vig": 0.4,
+    "vig": 0.24,
     "flrMin": 0.105,
     "flrTint": [
-     0.105,
-     0.082,
-     0.07
+     0.09,
+     0.078,
+     0.066
     ]
    },
    "whipIn": true,
-   "act": {
-    "dot": "dotKeys"
-   },
-   "hide": [
-    "gus",
-    "obj_four"
-   ],
-   "props2d": []
-  },
-  {
-   "id": "s007",
-   "set": "map_room",
-   "start": 18.66,
-   "beat": "act2",
-   "cam": {
-    "pos": [
-     0.7,
-     1.68,
-     4.0
-    ],
-    "look": [
-     0.5,
-     1.14,
-     0.4
-    ],
-    "fov": 52
-   },
-   "move": {
-    "push": -0.035
-   },
-   "fg": [
-    "mapFgTable"
-   ],
-   "armW": {
-    "gus": 2.7
-   },
-   "preset": "wide",
-   "mood": "crisis_red",
-   "grade": {
-    "warm": 0.1,
-    "sat": 1.42,
-    "lift": 0.03,
-    "gam": 1.1,
-    "con": 1.09,
-    "vig": 0.4,
-    "flrMin": 0.105,
-    "flrTint": [
-     0.105,
-     0.082,
-     0.07
-    ]
-   },
-   "act": {
-    "gus": "gusKeys"
-   },
-   "hide": [
-    "dot",
-    "obj_four"
-   ]
-  },
-  {
-   "set": "map_room",
-   "cam": {
-    "pos": [
-     0.7,
-     1.68,
-     4.0
-    ],
-    "look": [
-     0.5,
-     1.14,
-     0.4
-    ],
-    "fov": 52
-   },
-   "move": {
-    "push": -0.035
-   },
-   "fg": [
-    "mapFgTable"
-   ],
-   "armW": {
-    "gus": 2.7
-   },
-   "preset": "wide",
-   "mood": "crisis_red",
-   "grade": {
-    "warm": 0.1,
-    "sat": 1.42,
-    "lift": 0.03,
-    "gam": 1.1,
-    "con": 1.09,
-    "vig": 0.4,
-    "flrMin": 0.105,
-    "flrTint": [
-     0.105,
-     0.082,
-     0.07
-    ]
-   },
-   "act": {
-    "gus": "gusKeys"
-   },
-   "id": "s008",
+   "act": {},
+   "id": "s014",
    "type": "card",
-   "start": 22.26,
-   "end": 24.792,
+   "start": 35.688,
+   "end": 39.288,
    "beat": "card",
    "segs": [
     [
-     "By nineteen twenty seven",
-     22.32,
-     23.323
+     "Four thousand workers had been hired",
+     35.748,
+     37.2
     ]
    ],
-   "size": 108,
-   "hide": [
-    "obj_four"
-   ]
+   "size": 108
   }
  ],
  "acting": {
@@ -390,6 +383,18 @@
     "io"
    ],
    [
+    19.21,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    22.14,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
     24.792,
     "readScreen",
     0.18,
@@ -397,7 +402,7 @@
    ],
    [
     25.342,
-    "pointAt",
+    "browUp",
     0.22,
     "back"
    ],
@@ -415,7 +420,7 @@
    ],
    [
     29.638,
-    "doubleTake",
+    "frozen",
     0.22,
     "back"
    ],
@@ -445,7 +450,7 @@
    ],
    [
     41.53,
-    "shakeNo",
+    "sparkle",
     0.22,
     "back"
    ],
@@ -458,19 +463,19 @@
   ],
   "gusKeys": [
    [
-    18.66,
+    27.968,
     "mugIdle",
     0.18,
     "io"
    ],
    [
-    19.21,
+    28.36,
     "browUp",
     0.22,
     "back"
    ],
    [
-    22.14,
+    28.968,
     "mugIdle",
     0.25,
     "io"
@@ -482,8 +487,8 @@
   "title": "The Radium Girls",
   "fps": 30,
   "size": [
-   1920,
-   1080
+   960,
+   540
   ],
   "output": "film.mp4",
   "cast": "cast.json",
@@ -495,25 +500,68 @@
   },
   "sets": {
    "city": {},
-   "desk": {
+   "workshop": {
     "cast": {
      "obj_four": {
       "pos": [
-       0.7,
+       -1.85,
        0,
-       0.3
+       -0.42
       ],
-      "rotY": -0.14,
-      "worldH": 1.52
+      "rotY": -0.18,
+      "worldH": 1.72
      },
      "worker1": {
       "pos": [
-       -0.54,
+       -0.75,
        0.0,
-       -4.12
+       -0.36
       ],
-      "rotY": -0.14,
+      "rotY": -0.18,
       "worldH": 1.76
+     }
+    }
+   },
+   "desk": {
+    "cast": {
+     "worker1": {
+      "pos": [
+       -1.2,
+       0.0,
+       0.42
+      ],
+      "rotY": -0.18,
+      "worldH": 1.76
+     },
+     "worker2": {
+      "pos": [
+       0.8,
+       0.0,
+       0.42
+      ],
+      "rotY": 0.18,
+      "worldH": 1.72
+     }
+    }
+   },
+   "den": {
+    "cast": {
+     "obj_four": {
+      "pos": [
+       -1.4,
+       0,
+       -0.55
+      ],
+      "rotY": 0.14,
+      "worldH": 1.62
+     },
+     "gus": {
+      "pos": [
+       0.62,
+       0,
+       -0.75
+      ],
+      "worldH": 1.78
      }
     }
    },
@@ -559,28 +607,6 @@
      }
     }
    },
-   "den": {
-    "cast": {
-     "obj_four": {
-      "pos": [
-       -1.4,
-       0,
-       -0.55
-      ],
-      "rotY": 0.14,
-      "worldH": 1.62
-     },
-     "gus": {
-      "pos": [
-       0.62,
-       0,
-       -0.75
-      ],
-      "worldH": 1.78
-     }
-    }
-   },
-   "metaphor_papertower": {},
    "stage": {
     "cast": {
      "obj_four": {

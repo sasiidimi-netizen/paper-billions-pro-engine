@@ -1066,6 +1066,56 @@ def main(argv=None):
         cards.append({"id": f"chap_{int(ct * 100)}", "text": title, "in": ct, "out": end, "kind": "chapter"})
     shots.sort(key=lambda s: s["start"])
 
+    # ---- SHOT LENGTH CEILING. A shot longer than MAX_SHOT_S is a static hold in practice, whatever camera move it
+    # carries, so a long beat is cut into equal sub-shots that each keep the beat's own framing and grade and take a
+    # different camera move. Nothing is invented: the same beat, the same set, the same words, cut more than once.
+    MAX_SHOT_S = 3.0
+    MIN_SHOT_S = 1.2
+    cut = []
+    for sh in shots:
+        start = sh.get("start", 0.0)
+        nxt = next((o.get("start") for o in shots if o.get("start", 0) > start + 0.01), None)
+        if nxt is None:
+            nxt = dur          # the last shot runs to the end of the film, so it can be over the ceiling too
+        span = nxt - start
+        if span <= MAX_SHOT_S + 1e-6 or span / 2 < MIN_SHOT_S:
+            cut.append(sh); continue
+        # aim for pieces near the middle of his band rather than the maximum: a 3.9 s beat becomes two 1.95 s shots,
+        # not two 1.95 s ones padded out to the ceiling
+        parts = max(2, int(round(span / 2.4)))
+        for i in range(parts):
+            piece = dict(sh)
+            piece["start"] = round(start + span * i / parts, 3)
+            if i:
+                piece["id"] = f'{sh["id"]}_{i+1}'
+                piece["split_of"] = sh["id"]
+                # a different camera move on each piece, so a split beat does not read as one shot held longer
+                mv = dict(sh.get("move") or {})
+                if "push" in mv: mv["push"] = -0.045 if i % 2 else 0.06
+                else: mv = {"push": 0.06 if i % 2 == 0 else -0.04}
+                piece["move"] = mv
+                if sh.get("cam"): piece["cam"] = dict(sh["cam"])
+            cut.append(piece)
+    shots = cut
+    shots.sort(key=lambda s: s["start"])
+
+    # ---- and the other direction: a very short picture shot is a flash, not a beat. If a piece is under MIN_KEEP_S and
+    # the shot before it has room under the ceiling, the short one folds into its neighbour instead of sitting there.
+    MIN_KEEP_S = 1.4
+    merged = []
+    for sh in shots:
+        if merged and sh.get("type") != "chapter":
+            prev = merged[-1]
+            nxt = next((o.get("start") for o in shots if o.get("start", 0) > sh.get("start", 0) + 0.01), None)
+            span = (nxt if nxt is not None else dur) - sh.get("start", 0)
+            pn = next((o.get("start") for o in shots if o.get("start", 0) > prev.get("start", 0) + 0.01), None)
+            pspan = (pn if pn is not None else dur) - prev.get("start", 0)
+            if span < MIN_KEEP_S and pspan + span <= MAX_SHOT_S and prev.get("type") != "chapter":
+                continue          # the neighbour's span already covers this one: the cut goes, the shot stays
+        merged.append(sh)
+    shots = merged
+    shots.sort(key=lambda s: s["start"])
+
     # A film can pin a shot to a set it needs (a metaphor the narration calls for) and add sets of its own. That is
     # film data, so it lives in the project folder as shot_fixes.json / set_patch.json, never in the engine.
     fixp = os.path.join(proj, "shot_fixes.json")

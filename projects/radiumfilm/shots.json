@@ -188,11 +188,11 @@
    "grade": {
     "warm": 0.075,
     "sat": 1.34,
-    "lift": 0.02,
-    "gam": 1.02,
+    "lift": 0.17,
+    "gam": 0.78,
     "con": 1.09,
-    "vig": 0.26,
-    "flrMin": 0.03,
+    "vig": 0.24,
+    "flrMin": 0.105,
     "flrTint": [
      0.09,
      0.078,
@@ -208,6 +208,59 @@
     "y": 165,
     "size": 62
    }
+  },
+  {
+   "id": "s000_2",
+   "set": "city",
+   "text": "Orange, New Jersey, nineteen seventeen.",
+   "start": 1.752,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     1.83,
+     1.34,
+     18.16
+    ],
+    "look": [
+     0.0,
+     13.5,
+     -16.0
+    ],
+    "fov": 51
+   },
+   "move": {
+    "push": -0.045
+   },
+   "fg": [
+    "cityFg"
+   ],
+   "armW": {},
+   "preset": "wide",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.17,
+    "gam": 0.78,
+    "con": 1.09,
+    "vig": 0.24,
+    "flrMin": 0.105,
+    "flrTint": [
+     0.09,
+     0.078,
+     0.066
+    ]
+   },
+   "props2d": [],
+   "tag": {
+    "text": "THE DIAL",
+    "t0": 0.05,
+    "t1": 0.45,
+    "x": 110,
+    "y": 165,
+    "size": 62
+   },
+   "split_of": "s000"
   },
   {
    "id": "s001",
@@ -240,11 +293,11 @@
    "grade": {
     "warm": 0.075,
     "sat": 1.34,
-    "lift": 0.02,
-    "gam": 1.02,
+    "lift": 0.17,
+    "gam": 0.78,
     "con": 1.09,
-    "vig": 0.26,
-    "flrMin": 0.03,
+    "vig": 0.24,
+    "flrMin": 0.105,
     "flrTint": [
      0.09,
      0.078,
@@ -259,8 +312,11 @@
    ]
   },
   {
+   "id": "s001_2",
    "set": "workshop",
    "text": "A factory paints watch dials with a paint that glows in the dark.",
+   "start": 5.152,
+   "beat": "act1",
    "cam": {
     "pos": [
      -0.455,
@@ -275,7 +331,7 @@
     "fov": 53
    },
    "move": {
-    "push": 0.05
+    "push": -0.045
    },
    "fg": [],
    "armW": {
@@ -286,11 +342,11 @@
    "grade": {
     "warm": 0.075,
     "sat": 1.34,
-    "lift": 0.02,
-    "gam": 1.02,
+    "lift": 0.17,
+    "gam": 0.78,
     "con": 1.09,
-    "vig": 0.26,
-    "flrMin": 0.03,
+    "vig": 0.24,
+    "flrMin": 0.105,
     "flrTint": [
      0.09,
      0.078,
@@ -299,22 +355,11 @@
    },
    "whipIn": true,
    "act": {},
-   "id": "s002",
-   "type": "card",
-   "start": 6.8,
-   "end": 7.992,
-   "beat": "card",
-   "segs": [
-    [
-     "A factory paints watch dials",
-     6.86,
-     7.301
-    ]
-   ],
-   "size": 108,
    "hide": [
-    "obj_four"
-   ]
+    "obj_four",
+    "painter"
+   ],
+   "split_of": "s001"
   },
   {
    "id": "s003",
@@ -353,11 +398,11 @@
    "grade": {
     "warm": -0.035,
     "sat": 1.14,
-    "lift": 0.02,
-    "gam": 1.02,
-    "con": 1.15,
-    "vig": 0.26,
-    "flrMin": 0.03,
+    "lift": 0.15,
+    "gam": 0.82,
+    "con": 1.12,
+    "vig": 0.3,
+    "flrMin": 0.08,
     "flrTint": [
      0.06,
      0.072,
@@ -369,33 +414,29 @@
    }
   },
   {
-   "id": "s004",
-   "set": "den",
+   "id": "s003_2",
+   "set": "desk",
    "text": "The women are taught to point the brush with their lips, and told the paint is safe.",
-   "start": 11.58,
+   "start": 9.786,
    "beat": "act1",
    "cam": {
     "pos": [
-     -0.16,
-     1.7,
-     3.8
+     0.928,
+     1.84,
+     4.974
     ],
     "look": [
-     -0.13,
-     1.2,
-     -0.35
+     0.28,
+     1.12,
+     0.15
     ],
-    "fov": 52
+    "fov": 51
    },
    "move": {
-    "pan": [
-     0,
-     0.28,
-     0
-    ]
+    "push": -0.04
    },
    "fg": [
-    "denFgTwo"
+    "deskFgWide"
    ],
    "armW": {
     "dot": 2.7
@@ -405,25 +446,21 @@
    "grade": {
     "warm": -0.035,
     "sat": 1.14,
-    "lift": 0.02,
-    "gam": 1.02,
-    "con": 1.15,
-    "vig": 0.26,
-    "flrMin": 0.03,
+    "lift": 0.15,
+    "gam": 0.82,
+    "con": 1.12,
+    "vig": 0.3,
+    "flrMin": 0.08,
     "flrTint": [
      0.06,
      0.072,
      0.092
     ]
    },
-   "whipIn": true,
    "act": {
     "dot": "dotKeys"
    },
-   "hide": [
-    "gus",
-    "obj_four"
-   ]
+   "split_of": "s003"
   },
   {
    "id": "s005",
@@ -456,11 +493,11 @@
    "grade": {
     "warm": 0.1,
     "sat": 1.42,
-    "lift": 0.02,
-    "gam": 1.02,
+    "lift": 0.03,
+    "gam": 1.1,
     "con": 1.09,
-    "vig": 0.26,
-    "flrMin": 0.03,
+    "vig": 0.4,
+    "flrMin": 0.105,
     "flrTint": [
      0.105,
      0.082,
@@ -483,6 +520,68 @@
     "y": 165,
     "size": 62
    }
+  },
+  {
+   "id": "s005_2",
+   "set": "den",
+   "text": "By nineteen twenty three, the first of them is dead.",
+   "start": 14.712,
+   "beat": "act2",
+   "cam": {
+    "pos": [
+     0.83,
+     1.74,
+     1.76
+    ],
+    "look": [
+     0.1,
+     1.2,
+     -0.35
+    ],
+    "fov": 41
+   },
+   "move": {
+    "push": -0.04
+   },
+   "fg": [
+    "denFgTwo"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.1,
+    "sat": 1.42,
+    "lift": 0.03,
+    "gam": 1.1,
+    "con": 1.09,
+    "vig": 0.4,
+    "flrMin": 0.105,
+    "flrTint": [
+     0.105,
+     0.082,
+     0.07
+    ]
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "gus",
+    "obj_four"
+   ],
+   "props2d": [],
+   "tag": {
+    "text": "THE TURN",
+    "t0": 12.82,
+    "t1": 13.22,
+    "x": 110,
+    "y": 165,
+    "size": 62
+   },
+   "split_of": "s005"
   },
   {
    "id": "s006",
@@ -517,11 +616,11 @@
    "grade": {
     "warm": 0.1,
     "sat": 1.42,
-    "lift": 0.02,
-    "gam": 1.02,
+    "lift": 0.03,
+    "gam": 1.1,
     "con": 1.09,
-    "vig": 0.26,
-    "flrMin": 0.03,
+    "vig": 0.4,
+    "flrMin": 0.105,
     "flrTint": [
      0.105,
      0.082,
@@ -571,11 +670,11 @@
    "grade": {
     "warm": 0.1,
     "sat": 1.42,
-    "lift": 0.02,
-    "gam": 1.02,
+    "lift": 0.03,
+    "gam": 1.1,
     "con": 1.09,
-    "vig": 0.26,
-    "flrMin": 0.03,
+    "vig": 0.4,
+    "flrMin": 0.105,
     "flrTint": [
      0.105,
      0.082,
@@ -585,6 +684,55 @@
    "act": {
     "dot": "dotKeys"
    }
+  },
+  {
+   "id": "s007_2",
+   "set": "desk",
+   "text": "By nineteen twenty seven, more than fifty of the women who painted those dials are dead",
+   "start": 20.46,
+   "beat": "act2",
+   "cam": {
+    "pos": [
+     1.11,
+     1.56,
+     1.51
+    ],
+    "look": [
+     0.2,
+     1.12,
+     0.15
+    ],
+    "fov": 40
+   },
+   "move": {
+    "push": -0.045
+   },
+   "fg": [
+    "deskFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.1,
+    "sat": 1.42,
+    "lift": 0.03,
+    "gam": 1.1,
+    "con": 1.09,
+    "vig": 0.4,
+    "flrMin": 0.105,
+    "flrTint": [
+     0.105,
+     0.082,
+     0.07
+    ]
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
+   "split_of": "s007"
   },
   {
    "set": "desk",
@@ -616,11 +764,11 @@
    "grade": {
     "warm": 0.1,
     "sat": 1.42,
-    "lift": 0.02,
-    "gam": 1.02,
+    "lift": 0.03,
+    "gam": 1.1,
     "con": 1.09,
-    "vig": 0.26,
-    "flrMin": 0.03,
+    "vig": 0.4,
+    "flrMin": 0.105,
     "flrTint": [
      0.105,
      0.082,
@@ -677,11 +825,11 @@
    "grade": {
     "warm": 0.055,
     "sat": 0.72,
-    "lift": 0.02,
-    "gam": 1.02,
-    "con": 1.12,
-    "vig": 0.26,
-    "flrMin": 0.03,
+    "lift": 0.16,
+    "gam": 0.84,
+    "con": 1.1,
+    "vig": 0.28,
+    "flrMin": 0.085,
     "flrTint": [
      0.105,
      0.088,
@@ -697,57 +845,57 @@
    ]
   },
   {
-   "id": "s010",
+   "id": "s009_2",
    "set": "map_room",
    "text": "The company's own chemists had known for years what radium does.",
-   "start": 27.968,
+   "start": 26.38,
    "beat": "act2",
    "cam": {
     "pos": [
-     1.94,
-     1.78,
-     2.41
+     -0.17,
+     1.68,
+     4.0
     ],
     "look": [
-     0.48,
+     0.07,
      1.14,
      0.4
     ],
-    "fov": 50
+    "fov": 57
    },
    "move": {
-    "push": 0.05
+    "push": -0.045
    },
    "fg": [
     "mapFgTable"
    ],
    "armW": {
-    "gus": 2.7
+    "dot": 2.7
    },
-   "preset": "over_shoulder",
+   "preset": "wide",
    "mood": "historical_sepia",
    "grade": {
     "warm": 0.055,
     "sat": 0.72,
-    "lift": 0.02,
-    "gam": 1.02,
-    "con": 1.12,
-    "vig": 0.26,
-    "flrMin": 0.03,
+    "lift": 0.16,
+    "gam": 0.84,
+    "con": 1.1,
+    "vig": 0.28,
+    "flrMin": 0.085,
     "flrTint": [
      0.105,
      0.088,
      0.066
     ]
    },
-   "whipIn": true,
    "act": {
-    "gus": "gusKeys"
+    "dot": "dotKeys"
    },
    "hide": [
-    "dot",
+    "gus",
     "obj_four"
-   ]
+   ],
+   "split_of": "s009"
   },
   {
    "id": "s011",
@@ -786,11 +934,11 @@
    "grade": {
     "warm": 0.1,
     "sat": 1.42,
-    "lift": 0.02,
-    "gam": 1.02,
+    "lift": 0.03,
+    "gam": 1.1,
     "con": 1.09,
-    "vig": 0.26,
-    "flrMin": 0.03,
+    "vig": 0.4,
+    "flrMin": 0.105,
     "flrTint": [
      0.105,
      0.082,
@@ -849,11 +997,11 @@
    "grade": {
     "warm": 0.075,
     "sat": 1.34,
-    "lift": 0.02,
-    "gam": 1.02,
+    "lift": 0.17,
+    "gam": 0.78,
     "con": 1.09,
-    "vig": 0.26,
-    "flrMin": 0.03,
+    "vig": 0.24,
+    "flrMin": 0.105,
     "flrTint": [
      0.09,
      0.078,
@@ -867,51 +1015,53 @@
    ]
   },
   {
-   "id": "s013",
+   "id": "s012_2",
    "set": "workshop",
    "text": "What the hearings changed is what a factory owes the people inside it.",
-   "start": 34.52,
+   "start": 33.004,
    "beat": "act3",
    "cam": {
     "pos": [
-     1.686,
-     1.858,
-     1.772
+     -0.265,
+     1.53,
+     4.125
     ],
     "look": [
-     -1.05,
-     1.06,
-     -1.0
+     -0.13,
+     0.96,
+     -0.9
     ],
-    "fov": 48
+    "fov": 52
    },
-   "move": {},
+   "move": {
+    "push": -0.04
+   },
    "fg": [],
    "armW": {
     "worker": 2.7
    },
-   "preset": "over_shoulder",
+   "preset": "wide",
    "mood": "warm_amber",
    "grade": {
     "warm": 0.075,
     "sat": 1.34,
-    "lift": 0.02,
-    "gam": 1.02,
+    "lift": 0.17,
+    "gam": 0.78,
     "con": 1.09,
-    "vig": 0.26,
-    "flrMin": 0.03,
+    "vig": 0.24,
+    "flrMin": 0.105,
     "flrTint": [
      0.09,
      0.078,
      0.066
     ]
    },
-   "whipIn": true,
    "act": {},
    "hide": [
     "obj_four",
     "painter"
-   ]
+   ],
+   "split_of": "s012"
   },
   {
    "set": "workshop",
@@ -939,11 +1089,11 @@
    "grade": {
     "warm": 0.075,
     "sat": 1.34,
-    "lift": 0.02,
-    "gam": 1.02,
+    "lift": 0.17,
+    "gam": 0.78,
     "con": 1.09,
-    "vig": 0.26,
-    "flrMin": 0.03,
+    "vig": 0.24,
+    "flrMin": 0.105,
     "flrTint": [
      0.09,
      0.078,
@@ -965,6 +1115,65 @@
     ]
    ],
    "size": 108
+  },
+  {
+   "set": "workshop",
+   "text": "What the hearings changed is what a factory owes the people inside it.",
+   "cam": {
+    "pos": [
+     1.686,
+     1.858,
+     1.772
+    ],
+    "look": [
+     -1.05,
+     1.06,
+     -1.0
+    ],
+    "fov": 48
+   },
+   "move": {
+    "push": -0.04
+   },
+   "fg": [],
+   "armW": {
+    "worker": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.17,
+    "gam": 0.78,
+    "con": 1.09,
+    "vig": 0.24,
+    "flrMin": 0.105,
+    "flrTint": [
+     0.09,
+     0.078,
+     0.066
+    ]
+   },
+   "whipIn": true,
+   "act": {},
+   "id": "s014_2",
+   "type": "card",
+   "start": 37.488,
+   "end": 39.288,
+   "beat": "card",
+   "segs": [
+    [
+     "Four thousand workers had been hired",
+     35.748,
+     37.2
+    ]
+   ],
+   "size": 108,
+   "split_of": "s014",
+   "hide": [
+    "obj_four"
+   ]
   },
   {
    "id": "s015",
@@ -999,11 +1208,11 @@
    "grade": {
     "warm": -0.035,
     "sat": 1.14,
-    "lift": 0.02,
-    "gam": 1.02,
-    "con": 1.15,
-    "vig": 0.26,
-    "flrMin": 0.03,
+    "lift": 0.15,
+    "gam": 0.82,
+    "con": 1.12,
+    "vig": 0.3,
+    "flrMin": 0.08,
     "flrTint": [
      0.06,
      0.072,
@@ -1073,11 +1282,11 @@
    "grade": {
     "warm": 0.075,
     "sat": 1.34,
-    "lift": 0.02,
-    "gam": 1.02,
+    "lift": 0.17,
+    "gam": 0.78,
     "con": 1.09,
-    "vig": 0.26,
-    "flrMin": 0.03,
+    "vig": 0.24,
+    "flrMin": 0.105,
     "flrTint": [
      0.09,
      0.078,
