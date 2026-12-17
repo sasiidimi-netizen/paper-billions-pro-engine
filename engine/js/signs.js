@@ -34,7 +34,8 @@ function face(text, { px = 640, hpx = 160, ink = INK, bg = null, weight = 700, a
 
 export function makeSign(text, { w = 0.9, h = 0.22, ink = INK, bg = null, weight = 700, align = 'center',
   caps = true, px = 640, hpx = 160, opacity = 1 } = {}) {
-  const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+  // a dash or a slash is punctuation, not a word: 'NETFLIX - DVD BY MAIL' is four words
+  const words = String(text || '').trim().split(/\s+/).filter((w) => w && !/^[-\/|]+$/.test(w));
   if (!words.length) throw new Error('sign: empty label');
   if (words.length > 4) throw new Error(`sign: "${text}" is ${words.length} words - a painted sign carries 1 to 4`);
   const tex = face(words.join(' '), { px, hpx, ink, bg, weight, align, caps });
@@ -70,4 +71,22 @@ export function labelWords(decl) {
   const v = value === '' || value == null ? '' : String(value);
   const words = [label, v && unit ? `${v} ${unit}` : v].filter(Boolean).join(' ').trim();
   return words.split(/\s+/).slice(0, 4).join(' ');
+}
+
+// Place the labels a script declared. A sign goes on the surface behind the action - a wall plaque, a board
+// over a door, a plate on a tank - never in an empty box over the picture. The briefs pass
+// cfg.signs = [{text, x, y, z, w, h, rotY, board}]; anything left out lands on the back wall.
+export function placeSigns(list) {
+  const g = new THREE.Group();
+  for (const s of [].concat(list || [])) {
+    const text = s.text || s.label || '';
+    if (!text) continue;
+    const w = s.w ?? 1.2, h = s.h ?? 0.3;
+    const sign = s.board === false ? makeSign(text, { w, h, ink: s.ink, bg: s.bg })
+      : signBoard(text, { w, h, post: s.post !== false, board: s.boardColor, ink: s.ink, bg: s.bg });
+    sign.position.set(s.x ?? 0, s.y ?? 1.55, s.z ?? -2.2);
+    sign.rotation.y = s.rotY ?? 0;
+    g.add(sign);
+  }
+  return g;
 }

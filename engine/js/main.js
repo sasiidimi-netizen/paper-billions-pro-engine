@@ -12,6 +12,7 @@ import { Pass, FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { SETS } from './sets/index.js';
 import { interp } from './anim.js';
 import { bgPerson, GLASS_MIN_HEAD_PX } from './chars.js';
+import { placeSigns } from './signs.js';
 import { FPS, clamp, easeOut, fmtInt, noise1 } from './util.js';
 import * as OV from './overlay.js';
 import { drawProps } from './props2d.js';
@@ -149,6 +150,8 @@ async function main() {
     const kind = cfg.kind || name;
     if (!SETS[kind]) throw new Error(`project.json: unknown set "${kind}" (sets: ${Object.keys(SETS).join(', ')})`);
     sets[name] = SETS[kind](cfg, ctx);
+    // the labels a script declared are painted onto the room, not floated over the picture
+    if (cfg.signs && cfg.signs.length) sets[name].scene.add(placeSigns(cfg.signs));
   }
   const kindOf = {}; for (const [name, cfg] of Object.entries(P.sets || {})) kindOf[name] = cfg.kind || name;
   for (const sh of TL.shots) {

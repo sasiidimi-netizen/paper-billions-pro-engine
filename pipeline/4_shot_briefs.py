@@ -658,10 +658,10 @@ def main(argv=None):
                 if _key in seen_lt:
                     continue
                 seen_lt.add(_key)
-                props2d.append({"kind": "lowerthird", "id": o["id"], "in": round(o["in_ms"] / 1000.0, 3),
-                                "out": round(o["out_ms"] / 1000.0, 3), "x": 60, "y": 858,
-                                "name": lab[:26], "sub": ""})
-                overlays_out.append(o["kind"])
+                # a label is painted onto the room as a sign on the wall, never floated in a box
+                signs_out.setdefault(sh.get("set"), []).append({"text": lab, "w": 1.5, "h": 0.34,
+                                                                "y": 1.72, "z": -2.35})
+                overlays_out.append("Sign")
             # (PolaroidSnap dropped: no photo content exists for it, and a blank card is a fault)
         # A year the voice says on this shot gets its own plain counter: it prints at its value from the first
         # frame (never counting up), so the year on screen is always the year being spoken.
@@ -806,6 +806,7 @@ def main(argv=None):
     if roles:
         project["cast"] = "cast.json"
     placed = 0
+    signs_out = {}
     for name in dict.fromkeys([s["set"] for s in shots if s.get("set")]):
         cfg = {"cast": SETS[name]["cast"]} if SETS[name]["cast"] else {}
         if roles and name not in NO_CAST_SETS:
@@ -841,6 +842,8 @@ def main(argv=None):
             if members:
                 cfg["cast"] = members
                 placed += len(members)
+        if signs_out.get(name):
+            cfg["signs"] = signs_out[name]
         project["sets"][name] = cfg
     if cutouts:
         project["cutouts"] = cutouts
