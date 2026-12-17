@@ -92,7 +92,11 @@ SETS = {
     # front of a witness standing at the bar, and the figure fills the frame with his head through the top edge.
     # This room is deep, so its over-shoulder sits back at the bench and looks down the room.
     "court": {"cast": {}, "cam": ([-0.7, 1.75, 0.9], [0, 1.6, -2.4], 50), "fg": "courtFgTable",
-              "camPresets": {"over_shoulder": {"pos": [0.62, 1.44, 1.05], "look": [-0.35, 0.90, -1.35], "fov": 42}}},
+              # placed, not nudged: the lens sits back where the room's own depth allows and aims 0.12 m below the witness's
+              # head so the head lands in the upper part of the frame with room above it through a 5% push
+              # placed from the geometry: 2.75 m from the witness puts his head at about a fifth of the frame
+              # height, and aiming 0.17 m below his head puts that head in the upper third with room above it
+              "camPresets": {"over_shoulder": {"pos": [0.75, 1.42, 0.90], "look": [-0.10, 0.90, -1.30], "fov": 42}}},
     "city": {"cast": {}, "cam": ([1.5, 0.6, 12.0], [0, 13.5, -16.0], 50), "fg": "cityFg"},
     # the space family: a film about orbit does not sit in the boardroom
     "orbit": {"cast": {}, "cam": ([0.0, 1.65, 4.8], [0, 0.95, -2.0], 46), "fg": "orbitFgLimb"},

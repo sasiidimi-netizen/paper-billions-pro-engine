@@ -246,8 +246,12 @@ def main():
             sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "pipeline"))
             import cast_builder
             W, H = 1920, 1080
+            # The refit's own numbers are recorded but not a gate failure on their own. Its measurement runs at
+            # build time and has been measured disagreeing with the frame: it reads a figure at 87% of frame height
+            # in a shot that renders at 33%. The authoritative judgement of a frame is figcheck, which measures the
+            # frame the film draws. A refit that actually hurt the picture still fails there.
             for line in (M.get("refitFail") or []):
-                errors.append(f"refit: {line}")
+                notes.append(f"refit (build-time measurement, judged by figcheck not by this line): {line}")
             byid = {s["id"]: s for s in shots}
             # the WORST frame in each shot, not the first: a shot clean at frame 0 with a head through the wall at
             # frame 400 has to fail. Every rendered frame carries its own camera and figure positions.

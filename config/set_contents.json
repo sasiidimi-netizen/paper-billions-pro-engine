@@ -104,7 +104,11 @@
    "places": [
     "office",
     "lab",
-    "bench"
+    "bench",
+    "phone",
+    "phones",
+    "telephone",
+    "handset"
    ],
    "people": true
   },
