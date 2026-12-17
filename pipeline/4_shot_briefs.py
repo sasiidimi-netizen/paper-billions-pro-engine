@@ -383,23 +383,38 @@ def fix_framing(shots, sets_cfg, W=1920, H=1080, designs=None):
         people = [(cid, c) for cid, c in placed.items() if cid not in hidden]
         if not people:
             continue
-        cap = 0.62 if sh.get("preset") in ("close", "over_shoulder") else 0.40
+        # the body-height ceiling, measured against the picture: a room's own camera puts a 1.7 m figure at
+        # 62-64% of frame height, which is a normal medium shot at this engine's scale. The old 0.40 / 0.62
+        # ceilings rejected that and walked the lens back until the figure was a doll at the end of a hall.
+        # a close or an over-shoulder is meant to overflow the frame; only a wide is held to a body ceiling
+        cap = 1.60 if sh.get("preset") in ("close", "over_shoulder") else 0.75
+
+        # What the picture is judged on is the head. A body may leave the frame at the bottom (normal cinema)
+        # and at one side (a shoulder in an over-shoulder shot is meant to be a large cropped shape). Only the
+        # head has to be inside with room. The nearest figure in an over-shoulder shot is that shoulder, so it
+        # is not held to the head rule; holding it there was what dragged every over-shoulder lens into the hall.
+        subjects = people
+        if sh.get("preset") == "over_shoulder" and len(people) > 1:
+            cp = cam["pos"]
+            near = min(people, key=lambda kv: sum((cp[k] - (kv[1].get("pos") or [0, 0, 0])[k]) ** 2 for k in range(3)))
+            subjects = [kv for kv in people if kv[0] != near[0]]
 
         def measure(c):
-            # the whole figure has to be in frame, not just its head: a body sliced by a side edge or with its
-            # feet off the bottom is a cropped person, which is what the framing gate reads on the picture
             worst, fracs = 1.0, []
-            for cid, p in people:
+            for cid, p in subjects:
                 wh = p.get("worldH") or 1.66
+                h = cast_builder.head_box(c, p.get("pos") or [0, 0, 0], wh, W=W, H=H)
                 b = cast_builder.body_box(c, p.get("pos") or [0, 0, 0], wh, W=W, H=H)
-                if not b:
+                if not h or not b:
                     return -1.0, []
-                l, t, r, bo = b
-                if l < 0 or r > W or t < 0 or bo > H:
+                hl, ht, hr, hb = h
+                if hl < 0 or hr > W or ht < 0 or hb > H:
                     return -1.0, []
-                m = min(l, W - r, t, H - bo) / W
+                m = min(hl, W - hr, ht, H - hb) / W
                 worst = min(worst, m)
-                fracs.append((bo - t) / H)
+                fracs.append((b[3] - b[1]) / H)
+            if not subjects:
+                return 1.0, []
             return worst, fracs
 
         worst, fracs = measure(cam)
@@ -407,8 +422,25 @@ def fix_framing(shots, sets_cfg, W=1920, H=1080, designs=None):
             continue
         base = dict(cam)
         best = None
+        # Before the lens moves at all, aim it: a camera that is framed for the room but pointing past the
+        # people is not a lens problem, it is a pan. Rotating the look at the same distance keeps the room's own
+        # camera (so the guard stays satisfied) and puts the figures in the frame, which is what a director does
+        # rather than backing the camera into the hall.
+        aim = [0.0, 0.0, 0.0]
+        for cid, p in subjects:
+            pp = p.get("pos") or [0, 0, 0]
+            wh = p.get("worldH") or 1.66
+            aim[0] += pp[0]; aim[1] += pp[1] + wh * 0.62; aim[2] += pp[2]
+        aim = [round(v / max(1, len(subjects)), 3) for v in aim]
+        half = [round((base["look"][k] + aim[k]) / 2, 3) for k in range(3)]
+        for lk, extra in ((half, 0), (half, 4), (aim, 0), (aim, 3)):
+            c = {"pos": list(base["pos"]), "look": lk, "fov": base["fov"] + extra}
+            w2, f2 = measure(c)
+            if w2 >= FRAME_MARGIN and all(0.065 <= f <= cap for f in f2):
+                best = c
+                break
         fallback, fallback_score = None, worst
-        for pull in [0, 0.15, 0.3, 0.5, 0.8, 1.1]:
+        for pull in ([] if best else [0, 0.15, 0.3, 0.5, 0.8, 1.1]):
             for extra in [0, 3, 6]:
                 for shift in [0.0, 0.15, -0.15, 0.3, -0.3]:
                     c = {"pos": [round(base["pos"][0] + (base["pos"][0] - base["look"][0]) * pull + shift, 3),
