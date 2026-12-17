@@ -153,6 +153,11 @@ def main():
     notes.append(f"black: {len(segs)} segment(s), {black_total:.2f}s of {total:.2f}s, from {src}")
 
     # ---- 2. coverage: a sentence that names people or a workplace has to show them
+    # the gate has to say out loud what it looked at: a coverage check that silently skips every shot prints
+    # the same PASS as one that read all of them, and a contents table that failed to load looks identical
+    if not SET_PLACES or not WORKPLACES:
+        errors.append("coverage: the set contents table did not load, so coverage could not be checked")
+    cov_shots = cov_places = cov_people = 0
     for s in shots:
         # a card counts too: a typed caption that names people and sits on black is the worst case of both
         # faults at once, and it must not be skipped just because it carries no set
@@ -171,6 +176,8 @@ def main():
         cast = ((sets.get(s.get("set")) or {}).get("cast")) or {}
         figures = [c for c in cast if not str(c).startswith("obj_")]
         named_people = [w for w in PEOPLE if re.search(r"\b" + w + r"\b", text)]
+        cov_shots += 1
+        cov_people += 1 if named_people else 0
         if named_people and not figures:
             errors.append(f"{s['id']}: the beat says {named_people[0]!r} and the shot has no person in it "
                           f"(set {s.get('set')!r})")
@@ -179,10 +186,15 @@ def main():
         named_place = workplace_in(text)
         if named_place:
             kind, word = named_place
+            cov_places += 1
             setname = s.get("set") or ""
             if kind not in SET_PLACES.get(setname, set()):
                 errors.append(f"{s['id']}: the beat says {word!r} and the shot is {setname!r}, which has no "
                               f"{kind} in it" + ("" if figures else " and nobody standing in it"))
+
+    notes.append(f"coverage: {cov_shots} shot(s) read against their own beat sentence, {cov_places} naming a "
+                 f"workplace and {cov_people} naming people, from config/set_contents.json "
+                 f"({len(WORKPLACES)} workplaces, {len(SET_PLACES)} sets)")
 
     # ---- 4. unlabelled numbers
     for s in shots:
