@@ -21,6 +21,10 @@ async function main() {
   for (const f of ['80px Hand', '80px Lucky']) await document.fonts.load(f);
   const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(1); renderer.setSize(W, H);
+  // shadows: the key light casts, so a form has a place on the floor instead of a place near it
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate = true;
   renderer.toneMapping = THREE.NoToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
   document.getElementById('gl').appendChild(renderer.domElement);
   const ovc = document.getElementById('ov');

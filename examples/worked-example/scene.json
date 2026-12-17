@@ -229,11 +229,16 @@
     ],
     "fov": 38
   },
-  "ambient": 2.47,
+  "ambient": 2.766,
   "key": 1.755,
-  "fill": 1.105,
-  "bounce": 0.91,
+  "fill": 1.271,
+  "bounce": 1.001,
   "ink_far": 14,
   "ink_width": 1.4,
-  "ink_strength": 0.92
+  "ink_strength": 0.92,
+  "key_at": [
+    -3.2,
+    3.4,
+    -2.4
+  ]
 }

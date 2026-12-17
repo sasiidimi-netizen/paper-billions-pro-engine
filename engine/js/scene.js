@@ -6,7 +6,7 @@
 // Colour may only be a harvested palette role: "wall:0" means role "wall", colour 0 of 6. A literal hex in a scene
 // description throws, because a hand-picked colour is a style decision and style is locked at the engine.
 import * as THREE from 'three';
-import { mat, box, cyl, plane, floorPlane, glow, pointLight, basic, canvasTex, inkMat, liftFace } from './toon.js';
+import { mat, box, cyl, plane, floorPlane, glow, pointLight, basic, canvasTex, inkMat, liftFace, contactShadow } from './toon.js';
 import { Card, bgPerson, drawPerson } from './chars.js';
 import * as OV from './overlay.js';
 import { rng } from './util.js';
@@ -296,7 +296,10 @@ export function buildScene(desc, opt = {}) {
     if (it.type === 'rack') g = buildRack(it, C, rand);
     else if (it.type === 'bin') g = buildBin(it, C, rand);
     else if (it.type === 'sign') g = buildSign(it, C, opt.fonts);
-    else if (it.type === 'slab') g = box(it.w, it.h, it.d, mat(C(it.tone, 'slab')), [0, 0, 0], { center: true, outline: 0.008 });
+    // a slab's `at` is its base, like every other item: the box is built sitting ON the group origin and the loop
+    // below puts the origin at at[]. Built centred it was half underground, which is why a table top hovered and a
+    // pedestal came out as a block near a slab.
+    else if (it.type === 'slab') g = box(it.w, it.h, it.d, mat(C(it.tone, 'slab')), [0, 0, 0], { center: false, outline: 0.008 });
     else if (it.type === 'cyl') g = cyl(it.rt ?? it.r, it.rb ?? it.r, it.h, mat(C(it.tone, 'cylinder')), [0, 0, 0], { seg: it.seg ?? 40, outline: 0.01 });
     else if (it.type === 'cone') g = cyl(0.02, it.r, it.h, mat(C(it.tone, 'cone')), [0, 0, 0], { seg: it.seg ?? 40, outline: 0.01 });
     else if (it.type === 'shape') g = buildShape(it, C);
@@ -306,12 +309,24 @@ export function buildScene(desc, opt = {}) {
     // a box item stands ON its at[] point; a cylinder or cone also declares its height, so its base sits there and it
     // rises from it. (A body at 0.36 with h 12.4 occupies 0.36..12.76, which is what a stacked rocket needs.)
     if (!g.userData.placed) {
-      const baseY = (it.type === 'cyl' || it.type === 'cone') ? it.at[1] + it.h / 2 : it.at[1];
+      // a box item is built centred on its own origin (box() offsets itself by h/2, and this line then overwrites
+      // that offset), so a slab has to be lifted by half its height to stand ON its at[] point, the way a cylinder
+      // already is. Without it every slab was half underground: a table top hovered over a body buried to its waist.
+      const baseY = (it.type === 'cyl' || it.type === 'cone' || it.type === 'slab') ? it.at[1] + it.h / 2 : it.at[1];
       g.position.set(it.at[0], (gr.y || 0) + baseY, it.at[2]);
       if (it.rot) g.rotation.y = it.rot;
       if (it.face) g.rotation.y = it.face;
     }
     scene.add(g); count(g);
+    // a form standing on the floor gets a soft contact pool at its foot: the key light's shadow answers "where is the
+    // light" and can fall out of frame, the pool answers "what is this standing on". Flat things (a mat, a floor tile)
+    // are skipped, and an item can opt out with "contact": false.
+    const onFloor = (it.at?.[1] ?? 0) <= 0.02 && (it.h ?? 0) > 0.15 && it.contact !== false;
+    if (onFloor) {
+      const fx = Math.max(it.w ?? (it.r ?? 0.2) * 2, it.d ?? (it.r ?? 0.2) * 2);
+      scene.add(contactShadow(fx * 1.7, (it.d ?? (it.r ?? 0.2) * 2) * 1.7,
+        { x: it.at[0], z: it.at[2], y: 0.006, opacity: it.contact_opacity ?? 0.5 }));
+    }
   }
   // ---- lights: every one has a place, a colour and a direction, and a lamp you can see in frame
   for (const L of desc.lights || []) {
@@ -334,7 +349,27 @@ export function buildScene(desc, opt = {}) {
   }
   // ---- the room's base of light: the same rig the style layer uses everywhere, so a scene is lit like the film
   scene.add(new THREE.HemisphereLight(0xd8e2f0, 0x6a5240, desc.ambient ?? 1.55));
-  const key = new THREE.DirectionalLight(0xffd9a8, desc.key ?? 2.7); key.position.set(-6, 5, 5); scene.add(key);
+  // where the key comes from. The default is front-left-above, which throws shadows away from camera and behind the
+  // objects; a description can put it behind a shoulder with "key_at": [-3, 3.2, -2.2] so the shadows fall into frame.
+  const K = desc.key_at || [-6, 5, 5];
+  const key = new THREE.DirectionalLight(0xffd9a8, desc.key ?? 2.7); key.position.set(K[0], K[1], K[2]); scene.add(key);
+  // ---- shadows: the key light casts, and only the key light. A cel frame wants one shadow direction, the same one
+  // the rim comes from; three directional lights casting would give three shadows and a muddy picture.
+  const SH = desc.shadow || {};
+  if (SH.on !== false) {
+    key.castShadow = true;
+    const ms = SH.mapSize ?? 2048;
+    key.shadow.mapSize.set(ms, ms);
+    const ext = SH.extent ?? 14;
+    const sc = key.shadow.camera;
+    sc.left = -ext; sc.right = ext; sc.top = ext; sc.bottom = -ext; sc.near = 0.5; sc.far = 70; sc.updateProjectionMatrix();
+    if (desc.key_at) key.target.position.set(0, 0.6, 0); scene.add(key.target);
+    // thin forms (a 6 cm table top, a sign board 4 cm thick) are where a naive bias either leaks light under the
+    // edge or drops the shadow through the floor: a small negative bias with a normal offset is what holds them.
+    key.shadow.bias = SH.bias ?? -0.0004;
+    key.shadow.normalBias = SH.normalBias ?? 0.02;
+    key.shadow.radius = SH.radius ?? 3;
+  }
   const fill = new THREE.DirectionalLight(0x9fc0e8, desc.fill ?? 1.95); fill.position.set(7, 3, -5); scene.add(fill);
   const bounce = new THREE.DirectionalLight(0xffcf9e, desc.bounce ?? 0.55); bounce.position.set(2, -3, 5); scene.add(bounce);
   if (desc.fog) scene.fog = new THREE.Fog(C(desc.fog.tone, 'fog'), desc.fog.near, desc.fog.far);

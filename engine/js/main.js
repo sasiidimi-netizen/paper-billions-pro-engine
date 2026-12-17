@@ -130,6 +130,7 @@ async function main() {
   for (const f of ['80px Hand', '80px Lucky']) await document.fonts.load(f);
 
   const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.setPixelRatio(1); renderer.setSize(W, H);
   renderer.toneMapping = THREE.NoToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
   document.getElementById('gl').appendChild(renderer.domElement);

@@ -35,10 +35,12 @@ export function basic(color, o = {}) {
 export function box(w, h, d, material, pos = [0, 0, 0], o = {}) {
   const g = new THREE.Group();
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), typeof material === 'object' && material.isMaterial ? material : mat(liftFace(material), o));
-  m.castShadow = o.cast ?? false; m.receiveShadow = o.receive ?? true;
+  // a solid form casts by default: a room where nothing casts is a room of stickers. The ink hull is a slightly larger
+  // copy of the same box, so it never casts (the shadow would be a bigger silhouette than the drawing).
+  m.castShadow = o.cast ?? true; m.receiveShadow = o.receive ?? true;
   g.add(m);
   const t = (o.outline ?? 0.012) * 1.5;
-  if (t > 0) { const hull = new THREE.Mesh(new THREE.BoxGeometry(w + 2 * t, h + 2 * t, d + 2 * t), inkMat); hull.userData.hull = true; g.add(hull); }
+  if (t > 0) { const hull = new THREE.Mesh(new THREE.BoxGeometry(w + 2 * t, h + 2 * t, d + 2 * t), inkMat); hull.userData.hull = true; hull.castShadow = false; g.add(hull); }
   g.position.set(pos[0], pos[1] + (o.center ? 0 : h / 2), pos[2]);
   g.userData.mesh = m;
   return g;
@@ -46,9 +48,10 @@ export function box(w, h, d, material, pos = [0, 0, 0], o = {}) {
 export function cyl(rt, rb, h, material, pos = [0, 0, 0], o = {}) {
   const g = new THREE.Group();
   const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, o.seg ?? 28, 1, !!o.open), typeof material === 'object' && material.isMaterial ? material : mat(material, o));
+  m.castShadow = o.cast ?? true; m.receiveShadow = o.receive ?? true;
   g.add(m);
   const t = (o.outline ?? 0.012) * 1.5;
-  if (t > 0) { const hull = new THREE.Mesh(new THREE.CylinderGeometry(rt + t, rb + t, h + 2 * t, o.seg ?? 28, 1, !!o.open), inkMat); hull.userData.hull = true; g.add(hull); }
+  if (t > 0) { const hull = new THREE.Mesh(new THREE.CylinderGeometry(rt + t, rb + t, h + 2 * t, o.seg ?? 28, 1, !!o.open), inkMat); hull.userData.hull = true; hull.castShadow = false; g.add(hull); }
   g.position.set(pos[0], pos[1] + h / 2, pos[2]);
   g.userData.mesh = m;
   return g;
@@ -99,6 +102,35 @@ export function bokehDisc(color, size, pos, opacity = 0.5) {
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(0.8), color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
   s.scale.set(size, size, 1); s.position.set(...pos);
   return s;
+}
+
+// ---- contact shadow: a soft dark pool on the floor under a form ------------------------------------------------
+// The key light's shadow answers "where is the light", and it can fall out of frame or behind the object. A contact
+// pool answers "what is this standing on", which is the question a flat cel fill cannot answer on its own. Additive
+// nothing, transparent, depth-write off, drawn a few millimetres above the floor so it never z-fights with it.
+const contactTexCache = new Map();
+function contactTex(soft = 0.5) {
+  if (contactTexCache.has(soft)) return contactTexCache.get(soft);
+  const ct = canvasTex(128, 128, (g) => {
+    const r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    r.addColorStop(0, 'rgba(0,0,0,0.85)');
+    r.addColorStop(Math.min(0.9, soft * 0.6), 'rgba(0,0,0,0.55)');
+    r.addColorStop(soft, 'rgba(0,0,0,0.18)');
+    r.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = r; g.fillRect(0, 0, 128, 128);
+  });
+  contactTexCache.set(soft, ct.tex); return ct.tex;
+}
+export function contactShadow(w, d, o = {}) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d),
+    new THREE.MeshBasicMaterial({ map: contactTex(o.soft ?? 0.6), transparent: true, opacity: o.opacity ?? 0.55,
+      depthWrite: false, toneMapped: false, color: 0x000000 }));
+  m.rotation.x = -Math.PI / 2;
+  m.position.set(o.x ?? 0, o.y ?? 0.006, o.z ?? 0);
+  m.renderOrder = 1;
+  m.castShadow = false; m.receiveShadow = false;
+  m.userData.contact = true;
+  return m;
 }
 
 export function pointLight(color, intensity, distance, pos, decay = 1.6) {
