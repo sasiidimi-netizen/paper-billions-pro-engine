@@ -58,6 +58,8 @@ def fmt(value: float, unit: str = "") -> str:
         return f"${v:,.0f}"
     if unit == "%":
         return f"{v:g}%"
+    if unit == "year":
+        return f"{v:.0f}"
     if v >= 1e9:
         return f"{v / 1e9:.1f}B".replace(".0B", "B")
     if v >= 1e6:
@@ -87,6 +89,8 @@ def parse(text: str) -> list[Num]:
                 raw += " " + toks[j]
                 j += 1
             unit, j = _unit_at(toks, j)
+            if unit == "" and re.fullmatch(r"\d{4},?", raw) and 1400 <= v <= 2100:
+                unit = "year"            # "in 1949": a year reads 1949, never 1,949
             out.append(Num(v, unit, raw, _noun_at(toks, j)))
             i = j
             continue

@@ -45,10 +45,23 @@ PLACEHOLDER = {
 }
 CANNED_SERIES = [[8, 14, 11, 22, 30, 26, 44, 60, 52, 78, 96], [10, 18, 26, 22, 40, 62, 90, 78, 120],
                  [8, 12, 10, 18, 26, 24, 38, 52, 49, 71, 96]]
-TOPIC_FAMILIES = [
-    (("satellite", "starlink", "space", "rocket", "orbit", "spacex", "mars", "moon", "nasa", "asteroid",
-      "telescope", "launch", "cosmos", "planet"), ("orbit", "satellite", "rocket", "earth")),
-]
+def _families():
+    """The brief compiler owns the family table; the gate reads it so the two can never drift apart."""
+    try:
+        import importlib.util as _u
+        here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        spec = _u.spec_from_file_location("_briefs", os.path.join(here, "pipeline", "4_shot_briefs.py"))
+        mod = _u.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return [(tuple(k), tuple(v)) for k, v in mod.TOPIC_FAMILIES]
+    except Exception as e:                                   # never silently pass: say why
+        print(f"visual QA: could not load the family table from pipeline/4_shot_briefs.py ({e})")
+        return [((("satellite", "starlink", "space", "rocket", "orbit", "spacex", "mars", "moon", "nasa",
+                   "asteroid", "telescope", "launch", "cosmos", "planet")),
+                 ("orbit", "satellite", "rocket", "earth"))]
+
+
+TOPIC_FAMILIES = _families()
 SAFE_MARGIN = 40          # px of frame the text must stay inside
 MAX_TAG_WORDS = 3
 

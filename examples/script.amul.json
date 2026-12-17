@@ -1,0 +1,37 @@
+{
+ "topic": "The Milk Strike That Built Amul",
+ "notes": "The user's own script, word for word. Paragraph breaks are the beat structure; nothing added, merged, split, reordered or re-punctuated.",
+ "chapters": [
+  {
+   "title": "1946",
+   "beats": [
+    {
+     "kind": "narration",
+     "text": "1946, Gujarat. Farmers poured their milk onto the road instead of selling it to one company.",
+     "gap_after_ms": 220
+    },
+    {
+     "kind": "narration",
+     "text": "One dairy, Polson, bought their milk at low prices and sold it to Bombay.",
+     "gap_after_ms": 220
+    },
+    {
+     "kind": "narration",
+     "text": "So they stopped selling. Every village collected its own milk, and the union in Anand processed and sold it.",
+     "gap_after_ms": 220
+    },
+    {
+     "kind": "narration",
+     "text": "A young engineer from Kerala, Verghese Kurien, joined them in 1949. With H.M. Dalaya's milk powder breakthrough, buffalo milk could be stored and sold anywhere.",
+     "gap_after_ms": 220
+    },
+    {
+     "kind": "narration",
+     "text": "Today, millions of farmers own that company. Profit goes back to them.",
+     "gap_after_ms": 220
+    }
+   ]
+  }
+ ],
+ "voice_speed": 0.94
+}

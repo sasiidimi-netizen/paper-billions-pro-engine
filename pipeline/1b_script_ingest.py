@@ -147,6 +147,7 @@ def main(argv=None):
               "thing": doc["topic"], "wpm": WPM, "acts": acts, "word_count": total_words,
               "est_narration_s": round(total_words / WPM * 60, 1),
               "sources": doc.get("sources", []), "facts_used": [],
+              "voice_speed": float(doc.get("voice_speed", 1.0) or 1.0),
               "authored": True, "source_file": os.path.abspath(a.script)}
     json.dump(script, open(os.path.join(a.out, "script.json"), "w"), indent=1)
     print(f"[1b] ingested {a.script}: {len(acts)} chapters, {wid} beats, {total_words} words, "

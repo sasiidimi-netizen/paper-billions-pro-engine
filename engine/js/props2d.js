@@ -181,7 +181,7 @@ function fmtCompact(v, prefix = '', suffix = '') {
 }
 function counterProp(g, p, t, u) {
   const v = (p.from ?? 0) + ((p.to ?? 1) - (p.from ?? 0)) * easeOut(clamp(u, 0, 1));
-  const txt = fmtCompact(v, p.prefix || '', p.suffix || '');
+  const txt = p.plain ? String(Math.round(v)) : fmtCompact(v, p.prefix || '', p.suffix || '');
   label(g, txt, p.x, p.y, p.size ?? 140, p.color || PAL.gold);
   if (p.text) label(g, p.text, p.x, p.y - (p.size ?? 140) * 0.72, (p.size ?? 140) * 0.3, PAL.paper);
 }

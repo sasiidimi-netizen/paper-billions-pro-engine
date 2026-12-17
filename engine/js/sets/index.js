@@ -8,5 +8,6 @@ import { makeDesk } from './desk.js';
 import { makeDen } from './den.js';
 import { makeCourt } from './court.js';
 import { PRO_SETS } from './pro.js';
+import { DAIRY_SETS } from './dairy.js';
 
-export const SETS = { city: makeCity, floor: makeFloor, server: makeServer, rack: makeRack, desk: makeDesk, den: makeDen, court: makeCourt, ...PRO_SETS };
+export const SETS = { city: makeCity, floor: makeFloor, server: makeServer, rack: makeRack, desk: makeDesk, den: makeDen, court: makeCourt, ...PRO_SETS, ...DAIRY_SETS };

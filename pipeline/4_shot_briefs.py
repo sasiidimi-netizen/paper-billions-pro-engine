@@ -41,11 +41,22 @@ SETS = {
     "satellite": {"cast": {}, "cam": ([0.3, 1.5, 4.3], [0.1, 0.8, -1.2], 44), "fg": "satPanelFg"},
     "rocket": {"cast": {}, "cam": ([0.2, 1.45, 6.8], [0, 0.55, -1.0], 46), "fg": "rocketFgPad"},
     "earth": {"cast": {}, "cam": ([0.2, 1.55, 4.5], [0.3, 0.7, -2.0], 46), "fg": "earthFgArc"},
+    # the dairy / village family: milk, farmers, a cooperative, a port city. No cast in any of them.
+    # the dairy family shares one eye line (the painted backdrop is framed for it), so the six read as one world
+    "village_road": {"cast": {}, "cam": ([0.0, 1.60, 6.0], [0.0, 1.50, -10.0], 46), "fg": "villageFgRoad"},
+    "collection": {"cast": {}, "cam": ([0.0, 1.60, 6.0], [0.0, 1.50, -10.0], 46), "fg": "collFgScale"},
+    "dairy": {"cast": {}, "cam": ([0.0, 1.60, 6.0], [0.0, 1.50, -10.0], 46), "fg": "dairyFgPipe"},
+    "bombay": {"cast": {}, "cam": ([0.0, 1.60, 6.0], [0.0, 1.50, -10.0], 46), "fg": "bombayFgWater"},
+    "village_morning": {"cast": {}, "cam": ([0.0, 1.60, 6.0], [0.0, 1.50, -10.0], 46), "fg": "villageFgWell"},
+    "milk_train": {"cast": {}, "cam": ([0.0, 1.60, 6.0], [0.0, 1.50, -10.0], 46), "fg": "trainFgRail"},
 }
 # a topic pulls its own visual family: the film's subject decides the set pool, not a fixed rotation
 TOPIC_FAMILIES = [
     (("satellite", "starlink", "space", "rocket", "orbit", "spacex", "mars", "moon", "nasa", "asteroid",
       "telescope", "launch", "cosmos", "planet"), ["orbit", "satellite", "rocket", "earth"]),
+    (("milk", "dairy", "amul", "anand", "cooperative", "co-op", "village", "farmer", "gujarat", "bombay",
+      "kurien", "cattle", "buffalo", "polson"),
+     ["village_road", "collection", "dairy", "bombay", "village_morning", "milk_train"]),
 ]
 # room names the director emits -> the set that carries that meaning, in preference order
 ROOM_SETS = {
@@ -65,7 +76,15 @@ KEYWORD_SETS = [
     (("dinner", "restaurant", "party", "celebrat", "drank", "ate "), "restaurant"),
     (("code", "server", "system", "machine", "software", "algorithm"), "server"),
     (("map", "route", "country", "border", "world", "empire"), "map_room"),
+    # the dairy family pulls on what the beat is actually about
+    (("road", "poured", "spill", "lane", "dust"), "village_road"),
+    (("morning", "well", "buffalo", "dawn", "cattle"), "village_morning"),
+    (("collected", "collection", "weigh", "shed", "cans", "farmers own"), "collection"),
+    (("train", "rail", "station", "wagon", "platform"), "milk_train"),
+    (("processed", "plant", "powder", "stored", "union", "breakthrough", "engineer", "tank"), "dairy"),
+    (("bombay", "market", "price", "prices", "sold", "sell", "buyer", "company", "brand"), "bombay"),
 ]
+DAIRY_FAMILY = {"village_road", "collection", "dairy", "bombay", "village_morning", "milk_train"}
 CAST_MAP = {"CHAR_AUTHORITY": "gus", "CHAR_INSIDER": "tech", "CHAR_ANALYST": "dot", "narrator": "dot"}
 # data props the director asks for -> the brush-inked overlay prop that draws them
 PROP_MAP = {"CounterBoard": "counter", "ChartTrack": "chart", "GaugeProp": "gauge", "ScaleProp": "scale",
@@ -105,17 +124,21 @@ def topic_family(topic):
     return None
 
 
-def pick_set(text, room, prev, used, family=None):
-    """(set, forced): forced means the beat's own words pulled it there."""
+def pick_set(text, room, prev, used, family=None, ban=()):
+    """(set, forced): forced means the beat's own words pulled it there.
+
+    ban holds the sets used in the last two shots: a set that comes back after one shot between reads as a
+    loop, so it is skipped unless the family has nothing else left."""
     low = (text or "").lower()
     if family:
+        free = [s2 for s2 in family if s2 not in ban] or list(family)
         for keys, s2 in KEYWORD_SETS:
-            if s2 in ("court", "city", "map_room") and any(k in low for k in keys) and s2 != prev:
+            if s2 in family and s2 in free and any(k in low for k in keys) and s2 != prev:
                 return s2, True
-        for s2 in family:
+        for s2 in free:
             if s2 != prev:
                 return s2, False
-        return family[0], False
+        return free[0], False
     for keys, s in KEYWORD_SETS:
         if any(k in low for k in keys) and s != prev:
             return s, True
@@ -144,6 +167,14 @@ SPACE_SETS = ("orbit", "satellite", "rocket", "earth")
 def cam_for(setname, preset, look_shift=0.0):
     pos, look, fov = SETS[setname]["cam"]
     pos, look = list(pos), list(look)
+    if setname in DAIRY_FAMILY:
+        # no person to walk toward: the preset nudges the lens instead of diving at a face, and never crosses
+        # the objects, so the same set can carry five framings without losing its subject
+        # the backdrop is painted for one window, so the presets stay inside it: a nudge of the lens, not a walk
+        d = {"wide": (0.0, 1.0, 48, 0.0), "close": (0.0, -0.8, 42, 0.0), "over_shoulder": (0.9, 0.2, 44, 0.0),
+             "low": (0.0, -0.3, 46, -0.35), "top": (0.0, 0.9, 46, 0.35)}.get(preset, (0.0, 0.0, 46, 0.0))
+        return {"pos": [round(pos[0] + d[0], 2), round(pos[1] + d[3], 2), round(pos[2] + d[1], 2)],
+                "look": [round(look[0], 2), round(look[1], 2), round(look[2], 2)], "fov": d[2]}
     if setname in SPACE_SETS:
         # a room preset walks the camera in toward a person. A space set has no person to walk
         # toward and the preset cropped the object out of frame, so it keeps its own framing.
@@ -260,7 +291,8 @@ def main(argv=None):
             continue
 
         text = sh.get("subtitle") or ""
-        setname, forced = pick_set(text, sh.get("room"), prev_set, sets_used, family)
+        ban = {b.get("set") for b in shots[-3:-1] if b.get("set")}
+        setname, forced = pick_set(text, sh.get("room"), prev_set, sets_used, family, ban)
         # a scene holds for at least two shots: cutting back and forth every other shot reads as a loop, not an edit
         if prev_set and run_len < 2 and not forced:
             setname = prev_set
@@ -283,7 +315,7 @@ def main(argv=None):
             subjects = [list(have)[0]]
         layout = "pair" if len(subjects) > 1 else ("single" if subjects else "scene")
         look_shift = -0.55 if layout == "pair" else 0.0
-        recent = {(b.get("set"), b.get("preset")) for b in shots[-3:]}
+        recent = {(b.get("set"), b.get("preset")) for b in shots[-4:]}
         preset = next((p for p in PRESETS if (setname, p) not in recent), PRESETS[i % len(PRESETS)])
         framing = preset
         cam = cam_for(setname, preset, look_shift)
@@ -321,6 +353,12 @@ def main(argv=None):
                 tag = nums[0]["noun"].upper()[:16]
             if kind == "counter":
                 unit = nums[0]["unit"]
+                if unit == "year":            # a year does not roll up from zero and is never comma-grouped
+                    spec.update({"plain": True, "from": max(0, nums[0]["value"] - 20), "to": nums[0]["value"],
+                                 "prefix": "", "suffix": "", "size": 130, "x": 960, "y": 235,
+                                 "color": "#ffd34a", "text": tag})
+                    props2d.append(spec)
+                    continue
                 spec.update({"from": 0, "to": nums[0]["value"],
                              "prefix": "$" if unit == "$" else "",
                              "suffix": "%" if unit == "%" else "",
@@ -422,13 +460,19 @@ def main(argv=None):
         inums = NUM.parse(text or "")
         if s0 >= 20.0 and s0 - last_interrupt[0] >= 45.0 and inums:
             kind = ("counter", "counter", "gauge")[int(s0) % 3] if inums[0].unit == "%" else "counter"
+            yr = inums[0].unit == "year"
             big = {"kind": kind, "id": f"int{int(s0)}", "in": round(s0 + 0.05, 3), "out": round(s1 - 0.05, 3),
                    "x": 960, "y": 520, "w": 760, "h": 420, "size": 96,
-                   "from": 0, "to": inums[0].value if kind == "counter" else min(1.0, inums[0].value / 100.0),
+                   "plain": True if yr else None,
+                   "from": (max(0, inums[0].value - 20) if yr else 0),
+                   "to": inums[0].value if kind == "counter" else min(1.0, inums[0].value / 100.0),
                    "prefix": "$" if inums[0].unit == "$" else "",
                    "suffix": "%" if inums[0].unit == "%" else "",
-                   "text": (inums[0].noun.upper()[:16] if inums[0].unit == "" and inums[0].noun
-                            else inums[0].text), "color": "#ffd34a"}
+                   "text": ("" if yr else
+                            (inums[0].noun.upper()[:16] if inums[0].unit == "" and inums[0].noun
+                             else inums[0].text)), "color": "#ffd34a"}
+            if not yr:
+                big.pop("plain", None)
             brief["props2d"] = [big] + [p for p in props2d if p["kind"] == "lowerthird"]
             brief["hide"] = list(SETS[setname]["cast"].keys())
             brief["interrupt"] = kind

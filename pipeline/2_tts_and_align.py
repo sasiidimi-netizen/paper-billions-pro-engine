@@ -118,6 +118,11 @@ def main(argv=None):
     (out / "ssml").mkdir(exist_ok=True)
     voices = load_cfg(a.voices)
     script = load_cfg(a.script)
+    # a film can ask for a slower or faster read without touching the voice presets: voice_speed scales the
+    # Kokoro speed that the prosody rate already maps to (1.0 = the preset exactly)
+    speed_scale = float(script.get("voice_speed", 1.0) or 1.0)
+    if abs(speed_scale - 1.0) > 1e-6:
+        print(f"[2] voice_speed x{speed_scale:.3f} on top of the preset")
 
     beats = [b for act in script["acts"] for b in act["beats"]]
     # 1) synthesise every spoken beat
@@ -131,7 +136,7 @@ def main(argv=None):
         mp3 = out / "tts" / f"{b['id']}.mp3"
         wav = out / "tts" / f"{b['id']}.wav"
         if a.engine == "kokoro":
-            synth_kokoro(b["text"], b.get("voice", "narrator"), str(wav), _speed(rate))
+            synth_kokoro(b["text"], b.get("voice", "narrator"), str(wav), _speed(rate) * speed_scale)
         elif a.engine == "recorded":
             import glob as _g
             cand = _g.glob(os.path.join(a.recorded or "", b["id"] + ".*"))
