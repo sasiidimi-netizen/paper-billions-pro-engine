@@ -6,6 +6,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { InkPass } from './ink.js';
 import { buildScene, makeResolver } from './scene.js';
 import * as OV from './overlay.js';
@@ -47,6 +48,11 @@ async function main() {
   ink.uniforms.width.value = desc.ink_width ?? 1.5;
   ink.uniforms.strength.value = desc.ink_strength ?? 0.92;
   composer.addPass(ink);
+  // the still carries the same lens as the film: bloom so a practical glows the way it will in the film, and grain so
+  // an approved still is the picture the film actually delivers. Without this the film read four points lighter than
+  // the still it was approved from.
+  const BL = desc.bloom === false ? null : (desc.bloom || [0.32, 0.4, 0.88]);
+  if (BL) composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), BL[0], BL[1], BL[2]));
   composer.addPass(new OutputPass());
   // A shot may declare that it is night, or a dark interior, and then it is graded for darkness instead of being
   // lifted into the band: lift and flrMin go to zero, the vignette closes in, the S-curve gets harder. The band in
@@ -60,9 +66,10 @@ async function main() {
   const grade = new ShaderPass({
     uniforms: { tDiffuse: { value: null }, lift: { value: G.lift }, warm: { value: G.warm }, sat: { value: G.sat }, gam: { value: G.gam },
                 con: { value: G.con }, vig: { value: G.vig }, flrMin: { value: G.flrMin }, scurve: { value: G.scurve }, bar: { value: LB },
+                grain: { value: desc.grain === false ? 0 : (desc.grain ?? 0.05) }, gtime: { value: 11.0 },
                 flrTint: { value: new THREE.Vector3(0.012, 0.013, 0.018) }, aspect: { value: W / H } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-    fragmentShader: `uniform sampler2D tDiffuse; uniform float lift, warm, sat, vig, aspect, gam, con, flrMin, scurve, bar; uniform vec3 flrTint; varying vec2 vUv;
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float lift, warm, sat, vig, aspect, gam, con, flrMin, scurve, bar, grain, gtime; uniform vec3 flrTint; varying vec2 vUv;
       vec3 shoulder(vec3 x){ float k = 0.8; vec3 s = k + (1.0 - k) * 0.78 * (1.0 - exp(-(x - k) / ((1.0 - k) * 0.78))); return mix(x, s, step(k, x)); }
       // a filmic S: the toe and the shoulder steepen together, so the blacks go to black and the lit side keeps its
       // separation. Applied before the lift, which is why a dark frame can hold a true black at all.
@@ -77,6 +84,11 @@ async function main() {
         c = lift + c * (1.0 - lift);
         float lm = max(max(c.r, c.g), c.b);
         if (lm < flrMin) c = (lm > 0.002) ? c * (flrMin / lm) : flrTint;
+        if (grain > 0.0) {
+          vec2 gp = vUv * vec2(aspect * 900.0, 900.0);
+          float n = fract(sin(dot(gp + gtime * 71.3, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+          c += n * grain * (0.35 + 0.65 * (1.0 - smoothstep(0.25, 0.85, max(max(c.r, c.g), c.b))));
+        }
         if (bar > 0.0 && (vUv.y < bar || vUv.y > 1.0 - bar)) c = vec3(0.0);
         gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0); }`,
   });
