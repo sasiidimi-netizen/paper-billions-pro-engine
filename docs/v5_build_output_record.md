@@ -12,21 +12,21 @@ their own `timeline.json` and `mix_report.json` before deletion. The renders, fr
 
 | project | picture shots | film length | mix length | sfx cues | duck / pause |
 |---|---|---|---|---|---|
-| amul | 20 | -- | -- | -- | -- / -- |
-| barings | 33 | -- | 68.08s | 129 | -22.0 / -14.0 |
-| camcal | 16 | -- | -- | -- | -- / -- |
-| container | 23 | -- | 52.52s | 63 | -22.0 / -14.0 |
-| netflix | 18 | -- | 38.34s | 52 | -22.0 / -14.0 |
+| amul | 20 | 40.43s | -- | -- | -- / -- |
+| barings | 33 | 67.68s | 68.08s | 129 | -22.0 / -14.0 |
+| camcal | 16 | 38.35s | -- | -- | -- / -- |
+| container | 23 | 52.30s | 52.52s | 63 | -22.0 / -14.0 |
+| netflix | 18 | 38.12s | 38.34s | 52 | -22.0 / -14.0 |
 | p84 | -- | -- | -- | -- | -- / -- |
 | p89 | -- | -- | -- | -- | -- / -- |
 | p94 | -- | -- | -- | -- | -- / -- |
 | pageindustries | -- | -- | -- | -- | -- / -- |
 | probe80 | -- | -- | -- | -- | -- / -- |
-| radium | 53 | -- | -- | -- | -- / -- |
-| radiumcut | 28 | -- | -- | -- | -- / -- |
-| radiumfilm | 17 | -- | 42.79s | 67 | -22.0 / -14.0 |
-| southsea | 19 | -- | 44.81s | 62 | -22.0 / -14.0 |
-| starlink | 18 | -- | -- | -- | -- / -- |
+| radium | 53 | 122.46s | -- | -- | -- / -- |
+| radiumcut | 28 | 66.61s | -- | -- | -- / -- |
+| radiumfilm | 17 | 42.67s | 42.79s | 67 | -22.0 / -14.0 |
+| southsea | 19 | 44.55s | 44.81s | 62 | -22.0 / -14.0 |
+| starlink | 18 | 42.07s | -- | -- | -- / -- |
 | toysrus | -- | -- | -- | -- | -- / -- |
 
 Film files that existed (deleted): barings/out/film.mp4, barings/out/video.mp4, radiumfilm/out/film.mp4, radiumfilm/out/video.mp4, southsea/out/film.mp4, southsea/out/video.mp4.
