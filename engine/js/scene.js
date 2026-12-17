@@ -1,0 +1,185 @@
+// A SCENE IS DATA. This module reads a scene description and builds the three.js scene from it: it chooses nothing.
+// There is no list of rooms, no set library, no nearest match. A description declares the ground and how far it runs,
+// the walls and where they meet the floor, every piece of furniture with its size and position, the camera, and every
+// light with its colour and direction. If the description does not say it, it is not in the frame.
+//
+// Colour may only be a harvested palette role: "wall:0" means role "wall", colour 0 of 6. A literal hex in a scene
+// description throws, because a hand-picked colour is a style decision and style is locked at the engine.
+import * as THREE from 'three';
+import { mat, box, cyl, plane, floorPlane, glow, pointLight, basic, canvasTex } from './toon.js';
+import { rng } from './util.js';
+
+const HEX6 = /^#?[0-9a-fA-F]{6}$/;
+
+export function makeResolver(palette) {
+  return function colour(spec, what) {
+    if (typeof spec !== 'string') throw new Error(`scene: ${what} needs a palette reference like "wood:2", got ${JSON.stringify(spec)}`);
+    if (HEX6.test(spec)) throw new Error(`scene: ${what} uses the literal colour ${spec}. A scene may only name a harvested palette role (config/style_tokens.json scene_palette), never a colour of its own.`);
+    const m = /^([a-z_]+)(?::(\d+))?$/.exec(spec);
+    if (!m) throw new Error(`scene: ${what} colour ${JSON.stringify(spec)} is not "role" or "role:index"`);
+    const list = palette[m[1]];
+    if (!list || !list.length) throw new Error(`scene: ${what} names palette role "${m[1]}", which the palette does not have (roles: ${Object.keys(palette).join(', ')})`);
+    const i = m[2] === undefined ? 0 : parseInt(m[2], 10);
+    if (i >= list.length) throw new Error(`scene: ${what} names ${spec}, but role "${m[1]}" has ${list.length} colours`);
+    return parseInt(list[i], 16);
+  };
+}
+
+// ---- one shelf unit: uprights, a back panel, boards at declared heights, goods declared per board -----------------
+function buildRack(it, C, rand) {
+  const g = new THREE.Group();
+  const len = it.len, dep = it.dep, h = it.h, tone = C(it.tone, 'rack tone');
+  const board = C(it.board_tone || it.tone, 'rack board');
+  const t = 0.05;
+  g.add(box(dep, h, t, tone, [0, 0, -len / 2 + t / 2], { center: true, outline: 0.008 }));
+  g.add(box(dep, h, t, tone, [0, 0, len / 2 - t / 2], { center: true, outline: 0.008 }));
+  // back panel on the side away from the aisle
+  const back = box(t, h, len, mat(board), [it.back_side * dep / 2, 0, 0], { center: true, outline: 0.008 });
+  g.add(back);
+  for (const y of it.boards) g.add(box(dep, 0.045, len, mat(board), [0, y, 0], { center: true, outline: 0.006 }));
+  for (const y of it.boards) {
+    const rows = Math.max(1, Math.floor((len - 0.2) / (it.goods.step || 0.34)));
+    const cols = Math.max(1, it.goods.deep || 2);
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        if (rand() < (it.goods.gap ?? 0.06)) continue;
+        const sz = it.goods.size, j = it.goods.jitter ?? 0.04;
+        const w = sz[0] * (1 - j + rand() * j * 2), hh = sz[1] * (1 - j + rand() * j * 2), dd = sz[2] * (1 - j + rand() * j * 2);
+        const z = -len / 2 + 0.18 + r * ((len - 0.36) / Math.max(1, rows - 1 || 1));
+        const x = cols === 1 ? 0 : -dep / 2 + 0.24 + c * ((dep - 0.48) / (cols - 1));
+        const tone2 = it.goods.tones[Math.floor(rand() * it.goods.tones.length)];
+        const col = C(tone2, 'goods tone');
+        const shape = it.goods.shape && it.goods.shape[Math.floor(rand() * it.goods.shape.length)];
+        const y0 = y + 0.022;
+        if (shape === 'ball') g.add(cyl(w / 2, w / 2, hh, mat(col), [x, y0, z], { outline: 0.006, seg: 14 }));
+        else if (shape === 'box-lie') g.add(box(w, dd * 0.7, dd, mat(col), [x, y0, z], { outline: 0.006 }));
+        else g.add(box(w, hh, dd, mat(col), [x, y0, z], { outline: 0.006 }));
+      }
+    }
+  }
+  return g;
+}
+
+// ---- a dump bin: a low open box with goods heaped above its rim, at a child's height -----------------------------
+function buildBin(it, C, rand) {
+  const g = new THREE.Group();
+  const w = it.w, d = it.d, h = it.h, tone = C(it.tone, 'bin tone');
+  const t = 0.05;
+  g.add(box(w, h, t, tone, [0, 0, d / 2], { outline: 0.008 }));
+  g.add(box(w, h, t, tone, [0, 0, -d / 2], { outline: 0.008 }));
+  g.add(box(t, h, d, tone, [-w / 2, 0, 0], { outline: 0.008 }));
+  g.add(box(t, h, d, tone, [w / 2, 0, 0], { outline: 0.008 }));
+  const n = it.goods.count || 18;
+  for (let i = 0; i < n; i++) {
+    const sz = it.goods.size;
+    const s = sz * (0.7 + rand() * 0.7);
+    const x = (rand() - 0.5) * (w - 0.24), z = (rand() - 0.5) * (d - 0.24);
+    const y = h * 0.55 + rand() * (h * 0.75);
+    const col = C(it.goods.tones[Math.floor(rand() * it.goods.tones.length)], 'bin goods');
+    if (rand() < 0.35) g.add(cyl(s / 2, s / 2, s, mat(col), [x, y, z], { outline: 0.006, seg: 14 }));
+    else g.add(box(s, s, s, mat(col), [x, y, z], { outline: 0.006 }));
+  }
+  return g;
+}
+
+// ---- a sign board: a slab with text painted on its face, drawn with the film's own brush font --------------------
+function buildSign(it, C, fonts) {
+  const g = new THREE.Group();
+  const tone = C(it.tone, 'sign board');
+  g.add(box(it.w, it.h, it.t, mat(tone), [0, 0, 0], { center: true, outline: 0.01 }));
+  const ct = canvasTex(1024, Math.round(1024 * it.h / it.w), (c, cw, ch) => {
+    c.fillStyle = '#' + C(it.tone, 'sign board').toString(16).padStart(6, '0');
+    c.fillRect(0, 0, cw, ch);
+    c.fillStyle = '#' + C(it.ink, 'sign ink').toString(16).padStart(6, '0');
+    c.font = `${Math.round(ch * (it.text_fill || 0.6))}px ${fonts && fonts.sign ? fonts.sign : 'sans-serif'}`;
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(it.text, cw / 2, ch * 0.54);
+  });
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(it.w * 0.96, it.h * 0.9), basic(0xffffff, { map: ct.tex }));
+  face.position.z = it.t / 2 + 0.004;
+  g.add(face);
+  return g;
+}
+
+export function buildScene(desc, opt = {}) {
+  const palette = opt.palette || {};
+  const C = makeResolver(palette);
+  const rand = rng(desc.seed || 7);
+  const scene = new THREE.Scene();
+  const meta = { boxes: 0, lights: 0, palette_roles: new Set() };
+  const count = (c) => { meta.boxes++; return c; };
+
+  // ---- ground: how far it runs, in metres, and what it is made of
+  const gr = desc.ground || {};
+  const ground = floorPlane(gr.w || 30, gr.d || 30, C(gr.tone || 'floor:4', 'ground'), gr.y || 0);
+  scene.add(ground);
+  if (gr.walkway) {
+    const wk = plane(gr.walkway.w, gr.walkway.d, mat(C(gr.walkway.tone, 'walkway')), [gr.walkway.at[0], (gr.y || 0) + 0.004, gr.walkway.at[1]], [-Math.PI / 2, 0, 0]);
+    scene.add(wk);
+  }
+  // ---- walls: each one is a segment with a height, so it meets the floor the ground provides
+  for (const w of desc.walls || []) {
+    const [x0, z0] = w.from, [x1, z1] = w.to;
+    const dx = x1 - x0, dz = z1 - z0, len = Math.hypot(dx, dz), rot = Math.atan2(dx, dz);
+    const g = new THREE.Group();
+    g.add(box(w.thick || 0.2, w.h, len, mat(C(w.tone, 'wall')), [0, 0, 0], { center: true, outline: 0.01 }));
+    // a skirting: the line where the wall meets the floor is what makes it a room rather than a card
+    g.add(box((w.thick || 0.2) + 0.03, 0.14, len, mat(C(w.skirt_tone || 'skirting:3', 'skirting')), [0, 0, 0], { center: true, outline: 0.006 }));
+    g.position.set((x0 + x1) / 2, (gr.y || 0) + w.h / 2, (z0 + z1) / 2);
+    g.rotation.y = rot;
+    g.children[1].position.y = -w.h / 2 + 0.07;
+    scene.add(g); count(g);
+  }
+  // ---- ceiling, if the description has one: a shop has a ceiling, and its panels are the light you can see
+  if (desc.ceiling) {
+    const c = desc.ceiling;
+    const m = plane(c.w, c.d, mat(C(c.tone, 'ceiling')), [c.at ? c.at[0] : 0, c.y, c.at ? c.at[1] : 0], [Math.PI / 2, 0, 0]);
+    scene.add(m);
+  }
+  // ---- furniture and props, each one a declared size at a declared place
+  for (const it of desc.items || []) {
+    let g;
+    if (it.type === 'rack') g = buildRack(it, C, rand);
+    else if (it.type === 'bin') g = buildBin(it, C, rand);
+    else if (it.type === 'sign') g = buildSign(it, C, opt.fonts);
+    else if (it.type === 'slab') g = box(it.w, it.h, it.d, mat(C(it.tone, 'slab')), [0, 0, 0], { center: true, outline: 0.008 });
+    else throw new Error(`scene: item type "${it.type}" is not a thing this builder can draw`);
+    g.position.set(it.at[0], (gr.y || 0) + it.at[1], it.at[2]);
+    if (it.rot) g.rotation.y = it.rot;
+    if (it.face) g.rotation.y = it.face;
+    scene.add(g); count(g);
+  }
+  // ---- lights: every one has a place, a colour and a direction, and a lamp you can see in frame
+  for (const L of desc.lights || []) {
+    meta.lights++;
+    const col = C(L.tone, 'light');
+    if (L.panel) {
+      // the fitting itself: an emissive face you can see, plus the glow around it
+      const p = plane(L.panel[0], L.panel[1], basic(col, { toneMapped: false }), [L.at[0], L.at[1], L.at[2]], [Math.PI / 2, 0, 0]);
+      p.userData.noInk = true; scene.add(p);
+      scene.add(glow(col, (L.panel[0] || 1) * 2.1, [L.at[0], L.at[1] - 0.05, L.at[2]], 0.55, 0.4));
+    }
+    if (L.range) scene.add(pointLight(col, L.intensity ?? 2, L.range, L.at, L.decay ?? 1.5));
+    if (L.direction) {
+      const d = new THREE.DirectionalLight(col, L.intensity ?? 2);
+      d.position.set(...L.at); if (L.direction === 'target') d.target.position.set(...(L.target || [0, 0, 0]));
+      scene.add(d); if (L.target) scene.add(d.target);
+    }
+  }
+  // ---- the room's base of light: the same rig the style layer uses everywhere, so a scene is lit like the film
+  scene.add(new THREE.HemisphereLight(0xd8e2f0, 0x6a5240, desc.ambient ?? 1.55));
+  const key = new THREE.DirectionalLight(0xffd9a8, desc.key ?? 2.7); key.position.set(-6, 5, 5); scene.add(key);
+  const fill = new THREE.DirectionalLight(0x9fc0e8, desc.fill ?? 1.95); fill.position.set(7, 3, -5); scene.add(fill);
+  const bounce = new THREE.DirectionalLight(0xffcf9e, desc.bounce ?? 0.55); bounce.position.set(2, -3, 5); scene.add(bounce);
+  if (desc.fog) scene.fog = new THREE.Fog(C(desc.fog.tone, 'fog'), desc.fog.near, desc.fog.far);
+  if (desc.background) scene.background = new THREE.Color(C(desc.background, 'background'));
+
+  const cam = desc.camera || {};
+  const camera = new THREE.PerspectiveCamera(cam.fov || 40, (opt.w || 1920) / (opt.h || 1080), 0.1, 200);
+  camera.position.set(...(cam.pos || [0, 1.4, 5]));
+  camera.lookAt(new THREE.Vector3(...(cam.look || [0, 1.2, 0])));
+  if (cam.roll) camera.rotateZ(cam.roll);
+  camera.updateMatrixWorld(true);
+  meta.palette_roles = [...new Set([...JSON.stringify(desc).matchAll(/"([a-z_]+):?\d*"/g)].map((m) => m[1]))].sort();
+  return { scene, camera, meta };
+}

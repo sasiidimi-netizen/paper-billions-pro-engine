@@ -1,0 +1,314 @@
+{
+ "_what": "One beat's scene, declared. Toys R Us, 2017: the last aisle of a store that sold toys to children. Every number below is a size or a place in metres; every colour is a harvested palette role. Nothing here is looked up from a library.",
+ "_beat": "In 2017, Toys R Us closed its last stores.",
+ "seed": 11,
+ "ground": {
+  "y": 0,
+  "w": 40,
+  "d": 40,
+  "tone": "floor:1",
+  "walkway": {
+   "w": 4.4,
+   "d": 15,
+   "at": [
+    0,
+    -1.5
+   ],
+   "tone": "floor:2"
+  }
+ },
+ "ceiling": {
+  "w": 11.2,
+  "d": 17,
+  "y": 3.05,
+  "at": [
+   0,
+   -2.5
+  ],
+  "tone": "wall:1"
+ },
+ "walls": [
+  {
+   "from": [
+    -4.6,
+    -9.0
+   ],
+   "to": [
+    4.6,
+    -9.0
+   ],
+   "h": 3.05,
+   "thick": 0.24,
+   "tone": "paper:3",
+   "skirt_tone": "skirting:1"
+  },
+  {
+   "from": [
+    -4.6,
+    -9.0
+   ],
+   "to": [
+    -4.6,
+    4.0
+   ],
+   "h": 3.05,
+   "thick": 0.24,
+   "tone": "wall:1",
+   "skirt_tone": "skirting:1"
+  },
+  {
+   "from": [
+    4.6,
+    -9.0
+   ],
+   "to": [
+    4.6,
+    4.0
+   ],
+   "h": 3.05,
+   "thick": 0.24,
+   "tone": "wall:1",
+   "skirt_tone": "skirting:1"
+  }
+ ],
+ "items": [
+  {
+   "type": "rack",
+   "id": "aisle_left",
+   "at": [
+    -2.85,
+    0,
+    -2.2
+   ],
+   "len": 8.6,
+   "dep": 1.25,
+   "h": 2.05,
+   "tone": "wood:1",
+   "board_tone": "wood:0",
+   "back_side": -1,
+   "boards": [
+    0.32,
+    0.82,
+    1.32,
+    1.78
+   ],
+   "goods": {
+    "step": 0.52,
+    "deep": 2,
+    "size": [
+     0.3,
+     0.34,
+     0.32
+    ],
+    "jitter": 0.12,
+    "gap": 0.05,
+    "tones": [
+     "wood:2",
+     "paper:0",
+     "wood:3",
+     "paper:1",
+     "plant:2",
+     "other:0"
+    ],
+    "shape": [
+     "box",
+     "box",
+     "box-lie",
+     "ball"
+    ]
+   }
+  },
+  {
+   "type": "rack",
+   "id": "aisle_right",
+   "at": [
+    2.85,
+    0,
+    -2.2
+   ],
+   "len": 8.6,
+   "dep": 1.25,
+   "h": 2.05,
+   "tone": "wood:1",
+   "board_tone": "wood:0",
+   "back_side": 1,
+   "boards": [
+    0.32,
+    0.82,
+    1.32,
+    1.78
+   ],
+   "goods": {
+    "step": 0.52,
+    "deep": 2,
+    "size": [
+     0.3,
+     0.34,
+     0.32
+    ],
+    "jitter": 0.12,
+    "gap": 0.05,
+    "tones": [
+     "paper:1",
+     "wood:3",
+     "paper:0",
+     "other:0",
+     "wood:2",
+     "plant:2"
+    ],
+    "shape": [
+     "box",
+     "box-lie",
+     "ball",
+     "box"
+    ]
+   }
+  },
+  {
+   "type": "bin",
+   "id": "dump_bin",
+   "at": [
+    -1.25,
+    0,
+    0.9
+   ],
+   "w": 0.95,
+   "d": 0.85,
+   "h": 0.46,
+   "tone": "wood:0",
+   "goods": {
+    "count": 26,
+    "size": 0.2,
+    "tones": [
+     "wood:2",
+     "paper:0",
+     "wood:3",
+     "plant:2",
+     "paper:1"
+    ]
+   }
+  },
+  {
+   "type": "sign",
+   "id": "store_sign",
+   "at": [
+    0,
+    2.3,
+    -8.84
+   ],
+   "w": 4.6,
+   "h": 1.05,
+   "t": 0.08,
+   "tone": "wall:0",
+   "ink": "paper:0",
+   "text": "TOYS R US",
+   "text_fill": 0.58
+  },
+  {
+   "type": "bin",
+   "id": "dump_bin_2",
+   "at": [
+    1.35,
+    0,
+    0.2
+   ],
+   "w": 0.95,
+   "d": 0.8,
+   "h": 0.44,
+   "tone": "wood:1",
+   "goods": {
+    "count": 22,
+    "size": 0.18,
+    "tones": [
+     "paper:1",
+     "wood:3",
+     "other:0",
+     "wood:2",
+     "paper:0"
+    ]
+   }
+  }
+ ],
+ "lights": [
+  {
+   "at": [
+    0,
+    2.98,
+    -1.2
+   ],
+   "tone": "practical:2",
+   "panel": [
+    1.7,
+    0.42
+   ],
+   "intensity": 3.0,
+   "range": 13
+  },
+  {
+   "at": [
+    0,
+    2.98,
+    -6.0
+   ],
+   "tone": "practical:3",
+   "panel": [
+    1.5,
+    0.4
+   ],
+   "intensity": 2.2,
+   "range": 11
+  },
+  {
+   "at": [
+    0,
+    2.05,
+    -8.3
+   ],
+   "tone": "practical:0",
+   "panel": [
+    2.4,
+    0.1
+   ],
+   "intensity": 1.2,
+   "range": 6
+  }
+ ],
+ "camera": {
+  "pos": [
+   0.12,
+   1.38,
+   3.35
+  ],
+  "look": [
+   0,
+   1.02,
+   -3.2
+  ],
+  "fov": 42
+ },
+ "ambient": 0.7,
+ "key": 1.25,
+ "fill": 0.95,
+ "bounce": 0.35,
+ "grade": {
+  "lift": 0.006,
+  "warm": 0.008,
+  "sat": 0.92,
+  "gam": 1.04,
+  "con": 1.2,
+  "vig": 0.4,
+  "flrMin": 0.01
+ },
+ "ink_far": 22,
+ "ink_width": 1.35,
+ "ink_strength": 0.92,
+ "text": [
+  {
+   "text": "2017",
+   "x": 86,
+   "y": 132,
+   "size": 46,
+   "fill": "paper:0"
+  }
+ ]
+}

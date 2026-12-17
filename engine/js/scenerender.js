@@ -1,0 +1,75 @@
+// Draws ONE described scene to a still. No shot list, no set lookup, no project: the page reads /scene.json (the
+// description) and /palette.json (the harvested style tokens) and draws what the description says, with the style
+// layer's own passes - toon materials, brush ink, the grade, the light rig.
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { InkPass } from './ink.js';
+import { buildScene, makeResolver } from './scene.js';
+import * as OV from './overlay.js';
+
+const Q = new URLSearchParams(location.search);
+const W = parseInt(Q.get('w') || '1920', 10), H = parseInt(Q.get('h') || '1080', 10);
+
+async function main() {
+  const [desc, palette] = await Promise.all([
+    fetch('/scene.json').then((r) => { if (!r.ok) throw new Error('cannot load /scene.json'); return r.json(); }),
+    fetch('/palette.json').then((r) => { if (!r.ok) throw new Error('cannot load /palette.json'); return r.json(); }),
+  ]);
+  for (const f of ['80px Hand', '80px Lucky']) await document.fonts.load(f);
+  const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(1); renderer.setSize(W, H);
+  renderer.toneMapping = THREE.NoToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+  document.getElementById('gl').appendChild(renderer.domElement);
+  const ovc = document.getElementById('ov');
+  ovc.width = W; ovc.height = H; ovc.style.width = W + 'px'; ovc.style.height = H + 'px';
+  document.getElementById('gl').style.width = W + 'px'; document.getElementById('gl').style.height = H + 'px';
+  document.body.style.width = W + 'px'; document.body.style.height = H + 'px';
+  const ov = ovc.getContext('2d');
+  ov.setTransform(W / 1920, 0, 0, H / 1080, 0, 0);
+  const C = makeResolver(palette);
+  const css = (ref) => '#' + C(ref, 'overlay text').toString(16).padStart(6, '0');
+
+  const { scene, camera, meta } = buildScene(desc, { palette, w: W, h: H, fonts: { sign: 'Lucky' } });
+  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 0 }));
+  composer.addPass(new RenderPass(scene, camera));
+  const ink = new InkPass(scene, camera, W, H);
+  ink.uniforms.inkFar.value = desc.ink_far ?? 20;
+  ink.uniforms.width.value = desc.ink_width ?? 1.5;
+  ink.uniforms.strength.value = desc.ink_strength ?? 0.92;
+  composer.addPass(ink);
+  composer.addPass(new OutputPass());
+  const G = { lift: 0.02, warm: 0.0, sat: 1.0, gam: 1.05, con: 1.1, vig: 0.3, flrMin: 0.02, ...(desc.grade || {}) };
+  const grade = new ShaderPass({
+    uniforms: { tDiffuse: { value: null }, lift: { value: G.lift }, warm: { value: G.warm }, sat: { value: G.sat }, gam: { value: G.gam },
+                con: { value: G.con }, vig: { value: G.vig }, flrMin: { value: G.flrMin },
+                flrTint: { value: new THREE.Vector3(0.012, 0.013, 0.018) }, aspect: { value: W / H } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float lift, warm, sat, vig, aspect, gam, con, flrMin; uniform vec3 flrTint; varying vec2 vUv;
+      vec3 shoulder(vec3 x){ float k = 0.8; vec3 s = k + (1.0 - k) * 0.78 * (1.0 - exp(-(x - k) / ((1.0 - k) * 0.78))); return mix(x, s, step(k, x)); }
+      void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb;
+        c = shoulder(c); c = pow(max(c, 0.0), vec3(gam));
+        c = clamp((c - 0.5) * con + 0.5, 0.0, 1.0);
+        float l = dot(c, vec3(0.299, 0.587, 0.114)); c = mix(vec3(l), c, sat);
+        c.r *= 1.0 + warm; c.b *= 1.0 - warm;
+        vec2 p = (vUv - 0.5) * vec2(aspect, 1.0); float r = length(p) / 0.95; c *= 1.0 - vig * smoothstep(0.35, 1.2, r);
+        c = lift + c * (1.0 - lift);
+        float lm = max(max(c.r, c.g), c.b);
+        if (lm < flrMin) c = (lm > 0.002) ? c * (flrMin / lm) : flrTint;
+        gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0); }`,
+  });
+  composer.addPass(grade);
+
+  function renderStill() {
+    composer.render();
+    ov.clearRect(0, 0, 1920, 1080);
+    for (const t of desc.text || []) OV.tag(ov, t.text, 1, t.x, t.y, t.size || 48, css(t.fill || 'paper:0'));
+    return true;
+  }
+  window.renderStill = renderStill;
+  window.__meta = meta;
+  window.__ready = true;
+}
+main().catch((e) => { window.__error = (e && e.stack) || String(e); console.error(window.__error); });
