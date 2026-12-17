@@ -14,3 +14,4 @@ projects/*/out/tts/
 *.log
 node_modules
 projects/*/out/sections/*/*.png
+.probe_*.png
