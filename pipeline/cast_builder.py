@@ -83,6 +83,13 @@ ROLES = {
                "stevedore", "loader", "miner", "mechanic", "crew", "rigger", "trucker", "driver", "hauler"],
         body=("hoodie", "#5f6b4a"), hair=("short", "#33261f"), hat="hardhat", hat_color="#e0a92e",
         glasses=None, skin=["#c98f60", "#b07a4c"], worldH=1.72, prop=None),
+    # a bench painter: the hands that painted watch dials work at a bench with a brush, so a beat that says
+    # brush or dials gets this person, not the nearest labourer in a hard hat at a machine. bob hair and a
+    # cardigan: the dial painters were women, and the set's own bench carries the brush.
+    "dialpainter": dict(
+        words=["brush", "brushes", "painter", "painters", "dial", "dials", "seamstress", "lip-pointed"],
+        body=("cardigan", "#8a7a6a"), hair=("bob", "#3a2a20"), hat=None, hat_color=None,
+        glasses=None, skin=["#e2b78d", "#c99a6e"], worldH=1.64, prop=None),
     "engineer": dict(
         words=["engineer", "engineers", "technician", "designer", "architect", "inventor", "welder", "fitter"],
         body=("tie", "#4a6b8a"), hair=("short", "#2b2622"), hat="hardhat", hat_color="#e8d24a",
