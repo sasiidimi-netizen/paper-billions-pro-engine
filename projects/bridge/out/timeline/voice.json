@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "n1",
+   "speaker": "narrator",
+   "start": 0.0,
+   "end": 7.2,
+   "words": [
+    {
+     "text": "Two",
+     "start": 0.0,
+     "end": 0.4
+    },
+    {
+     "text": "rooms,",
+     "start": 0.4,
+     "end": 0.9
+    },
+    {
+     "text": "one",
+     "start": 0.9,
+     "end": 1.3
+    },
+    {
+     "text": "format.",
+     "start": 1.3,
+     "end": 2.2
+    }
+   ]
+  }
+ ]
+}

@@ -13,6 +13,7 @@ import { Pass, FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 // set now fails here, loudly, instead of being quietly pointed at the nearest room.
 const SETS = {};
 import { interp } from './anim.js';
+import { buildScene } from './scene.js';
 import { bgPerson, GLASS_MIN_HEAD_PX } from './chars.js';
 import { FPS, clamp, easeOut, fmtInt, noise1 } from './util.js';
 import * as OV from './overlay.js';
@@ -148,6 +149,19 @@ async function main() {
   const sets = {};
   for (const [name, cfg] of Object.entries(P.sets || {})) {
     const kind = cfg.kind || name;
+    // THE BRIDGE. A set can be a scene description: the shot loop does not care where the room came from, only that a
+    // THREE scene exists with a camera and its own lights. The description is built with the film's own camera for the
+    // shots that use it, so a figure declared to face the camera faces the one that will photograph it.
+    if (kind === 'scene') {
+      const cam = (TL.shots.find((s) => s.set === name && !s.type && s.cam) || {}).cam;
+      const desc = cam ? { ...cfg.desc, camera: { pos: cam.pos, look: cam.look, fov: cam.fov, roll: cam.roll } } : cfg.desc;
+      const built = buildScene(desc, { w: W, h: H, palette: P.palette || {} });
+      // the shot loop asks a set for the same handful of things whatever built it: its scene, its cast cards (a
+      // description's figures are already in the scene, so the card table is empty), an update hook and its anchors
+      sets[name] = { scene: built.scene, camera: built.camera, figures: built.figures, fgGroups: [], cards: {}, anchors: {},
+                     update: () => {}, fromDescription: true };
+      continue;
+    }
     if (!SETS[kind]) throw new Error(`project.json: unknown set "${kind}" (sets: ${Object.keys(SETS).join(', ')})`);
     sets[name] = SETS[kind](cfg, ctx);
     // the labels a script declared are painted onto the room, not floated over the picture
@@ -156,7 +170,7 @@ async function main() {
   // AMBIENT FILL, every set. A set places its own practicals, which left the room around them nearly black - a lit
   // island in a void. One hemisphere fill per set gives the room a base of light to sit in; a beat that wants to be
   // dark asks for it in its mood grade instead of relying on having no ambient at all.
-  for (const S of Object.values(sets)) if (S && S.scene) {
+  for (const S of Object.values(sets)) if (S && S.scene && !S.fromDescription) {
     // ambient fill + a soft key from the front-top: the practicals in a set are pools, not room light, so without a
     // fill the walls sit near black and the room reads as a lit island in a void
     S.scene.add(new THREE.HemisphereLight(0xd8e2f0, 0x6a5240, 1.55));

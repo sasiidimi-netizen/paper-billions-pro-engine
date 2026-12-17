@@ -1,0 +1,1220 @@
+{
+ "fps": 24,
+ "size": [
+  960,
+  540
+ ],
+ "cast": "default",
+ "palette": {
+  "ink": [
+   "2a2a30",
+   "15161b",
+   "3a2a1c",
+   "2b2420",
+   "3a3a3e",
+   "2e1a10"
+  ],
+  "wood": [
+   "6d4a34",
+   "5a3a24",
+   "d0a02f",
+   "c0392b",
+   "4a3a2a",
+   "c03a3a"
+  ],
+  "practical": [
+   "ffc070",
+   "ffb060",
+   "fff0c8",
+   "ffe0a0",
+   "ffd98a",
+   "e2bd6e"
+  ],
+  "other": [
+   "ffd34a",
+   "26334d",
+   "392620",
+   "3b3340",
+   "5b4a33",
+   "f0e6d8"
+  ],
+  "paper": [
+   "f2ece0",
+   "c8d8f0",
+   "e8e0d0",
+   "9aa4b0",
+   "9fd0ff",
+   "c0c4cc"
+  ],
+  "metal": [
+   "3a4152",
+   "6a7078",
+   "8c929c",
+   "5a5f6a",
+   "4a4a52",
+   "2a3350"
+  ],
+  "highlight": [
+   "ffffff",
+   "fbf6ea",
+   "ecebe6",
+   "e8f2ff",
+   "e8fff0"
+  ],
+  "floor": [
+   "3a5a8a",
+   "16203a",
+   "392620",
+   "4a3f2e",
+   "35332f",
+   "1a100a"
+  ],
+  "wall": [
+   "2f6fd0",
+   "2a2b33",
+   "2b241c",
+   "39352e",
+   "12201e",
+   "3f6fc4"
+  ],
+  "plant": [
+   "5ff08e",
+   "2d6a44",
+   "2f9a5a",
+   "46ff86",
+   "3f7a44",
+   "4ae08a"
+  ],
+  "window": [
+   "060b22",
+   "15203a",
+   "33302c",
+   "ffffff",
+   "2a2016",
+   "3f4f63"
+  ],
+  "skin": [
+   "c0392b",
+   "ff6a5a",
+   "e8c09a",
+   "8a7a2a",
+   "efe7d6",
+   "8a6a3a"
+  ],
+  "fabric": [
+   "4a3124",
+   "3a261c",
+   "ffffff"
+  ],
+  "skirting": [
+   "466da8",
+   "1a2746",
+   "452e27",
+   "5a4c38"
+  ]
+ },
+ "sets": {
+  "shop": {
+   "kind": "scene",
+   "desc": {
+    "_what": "One beat's scene, declared. Toys R Us, 2017: the last aisle of a store that sold toys to children. Every number below is a size or a place in metres; every colour is a harvested palette role. Nothing here is looked up from a library.",
+    "_beat": "In 2017, Toys R Us closed its last stores.",
+    "seed": 11,
+    "ground": {
+     "y": 0,
+     "w": 40,
+     "d": 40,
+     "tone": "floor:1",
+     "walkway": {
+      "w": 4.4,
+      "d": 15,
+      "at": [
+       0,
+       -1.5
+      ],
+      "tone": "floor:2"
+     },
+     "pattern": {
+      "kind": "joints",
+      "step": 0.9,
+      "tone": "skirting:3",
+      "width": 0.06
+     }
+    },
+    "ceiling": {
+     "w": 11.2,
+     "d": 17,
+     "y": 3.05,
+     "at": [
+      0,
+      -2.5
+     ],
+     "tone": "wall:1"
+    },
+    "walls": [
+     {
+      "from": [
+       -4.6,
+       -9.0
+      ],
+      "to": [
+       4.6,
+       -9.0
+      ],
+      "h": 3.05,
+      "thick": 0.24,
+      "tone": "paper:0",
+      "skirt_tone": "skirting:1"
+     },
+     {
+      "from": [
+       -4.6,
+       -9.0
+      ],
+      "to": [
+       -4.6,
+       4.0
+      ],
+      "h": 3.05,
+      "thick": 0.24,
+      "tone": "wall:1",
+      "skirt_tone": "skirting:1"
+     },
+     {
+      "from": [
+       4.6,
+       -9.0
+      ],
+      "to": [
+       4.6,
+       4.0
+      ],
+      "h": 3.05,
+      "thick": 0.24,
+      "tone": "wall:1",
+      "skirt_tone": "skirting:1"
+     }
+    ],
+    "items": [
+     {
+      "type": "rack",
+      "id": "aisle_left",
+      "at": [
+       -2.85,
+       0,
+       -2.2
+      ],
+      "len": 8.6,
+      "dep": 1.25,
+      "h": 2.05,
+      "tone": "wood:1",
+      "board_tone": "wood:0",
+      "back_side": -1,
+      "boards": [
+       0.32,
+       0.82,
+       1.32,
+       1.78
+      ],
+      "goods": {
+       "step": 0.52,
+       "deep": 2,
+       "size": [
+        0.3,
+        0.34,
+        0.32
+       ],
+       "jitter": 0.12,
+       "gap": 0.05,
+       "tones": [
+        "wood:2",
+        "paper:0",
+        "wood:3",
+        "paper:1",
+        "plant:2",
+        "other:0"
+       ],
+       "shape": [
+        "box",
+        "box",
+        "box-lie",
+        "ball"
+       ]
+      }
+     },
+     {
+      "type": "rack",
+      "id": "aisle_right",
+      "at": [
+       2.85,
+       0,
+       -2.2
+      ],
+      "len": 8.6,
+      "dep": 1.25,
+      "h": 2.05,
+      "tone": "wood:1",
+      "board_tone": "wood:0",
+      "back_side": 1,
+      "boards": [
+       0.32,
+       0.82,
+       1.32,
+       1.78
+      ],
+      "goods": {
+       "step": 0.52,
+       "deep": 2,
+       "size": [
+        0.3,
+        0.34,
+        0.32
+       ],
+       "jitter": 0.12,
+       "gap": 0.05,
+       "tones": [
+        "paper:1",
+        "wood:3",
+        "paper:0",
+        "other:0",
+        "wood:2",
+        "plant:2"
+       ],
+       "shape": [
+        "box",
+        "box-lie",
+        "ball",
+        "box"
+       ]
+      }
+     },
+     {
+      "type": "bin",
+      "id": "dump_bin",
+      "at": [
+       -1.25,
+       0,
+       0.9
+      ],
+      "w": 0.95,
+      "d": 0.85,
+      "h": 0.46,
+      "tone": "wood:0",
+      "goods": {
+       "count": 26,
+       "size": 0.2,
+       "tones": [
+        "wood:2",
+        "paper:0",
+        "wood:3",
+        "plant:2",
+        "paper:1"
+       ]
+      }
+     },
+     {
+      "type": "sign",
+      "id": "store_sign",
+      "at": [
+       0,
+       2.3,
+       -8.84
+      ],
+      "w": 4.6,
+      "h": 1.05,
+      "t": 0.08,
+      "tone": "wall:0",
+      "ink": "paper:0",
+      "text": "TOYS R US",
+      "text_fill": 0.58
+     },
+     {
+      "type": "bin",
+      "id": "dump_bin_2",
+      "at": [
+       1.35,
+       0,
+       0.2
+      ],
+      "w": 0.95,
+      "d": 0.8,
+      "h": 0.44,
+      "tone": "wood:1",
+      "goods": {
+       "count": 22,
+       "size": 0.18,
+       "tones": [
+        "paper:1",
+        "wood:3",
+        "other:0",
+        "wood:2",
+        "paper:0"
+       ]
+      }
+     }
+    ],
+    "lights": [
+     {
+      "at": [
+       0,
+       2.98,
+       -1.2
+      ],
+      "tone": "practical:2",
+      "panel": [
+       1.7,
+       0.42
+      ],
+      "intensity": 3.6,
+      "range": 9
+     },
+     {
+      "at": [
+       0,
+       2.98,
+       -6.0
+      ],
+      "tone": "practical:3",
+      "panel": [
+       1.5,
+       0.4
+      ],
+      "intensity": 0.85,
+      "range": 8
+     },
+     {
+      "at": [
+       0,
+       2.05,
+       -8.3
+      ],
+      "tone": "practical:0",
+      "panel": [
+       2.4,
+       0.1
+      ],
+      "intensity": 1.3,
+      "range": 7
+     }
+    ],
+    "camera": {
+     "pos": [
+      0.45,
+      1.4,
+      3.4
+     ],
+     "look": [
+      -0.1,
+      1.05,
+      -3.2
+     ],
+     "fov": 42
+    },
+    "ambient": 0.7,
+    "key": 1.25,
+    "fill": 0.95,
+    "bounce": 0.35,
+    "grade": {
+     "lift": 0.004,
+     "warm": 0.008,
+     "sat": 0.95,
+     "gam": 1.06,
+     "con": 1.3,
+     "vig": 0.4,
+     "flrMin": 0.006
+    },
+    "ink_far": 22,
+    "ink_width": 1.35,
+    "ink_strength": 0.92,
+    "text": [
+     {
+      "text": "2017",
+      "x": 86,
+      "y": 132,
+      "size": 46,
+      "fill": "paper:0"
+     }
+    ],
+    "figures": [
+     {
+      "id": "shopper",
+      "at": [
+       -1.25,
+       0,
+       -0.75
+      ],
+      "h": 1.72,
+      "variant": 3,
+      "front": true,
+      "facing": "camera",
+      "mouth": "flat",
+      "look": [
+       0.15,
+       0
+      ],
+      "light": {
+       "x": -0.5,
+       "y": -0.55,
+       "tone": "practical:2"
+      },
+      "tint": 0.92
+     },
+     {
+      "id": "child",
+      "at": [
+       0.95,
+       0,
+       -1.35
+      ],
+      "h": 1.04,
+      "variant": 5,
+      "front": true,
+      "facing": "camera",
+      "mouth": "A",
+      "look": [
+       -0.3,
+       0
+      ],
+      "light": {
+       "x": -0.5,
+       "y": -0.55,
+       "tone": "practical:2"
+      },
+      "tint": 0.86
+     },
+     {
+      "id": "far_shopper",
+      "at": [
+       -0.1,
+       0,
+       -6.4
+      ],
+      "h": 1.7,
+      "variant": 1,
+      "front": false,
+      "facing": 3.1,
+      "mouth": "flat",
+      "light": {
+       "x": -0.5,
+       "y": -0.5,
+       "tone": "practical:3"
+      },
+      "tint": 0.62
+     }
+    ]
+   },
+   "ink": {
+    "far": 20,
+    "width": 1.4
+   }
+  },
+  "pad": {
+   "kind": "scene",
+   "desc": {
+    "_what": "One beat's scene, declared. SpaceX, 2002: a rocket standing on a pad at night, floodlit from one side, one person at its base for scale. Every number is a size or a place in metres; every colour is a harvested palette role. No library, no lookup.",
+    "_beat": "In 2002, Elon Musk started a rocket company.",
+    "seed": 21,
+    "background": "window:5",
+    "fog": {
+     "tone": "window:5",
+     "near": 70,
+     "far": 180
+    },
+    "ground": {
+     "y": 0,
+     "w": 140,
+     "d": 140,
+     "tone": "floor:3",
+     "walkway": {
+      "w": 22,
+      "d": 40,
+      "at": [
+       0,
+       -2
+      ],
+      "tone": "paper:1"
+     }
+    },
+    "walls": [
+     {
+      "from": [
+       -70,
+       -46
+      ],
+      "to": [
+       70,
+       -46
+      ],
+      "h": 1.1,
+      "thick": 0.5,
+      "tone": "wall:1",
+      "skirt_tone": "wall:1"
+     }
+    ],
+    "items": [
+     {
+      "type": "slab",
+      "id": "pad",
+      "at": [
+       0,
+       0.18,
+       0
+      ],
+      "w": 13,
+      "h": 0.36,
+      "d": 13,
+      "tone": "metal:3"
+     },
+     {
+      "type": "cyl",
+      "id": "skirt",
+      "at": [
+       -1.0,
+       0.36,
+       0
+      ],
+      "rt": 1.15,
+      "rb": 1.35,
+      "h": 0.9,
+      "tone": "metal:0"
+     },
+     {
+      "type": "lathe",
+      "at": [
+       -1.0,
+       1.26,
+       0
+      ],
+      "profile": [
+       [
+        0.99,
+        0.0
+       ],
+       [
+        0.99,
+        0.38
+       ],
+       [
+        0.88,
+        0.95
+       ],
+       [
+        0.86,
+        11.4
+       ]
+      ],
+      "tone": "paper:0",
+      "seg": 44,
+      "outline": 0.01
+     },
+     {
+      "type": "cyl",
+      "id": "band1",
+      "at": [
+       -1.0,
+       4.4,
+       0
+      ],
+      "r": 0.87,
+      "h": 0.28,
+      "tone": "metal:1"
+     },
+     {
+      "type": "cyl",
+      "id": "band2",
+      "at": [
+       -1.0,
+       8.9,
+       0
+      ],
+      "r": 0.87,
+      "h": 0.28,
+      "tone": "metal:1"
+     },
+     {
+      "type": "cyl",
+      "id": "interstage",
+      "at": [
+       -1.0,
+       12.66,
+       0
+      ],
+      "r": 0.86,
+      "h": 1.1,
+      "tone": "metal:2"
+     },
+     {
+      "type": "cone",
+      "id": "nose",
+      "at": [
+       -1.0,
+       13.76,
+       0
+      ],
+      "r": 0.86,
+      "h": 2.7,
+      "tone": "paper:0"
+     },
+     {
+      "type": "slab",
+      "id": "gantry_mast",
+      "at": [
+       1.75,
+       0,
+       0.3
+      ],
+      "w": 0.45,
+      "h": 11.2,
+      "d": 0.45,
+      "tone": "metal:1"
+     },
+     {
+      "type": "slab",
+      "id": "flood_base",
+      "at": [
+       5.6,
+       0,
+       4.6
+      ],
+      "w": 1.1,
+      "h": 0.5,
+      "d": 1.1,
+      "tone": "metal:0"
+     },
+     {
+      "type": "shape",
+      "at": [
+       0.675,
+       0.55,
+       0
+      ],
+      "w": 1.55,
+      "h": 3.1,
+      "d": 0.14,
+      "tone": "metal:2",
+      "points": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0
+       ],
+       [
+        0.13,
+        1.0
+       ],
+       [
+        1.0,
+        0.42
+       ],
+       [
+        1.0,
+        0.26
+       ]
+      ]
+     },
+     {
+      "type": "shape",
+      "at": [
+       -0.875,
+       0.55,
+       0
+      ],
+      "w": 1.55,
+      "h": 3.1,
+      "d": 0.14,
+      "tone": "metal:2",
+      "points": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0
+       ],
+       [
+        0.13,
+        1.0
+       ],
+       [
+        1.0,
+        0.42
+       ],
+       [
+        1.0,
+        0.26
+       ]
+      ],
+      "rot": 3.141592653589793
+     },
+     {
+      "type": "beam",
+      "from": [
+       1.75,
+       9.42,
+       0.3
+      ],
+      "to": [
+       -0.12,
+       9.42,
+       0.3
+      ],
+      "w": 0.46,
+      "h": 0.3,
+      "tone": "metal:1"
+     },
+     {
+      "type": "beam",
+      "from": [
+       -0.1,
+       1.3,
+       0.3
+      ],
+      "to": [
+       -0.1,
+       13.7,
+       0.3
+      ],
+      "w": 0.13,
+      "h": 0.09,
+      "tone": "metal:1"
+     }
+    ],
+    "lights": [
+     {
+      "at": [
+       5.6,
+       1.0,
+       4.6
+      ],
+      "tone": "practical:2",
+      "panel": [
+       0.9,
+       0.7
+      ],
+      "panel_rot": [
+       0.1,
+       -0.6,
+       0
+      ],
+      "intensity": 9.0,
+      "range": 70,
+      "decay": 1.2
+     },
+     {
+      "at": [
+       -10,
+       1.0,
+       -60
+      ],
+      "tone": "practical:0",
+      "panel": null,
+      "panel_rot": [
+       1.3,
+       0.35,
+       0
+      ],
+      "intensity": 3.0,
+      "range": 160,
+      "decay": 1.0,
+      "glow": 40,
+      "glow_opacity": 0.5
+     },
+     {
+      "at": [
+       0,
+       0.7,
+       5.0
+      ],
+      "tone": "practical:3",
+      "panel": [
+       2.6,
+       0.12
+      ],
+      "intensity": 5.0,
+      "range": 45
+     },
+     {
+      "at": [
+       9.0,
+       0.8,
+       -2.0
+      ],
+      "tone": "practical:2",
+      "panel": [
+       0.8,
+       0.6
+      ],
+      "panel_rot": [
+       0.1,
+       0.7,
+       0
+      ],
+      "intensity": 5.0,
+      "range": 45
+     },
+     {
+      "at": [
+       -3.0,
+       0.7,
+       8.0
+      ],
+      "tone": "practical:3",
+      "panel": [
+       2.2,
+       0.1
+      ],
+      "intensity": 2.0,
+      "range": 30
+     }
+    ],
+    "figures": [
+     {
+      "id": "musk",
+      "at": [
+       1.25,
+       0,
+       11.0
+      ],
+      "h": 1.82,
+      "variant": 0,
+      "front": true,
+      "facing": "camera",
+      "mouth": "flat",
+      "look": [
+       -0.35,
+       0.15
+      ],
+      "design": {
+       "hair": {
+        "style": "short",
+        "tone": "ink:3"
+       },
+       "body": {
+        "tone": "wall:1"
+       },
+       "legs": "wall:1"
+      },
+      "light": {
+       "x": 0.6,
+       "y": -0.55,
+       "tone": "practical:2"
+      },
+      "tint": 0.95
+     },
+     {
+      "id": "engineer",
+      "at": [
+       0.35,
+       0,
+       1.7
+      ],
+      "h": 1.78,
+      "variant": 2,
+      "front": true,
+      "facing": "camera",
+      "mouth": "flat",
+      "look": [
+       -0.4,
+       0.2
+      ],
+      "light": {
+       "x": 0.6,
+       "y": -0.5,
+       "tone": "practical:2"
+      },
+      "tint": 0.9
+     }
+    ],
+    "camera": {
+     "pos": [
+      8.6,
+      3.2,
+      26.5
+     ],
+     "look": [
+      -0.7,
+      7.4,
+      0
+     ],
+     "fov": 38
+    },
+    "ambient": 1.15,
+    "key": 1.5,
+    "fill": 0.8,
+    "bounce": 0.45,
+    "grade": {
+     "lift": 0.02,
+     "warm": 0.014,
+     "sat": 0.92,
+     "gam": 1.03,
+     "con": 1.14,
+     "vig": 0.32,
+     "flrMin": 0.012
+    },
+    "ink_far": 60,
+    "ink_width": 1.35,
+    "ink_strength": 0.9,
+    "text": [
+     {
+      "text": "SPACEX",
+      "x": 1480,
+      "y": 150,
+      "size": 54,
+      "fill": "paper:0"
+     },
+     {
+      "text": "2002",
+      "x": 86,
+      "y": 132,
+      "size": 46,
+      "fill": "paper:0"
+     }
+    ]
+   },
+   "ink": {
+    "far": 30,
+    "width": 1.4
+   }
+  },
+  "close": {
+   "kind": "scene",
+   "desc": {
+    "_what": "Close shot. The same figure as the pad frame, camera close enough that the face is a real size on screen. One dominant light from camera-left, the other side of the face going to black, the rocket dim behind him.",
+    "_beat": "In 2002, Elon Musk started a rocket company.",
+    "seed": 33,
+    "background": "window:1",
+    "fog": {
+     "tone": "window:1",
+     "near": 25,
+     "far": 90
+    },
+    "ground": {
+     "y": 0,
+     "w": 40,
+     "d": 40,
+     "tone": "floor:3"
+    },
+    "walls": [
+     {
+      "from": [
+       -9,
+       -6.5
+      ],
+      "to": [
+       9,
+       -6.5
+      ],
+      "h": 4.2,
+      "thick": 0.3,
+      "tone": "wall:1",
+      "skirt_tone": "skirting:1"
+     }
+    ],
+    "items": [
+     {
+      "type": "cyl",
+      "id": "rocket_far",
+      "at": [
+       2.6,
+       0,
+       -5.4
+      ],
+      "r": 0.55,
+      "h": 9.0,
+      "tone": "metal:2"
+     },
+     {
+      "type": "cone",
+      "id": "rocket_nose",
+      "at": [
+       2.6,
+       9.0,
+       -5.4
+      ],
+      "r": 0.55,
+      "h": 1.7,
+      "tone": "metal:2"
+     }
+    ],
+    "lights": [
+     {
+      "at": [
+       -1.05,
+       1.5,
+       1.15
+      ],
+      "tone": "practical:2",
+      "panel": [
+       0.55,
+       0.42
+      ],
+      "panel_rot": [
+       0.1,
+       -0.8,
+       0
+      ],
+      "intensity": 15.0,
+      "range": 10,
+      "decay": 1.35
+     },
+     {
+      "at": [
+       2.2,
+       2.4,
+       -3.0
+      ],
+      "tone": "practical:4",
+      "glow": 5,
+      "glow_opacity": 0.35,
+      "intensity": 0.9,
+      "range": 14
+     },
+     {
+      "at": [
+       1.35,
+       1.5,
+       1.1
+      ],
+      "tone": "practical:4",
+      "glow": 2.4,
+      "glow_opacity": 0.3,
+      "intensity": 0.55,
+      "range": 6
+     },
+     {
+      "at": [
+       1.6,
+       2.35,
+       -3.6
+      ],
+      "tone": "practical:3",
+      "panel": [
+       2.6,
+       1.5
+      ],
+      "panel_rot": [
+       0,
+       180,
+       0
+      ],
+      "intensity": 1.0,
+      "range": 11,
+      "glow": 0,
+      "decay": 1.6
+     }
+    ],
+    "figures": [
+     {
+      "id": "musk",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "h": 1.82,
+      "variant": 0,
+      "front": true,
+      "facing": "camera",
+      "mouth": "flat",
+      "mouthScale": 0.85,
+      "look": [
+       0.05,
+       0.0
+      ],
+      "design": {
+       "hair": {
+        "style": "crop",
+        "tone": "ink:3",
+        "sweep": 0.55
+       },
+       "body": {
+        "tone": "wall:1",
+        "style": "shirt"
+       },
+       "legs": "wall:1",
+       "face": {
+        "sy": 1.34,
+        "jaw": 0.55,
+        "eyeX": 0.26,
+        "eyeY": 0.0,
+        "browY": 0.19,
+        "browW": 0.05,
+        "eyeRx": 0.055,
+        "eyeRy": 0.075,
+        "mouthW": 1.3
+       },
+       "browY": 0.2,
+       "headR": 176,
+       "noBlush": true
+      },
+      "light": {
+       "x": -0.92,
+       "y": -0.06,
+       "dark": 0.74,
+       "rim": 0.7,
+       "split": 1.8
+      },
+      "tint": 1.06
+     }
+    ],
+    "camera": {
+     "pos": [
+      0.09,
+      1.14,
+      1.55
+     ],
+     "look": [
+      0.0,
+      1.1,
+      0.0
+     ],
+     "fov": 30
+    },
+    "ambient": 0.55,
+    "key": 1.0,
+    "fill": 0.1,
+    "bounce": 0.2,
+    "grade": {
+     "lift": 0.012,
+     "warm": 0.01,
+     "sat": 0.95,
+     "gam": 1.04,
+     "con": 1.14,
+     "vig": 0.34,
+     "flrMin": 0.01
+    },
+    "ink_far": 20,
+    "ink_width": 1.4,
+    "ink_strength": 0.9,
+    "text": [
+     {
+      "text": "SPACEX",
+      "x": 1480,
+      "y": 150,
+      "size": 50,
+      "fill": "paper:0"
+     },
+     {
+      "text": "2002",
+      "x": 86,
+      "y": 132,
+      "size": 44,
+      "fill": "paper:0"
+     }
+    ]
+   },
+   "ink": {
+    "far": 6,
+    "width": 1.4
+   }
+  }
+ },
+ "grade": {
+  "lift": 0.13,
+  "vig": 0.26
+ }
+}
