@@ -20,14 +20,26 @@
     "io"
    ],
    [
-    15.78,
+    13.724,
     "readScreen",
     0.18,
     "io"
    ],
    [
-    16.33,
+    14.274,
     "leanIn",
+    0.22,
+    "back"
+   ],
+   [
+    15.66,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    16.33,
+    "sweatDrop",
     0.22,
     "back"
    ],
@@ -39,7 +51,7 @@
    ],
    [
     18.805,
-    "sweatDrop",
+    "leanIn",
     0.22,
     "back"
    ],
@@ -50,33 +62,21 @@
     "io"
    ],
    [
-    21.112,
+    20.246,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    20.992,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    26.56,
     "readScreen",
     0.18,
-    "io"
-   ],
-   [
-    21.662,
-    "pointAt",
-    0.22,
-    "back"
-   ],
-   [
-    24.44,
-    "readScreen",
-    0.25,
-    "io"
-   ],
-   [
-    25.11,
-    "pointAt",
-    0.22,
-    "back"
-   ],
-   [
-    26.44,
-    "readScreen",
-    0.25,
     "io"
    ],
    [
@@ -110,20 +110,14 @@
     "io"
    ],
    [
-    32.004,
-    "shakeNo",
-    0.22,
-    "back"
-   ],
-   [
-    32.664,
+    32.784,
     "readScreen",
-    0.25,
+    0.18,
     "io"
    ],
    [
     33.161,
-    "pointAt",
+    "shakeNo",
     0.22,
     "back"
    ],
@@ -141,7 +135,7 @@
    ],
    [
     37.89,
-    "lookLeft",
+    "pointAt",
     0.22,
     "back"
    ],
@@ -153,7 +147,7 @@
    ],
    [
     39.914,
-    "pointAt",
+    "lookLeft",
     0.22,
     "back"
    ],
@@ -164,14 +158,20 @@
     "io"
    ],
    [
-    42.94,
+    41.306,
+    "leanIn",
+    0.22,
+    "back"
+   ],
+   [
+    42.82,
     "readScreen",
-    0.18,
+    0.25,
     "io"
    ],
    [
     43.49,
-    "leanIn",
+    "sweatDrop",
     0.22,
     "back"
    ],
@@ -189,7 +189,7 @@
    ],
    [
     61.83,
-    "facepalm",
+    "leanIn",
     0.22,
     "back"
    ],
@@ -262,24 +262,6 @@
     "io"
    ],
    [
-    19.78,
-    "mugIdle",
-    0.18,
-    "io"
-   ],
-   [
-    20.246,
-    "leanIn",
-    0.22,
-    "back"
-   ],
-   [
-    20.992,
-    "mugIdle",
-    0.25,
-    "io"
-   ],
-   [
     28.08,
     "mugIdle",
     0.18,
@@ -305,7 +287,7 @@
    ],
    [
     34.41,
-    "frozen",
+    "doubleTake",
     0.22,
     "back"
    ],
@@ -335,30 +317,12 @@
    ],
    [
     49.038,
-    "sparkle",
+    "shakeNo",
     0.22,
     "back"
    ],
    [
     49.88,
-    "mugIdle",
-    0.25,
-    "io"
-   ],
-   [
-    53.56,
-    "mugIdle",
-    0.18,
-    "io"
-   ],
-   [
-    54.11,
-    "leanIn",
-    0.22,
-    "back"
-   ],
-   [
-    55.108,
     "mugIdle",
     0.25,
     "io"
@@ -721,29 +685,45 @@
   },
   {
    "id": "s006",
-   "set": "city",
+   "type": "card",
    "start": 11.652,
+   "beat": "card",
+   "segs": [
+    [
+     "Which account?",
+     11.752,
+     13.574
+    ]
+   ],
+   "size": 108
+  },
+  {
+   "id": "s007",
+   "set": "boardroom",
+   "start": 13.724,
    "beat": "act1",
    "cam": {
     "pos": [
-     1.35,
-     0.78,
-     18.16
+     0.34,
+     1.72,
+     4.38
     ],
     "look": [
-     -0.29,
-     13.5,
-     -16.0
+     0.2,
+     1.18,
+     0.6
     ],
-    "fov": 51
+    "fov": 52
    },
    "move": {
     "push": 0.05
    },
    "fg": [
-    "cityFg"
+    "boardFgWide"
    ],
-   "armW": {},
+   "armW": {
+    "dot": 2.7
+   },
    "preset": "wide",
    "mood": "crisis_red",
    "grade": {
@@ -751,62 +731,12 @@
     "sat": 1.46,
     "lift": 0.012
    },
-   "props2d": [
-    {
-     "kind": "chart",
-     "id": "fall6",
-     "in": 11.702,
-     "out": 13.674,
-     "x": 1490,
-     "y": 560,
-     "w": 470,
-     "h": 250,
-     "series": [
-      10,
-      18,
-      26,
-      22,
-      40,
-      62,
-      90,
-      78,
-      120
-     ]
-    }
-   ]
-  },
-  {
-   "id": "s007",
-   "set": "city",
-   "start": 13.724,
-   "beat": "act1",
-   "cam": {
-    "pos": [
-     2.46,
-     0.82,
-     1.36
-    ],
-    "look": [
-     0.2,
-     13.5,
-     -16.0
-    ],
-    "fov": 40
+   "act": {
+    "dot": "dotKeys"
    },
-   "move": {
-    "push": -0.035
-   },
-   "fg": [
-    "cityFg"
+   "hide": [
+    "gus"
    ],
-   "armW": {},
-   "preset": "over_shoulder",
-   "mood": "crisis_red",
-   "grade": {
-    "warm": 0.11,
-    "sat": 1.46,
-    "lift": 0.012
-   },
    "props2d": [
     {
      "kind": "chart",
@@ -836,32 +766,32 @@
   },
   {
    "id": "s008",
-   "set": "restaurant",
+   "set": "boardroom",
    "start": 15.78,
    "beat": "act1",
    "cam": {
     "pos": [
-     0.0,
-     1.68,
-     3.92
+     0.62,
+     1.76,
+     2.52
     ],
     "look": [
      0.0,
-     1.14,
-     0.2
+     1.18,
+     0.6
     ],
-    "fov": 53
+    "fov": 41
    },
    "move": {
-    "push": 0.05
+    "push": -0.035
    },
    "fg": [
-    "restFgTwo"
+    "boardFgWide"
    ],
    "armW": {
     "dot": 2.7
    },
-   "preset": "wide",
+   "preset": "over_shoulder",
    "mood": "crisis_red",
    "grade": {
     "warm": 0.11,
@@ -904,27 +834,79 @@
   },
   {
    "id": "s009",
-   "set": "restaurant",
+   "set": "desk",
    "start": 18.28,
    "beat": "act1",
    "cam": {
     "pos": [
-     0.24,
-     1.72,
-     2.09
+     -0.2,
+     1.52,
+     2.83
     ],
     "look": [
      -0.23,
-     1.14,
-     0.2
+     1.12,
+     0.15
     ],
-    "fov": 39
+    "fov": 51
    },
    "move": {
     "push": 0.05
    },
    "fg": [
-    "restFgTwo"
+    "deskFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
+   "props2d": [
+    {
+     "kind": "gauge",
+     "id": "c1b3_GaugeProp_9",
+     "in": 18.34,
+     "out": 19.74,
+     "x": 430,
+     "y": 560,
+     "text": "FIVE EIGHTS",
+     "from": 0.1,
+     "to": 0.86,
+     "r": 130
+    }
+   ]
+  },
+  {
+   "id": "s010",
+   "set": "desk",
+   "start": 19.78,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     1.07,
+     1.56,
+     1.51
+    ],
+    "look": [
+     0.18,
+     1.12,
+     0.15
+    ],
+    "fov": 40
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "deskFgWide"
    ],
    "armW": {
     "dot": 2.7
@@ -939,68 +921,6 @@
    "act": {
     "dot": "dotKeys"
    },
-   "hide": [
-    "gus"
-   ],
-   "props2d": [
-    {
-     "kind": "gauge",
-     "id": "c1b3_GaugeProp_9",
-     "in": 18.34,
-     "out": 19.74,
-     "x": 1490,
-     "y": 560,
-     "text": "FIVE EIGHTS",
-     "from": 0.1,
-     "to": 0.86,
-     "r": 130
-    }
-   ]
-  },
-  {
-   "id": "s010",
-   "set": "den",
-   "start": 19.78,
-   "beat": "act1",
-   "cam": {
-    "pos": [
-     0.36,
-     1.7,
-     3.8
-    ],
-    "look": [
-     0.18,
-     1.2,
-     -0.35
-    ],
-    "fov": 52
-   },
-   "move": {
-    "pan": [
-     0.35,
-     0,
-     0
-    ]
-   },
-   "fg": [
-    "denFgTwo"
-   ],
-   "armW": {
-    "gus": 2.7
-   },
-   "preset": "wide",
-   "mood": "warm_amber",
-   "grade": {
-    "warm": 0.075,
-    "sat": 1.34,
-    "lift": 0.0
-   },
-   "act": {
-    "gus": "gusKeys"
-   },
-   "hide": [
-    "dot"
-   ],
    "props2d": [
     {
      "kind": "counter",
@@ -1020,49 +940,40 @@
   },
   {
    "id": "s011",
-   "set": "den",
+   "set": "city",
    "start": 21.112,
    "beat": "act2",
    "cam": {
     "pos": [
-     1.13,
-     1.74,
-     1.76
+     2.29,
+     0.78,
+     18.16
     ],
     "look": [
      0.28,
-     1.2,
-     -0.35
+     13.5,
+     -16.0
     ],
-    "fov": 41
+    "fov": 53
    },
    "move": {
     "pan": [
+     0.35,
      0,
-     0.28,
      0
     ]
    },
    "fg": [
-    "denFgTwo"
+    "cityFg"
    ],
-   "armW": {
-    "dot": 2.7
-   },
-   "preset": "over_shoulder",
+   "armW": {},
+   "preset": "wide",
    "mood": "warm_amber",
    "grade": {
     "warm": 0.075,
     "sat": 1.34,
     "lift": 0.0
    },
-   "act": {
-    "dot": "dotKeys"
-   },
-   "hide": [
-    "dot",
-    "gus"
-   ],
    "props2d": [
     {
      "kind": "scale",
@@ -1101,6 +1012,7 @@
      ]
     }
    ],
+   "hide": [],
    "interrupt": "scale",
    "tag": {
     "text": "THE ERROR ACCOUNT",
@@ -1113,25 +1025,76 @@
   },
   {
    "id": "s012",
-   "set": "restaurant",
+   "set": "city",
    "start": 24.56,
    "beat": "act2",
    "cam": {
     "pos": [
-     -0.22,
-     1.68,
-     3.92
+     1.9,
+     0.82,
+     1.36
     ],
     "look": [
      -0.13,
-     1.14,
-     0.2
+     13.5,
+     -16.0
     ],
-    "fov": 51
+    "fov": 39
+   },
+   "move": {
+    "pan": [
+     0,
+     0.28,
+     0
+    ]
+   },
+   "fg": [
+    "cityFg"
+   ],
+   "armW": {},
+   "preset": "over_shoulder",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "props2d": [
+    {
+     "kind": "scale",
+     "id": "c2b0_ScaleProp_12",
+     "in": 24.62,
+     "out": 26.52,
+     "x": 1490,
+     "y": 560,
+     "text": "NICK LEESON",
+     "tilt": 0.26,
+     "left": "PAID",
+     "right": "KEPT"
+    }
+   ]
+  },
+  {
+   "id": "s013",
+   "set": "map_room",
+   "start": 26.56,
+   "beat": "act2",
+   "cam": {
+    "pos": [
+     0.52,
+     1.68,
+     4.0
+    ],
+    "look": [
+     0.4,
+     1.14,
+     0.4
+    ],
+    "fov": 52
    },
    "move": {},
    "fg": [
-    "restFgTwo"
+    "mapFgTable"
    ],
    "armW": {
     "dot": 2.7
@@ -1151,66 +1114,11 @@
    ],
    "props2d": [
     {
-     "kind": "scale",
-     "id": "c2b0_ScaleProp_12",
-     "in": 24.62,
-     "out": 26.52,
-     "x": 1490,
-     "y": 560,
-     "text": "NICK LEESON",
-     "tilt": 0.26,
-     "left": "PAID",
-     "right": "KEPT"
-    }
-   ]
-  },
-  {
-   "id": "s013",
-   "set": "restaurant",
-   "start": 26.56,
-   "beat": "act2",
-   "cam": {
-    "pos": [
-     0.78,
-     1.72,
-     2.09
-    ],
-    "look": [
-     0.1,
-     1.14,
-     0.2
-    ],
-    "fov": 40
-   },
-   "move": {
-    "push": 0.05
-   },
-   "fg": [
-    "restFgTwo"
-   ],
-   "armW": {
-    "dot": 2.7
-   },
-   "preset": "over_shoulder",
-   "mood": "cold_blue",
-   "grade": {
-    "warm": -0.025,
-    "sat": 1.22,
-    "lift": 0.005
-   },
-   "act": {
-    "dot": "dotKeys"
-   },
-   "hide": [
-    "gus"
-   ],
-   "props2d": [
-    {
      "kind": "chart",
      "id": "c2b0_ChartTrack_13",
      "in": 26.62,
      "out": 28.04,
-     "x": 1490,
+     "x": 430,
      "y": 560,
      "text": "THE FALL",
      "series": [
@@ -1244,32 +1152,32 @@
   },
   {
    "id": "s014",
-   "set": "den",
+   "set": "map_room",
    "start": 28.08,
    "beat": "act2",
    "cam": {
     "pos": [
-     -0.42,
-     1.7,
-     3.8
+     0.49,
+     1.72,
+     2.23
     ],
     "look": [
-     -0.29,
-     1.2,
-     -0.35
+     0.01,
+     1.14,
+     0.4
     ],
-    "fov": 53
+    "fov": 41
    },
    "move": {
     "push": 0.05
    },
    "fg": [
-    "denFgTwo"
+    "mapFgTable"
    ],
    "armW": {
     "gus": 2.7
    },
-   "preset": "wide",
+   "preset": "over_shoulder",
    "mood": "cold_blue",
    "grade": {
     "warm": -0.025,
@@ -1288,7 +1196,7 @@
      "id": "c2b0_ReceiptMachine_14",
      "in": 28.14,
      "out": 29.4,
-     "x": 430,
+     "x": 1490,
      "y": 560,
      "text": "THE SALE",
      "lines": [
@@ -1301,32 +1209,32 @@
   },
   {
    "id": "s015",
-   "set": "den",
+   "set": "boardroom",
    "start": 29.44,
    "beat": "act2",
    "cam": {
     "pos": [
-     1.01,
-     1.74,
-     1.76
+     0.34,
+     1.72,
+     4.38
     ],
     "look": [
      0.2,
-     1.2,
-     -0.35
+     1.18,
+     0.6
     ],
-    "fov": 39
+    "fov": 51
    },
    "move": {
     "push": 0.04
    },
    "fg": [
-    "denFgTwo"
+    "boardFgWide"
    ],
    "armW": {
     "dot": 2.7
    },
-   "preset": "over_shoulder",
+   "preset": "wide",
    "mood": "crisis_red",
    "grade": {
     "warm": 0.11,
@@ -1368,86 +1276,41 @@
   },
   {
    "id": "s016",
-   "set": "restaurant",
+   "type": "card",
    "start": 31.584,
-   "beat": "act2",
-   "cam": {
-    "pos": [
-     0.0,
-     1.68,
-     3.92
-    ],
-    "look": [
-     0.0,
-     1.14,
-     0.2
-    ],
-    "fov": 52
-   },
-   "move": {
-    "push": 0.05
-   },
-   "fg": [
-    "restFgTwo"
+   "beat": "card",
+   "segs": [
+    [
+     "Nick Leeson was sent to Singapore to trade",
+     31.684,
+     32.634
+    ]
    ],
-   "armW": {
-    "dot": 2.7
-   },
-   "preset": "wide",
-   "mood": "crisis_red",
-   "grade": {
-    "warm": 0.11,
-    "sat": 1.46,
-    "lift": 0.012
-   },
-   "act": {
-    "dot": "dotKeys"
-   },
-   "hide": [
-    "gus"
-   ],
-   "props2d": [
-    {
-     "kind": "gauge",
-     "id": "c2b0_GaugeProp_16",
-     "in": 31.644,
-     "out": 32.544,
-     "x": 1490,
-     "y": 560,
-     "text": "NICK LEESON",
-     "from": 0.1,
-     "to": 0.86,
-     "r": 130
-    }
-   ]
+   "size": 108
   },
   {
    "id": "s017",
-   "set": "restaurant",
+   "set": "boardroom",
    "start": 32.784,
    "beat": "act2",
    "cam": {
     "pos": [
      0.24,
-     1.72,
-     2.09
+     1.76,
+     2.52
     ],
     "look": [
      -0.23,
-     1.14,
-     0.2
+     1.18,
+     0.6
     ],
     "fov": 41
    },
    "move": {
-    "pan": [
-     0.35,
-     0,
-     0
-    ]
+    "push": 0.05
    },
    "fg": [
-    "restFgTwo"
+    "boardFgWide"
    ],
    "armW": {
     "dot": 2.7
@@ -1484,31 +1347,27 @@
   },
   {
    "id": "s018",
-   "set": "den",
+   "set": "restaurant",
    "start": 33.86,
    "beat": "act2",
    "cam": {
     "pos": [
-     0.36,
-     1.7,
-     3.8
+     0.3,
+     1.68,
+     3.92
     ],
     "look": [
      0.18,
-     1.2,
-     -0.35
+     1.14,
+     0.2
     ],
     "fov": 51
    },
    "move": {
-    "pan": [
-     0,
-     0.28,
-     0
-    ]
+    "push": 0.05
    },
    "fg": [
-    "denFgTwo"
+    "restFgTwo"
    ],
    "armW": {
     "gus": 2.7
@@ -1567,30 +1426,36 @@
   },
   {
    "id": "s019",
-   "set": "desk",
+   "set": "restaurant",
    "start": 37.34,
    "beat": "act2",
    "cam": {
     "pos": [
-     0.64,
-     1.52,
-     2.83
+     1.08,
+     1.72,
+     2.09
     ],
     "look": [
      0.28,
-     1.12,
-     0.15
+     1.14,
+     0.2
     ],
-    "fov": 52
+    "fov": 40
    },
-   "move": {},
+   "move": {
+    "pan": [
+     0.35,
+     0,
+     0
+    ]
+   },
    "fg": [
-    "deskFgWide"
+    "restFgTwo"
    ],
    "armW": {
     "dot": 2.7
    },
-   "preset": "wide",
+   "preset": "over_shoulder",
    "mood": "warm_amber",
    "grade": {
     "warm": 0.075,
@@ -1600,6 +1465,9 @@
    "act": {
     "dot": "dotKeys"
    },
+   "hide": [
+    "gus"
+   ],
    "props2d": [
     {
      "kind": "counter",
@@ -1619,32 +1487,36 @@
   },
   {
    "id": "s020",
-   "set": "desk",
+   "set": "den",
    "start": 39.46,
    "beat": "act2",
    "cam": {
     "pos": [
-     0.55,
-     1.56,
-     1.51
+     -0.16,
+     1.7,
+     3.8
     ],
     "look": [
      -0.13,
-     1.12,
-     0.15
+     1.2,
+     -0.35
     ],
-    "fov": 41
+    "fov": 53
    },
    "move": {
-    "push": -0.035
+    "pan": [
+     0,
+     0.28,
+     0
+    ]
    },
    "fg": [
-    "deskFgWide"
+    "denFgTwo"
    ],
    "armW": {
     "dot": 2.7
    },
-   "preset": "over_shoulder",
+   "preset": "wide",
    "mood": "warm_amber",
    "grade": {
     "warm": 0.075,
@@ -1654,6 +1526,9 @@
    "act": {
     "dot": "dotKeys"
    },
+   "hide": [
+    "gus"
+   ],
    "props2d": [
     {
      "kind": "scale",
@@ -1671,48 +1546,41 @@
   },
   {
    "id": "s021",
-   "set": "city",
+   "set": "den",
    "start": 40.756,
    "beat": "act2",
    "cam": {
     "pos": [
-     1.99,
-     0.78,
-     18.16
+     0.83,
+     1.74,
+     1.76
     ],
     "look": [
      0.1,
-     13.5,
-     -16.0
+     1.2,
+     -0.35
     ],
-    "fov": 51
+    "fov": 39
    },
-   "move": {
-    "push": 0.05
-   },
+   "move": {},
    "fg": [
-    "cityFg"
+    "denFgTwo"
    ],
-   "armW": {},
-   "preset": "wide",
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
    "mood": "cold_blue",
    "grade": {
     "warm": -0.025,
     "sat": 1.22,
     "lift": 0.005
    },
-   "props2d": [
-    {
-     "kind": "counter",
-     "id": "fall21",
-     "in": 40.806,
-     "out": 42.89,
-     "x": 1470,
-     "y": 300,
-     "from": 0,
-     "to": 1000000,
-     "size": 120
-    }
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "gus"
    ]
   },
   {
@@ -1734,7 +1602,7 @@
     "fov": 52
    },
    "move": {
-    "push": 0.05
+    "push": -0.035
    },
    "fg": [
     "vaultFgTable"
@@ -1851,11 +1719,7 @@
     "fov": 51
    },
    "move": {
-    "pan": [
-     0.35,
-     0,
-     0
-    ]
+    "push": 0.05
    },
    "fg": [
     "mapFgTable"
@@ -1910,11 +1774,7 @@
     "fov": 52
    },
    "move": {
-    "pan": [
-     0,
-     0.28,
-     0
-    ]
+    "push": 0.05
    },
    "fg": [
     "srvFgTech"
@@ -1935,60 +1795,17 @@
   },
   {
    "id": "s026",
-   "set": "boardroom",
+   "type": "card",
    "start": 53.56,
-   "beat": "act3",
-   "cam": {
-    "pos": [
-     0.3,
-     1.72,
-     4.38
-    ],
-    "look": [
-     0.18,
-     1.18,
-     0.6
-    ],
-    "fov": 53
-   },
-   "move": {
-    "push": 0.05
-   },
-   "fg": [
-    "boardFgWide"
+   "beat": "card",
+   "segs": [
+    [
+     "In February nineteen ninety five, the losses",
+     53.66,
+     55.078
+    ]
    ],
-   "armW": {
-    "gus": 2.7
-   },
-   "preset": "wide",
-   "mood": "crisis_red",
-   "grade": {
-    "warm": 0.11,
-    "sat": 1.46,
-    "lift": 0.012
-   },
-   "act": {
-    "gus": "gusKeys"
-   },
-   "hide": [
-    "dot"
-   ],
-   "props2d": [
-    {
-     "kind": "receipt",
-     "id": "c3b0_ReceiptMachine_26",
-     "in": 53.62,
-     "out": 54.948,
-     "x": 430,
-     "y": 560,
-     "text": "THE SALE",
-     "lines": [
-      "ONE ORDER",
-      "ONE BAD DAY",
-      "TOTAL: ALL OF IT"
-     ]
-    }
-   ]
+   "size": 108
   },
   {
    "id": "s027",
@@ -2008,7 +1825,13 @@
     ],
     "fov": 51
    },
-   "move": {},
+   "move": {
+    "pan": [
+     0.35,
+     0,
+     0
+    ]
+   },
    "fg": [
     "courtFgTable"
    ],
@@ -2054,7 +1877,11 @@
     "fov": 40
    },
    "move": {
-    "push": 0.05
+    "pan": [
+     0,
+     0.28,
+     0
+    ]
    },
    "fg": [
     "courtFgTable"
@@ -2102,16 +1929,16 @@
    "beat": "act3",
    "cam": {
     "pos": [
-     0.78,
-     1.76,
-     2.52
+     0.16,
+     1.72,
+     4.38
     ],
     "look": [
      0.1,
      1.18,
      0.6
     ],
-    "fov": 41
+    "fov": 53
    },
    "move": {
     "push": 0.05
@@ -2122,7 +1949,7 @@
    "armW": {
     "dot": 2.7
    },
-   "preset": "over_shoulder",
+   "preset": "wide",
    "mood": "warm_amber",
    "grade": {
     "warm": 0.075,
@@ -2168,9 +1995,7 @@
     ],
     "fov": 35
    },
-   "move": {
-    "push": 0.05
-   },
+   "move": {},
    "fg": [
     "courtFgTable"
    ],
@@ -2216,7 +2041,7 @@
     "fov": 52
    },
    "move": {
-    "push": -0.035
+    "push": 0.05
    },
    "fg": [
     "courtFgTable"

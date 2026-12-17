@@ -2,25 +2,25 @@
  "acting": {
   "dotKeys": [
    [
-    0.98,
+    1.0,
     "readScreen",
     0.18,
     "io"
    ],
    [
-    1.53,
+    1.55,
     "lookLeft",
     0.22,
     "back"
    ],
    [
-    4.46,
+    4.48,
     "readScreen",
     0.25,
     "io"
    ],
    [
-    5.13,
+    5.15,
     "browUp",
     0.22,
     "back"
@@ -80,26 +80,14 @@
     "io"
    ],
    [
-    22.26,
+    25.62,
     "readScreen",
     0.18,
     "io"
    ],
    [
-    22.81,
-    "doubleTake",
-    0.22,
-    "back"
-   ],
-   [
-    25.5,
-    "readScreen",
-    0.25,
-    "io"
-   ],
-   [
     26.17,
-    "frozen",
+    "doubleTake",
     0.22,
     "back"
    ],
@@ -111,7 +99,7 @@
    ],
    [
     29.77,
-    "shakeNo",
+    "frozen",
     0.22,
     "back"
    ],
@@ -123,24 +111,12 @@
    ],
    [
     32.79,
-    "sparkle",
+    "shakeNo",
     0.22,
     "back"
    ],
    [
     34.628,
-    "readScreen",
-    0.25,
-    "io"
-   ],
-   [
-    35.161,
-    "lookLeft",
-    0.22,
-    "back"
-   ],
-   [
-    35.808,
     "readScreen",
     0.25,
     "io"
@@ -153,7 +129,7 @@
    ],
    [
     43.154,
-    "browUp",
+    "sparkle",
     0.22,
     "back"
    ],
@@ -172,13 +148,49 @@
     "io"
    ],
    [
-    0.343,
+    0.35,
     "lookLeft",
     0.22,
     "back"
    ],
    [
-    0.86,
+    0.88,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    22.26,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    22.81,
+    "browUp",
+    0.22,
+    "back"
+   ],
+   [
+    25.5,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    34.748,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    35.161,
+    "sweatDrop",
+    0.22,
+    "back"
+   ],
+   [
+    35.808,
     "mugIdle",
     0.25,
     "io"
@@ -263,7 +275,7 @@
      "kind": "scale",
      "id": "a1b0_ScaleProp_0",
      "in": 0.06,
-     "out": 0.94,
+     "out": 0.96,
      "x": 430,
      "y": 560,
      "text": "LONDON SOUTH",
@@ -284,7 +296,7 @@
   {
    "id": "s001",
    "set": "restaurant",
-   "start": 0.98,
+   "start": 1.0,
    "beat": "act1",
    "cam": {
     "pos": [
@@ -325,7 +337,7 @@
   {
    "id": "s002",
    "set": "den",
-   "start": 4.58,
+   "start": 4.6,
    "beat": "act1",
    "cam": {
     "pos": [
@@ -370,7 +382,7 @@
     {
      "kind": "chart",
      "id": "a1b0_ChartTrack_2",
-     "in": 4.64,
+     "in": 4.66,
      "out": 6.008,
      "x": 1490,
      "y": 560,
@@ -394,7 +406,7 @@
     {
      "kind": "lowerthird",
      "id": "lt2",
-     "in": 4.7,
+     "in": 4.72,
      "out": 6.048,
      "x": 372,
      "y": 858,
@@ -673,88 +685,44 @@
   },
   {
    "id": "s009",
-   "set": "city",
+   "type": "card",
    "start": 18.74,
+   "beat": "card",
+   "segs": [
+    [
+     "And when it broke, it did not break slowly.",
+     18.84,
+     22.11
+    ]
+   ],
+   "size": 108
+  },
+  {
+   "id": "s010",
+   "set": "boardroom",
+   "start": 22.26,
    "beat": "act5",
    "cam": {
     "pos": [
-     1.45,
-     0.78,
-     18.16
+     0.3,
+     1.72,
+     4.38
     ],
     "look": [
-     -0.23,
-     13.5,
-     -16.0
+     0.18,
+     1.18,
+     0.6
     ],
-    "fov": 51
+    "fov": 52
    },
    "move": {
     "push": 0.05
    },
    "fg": [
-    "cityFg"
-   ],
-   "armW": {},
-   "preset": "wide",
-   "mood": "warm_amber",
-   "grade": {
-    "warm": 0.075,
-    "sat": 1.34,
-    "lift": 0.0
-   },
-   "props2d": [
-    {
-     "kind": "counter",
-     "id": "fall9",
-     "in": 18.79,
-     "out": 22.21,
-     "x": 1470,
-     "y": 300,
-     "from": 0,
-     "to": 1000000,
-     "size": 120
-    }
-   ],
-   "tag": {
-    "text": "PAYOFF",
-    "t0": 18.79,
-    "t1": 19.19,
-    "x": 110,
-    "y": 165,
-    "size": 62
-   }
-  },
-  {
-   "id": "s010",
-   "set": "desk",
-   "start": 22.26,
-   "beat": "act5",
-   "cam": {
-    "pos": [
-     0.48,
-     1.52,
-     2.83
-    ],
-    "look": [
-     0.18,
-     1.12,
-     0.15
-    ],
-    "fov": 52
-   },
-   "move": {
-    "pan": [
-     0.35,
-     0,
-     0
-    ]
-   },
-   "fg": [
-    "deskFgWide"
+    "boardFgWide"
    ],
    "armW": {
-    "dot": 2.7
+    "gus": 2.7
    },
    "preset": "wide",
    "mood": "warm_amber",
@@ -764,8 +732,12 @@
     "lift": 0.0
    },
    "act": {
-    "dot": "dotKeys"
+    "gus": "gusKeys"
    },
+   "hide": [
+    "dot",
+    "gus"
+   ],
    "props2d": [
     {
      "kind": "gauge",
@@ -804,38 +776,35 @@
      ]
     }
    ],
-   "hide": [
-    "dot"
-   ],
    "interrupt": "gauge"
   },
   {
    "id": "s011",
-   "set": "desk",
+   "set": "boardroom",
    "start": 25.62,
    "beat": "act5",
    "cam": {
     "pos": [
-     1.23,
-     1.56,
-     1.51
+     1.08,
+     1.76,
+     2.52
     ],
     "look": [
      0.28,
-     1.12,
-     0.15
+     1.18,
+     0.6
     ],
     "fov": 41
    },
    "move": {
     "pan": [
+     0.35,
      0,
-     0.28,
      0
     ]
    },
    "fg": [
-    "deskFgWide"
+    "boardFgWide"
    ],
    "armW": {
     "dot": 2.7
@@ -850,6 +819,9 @@
    "act": {
     "dot": "dotKeys"
    },
+   "hide": [
+    "gus"
+   ],
    "props2d": [
     {
      "kind": "chart",
@@ -890,25 +862,31 @@
   },
   {
    "id": "s012",
-   "set": "boardroom",
+   "set": "desk",
    "start": 29.22,
    "beat": "act5",
    "cam": {
     "pos": [
-     -0.22,
-     1.72,
-     4.38
+     -0.04,
+     1.52,
+     2.83
     ],
     "look": [
      -0.13,
-     1.18,
-     0.6
+     1.12,
+     0.15
     ],
     "fov": 51
    },
-   "move": {},
+   "move": {
+    "pan": [
+     0,
+     0.28,
+     0
+    ]
+   },
    "fg": [
-    "boardFgWide"
+    "deskFgWide"
    ],
    "armW": {
     "dot": 2.7
@@ -923,9 +901,6 @@
    "act": {
     "dot": "dotKeys"
    },
-   "hide": [
-    "gus"
-   ],
    "props2d": [
     {
      "kind": "counter",
@@ -945,27 +920,25 @@
   },
   {
    "id": "s013",
-   "set": "boardroom",
+   "set": "desk",
    "start": 32.24,
    "beat": "act5",
    "cam": {
     "pos": [
-     0.78,
-     1.76,
-     2.52
+     0.93,
+     1.56,
+     1.51
     ],
     "look": [
      0.1,
-     1.18,
-     0.6
+     1.12,
+     0.15
     ],
     "fov": 40
    },
-   "move": {
-    "push": 0.05
-   },
+   "move": {},
    "fg": [
-    "boardFgWide"
+    "deskFgWide"
    ],
    "armW": {
     "dot": 2.7
@@ -980,9 +953,6 @@
    "act": {
     "dot": "dotKeys"
    },
-   "hide": [
-    "gus"
-   ],
    "props2d": [
     {
      "kind": "gauge",
@@ -1011,19 +981,19 @@
   },
   {
    "id": "s014",
-   "set": "desk",
+   "set": "boardroom",
    "start": 34.748,
    "beat": "act5",
    "cam": {
     "pos": [
-     -0.3,
-     1.52,
-     2.83
+     -0.48,
+     1.72,
+     4.38
     ],
     "look": [
      -0.29,
-     1.12,
-     0.15
+     1.18,
+     0.6
     ],
     "fov": 53
    },
@@ -1031,10 +1001,10 @@
     "push": 0.05
    },
    "fg": [
-    "deskFgWide"
+    "boardFgWide"
    ],
    "armW": {
-    "dot": 2.7
+    "gus": 2.7
    },
    "preset": "wide",
    "mood": "cold_blue",
@@ -1044,8 +1014,11 @@
     "lift": 0.005
    },
    "act": {
-    "dot": "dotKeys"
+    "gus": "gusKeys"
    },
+   "hide": [
+    "dot"
+   ],
    "props2d": [
     {
      "kind": "counter",
@@ -1213,11 +1186,7 @@
     "fov": 51
    },
    "move": {
-    "pan": [
-     0.35,
-     0,
-     0
-    ]
+    "push": 0.05
    },
    "fg": [
     "restFgTwo"

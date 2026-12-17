@@ -133,6 +133,11 @@ def split_span(span, words, hook, bounds, tol_ms=None):
                 if not (cur + MIN_SHOT_MS < b <= hi2):
                     b = hi2
         b = int(b)
+        if len(cuts) == 1:
+            # the opening cut must land at or after MIN_SHOT_MS: a clause boundary a few
+            # milliseconds early still reads as on-word, so the shot is nudged, not moved
+            b = max(b, cur + MIN_SHOT_MS)
+        b = min(b, end - 300)
         if b <= cur + 400:
             break
         cuts.append(b)
@@ -411,6 +416,28 @@ def main(argv=None):
             continue
         kept.append(sh)
     shots = kept
+
+    # Typing cards: the reference types a card every few seconds of runtime. The script only
+    # supplies its own black cards, which left both example films under the 3.2-5.0/min band,
+    # so picture shots are converted to cards (the narration keeps playing over them) until the
+    # rate is inside it. Converting keeps the timeline and the audio untouched.
+    dur_s = max(1e-6, total / 1000.0)
+    CARD_TARGET_PER_MIN = float(_os.environ.get("PB_CARDS_PER_MIN", 4.0))
+    have = sum(1 for s in shots if s.get("stage") == "BlackTitleCard")
+    want = max(have, int(round(CARD_TARGET_PER_MIN * dur_s / 60.0)))
+    pics = [i for i, s in enumerate(shots) if s.get("stage") != "BlackTitleCard"]
+    need = min(want - have, len(pics) - 1)
+    if need > 0:
+        step = len(pics) / float(need)
+        picks = [pics[min(len(pics) - 1, int(step * (k + 0.5)))] for k in range(need)]
+        for i in picks:
+            sh = shots[i]
+            sh["stage"] = "BlackTitleCard"
+            sh["transition"] = "cut"
+            sh["room"] = "none"
+            sh["props"], sh["overlays"], sh["characters"], sh["splits"] = [], [], [], []
+            sh["subtitle"] = clip_words(sh.get("subtitle") or "", 46)
+            sh["camera"] = {"move": "static", "scale": 1.0}
 
     for s in shots:
         s.pop("_merged", None)

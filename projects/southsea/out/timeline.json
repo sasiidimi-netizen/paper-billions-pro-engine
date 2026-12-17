@@ -30,7 +30,7 @@
   {
    "id": "s000",
    "start_ms": 0,
-   "end_ms": 980,
+   "end_ms": 1000,
    "act": 1,
    "stage": "Stage25D",
    "room": "dinner",
@@ -45,10 +45,10 @@
      "kind": "ScaleProp",
      "id": "a1b0_ScaleProp_0",
      "in_ms": 60,
-     "out_ms": 940,
+     "out_ms": 960,
      "position": "center",
      "text": "LONDON SOUTH",
-     "impact_ms": 490,
+     "impact_ms": 500,
      "accent": "#E7CB7E"
     }
    ],
@@ -71,8 +71,8 @@
   },
   {
    "id": "s001",
-   "start_ms": 980,
-   "end_ms": 4580,
+   "start_ms": 1000,
+   "end_ms": 4600,
    "act": 1,
    "stage": "Stage25D",
    "room": "street",
@@ -102,7 +102,7 @@
   },
   {
    "id": "s002",
-   "start_ms": 4580,
+   "start_ms": 4600,
    "end_ms": 6188,
    "act": 1,
    "stage": "Stage3DTrack",
@@ -117,11 +117,11 @@
     {
      "kind": "ChartTrack",
      "id": "a1b0_ChartTrack_2",
-     "in_ms": 4640,
+     "in_ms": 4660,
      "out_ms": 6008,
      "position": "center",
      "text": "THE CURVE",
-     "impact_ms": 5314,
+     "impact_ms": 5324,
      "accent": "#E7CB7E"
     }
    ],
@@ -129,7 +129,7 @@
     {
      "kind": "LowerThird",
      "id": "lt2",
-     "in_ms": 4700,
+     "in_ms": 4720,
      "out_ms": 6048,
      "name": "IN LONDON, THE SOUTH SEA",
      "pose": "hold",
@@ -366,30 +366,17 @@
    "start_ms": 18740,
    "end_ms": 22260,
    "act": 5,
-   "stage": "Stage25D",
-   "room": "skyline",
-   "transition": "WhipPan",
+   "stage": "BlackTitleCard",
+   "room": "none",
+   "transition": "cut",
    "camera": {
-    "move": "push_in",
-    "scale": 1.08
+    "move": "static",
+    "scale": 1.0
    },
    "subtitle": "And when it broke, it did not break slowly.",
    "props": [],
    "overlays": [],
-   "characters": [
-    {
-     "id": "CHAR_ANALYST",
-     "name": "Analyst",
-     "voice": "CHAR_ANALYST",
-     "pose": "point",
-     "x_pct": 26,
-     "head": "heads/char_analyst_closed.png",
-     "glasses": false,
-     "shades": false,
-     "lip_sync": false,
-     "lines": []
-    }
-   ],
+   "characters": [],
    "splits": []
   },
   {
@@ -793,37 +780,37 @@
    "event": "prop_enter"
   },
   {
-   "t_ms": 490,
+   "t_ms": 500,
    "file": "thud_slam.wav",
    "db": -7.0,
    "event": "prop_impact"
   },
   {
-   "t_ms": 550,
+   "t_ms": 560,
    "file": "dust_puff.wav",
    "db": -14.0,
    "event": "prop_impact"
   },
   {
-   "t_ms": 980,
+   "t_ms": 1000,
    "file": "whoosh_whip.wav",
    "db": -7.0,
    "event": "transition"
   },
   {
-   "t_ms": 980,
+   "t_ms": 1000,
    "file": "tick.wav",
    "db": -17.0,
    "event": "beat_cut"
   },
   {
-   "t_ms": 4580,
+   "t_ms": 4600,
    "file": "tick.wav",
    "db": -17.0,
    "event": "beat_cut"
   },
   {
-   "t_ms": 4640,
+   "t_ms": 4660,
    "file": "pop.wav",
    "db": -10.0,
    "event": "prop_enter"

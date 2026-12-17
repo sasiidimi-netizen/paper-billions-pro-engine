@@ -264,43 +264,17 @@
    "start_ms": 11652,
    "end_ms": 13724,
    "act": 1,
-   "stage": "Stage25D",
-   "room": "street",
+   "stage": "BlackTitleCard",
+   "room": "none",
    "transition": "cut",
    "camera": {
-    "move": "push_in",
-    "scale": 1.08
+    "move": "static",
+    "scale": 1.0
    },
    "subtitle": "Which account?",
    "props": [],
-   "overlays": [
-    {
-     "kind": "SpeedParticles",
-     "id": "sp6",
-     "in_ms": 11652,
-     "out_ms": 13524,
-     "mode": "speedlines"
-    }
-   ],
-   "characters": [
-    {
-     "id": "CHAR_EVERYMAN",
-     "name": "Everyman",
-     "voice": "CHAR_EVERYMAN",
-     "x_pct": 34,
-     "head": "heads/char_everyman_closed.png",
-     "glasses": false,
-     "shades": false,
-     "lip_sync": true,
-     "lines": [
-      {
-       "text": "Which account?",
-       "start_ms": 11652,
-       "end_ms": 13524
-      }
-     ]
-    }
-   ],
+   "overlays": [],
+   "characters": [],
    "splits": []
   },
   {
@@ -675,41 +649,17 @@
    "start_ms": 31584,
    "end_ms": 32784,
    "act": 2,
-   "stage": "Stage25D",
-   "room": "dinner",
-   "transition": "WhipPan",
+   "stage": "BlackTitleCard",
+   "room": "none",
+   "transition": "cut",
    "camera": {
-    "move": "push_in",
-    "scale": 1.08
+    "move": "static",
+    "scale": 1.0
    },
-   "subtitle": "Nick Leeson was sent to Singapore to trade futures. He was twenty five years old. When a trade lost money, he",
-   "props": [
-    {
-     "kind": "GaugeProp",
-     "id": "c2b0_GaugeProp_16",
-     "in_ms": 31644,
-     "out_ms": 32544,
-     "position": "center",
-     "text": "NICK LEESON",
-     "impact_ms": 32084,
-     "accent": "#E7CB7E"
-    }
-   ],
+   "subtitle": "Nick Leeson was sent to Singapore to trade",
+   "props": [],
    "overlays": [],
-   "characters": [
-    {
-     "id": "CHAR_INSIDER",
-     "name": "Insider",
-     "voice": "CHAR_INSIDER",
-     "pose": "cross",
-     "x_pct": 74,
-     "head": "heads/char_insider_closed.png",
-     "glasses": false,
-     "shades": false,
-     "lip_sync": false,
-     "lines": []
-    }
-   ],
+   "characters": [],
    "splits": []
   },
   {
@@ -1096,41 +1046,17 @@
    "start_ms": 53560,
    "end_ms": 55228,
    "act": 3,
-   "stage": "Stage25D",
-   "room": "vault",
-   "transition": "WhipPan",
+   "stage": "BlackTitleCard",
+   "room": "none",
+   "transition": "cut",
    "camera": {
-    "move": "push_in",
-    "scale": 1.08
+    "move": "static",
+    "scale": 1.0
    },
-   "subtitle": "In February nineteen ninety five, the losses could not be hidden any more. Barings collapsed. A bank with two",
-   "props": [
-    {
-     "kind": "ReceiptMachine",
-     "id": "c3b0_ReceiptMachine_26",
-     "in_ms": 53620,
-     "out_ms": 54948,
-     "position": "center",
-     "text": "THE SALE",
-     "impact_ms": 54274,
-     "accent": "#E7CB7E"
-    }
-   ],
+   "subtitle": "In February nineteen ninety five, the losses",
+   "props": [],
    "overlays": [],
-   "characters": [
-    {
-     "id": "CHAR_AUTHORITY",
-     "name": "Authority",
-     "voice": "CHAR_AUTHORITY",
-     "pose": "point",
-     "x_pct": 74,
-     "head": "heads/char_authority_closed.png",
-     "glasses": false,
-     "shades": false,
-     "lip_sync": false,
-     "lines": []
-    }
-   ],
+   "characters": [],
    "splits": []
   },
   {

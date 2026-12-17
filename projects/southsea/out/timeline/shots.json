@@ -4,9 +4,9 @@
   {
    "id": "s000",
    "start": 0,
-   "end": 0.9666666666666667,
+   "end": 1,
    "f0": 0,
-   "f1": 29,
+   "f1": 30,
    "type": "pic",
    "set": "restaurant",
    "move": {
@@ -17,10 +17,10 @@
   },
   {
    "id": "s001",
-   "start": 0.9666666666666667,
-   "end": 4.566666666666666,
-   "f0": 29,
-   "f1": 137,
+   "start": 1,
+   "end": 4.6,
+   "f0": 30,
+   "f1": 138,
    "type": "pic",
    "set": "restaurant",
    "move": {
@@ -31,9 +31,9 @@
   },
   {
    "id": "s002",
-   "start": 4.566666666666666,
+   "start": 4.6,
    "end": 6.2,
-   "f0": 137,
+   "f0": 138,
    "f1": 186,
    "type": "pic",
    "set": "den",
@@ -137,13 +137,11 @@
    "end": 22.266666666666666,
    "f0": 562,
    "f1": 668,
-   "type": "pic",
-   "set": "city",
-   "move": {
-    "push": 0.05
-   },
-   "preset": "wide",
-   "mood": "warm_amber"
+   "type": "card",
+   "set": null,
+   "move": {},
+   "preset": null,
+   "mood": null
   },
   {
    "id": "s010",
@@ -152,13 +150,9 @@
    "f0": 668,
    "f1": 769,
    "type": "pic",
-   "set": "desk",
+   "set": "boardroom",
    "move": {
-    "pan": [
-     0.35,
-     0,
-     0
-    ]
+    "push": 0.05
    },
    "preset": "wide",
    "mood": "warm_amber"
@@ -170,11 +164,11 @@
    "f0": 769,
    "f1": 877,
    "type": "pic",
-   "set": "desk",
+   "set": "boardroom",
    "move": {
     "pan": [
+     0.35,
      0,
-     0.28,
      0
     ]
    },
@@ -188,8 +182,14 @@
    "f0": 877,
    "f1": 967,
    "type": "pic",
-   "set": "boardroom",
-   "move": {},
+   "set": "desk",
+   "move": {
+    "pan": [
+     0,
+     0.28,
+     0
+    ]
+   },
    "preset": "wide",
    "mood": "cold_blue"
   },
@@ -200,10 +200,8 @@
    "f0": 967,
    "f1": 1042,
    "type": "pic",
-   "set": "boardroom",
-   "move": {
-    "push": 0.05
-   },
+   "set": "desk",
+   "move": {},
    "preset": "over_shoulder",
    "mood": "cold_blue"
   },
@@ -214,7 +212,7 @@
    "f0": 1042,
    "f1": 1078,
    "type": "pic",
-   "set": "desk",
+   "set": "boardroom",
    "move": {
     "push": 0.05
    },
@@ -270,11 +268,7 @@
    "type": "pic",
    "set": "restaurant",
    "move": {
-    "pan": [
-     0.35,
-     0,
-     0
-    ]
+    "push": 0.05
    },
    "preset": "wide",
    "mood": "warm_amber"

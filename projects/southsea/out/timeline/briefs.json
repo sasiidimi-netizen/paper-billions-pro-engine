@@ -7,8 +7,8 @@
   "den",
   "city",
   "stage",
-  "desk",
   "boardroom",
+  "desk",
   "server"
  ],
  "cast": [
@@ -133,23 +133,17 @@
   },
   {
    "shot": "s009",
-   "kind": "picture",
-   "from": "Stage25D/skyline",
-   "to": "city",
-   "subjects": [],
-   "props": [
-    "counter"
-   ],
-   "overlays": [],
-   "camera": "push_in"
+   "kind": "card",
+   "from": "BlackTitleCard",
+   "to": "typing card"
   },
   {
    "shot": "s010",
    "kind": "picture",
    "from": "Stage25D/office",
-   "to": "desk",
+   "to": "boardroom",
    "subjects": [
-    "dot"
+    "gus"
    ],
    "props": [
     "counter"
@@ -161,7 +155,7 @@
    "shot": "s011",
    "kind": "picture",
    "from": "Stage3DTrack/dinner",
-   "to": "desk",
+   "to": "boardroom",
    "subjects": [
     "dot"
    ],
@@ -178,7 +172,7 @@
    "shot": "s012",
    "kind": "picture",
    "from": "Stage25D/office",
-   "to": "boardroom",
+   "to": "desk",
    "subjects": [
     "dot"
    ],
@@ -192,7 +186,7 @@
    "shot": "s013",
    "kind": "picture",
    "from": "Stage25D/dinner",
-   "to": "boardroom",
+   "to": "desk",
    "subjects": [
     "dot"
    ],
@@ -209,9 +203,9 @@
    "shot": "s014",
    "kind": "picture",
    "from": "Stage25D/office",
-   "to": "desk",
+   "to": "boardroom",
    "subjects": [
-    "dot"
+    "gus"
    ],
    "props": [
     "counter"

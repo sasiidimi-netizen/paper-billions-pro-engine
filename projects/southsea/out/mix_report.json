@@ -6,11 +6,11 @@
  "silence_windows": 2,
  "lufs_before": {
   "input_i": -20.96,
-  "input_tp": -1.15,
+  "input_tp": -1.75,
   "input_lra": 4.6
  },
  "lufs_after": {
-  "input_i": -14.15,
+  "input_i": -14.14,
   "input_tp": -1.45,
   "input_lra": 5.8
  },
