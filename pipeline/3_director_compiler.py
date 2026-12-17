@@ -172,7 +172,7 @@ def prop_data(kind, text):
     if not nums:
         return None
     return {"value": nums[0].value, "unit": nums[0].unit, "label": nums[0].text,
-            "nums": [{"value": n.value, "unit": n.unit, "text": n.text} for n in nums]}
+            "nums": [{"value": n.value, "unit": n.unit, "text": n.text, "noun": n.noun} for n in nums]}
 
 
 def clip_words(text: str, limit: int) -> str:

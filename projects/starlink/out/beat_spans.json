@@ -4,15 +4,15 @@
   "kind": "narration",
   "voice": "narrator",
   "start_ms": 0,
-  "end_ms": 7325,
-  "text": "Eleven thousand satellites. Circling the Earth right now. That is more than half of everything in orbit.",
+  "end_ms": 9000,
+  "text": "Eleven thousand one hundred and fifty three satellites. Circling the Earth right now. That is more than half of everything in orbit.",
   "prosody": "cold_open",
   "on_screen": {
    "props": [
     {
      "kind": "CounterBoard",
      "position": "center",
-     "text": "Eleven thousand satellites. Circling the Earth right now. That is more than half of everything in orbit."
+     "text": "Eleven thousand one hundred and fifty three satellites. Circling the Earth right now. That is more than half of everything in orbit."
     }
    ]
   }
@@ -20,16 +20,16 @@
  {
   "id": "c1b1",
   "kind": "black_card",
-  "start_ms": 7445,
-  "end_ms": 8345,
-  "text": "eleven thousand"
+  "start_ms": 9120,
+  "end_ms": 10020,
+  "text": "eleven thousand one hundred and fifty three"
  },
  {
   "id": "c1b2",
   "kind": "narration",
   "voice": "narrator",
-  "start_ms": 8845,
-  "end_ms": 11895,
+  "start_ms": 10520,
+  "end_ms": 13570,
   "text": "One company put them there. Starlink.",
   "prosody": "reveal",
   "on_screen": {
@@ -46,8 +46,8 @@
   "id": "c2b0",
   "kind": "narration",
   "voice": "narrator",
-  "start_ms": 12045,
-  "end_ms": 20045,
+  "start_ms": 13720,
+  "end_ms": 21720,
   "text": "Starlink brought in five point two billion dollars last quarter. It kept two point four billion as operating profit.",
   "prosody": "standard",
   "on_screen": {
@@ -64,8 +64,8 @@
   "id": "c2b1",
   "kind": "narration",
   "voice": "narrator",
-  "start_ms": 20195,
-  "end_ms": 26045,
+  "start_ms": 21870,
+  "end_ms": 27720,
   "text": "Thirteen point six million people pay for it. One hundred and seventy four countries.",
   "prosody": "standard",
   "on_screen": {
@@ -82,8 +82,8 @@
   "id": "c3b0",
   "kind": "narration",
   "voice": "narrator",
-  "start_ms": 26195,
-  "end_ms": 35220,
+  "start_ms": 27870,
+  "end_ms": 36895,
   "text": "SpaceX launched thirteen thousand one hundred and eighty two of these satellites. Two thousand and twenty nine have already come down.",
   "prosody": "standard",
   "on_screen": {
@@ -100,8 +100,8 @@
   "id": "c3b1",
   "kind": "narration",
   "voice": "narrator",
-  "start_ms": 35370,
-  "end_ms": 39295,
+  "start_ms": 37045,
+  "end_ms": 40970,
   "text": "The sky is a business now. And it is still being built.",
   "prosody": "reveal",
   "on_screen": {
@@ -117,8 +117,8 @@
  {
   "id": "c3b2",
   "kind": "black_card",
-  "start_ms": 39495,
-  "end_ms": 40395,
+  "start_ms": 41170,
+  "end_ms": 42070,
   "text": "five point two billion a quarter"
  }
 ]

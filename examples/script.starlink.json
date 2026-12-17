@@ -11,9 +11,9 @@
       "title": "Cold open",
       "beats": [
         {"kind": "narration", "prosody": "cold_open",
-         "text": "Eleven thousand satellites. Circling the Earth right now. That is more than half of everything in orbit.",
+         "text": "Eleven thousand one hundred and fifty three satellites. Circling the Earth right now. That is more than half of everything in orbit.",
          "gap_after_ms": 120},
-        {"kind": "black_card", "text": "eleven thousand", "gap_after_ms": 500},
+        {"kind": "black_card", "text": "eleven thousand one hundred and fifty three", "gap_after_ms": 500},
         {"kind": "narration", "prosody": "reveal",
          "text": "One company put them there. Starlink.", "gap_after_ms": 150}
       ]

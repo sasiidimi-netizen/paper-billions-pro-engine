@@ -58,9 +58,7 @@
    "from": "Stage25D/skyline",
    "to": "satellite",
    "subjects": [],
-   "props": [
-    "tagcaption"
-   ],
+   "props": [],
    "overlays": [],
    "camera": "pan_ud"
   },
@@ -74,7 +72,7 @@
    "shot": "s005",
    "kind": "picture",
    "from": "Stage25D/dinner",
-   "to": "orbit",
+   "to": "rocket",
    "subjects": [],
    "props": [
     "tagcaption"
@@ -98,7 +96,7 @@
    "shot": "s007",
    "kind": "picture",
    "from": "Stage3DVault/vault",
-   "to": "rocket",
+   "to": "orbit",
    "subjects": [],
    "props": [
     "tagcaption"
@@ -154,8 +152,10 @@
    "shot": "s012",
    "kind": "picture",
    "from": "Stage25D/dinner",
-   "to": "rocket",
-   "subjects": [],
+   "to": "desk",
+   "subjects": [
+    "dot"
+   ],
    "props": [
     "counter"
    ],
@@ -182,11 +182,11 @@
    "shot": "s014",
    "kind": "picture",
    "from": "Stage25D/dinner",
-   "to": "desk",
-   "subjects": [
-    "dot"
+   "to": "earth",
+   "subjects": [],
+   "props": [
+    "tagcaption"
    ],
-   "props": [],
    "overlays": [],
    "camera": "push_in"
   },
@@ -194,11 +194,9 @@
    "shot": "s015",
    "kind": "picture",
    "from": "Stage3DVault/office",
-   "to": "earth",
+   "to": "satellite",
    "subjects": [],
-   "props": [
-    "tagcaption"
-   ],
+   "props": [],
    "overlays": [],
    "camera": "orbit"
   },

@@ -194,7 +194,7 @@ export function drawProps(g, list, T) {
   if (!list || !list.length) return;
   for (const p of list) {
     if (T < p.in || T > p.out) continue;
-    const u = clamp((T - p.in) / Math.max(0.08, (p.out - p.in) * (p.anim ?? 0.5)));
+    const u = clamp((T - p.in) / Math.max(0.08, (p.out - p.in) * (p.anim ?? (p.kind === 'counter' ? 0.35 : 0.5))));
     const fn = DRAW[p.kind];
     if (!fn) continue;
     g.save();

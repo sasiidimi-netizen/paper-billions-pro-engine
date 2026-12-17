@@ -373,27 +373,67 @@ export function makeSatellite(cfg = {}, ctx) {
 }
 export function makeRocket(cfg = {}, ctx) {
   const scene = new THREE.Scene();
-  starField(scene, 500, 21);
-  // The set units here render about twice their nominal size on screen, so the vehicle is built small and
-  // placed around the frame centre: a stack that runs off the top is a rendering fault, not a style.
-  const veh = new THREE.Group(); veh.position.set(0, 0.1, -1.0); scene.add(veh);
-  veh.add(box(0.55, 1.5, 0.55, 0xf1ebdd, [0, 0, 0], { outline: 0.008 }));       // stack
-  veh.add(box(0.44, 0.34, 0.44, 0xe2452f, [0, 0.92, 0], { outline: 0.007 }));   // nose section
-  veh.add(box(0.24, 0.2, 0.24, 0xe2452f, [0, 1.19, 0], { outline: 0.006 }));    // tip
-  for (const sgn of [-1, 1]) veh.add(box(0.07, 0.44, 0.3, 0xe2452f, [sgn * 0.32, -0.9, 0], { outline: 0.005 }));
-  scene.add(box(3.6, 0.18, 1.7, 0x2a2a30, [0, -1.35, -1.0], { outline: 0.01 }));  // the pad
-  for (const sgn of [-1, 1]) scene.add(box(0.05, 1.3, 0.05, 0x4a4a54, [sgn * 0.9, -0.6, -1.6], { outline: 0.004 }));
-  const flame = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 12), basic(0xffb347, { transparent: true, opacity: 0.85 }));
-  flame.position.set(0, -0.78, -1.0); flame.scale.set(1.0, 1.6, 1.0); scene.add(flame);
-  const smoke = cityBokeh(scene, 10, 7, [-1.6, 1.6, -1.2, -0.7, -1.4, -0.5]);
-  scene.add(new THREE.HemisphereLight(0xc8d8f0, 0x1a1410, 1.15));
-  scene.add(new THREE.DirectionalLight(0xffffff, 1.7).translateX(3).translateY(4).translateZ(4));
-  scene.add(pointLight(0xffb347, 3.0, 12, [0, -0.8, -0.4]));
+  starField(scene, 600, 21);
+  // The vehicle is drawn, not assembled from primitives: a stack of boxes at this camera distance read as a
+  // pale rectangle. The canvas gives a real silhouette (nose cone, body, fins, plume) plus the gantry beside
+  // it, in the same ink-and-flat-fill language as the rest of the film.
+  const ct = canvasTex(768, 1024, (g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    const ink = '#141014', paper = '#f1ebdd', red = '#e2452f', steel = '#5a5f6b', gantry = '#9aa4b0';
+    const line = (x1, y1, x2, y2, lw, col) => { g.beginPath(); g.lineWidth = lw; g.strokeStyle = col || ink; g.lineCap = 'round'; g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
+    const gx = w * 0.26, gw = 42;
+    const cx = w * 0.60, bodyW = 132, top = h * 0.20, bot = h * 0.80;
+    // gantry: two steel uprights, cross-braces and an arm reaching the vehicle, drawn light so it
+    // reads against the starfield instead of disappearing into it
+    line(gx - gw, h * 0.13, gx - gw, h * 0.94, 9, gantry);
+    line(gx + gw, h * 0.13, gx + gw, h * 0.94, 9, gantry);
+    for (let i = 0; i < 9; i++) {
+      const y = h * (0.15 + i * 0.09);
+      line(gx - gw, y, gx + gw, y, 6, gantry);
+      line(gx - gw, y, gx + gw, y + h * 0.09, 4, gantry);
+      line(gx + gw, y, gx - gw, y + h * 0.09, 4, gantry);
+    }
+    line(gx + gw, h * 0.30, cx - bodyW / 2 - 2, h * 0.34, 7, gantry);
+    line(gx + gw, h * 0.13, gx + gw + 30, h * 0.13, 7, gantry);
+    g.beginPath();
+    g.moveTo(cx - bodyW / 2, bot); g.lineTo(cx - bodyW / 2, top + 150);
+    g.lineTo(cx + bodyW / 2, top + 150); g.lineTo(cx + bodyW / 2, bot); g.closePath();
+    g.fillStyle = paper; g.fill(); g.lineWidth = 7; g.strokeStyle = ink; g.stroke();
+    g.beginPath();
+    g.moveTo(cx - bodyW / 2, top + 150); g.lineTo(cx, top); g.lineTo(cx + bodyW / 2, top + 150); g.closePath();
+    g.fillStyle = red; g.fill(); g.lineWidth = 7; g.strokeStyle = ink; g.stroke();
+    for (const sgn of [-1, 1]) {
+      g.beginPath();
+      g.moveTo(cx + sgn * bodyW / 2, bot - 170);
+      g.lineTo(cx + sgn * (bodyW / 2 + 78), bot + 10);
+      g.lineTo(cx + sgn * bodyW / 2, bot + 10);
+      g.closePath();
+      g.fillStyle = red; g.fill(); g.lineWidth = 7; g.strokeStyle = ink; g.stroke();
+    }
+    g.fillStyle = steel; g.fillRect(cx - bodyW / 2 + 14, top + 196, bodyW - 28, 16);
+    g.beginPath(); g.arc(cx, top + 260, 22, 0, Math.PI * 2); g.fillStyle = '#78dcff'; g.fill();
+    g.lineWidth = 6; g.strokeStyle = ink; g.stroke();
+    g.beginPath();
+    g.moveTo(cx - bodyW / 2 + 10, bot);
+    g.quadraticCurveTo(cx - 34, bot + 120, cx, bot + 210);
+    g.quadraticCurveTo(cx + 34, bot + 120, cx + bodyW / 2 - 10, bot);
+    g.closePath();
+    const grd = g.createLinearGradient(0, bot, 0, bot + 210);
+    grd.addColorStop(0, '#ffd34a'); grd.addColorStop(1, '#e2452f');
+    g.fillStyle = grd; g.fill(); g.lineWidth = 6; g.strokeStyle = ink; g.stroke();
+  }, {});
+  const m = basic(0xffffff, { map: ct.tex, transparent: true });
+  scene.add(plane(3.4, 4.5, m, [0.15, 0.55, -1.0]));
+  scene.add(box(4.6, 0.2, 1.9, 0x2a2a30, [0, -1.75, -1.0], { outline: 0.01 }));
+  const smoke = cityBokeh(scene, 10, 7, [-1.8, 1.8, -1.3, -0.7, -1.6, -0.5]);
+  scene.add(new THREE.HemisphereLight(0xc8d8f0, 0x1a1410, 1.1));
+  scene.add(new THREE.DirectionalLight(0xffffff, 1.2).translateX(3).translateY(4).translateZ(4));
+  scene.add(pointLight(0xffb347, 2.2, 12, [0, -1.2, -0.4]));
   const F = fgSet(scene, FG_PRO.rocket);
-  { const g = F.groups.rocketFgPad; g.add(box(1.6, 0.1, 0.5, 0x1f1f24, [0, -1.5, 0.4], { outline: 0.008 })); }
+  { const g = F.groups.rocketFgPad; g.add(box(2.0, 0.1, 0.6, 0x1f1f24, [0, -1.9, 0.5], { outline: 0.008 })); }
   return {
     scene, setFg: F.set, fgGroups: Object.keys(F.groups), cards: [],
-    update(st) { const T = st.T; flame.material.opacity = 0.6 + Math.sin(T * 18) * 0.2; smoke(T); },
+    update(st) { smoke(st.T); },
   };
 }
 export function makeEarth(cfg = {}, ctx) {

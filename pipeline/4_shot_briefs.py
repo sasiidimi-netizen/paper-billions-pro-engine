@@ -233,6 +233,7 @@ def main(argv=None):
     REACT = {"dot": ACT_PRESETS, "gus": ACT_PRESETS, "tech": ACT_PRESETS}
     cast_used, sets_used, shots, cards, audit = set(), {}, [], [], []
     used_props = set()
+    used_tags = []          # caption repetition: the same tag twice in a film is a mistake
     acting_presets_used = []
     ri = {k: 0 for k in REACT}
     last_pose = {}
@@ -315,6 +316,9 @@ def main(argv=None):
                 continue                      # the same number on the next cut is repetition, not data
             used_props.add(sig)
             tag = NUM.noun_tag(text or "", 1, 16)
+            # a counter is labelled with the thing it counts, when the beat names it
+            if nums and nums[0].get("unit") == "" and nums[0].get("noun"):
+                tag = nums[0]["noun"].upper()[:16]
             if kind == "counter":
                 unit = nums[0]["unit"]
                 spec.update({"from": 0, "to": nums[0]["value"],
@@ -372,7 +376,10 @@ def main(argv=None):
                                 "text": NUM.noun_tag(text or "", 1, 16), "color": "#ffd34a"})
             else:
                 tag = NUM.noun_tag(text or "", 2, 18)
+                if tag and tag in used_tags:      # the same caption twice is repetition, not a label
+                    tag = ""
                 if tag:
+                    used_tags.append(tag)
                     props2d.append({"kind": "tagcaption", "id": f"fill{prop_i}", "in": round(s0 + 0.05, 3),
                                     "out": round(s1 - 0.05, 3), "x": 1470, "y": 300,
                                     "text": tag, "size": 64})
@@ -420,7 +427,8 @@ def main(argv=None):
                    "from": 0, "to": inums[0].value if kind == "counter" else min(1.0, inums[0].value / 100.0),
                    "prefix": "$" if inums[0].unit == "$" else "",
                    "suffix": "%" if inums[0].unit == "%" else "",
-                   "text": inums[0].text, "color": "#ffd34a"}
+                   "text": (inums[0].noun.upper()[:16] if inums[0].unit == "" and inums[0].noun
+                            else inums[0].text), "color": "#ffd34a"}
             brief["props2d"] = [big] + [p for p in props2d if p["kind"] == "lowerthird"]
             brief["hide"] = list(SETS[setname]["cast"].keys())
             brief["interrupt"] = kind

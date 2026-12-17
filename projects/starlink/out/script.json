@@ -14,14 +14,14 @@
      "kind": "narration",
      "voice": "narrator",
      "prosody": "cold_open",
-     "text": "Eleven thousand satellites. Circling the Earth right now. That is more than half of everything in orbit.",
+     "text": "Eleven thousand one hundred and fifty three satellites. Circling the Earth right now. That is more than half of everything in orbit.",
      "act": 1,
      "on_screen": {
       "props": [
        {
         "kind": "CounterBoard",
         "position": "center",
-        "text": "Eleven thousand satellites. Circling the Earth right now. That is more than half of everything in orbit."
+        "text": "Eleven thousand one hundred and fifty three satellites. Circling the Earth right now. That is more than half of everything in orbit."
        }
       ]
      },
@@ -32,7 +32,7 @@
      "kind": "black_card",
      "voice": "narrator",
      "prosody": "standard",
-     "text": "eleven thousand",
+     "text": "eleven thousand one hundred and fifty three",
      "act": 1,
      "on_screen": {},
      "gap_after_ms": 500
@@ -152,8 +152,8 @@
    ]
   }
  ],
- "word_count": 89,
- "est_narration_s": 33.4,
+ "word_count": 94,
+ "est_narration_s": 35.2,
  "sources": [
   "https://uptherestats.com/orbit/constellations/starlink",
   "https://s21.q4cdn.com/184289198/files/content_files/SpaceX-Reports-Third-Quarter-2026-Results.pdf",
