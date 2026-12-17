@@ -29,17 +29,13 @@ if not os.path.exists(FF):
 
 PEOPLE = ("worker", "workers", "woman", "women", "girl", "girls", "employee", "employees", "people", "men",
           "man", "staff", "crew", "painter", "painters", "clerk", "clerks", "family", "families", "crowd")
-# what each set actually contains, from one table the router reads too: a beat that names a workplace may only
-# be shown in a room that has that workplace in it. Naming a factory over a skyline is not a caption problem, it
-# is a missing set, and this is the check that says so instead of passing a room that is merely not it.
-_CONTENTS = {}
-try:
-    _cp = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config", "set_contents.json")
-    _CONTENTS = json.load(open(_cp))
-except Exception:
-    _CONTENTS = {}
-WORKPLACES = _CONTENTS.get("workplaces") or {}
-SET_PLACES = {k: set((v or {}).get("places") or []) for k, v in (_CONTENTS.get("sets") or {}).items()}
+# There is no set table any more. The coverage gate existed to stop a beat being shown in a room that cannot
+# contain it; with the rooms deleted it has nothing to check against, so it refuses rather than passing a frame it
+# cannot certify. A gate that reads nothing must fail.
+WORKPLACES = {}
+SET_PLACES = {}
+_NO_SET_TABLE = ("config/set_contents.json is gone: the set library was deleted and no scene generator exists yet. "
+                 "Coverage of a beat cannot be certified, so this check fails.")
 
 
 def workplace_in(text):

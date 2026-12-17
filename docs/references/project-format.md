@@ -24,11 +24,10 @@ Start one with `node template/tools/new.mjs <folder>`: it copies a skeleton with
 { "title": "…", "fps": 30, "output": "cold_open.mp4", "cast": "default", "language": "en",
   "budget": { "tts": 20, "sfx": 15 },
   "castOverrides": { "tech": { "design": { "propLabel": "NEW CODE" } }, "trader": { …a new cast member… } },
-  "grade": { "sat": 1.35 }, "bloom": [0.32, 0.4, 0.88],
-  "sets": { "city": {}, "floor": { "sign": "…", "board": { "label": "…", "value": 460000000, "currency": "$" } }, "den": { "monitorText": "…" } } }
+  "grade": { "sat": 1.35 }, "bloom": [0.32, 0.4, 0.88] }
 ```
 
-`sets` lists the sets to build, in order, with their config (06). A set can appear twice under different names with `"kind"`: `"floorB": { "kind": "floor", "sign": "…" }`. Every set also takes `"dress": false` (no room dressing) and `"ink": { "far": 12, "width": 1.8 }` or `"ink": false`.
+There is no `sets` key. Scenes are generated per beat from the script; a project cannot name a set.
 
 ## script.json
 
@@ -62,19 +61,19 @@ Matching ignores case and punctuation, so `The` also matches an earlier "the": `
 
 ```json
 { "acting": { "dotKeys": [[0, "readScreen"], ["@ws S1 Ninety-seven", "shock", 0.18, "back"]] },
-  "lights": { "denLamp": { "dot": { "x": 0.85, "y": 0.25, "color": "#ffc46a", "rim": 0.95, "dark": 0.34 }, "gus": { "x": -0.85, "y": 0.25, "color": "#ffc46a", "rim": 0.95, "dark": 0.34 } } },
+  "lights": { "key": { "dot": { "x": 0.85, "y": 0.25, "color": "#ffc46a", "rim": 0.95, "dark": 0.34 } } },
   "shots": [
-    { "id": "city", "set": "city", "start": 0, "cam": { "pos": [1.5, 0.6, 12], "look": [0, 13.5, -16], "fov": 50 }, "move": { "pan": [0, 2.4, 0] }, "fg": ["cityFg"],
+    { "id": "one", "start": 0, "cam": { "pos": [1.5, 0.6, 12], "look": [0, 13.5, -16], "fov": 50 }, "move": { "pan": [0, 2.4, 0] },
       "tag": { "text": "AUGUST 1, 2012", "t0": 0.15, "t1": 1.0, "x": 110, "y": 160, "size": 72 } },
     { "id": "card1", "type": "card", "start": "@cut NA in", "line": "NA", "words": [["in ", "in"], ["45 ", "forty-five"], ["minutes.", "minutes."]] },
-    { "id": "two", "set": "den", "start": "@cut S1 Ninety-seven", "cam": { … }, "fg": ["denFgTwo"], "light": "denLamp", "armW": { "dot": 3.0, "gus": 2.5 },
+    { "id": "two", "start": "@cut S1 Ninety-seven", "cam": { … }, "armW": { "dot": 3.0, "gus": 2.5 },
       "act": { "dot": "dotKeys", "gus": "gusKeys" }, "dof": { "target": ["dot", "gus"], "aperture": 0.012, "maxblur": 0.012 } },
-    { "id": "title", "set": "server", "start": "@end NC +0.03", "cam": { … }, "title": { … } },
+    { "id": "title", "start": "@end NC +0.03", "cam": { … }, "title": { … } },
     { "id": "chapter", "type": "chapter", "start": "@shot title +2.2", "text": "The Code That Stayed Behind" } ],
   "end": "@shot title +2.2 +2.05" }
 ```
 
-Shot fields: `id`, `set`, `start`, `cam` {pos, look, fov}, `move` {push | pan}, `cue` {set-specific, 06}, `act` {castId: keys or an "acting" name}, `fg` [the set's foreground groups, 06], `light` {castId: {x, y, color, rim, dark}} or a name from `"lights"`, `armW` {castId: weight}, `dof`, `grade` {warm, lift}, `tag`, `counter`, `ring`, `title`, `hide`, `whipIn`, `flashIn`; `beat` is a free label for you. Card fields: `type: "card"`, `line`, `words` [[shown text, start word, end word?]] (or explicit `segs` [[text, t0, t1]]), `size`. Chapter: `type: "chapter"`, `text`, `size`. A shot ends where the next one starts; `end` is when the film ends.
+Shot fields: `id`, `start`, `cam` {pos, look, fov}, `move` {push | pan}, `act` {castId: keys or an "acting" name}, `light` {castId: {x, y, color, rim, dark}} or a name from `"lights"`, `armW` {castId: weight}, `dof`, `grade` {warm, lift}, `tag`, `counter`, `ring`, `title`, `hide`, `whipIn`, `flashIn`; `beat` is a free label for you. Card fields: `type: "card"`, `line`, `words` [[shown text, start word, end word?]] (or explicit `segs` [[text, t0, t1]]), `size`. Chapter: `type: "chapter"`, `text`, `size`. A shot ends where the next one starts; `end` is when the film ends.
 
 ## The pipeline
 

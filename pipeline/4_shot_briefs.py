@@ -47,46 +47,13 @@ NO_CAST_SETS = set()   # deleted with the templates: no word maps to a room any 
 # a thing the lens cannot hold is not put in the room until that set's slots are re-solved for objects.
 NO_OBJECT_SETS = set()   # deleted with the templates: no word maps to a room any more
 
-# what each set actually contains, in one table the coverage gate reads too: a beat that names a workplace may
-# only be shown in a room that has that workplace in it. A workplace no set contains is a missing set, not a
-# licence to use the nearest room.
-SET_CONTENTS = {}
-try:
-    SET_CONTENTS = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                                               "config", "set_contents.json")))
-except Exception:
-    SET_CONTENTS = {}
-WORKPLACE_WORDS = SET_CONTENTS.get("workplaces") or {}
-SET_PLACES = {}   # deleted with the templates: no word maps to a room any more
-
-
 PEOPLE_WORDS = ("worker", "workers", "woman", "women", "girl", "girls", "employee", "employees", "people",
                 "men", "man", "staff", "crew", "painter", "painters", "clerk", "clerks", "family", "families",
                 "crowd")
 
 
-def named_workplace(text):
-    """(kind, the word that named it) for the first workplace the beat names, or None."""
-    import re as _re
-    for kind, words in WORKPLACE_WORDS.items():
-        for w in words:
-            if _re.search(r"\b" + _re.escape(w) + r"\b", text or ""):
-                return kind, w
-    return None
-
-
 # every set a topic family owns: reachable only while that family is the active one
 FAMILY_SETS = set()   # deleted with the templates: no word maps to a room any more
-
-# Where a generated person can stand in each set and still read: solved by tools/cast_slots.py, which projects a
-# head through every camera preset the set answers. Data beats a guess, so the briefs read it before falling back
-# to the set's own cast positions; a set with no solved slots and no cast of its own gets no invented person.
-SET_SLOTS = {}
-try:
-    _sl = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config", "set_slots.json")
-    SET_SLOTS = json.load(open(_sl)).get("sets", {})
-except Exception:
-    SET_SLOTS = {}
 
 # room names the director emits -> the set that carries that meaning, in preference order
 ROOM_SETS = {}   # deleted with the templates: no word maps to a room any more
@@ -125,17 +92,12 @@ BAND = {
 
 
 def topic_family(topic):
-    return None
-    low = (topic or "").lower()
-    for keys, sets_ in TOPIC_FAMILIES:
-        if any(k in low for k in keys):
-            return sets_
-    return None
+    return None   # no topic-to-room family exists any more
 
 
 # ---- caption fit: a caption may only name a place the shot actually is -------------------------
 # Which places belong to which set is the FILM's business, so the film declares it in its own project.json:
-#   "place_map": {"village_road": "GUJARAT", "dairy": "ANAND"},  "place_words": ["GUJARAT", "ANAND", "BOMBAY"]
+#   "place_map": {"village_road": "GUJARAT"},  "place_words": ["GUJARAT", "BOMBAY"]
 # The engine carries no place names at all. A project that declares none gets no place filtering, which is the
 # correct behaviour for a film whose places are not in question.
 def caption_for_set(set_name, text, tag, place_map=None, place_words=None):
