@@ -1,0 +1,225 @@
+{
+ "_what": "Close shot. The same figure as the pad frame, camera close enough that the face is a real size on screen. One dominant light from camera-left, the other side of the face going to black, the rocket dim behind him.",
+ "_beat": "In 2002, Elon Musk started a rocket company.",
+ "seed": 33,
+ "background": "window:1",
+ "fog": {
+  "tone": "window:1",
+  "near": 25,
+  "far": 90
+ },
+ "ground": {
+  "y": 0,
+  "w": 40,
+  "d": 40,
+  "tone": "floor:3"
+ },
+ "walls": [
+  {
+   "from": [
+    -9,
+    -6.5
+   ],
+   "to": [
+    9,
+    -6.5
+   ],
+   "h": 4.2,
+   "thick": 0.3,
+   "tone": "wall:1",
+   "skirt_tone": "skirting:1"
+  }
+ ],
+ "items": [
+  {
+   "type": "cyl",
+   "id": "rocket_far",
+   "at": [
+    2.6,
+    0,
+    -5.4
+   ],
+   "r": 0.55,
+   "h": 9.0,
+   "tone": "metal:2"
+  },
+  {
+   "type": "cone",
+   "id": "rocket_nose",
+   "at": [
+    2.6,
+    9.0,
+    -5.4
+   ],
+   "r": 0.55,
+   "h": 1.7,
+   "tone": "metal:2"
+  }
+ ],
+ "lights": [
+  {
+   "at": [
+    -1.05,
+    1.5,
+    1.15
+   ],
+   "tone": "practical:2",
+   "panel": [
+    0.55,
+    0.42
+   ],
+   "panel_rot": [
+    0.1,
+    -0.8,
+    0
+   ],
+   "intensity": 15.0,
+   "range": 10,
+   "decay": 1.35
+  },
+  {
+   "at": [
+    2.2,
+    2.4,
+    -3.0
+   ],
+   "tone": "practical:4",
+   "glow": 5,
+   "glow_opacity": 0.35,
+   "intensity": 0.9,
+   "range": 14
+  },
+  {
+   "at": [
+    1.35,
+    1.5,
+    1.1
+   ],
+   "tone": "practical:4",
+   "glow": 2.4,
+   "glow_opacity": 0.3,
+   "intensity": 0.55,
+   "range": 6
+  },
+  {
+   "at": [
+    1.6,
+    2.35,
+    -3.6
+   ],
+   "tone": "practical:3",
+   "panel": [
+    2.6,
+    1.5
+   ],
+   "panel_rot": [
+    0,
+    180,
+    0
+   ],
+   "intensity": 1.0,
+   "range": 11,
+   "glow": 0,
+   "decay": 1.6
+  }
+ ],
+ "figures": [
+  {
+   "id": "musk",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "h": 1.82,
+   "variant": 0,
+   "front": true,
+   "facing": "camera",
+   "mouth": "flat",
+   "mouthScale": 0.85,
+   "look": [
+    0.05,
+    0.0
+   ],
+   "design": {
+    "hair": {
+     "style": "crop",
+     "tone": "ink:3",
+     "sweep": 0.55
+    },
+    "body": {
+     "tone": "wall:1",
+     "style": "shirt"
+    },
+    "legs": "wall:1",
+    "face": {
+     "sy": 1.34,
+     "jaw": 0.55,
+     "eyeX": 0.26,
+     "eyeY": 0.0,
+     "browY": 0.19,
+     "browW": 0.05,
+     "eyeRx": 0.055,
+     "eyeRy": 0.075,
+     "mouthW": 1.3
+    },
+    "browY": 0.2,
+    "headR": 176,
+    "noBlush": true
+   },
+   "light": {
+    "x": -0.92,
+    "y": -0.06,
+    "dark": 0.74,
+    "rim": 0.7,
+    "split": 1.8
+   },
+   "tint": 1.06
+  }
+ ],
+ "camera": {
+  "pos": [
+   0.09,
+   1.14,
+   1.55
+  ],
+  "look": [
+   0.0,
+   1.1,
+   0.0
+  ],
+  "fov": 30
+ },
+ "ambient": 0.55,
+ "key": 1.0,
+ "fill": 0.1,
+ "bounce": 0.2,
+ "grade": {
+  "lift": 0.012,
+  "warm": 0.01,
+  "sat": 0.95,
+  "gam": 1.04,
+  "con": 1.14,
+  "vig": 0.34,
+  "flrMin": 0.01
+ },
+ "ink_far": 20,
+ "ink_width": 1.4,
+ "ink_strength": 0.9,
+ "text": [
+  {
+   "text": "SPACEX",
+   "x": 1480,
+   "y": 150,
+   "size": 50,
+   "fill": "paper:0"
+  },
+  {
+   "text": "2002",
+   "x": 86,
+   "y": 132,
+   "size": 44,
+   "fill": "paper:0"
+  }
+ ]
+}

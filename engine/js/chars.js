@@ -37,7 +37,9 @@ function litFill(g, path, base, L, box, lw, o = {}) {
   const rimC = shade(mix(base, warm, 0.7), 0.3);
   const shadowC = shade(mix(base, '#3d2f5c', 0.2), -((L.dark ?? 0.26) + 0.1));
   const rw = r * (o.rimW ?? 0.07) * (0.6 + 0.5 * (L.rim ?? 0.7));
-  const so = r * (o.shadow ?? 0.36);
+  // how far the lit disc slides off the form: at 1 the shadow is a crescent, at ~2.5 the form splits into a lit half
+  // and a half that falls away. The reference's close shots split the face, they do not rim it.
+  const so = r * (o.shadow ?? 0.36) * (L.split ?? 1);
   const big = [x0 - 40, y0 - 40, x1 - x0 + 80, y1 - y0 + 80];
   g.save(); path(); g.clip();
   g.fillStyle = rimC; g.fillRect(...big);
@@ -52,6 +54,22 @@ function litFill(g, path, base, L, box, lw, o = {}) {
   if (lw > 0) { path(); inkStroke(g, lw); }
 }
 const circlePath = (g, x, y, r) => () => { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); };
+// a head with a jaw: the sides hold their width down past the cheekbone and then turn in to a chin, instead of running
+// an ellipse. jaw 0 is the plain oval; higher pulls the sides in harder at the jaw and squares the chin. A face that
+// has to read as one particular man needs this - an oval gives every person the same chin.
+function headPath(g, cx, cy, r, jaw) {
+  const jw = 1 - 0.20 * jaw;
+  return () => {
+    g.beginPath();
+    g.moveTo(cx, cy - r);
+    g.bezierCurveTo(cx + r * 0.56, cy - r, cx + r, cy - r * 0.58, cx + r, cy - r * 0.02);
+    g.bezierCurveTo(cx + r * jw, cy + r * 0.34, cx + r * (jw * 0.96), cy + r * (0.58 + 0.06 * jaw), cx + r * (jw * 0.66), cy + r * (0.88 + 0.08 * jaw));
+    g.bezierCurveTo(cx + r * (jw * 0.36), cy + r * (1.00 + 0.06 * jaw), cx - r * (jw * 0.36), cy + r * (1.00 + 0.06 * jaw), cx - r * (jw * 0.66), cy + r * (0.88 + 0.08 * jaw));
+    g.bezierCurveTo(cx - r * (jw * 0.96), cy + r * (0.58 + 0.06 * jaw), cx - r * jw, cy + r * 0.34, cx - r, cy - r * 0.02);
+    g.bezierCurveTo(cx - r, cy - r * 0.58, cx - r * 0.56, cy - r, cx, cy - r);
+    g.closePath();
+  };
+}
 function beanPath(g, cx, top, bot, w, o = {}) {
   const h = bot - top, sh = o.shoulder ?? 0.42;
   return () => {
@@ -228,9 +246,24 @@ function drawHairFront(g, cx, cy, r, H, L) {
       const p = () => { g.beginPath(); g.moveTo(cx + s * r * 0.86, cy - r * 0.42); g.quadraticCurveTo(cx + s * r * 1.16, cy - r * 0.32, cx + s * r * 1.08, cy - r * 0.08); g.quadraticCurveTo(cx + s * r * 1.18, cy + r * 0.08, cx + s * r * 1.0, cy + r * 0.24); g.quadraticCurveTo(cx + s * r * 0.98, cy, cx + s * r * 0.92, cy - r * 0.2); g.closePath(); };
       p(); g.fillStyle = H.color; g.fill(); inkStroke(g, lw * 0.9);
     }
+  } else if (H.style === 'crop') {
+    // a short crop: the hairline sits high, the forehead stays open, the sides stop above the ear line. This is the
+    // plain short haircut the reference gives its executives, not a helmet.
+    g.save(); g.beginPath(); g.arc(cx, cy, r * 1.03, 0, Math.PI * 2); g.clip();
+    const sw = (H.sweep || 0) * r;
+    // a high hairline with the temples cut back: the boundary runs low at each temple and climbs to a peak that the
+    // sweep moves off centre. That peak and the open forehead are what make a crop read as this face, not a cap.
+    const p = () => { g.beginPath(); g.moveTo(cx - r * 1.06, cy - r * 0.26);
+      g.bezierCurveTo(cx - r * 0.86, cy - r * (0.46 + (H.sweep || 0) * 0.10), cx - r * 0.50, cy - r * 0.70, cx + sw * 0.62, cy - r * 0.70);
+      g.bezierCurveTo(cx + r * 0.48, cy - r * 0.70, cx + r * 0.84, cy - r * (0.44 - (H.sweep || 0) * 0.08), cx + r * 1.06, cy - r * 0.22);
+      g.lineTo(cx + r * 1.06, cy - r * 1.3); g.lineTo(cx - r * 1.06, cy - r * 1.3); g.closePath(); };
+    p(); g.fillStyle = H.color; g.fill(); p(); inkStroke(g, lw); g.restore();
+    // the temple hairline: two short strokes, so the crop does not read as a band across the forehead
+    for (const sgn of [-1, 1]) strokeLine(g, [[cx + sgn * r * 0.92, cy - r * 0.34], [cx + sgn * r * 0.98, cy - r * 0.02]], lw * 0.55, H.color);
   } else if (H.style === 'short') {
     g.save(); g.beginPath(); g.arc(cx, cy, r * 1.03, 0, Math.PI * 2); g.clip();
-    const p = () => { g.beginPath(); g.moveTo(cx - r * 1.1, cy - r * 0.1); g.quadraticCurveTo(cx - r * 0.6, cy - r * 0.55, cx, cy - r * 0.5); g.quadraticCurveTo(cx + r * 0.6, cy - r * 0.6, cx + r * 1.1, cy - r * 0.15); g.lineTo(cx + r * 1.1, cy - r * 1.2); g.lineTo(cx - r * 1.1, cy - r * 1.2); g.closePath(); };
+    const sw = (H.sweep || 0) * r;   // H.sweep: the hairline lifts on the left and comes down on the right, a combed sweep
+    const p = () => { g.beginPath(); g.moveTo(cx - r * 1.1, cy - r * 0.1); g.quadraticCurveTo(cx - r * 0.6, cy - r * (0.55 + (H.sweep || 0) * 0.22), cx + sw * 0.5, cy - r * 0.5 + sw * 0.16); g.quadraticCurveTo(cx + r * 0.6, cy - r * (0.6 - (H.sweep || 0) * 0.1), cx + r * 1.1, cy - r * 0.15); g.lineTo(cx + r * 1.1, cy - r * 1.2); g.lineTo(cx - r * 1.1, cy - r * 1.2); g.closePath(); };
     p(); g.fillStyle = H.color; g.fill(); p(); inkStroke(g, lw); g.restore();
     g.beginPath(); g.arc(cx, cy, r * 1.03, Math.PI * 1.05, Math.PI * 1.95); inkStroke(g, lw);
   } else if (H.style === 'back') {
@@ -471,11 +504,15 @@ export function drawPerson(g, D, S) {
   if (!front && S.armBehind !== 'L') fullArm(S.armL, shL);
   // head
   const hx = cx + (S.headDx || 0), hy = D.headY + bob + (S.headDy || 0);
-  g.save(); g.translate(hx, hy); g.rotate(S.tilt || 0); g.scale(S.headS || 1, S.headS || 1); g.translate(-hx, -hy);
+  g.save(); g.translate(hx, hy); g.rotate(S.tilt || 0);
+  // D.face.sy stretches the head vertically (a long face) and keeps every feature on the skull: the whole head group
+  // scales about the head centre, so hair, eyes and mouth move with it rather than drifting off it
+  g.scale(S.headS || 1, (S.headS || 1) * ((D.face && D.face.sy) || 1)); g.translate(-hx, -hy);
   drawHairBack(g, hx, hy, r, D.hair, D.skin);
-  litFill(g, circlePath(g, hx, hy, r), D.skin, L, [hx - r, hy - r, hx + r, hy + r], lw, { rimW: 0.11 });
+  const hp = (D.face && D.face.jaw) ? headPath(g, hx, hy, r, D.face.jaw) : circlePath(g, hx, hy, r);
+  litFill(g, hp, D.skin, L, [hx - r, hy - r, hx + r, hy + r], lw, { rimW: 0.11 });
   if (!D.back) {
-    for (const s of [-1, 1]) { g.globalAlpha = 0.2 + (S.blush || 0) * 0.4; g.beginPath(); g.ellipse(hx + s * r * 0.52, hy + r * 0.28, r * 0.13, r * 0.08, 0, 0, Math.PI * 2); g.fillStyle = '#e0605a'; g.fill(); g.globalAlpha = 1; }
+    if (!D.noBlush) for (const s of [-1, 1]) { g.globalAlpha = 0.2 + (S.blush || 0) * 0.4; g.beginPath(); g.ellipse(hx + s * r * 0.52, hy + r * 0.28, r * 0.13, r * 0.08, 0, 0, Math.PI * 2); g.fillStyle = '#e0605a'; g.fill(); g.globalAlpha = 1; }
     eyes(g, hx, hy, r, S, D);
     if (D.glasses && !S.smallHead) {
       for (const s of [-1, 1]) {

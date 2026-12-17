@@ -122,7 +122,11 @@ function buildFigure(f, C, camera) {
   // can read as a particular kind of person (a plain jacket, short dark hair) without a new drawing path or a portrait
   if (f.design) {
     const D = f.design;
-    if (D.hair) { if (D.hair.style) def.hair = { ...def.hair, style: D.hair.style }; if (D.hair.tone) def.hair = { ...def.hair, color: '#' + C(D.hair.tone, 'figure hair').toString(16).padStart(6, '0') }; }
+    if (D.headR) def.headR = D.headR;
+    if (D.face) def.face = { ...(def.face || {}), ...D.face };
+    if (D.browY !== undefined) def.browY = D.browY;
+    if (D.noBlush) def.noBlush = true;
+    if (D.hair) { if (D.hair.style) def.hair = { ...def.hair, style: D.hair.style }; if (D.hair.sweep !== undefined) def.hair = { ...def.hair, sweep: D.hair.sweep }; if (D.hair.tone) def.hair = { ...def.hair, color: '#' + C(D.hair.tone, 'figure hair').toString(16).padStart(6, '0') }; }
     if (D.body) { if (D.body.tone) def.body = { ...def.body, color: '#' + C(D.body.tone, 'figure body').toString(16).padStart(6, '0') }; if (D.body.style) def.body = { ...def.body, style: D.body.style }; }
     if (D.skin) def.skin = '#' + C(D.skin, 'figure skin').toString(16).padStart(6, '0');
     if (D.legs) def.legs = { ...(def.legs || { top: 1300, foot: 1488, shoe: '#2a2220' }), color: '#' + C(D.legs, 'figure legs').toString(16).padStart(6, '0') };
@@ -136,6 +140,9 @@ function buildFigure(f, C, camera) {
   // so the figure's silhouette is what the ink sees - the same path the film's cast takes.
   card.group.position.set(f.at[0], f.at[1] || 0, f.at[2]);
   const light = { x: f.light?.x ?? -0.6, y: f.light?.y ?? -0.5 };
+  // the shape of the figure's own shading travels with the light: how dark the far side goes, how hard the rim is, and
+  // how far the lit disc slides off the form before the far side falls away
+  for (const k of ['dark', 'rim', 'split']) if (f.light?.[k] !== undefined) light[k] = f.light[k];
   if (f.light?.tone) light.color = '#' + C(f.light.tone, 'figure light').toString(16).padStart(6, '0');
   const state = { t: 0, mouth: f.mouth || 'flat', look: f.look || [0, 0], browRaise: f.browRaise || 0,
                   lean: f.lean || 0, tilt: f.tilt || 0, light,

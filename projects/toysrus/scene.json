@@ -301,7 +301,7 @@
  },
  "ink_far": 22,
  "ink_width": 1.35,
- "ink_strength": 0.0,
+ "ink_strength": 0.92,
  "text": [
   {
    "text": "2017",
@@ -377,6 +377,5 @@
    },
    "tint": 0.62
   }
- ],
- "_ink_note": "ink is off for this still: the brush ink pass draws the depth break at each figure card's quad edge, which draws a rectangle round every person. The room keeps its toon hull outlines. Fix: an alpha-tested depth material for cards in the still path (main.js has that branch for the film cast); until then the ink would rather be off than draw a box round a face."
+ ]
 }

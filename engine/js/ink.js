@@ -54,7 +54,14 @@ export class InkPass extends Pass {
       if (!o.visible) return;
       if (o.isSprite || o.userData.hull || o.userData.noInk || (o.isMesh && o.material.transparent && !o.material.alphaTest)) { hidden.push(o); return; }
       if (!o.isMesh) return;
-      swaps.push([o, o.material]); o.material = this.nm[o.material.side ?? THREE.FrontSide];
+      // an alpha-tested mesh (a character card) is masked by its own texture: without this branch the pass draws the
+      // card's QUAD, which puts a rectangle round every figure, and hiding the card instead lets the shelf edges behind
+      // it be drawn across its face
+      let m = this.nm[o.material.side ?? THREE.FrontSide];
+      if (o.material.alphaTest > 0) m = o.userData.inkMat || (o.userData.inkMat = new THREE.ShaderMaterial({ uniforms: { map: { value: o.material.map } }, side: THREE.DoubleSide,
+        vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+        fragmentShader: 'uniform sampler2D map; varying vec2 vUv; void main(){ if (texture2D(map, vUv).a < 0.5) discard; gl_FragColor = vec4(0.5, 0.5, 1.0, 1.0); }' }));
+      swaps.push([o, o.material]); o.material = m;
     });
     for (const o of hidden) o.visible = false;
     const fog = this.scene.fog, bg = this.scene.background; this.scene.fog = null; this.scene.background = null;
