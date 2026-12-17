@@ -317,11 +317,13 @@ export function drawObject(g, D, S) {
   const w = B.w, h = bot - top, cy = top + h / 2;
   const lit = (fn, fill) => { g.beginPath(); fn(); g.fillStyle = fill; g.fill(); inkStroke(g, lw); };
   if (kind === 'coin') {
-    // the rim is the body: a thick milled edge drawn as part of the coin, not a ring inside it
-    g.beginPath(); g.ellipse(cx, cy, w * 0.44, h * 0.46, 0, 0, Math.PI * 2);
-    g.fillStyle = shade(D.body.color || '#d8b03a', -0.25); g.fill(); inkStroke(g, lw);
-    g.beginPath(); g.ellipse(cx, cy, w * 0.40, h * 0.42, 0, 0, Math.PI * 2);
-    g.fillStyle = D.body.color || '#d8b03a'; g.fill(); inkStroke(g, lw * 0.7);
+    // A coin is one disc standing on the floor: the milled edge is the outer ellipse, the face sits in it.
+    // No second ring inside - a ring inside a disc reads as a plate on a wall, not as money.
+    const ry = Math.min(w * 0.55, h * 0.46), ccy = bot - ry;
+    g.beginPath(); g.ellipse(cx, ccy, w * 0.5, ry, 0, 0, Math.PI * 2);
+    g.fillStyle = shade(D.body.color || '#d8b03a', -0.22); g.fill(); inkStroke(g, lw);
+    g.beginPath(); g.ellipse(cx, ccy, w * 0.44, ry * 0.88, 0, 0, Math.PI * 2);
+    g.fillStyle = D.body.color || '#d8b03a'; g.fill();
   } else if (kind === 'server') {
     lit(() => { const x0 = cx - w / 2, y0 = top; g.rect(x0, y0, w, h); }, D.body.color || '#2f3a44');
     for (let i = 0; i < 5; i++) {
@@ -348,6 +350,21 @@ export function drawObject(g, D, S) {
   const eyeD = { eyeX: 0.34, eyeRx: 0.15, eyeRy: 0.19, browY: 0.40, browW: 0.11, eyeY: -0.04, ...D };
   eyes(g, cx, hy, fr, st2, eyeD);
   mouth(g, cx, hy + fr * 0.46, fr, st2.mouth || 'X', D, st2.mouthScale || 1);
+  // the name it carries: a logo slab and a coin are labelled, the way a real one is
+  if (D.sign) {
+    g.save();
+    const word = String(D.sign).toUpperCase();
+    let fs = Math.round(fr * 0.30);
+    const face = '"Helvetica Neue", Arial, sans-serif';
+    g.font = `700 ${fs}px ${face}`;
+    while (g.measureText(word).width > w * 0.84 && fs > 10) {   // the name fits its plate, never spills over the edge
+      fs -= 2;
+      g.font = `700 ${fs}px ${face}`;
+    }
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = INK;
+    g.fillText(word, cx, hy + fr * 1.18);   // on the chest, under the mouth, where a name plate sits
+    g.restore();
+  }
   // blush: two soft discs, the same warm tone the person rig uses
   for (const sd of [-1, 1]) {
     g.beginPath(); g.ellipse(cx + sd * fr * 0.62, hy + fr * 0.30, fr * 0.17, fr * 0.10, 0, 0, Math.PI * 2);
@@ -364,9 +381,9 @@ export function drawObject(g, D, S) {
     const a = A[side]; if (!a) continue;
     const sh = [cx + (side === 'L' ? -w / 2 : w / 2), top + h * 0.40];
     g.taper = [0.0, 0.42];
-    g.strokeStyle = INK; g.fillStyle = INK;      // the same ink the person rig's limbs use
-    strokeLine(g, [sh, a.e, a.h], lw * 1.7);
-    hand(g, a.e, a.h, fr * 0.07, a.hand || 'open', a.dir ?? null);
+    // the person rig's own limb weight and hand size, so a coin and a person in one frame are drawn by one hand
+    strokeLine(g, [sh, a.e, a.h], lw * (S.armW ?? D.armW ?? 2.3));
+    hand(g, a.e, a.h, lw * 0.88, a.hand || 'open', a.dir ?? null);
   }
   g.restore();
 }

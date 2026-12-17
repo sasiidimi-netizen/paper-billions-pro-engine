@@ -226,7 +226,7 @@ def hook_words(text, lo=3, hi=6):
 FRAME_MARGIN = 0.09          # aim a little past the 8% floor so rounding cannot land on it
 
 
-def fix_framing(shots, sets_cfg, W=1920, H=1080):
+def fix_framing(shots, sets_cfg, W=1920, H=1080, designs=None):
     """Open a shot until every figure in it has room. The preset is what moves, per shot, using the same
     projection the gate uses: pull the lens back, open it, or slide the look toward the person. A character
     the set was built around is never dropped to make a framing work."""
@@ -247,7 +247,8 @@ def fix_framing(shots, sets_cfg, W=1920, H=1080):
             worst, fracs = 1.0, []
             for cid, p in people:
                 wh = p.get("worldH") or 1.66
-                b = cast_builder.head_box(c, p.get("pos") or [0, 0, 0], wh, W=W, H=H)
+                b = cast_builder.head_box(c, p.get("pos") or [0, 0, 0], wh, W=W, H=H,
+                                          design=(designs or {}).get(cid))
                 if not b:
                     return -1.0, []
                 l, t, r, bo = b
@@ -496,6 +497,7 @@ def main(argv=None):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import cast_builder
     set_roles = {}                 # set -> {role: how many of its beats name that role}
+    set_text = {}                  # set -> the narration of its own beats, for casting named things
     beat_text = []
     try:
         beat_text = [b.get("text", "") for b in json.load(open(os.path.join(proj, "out", "script.json")))["beats"]]
@@ -504,6 +506,7 @@ def main(argv=None):
     family = topic_family(((TL.get("meta") or {}).get("topic", "") + " " + " ".join(beat_text)).lower())
     cast_plan = cast_builder.build(beat_text)
     gen_roles = cast_plan.get("_roles") or {}
+    obj_names = cast_plan.get("_object_names") or {}
     # The subtitle is a clipped form of the beat, so a year late in the sentence never reaches it. The narration
     # always says the year, so read the year and its time from the words the voice actually spoke.
     spoken_years = []
@@ -539,6 +542,7 @@ def main(argv=None):
         text = sh.get("subtitle") or ""
         ban = {b.get("set") for b in shots[-3:-1] if b.get("set")}
         setname, forced = pick_set(text, sh.get("room"), prev_set, sets_used, family, ban)
+        set_text.setdefault(setname, []).append(text)
         for r_ in cast_builder.roles_in(text):
             slot = set_roles.setdefault(setname, {})
             if r_ not in slot:
@@ -859,14 +863,41 @@ def main(argv=None):
                     members[cid] = {"pos": slot["pos"], "rotY": slot["rotY"]}
                     k += 1
             if members:
-                cfg["cast"] = members
+                # The set's own cast stays: a named thing joins the room, it does not empty it. Two figures is
+                # the most that stays legible at this size, so a set whose beats name the thing on screen gives
+                # it one of the two places, and keeps the rest of its own cast.
+                words = " ".join(set_text.get(name) or [])
+                own = dict(SETS[name]["cast"] or {})
+                own_order = sorted(own, key=lambda c: own[c]["pos"][0])
+                merged = {}
+                # a named thing stands where this set's own first figure stands: that position is known to be
+                # in frame for this camera, and a figure's place is a place, whatever shape stands in it
+                one_object = False
+                for cid, pl in members.items():
+                    named = (obj_names.get(cid) or "").lower() in words.lower()
+                    if cid.startswith("obj_") and not one_object and (named or not merged):
+                        # one named thing per room: two of them standing together read as clutter, and the
+                        # thing the beat is about is the one the words name
+                        spot = dict(own[own_order[0]]) if own_order else pl
+                        merged[cid] = {"pos": list(spot.get("pos") or pl["pos"]), "rotY": spot.get("rotY", pl["rotY"])}
+                        one_object = True
+                        if len(merged) >= 2:
+                            break
+                taken = own_order[0] if (one_object and own_order) else None   # the thing stands in that place
+                for cid in own_order:
+                    if len(merged) >= 2:
+                        break
+                    if cid == taken:
+                        continue
+                    merged.setdefault(cid, own[cid])
+                cfg["cast"] = merged
                 placed += len(members)
         if signs_out.get(name):
             cfg["signs"] = signs_out[name]
         project["sets"][name] = cfg
     if cutouts:
         project["cutouts"] = cutouts
-    framed = fix_framing(shots, project["sets"])
+    framed = fix_framing(shots, project["sets"], designs=cast_all)
     if framed:
         print(f"[4] opened {framed} shot(s) until every figure had {int(FRAME_MARGIN * 100)}% of room")
     dodged = dodge_heads(shots, project["sets"])

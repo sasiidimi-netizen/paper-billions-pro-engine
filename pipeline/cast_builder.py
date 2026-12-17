@@ -37,7 +37,12 @@ def project(cam, p, W=1920, H=1080):
     return [(nx * 0.5 + 0.5) * W, (0.5 - ny * 0.5) * H]
 
 
-def head_box(cam, pos_xyz, world_h=1.66, head_r=205, head_y=560, W=1920, H=1080):
+def head_box(cam, pos_xyz, world_h=1.66, head_r=205, head_y=560, W=1920, H=1080, design=None):
+    """A head on screen. design, when given, is the cast member's own design: an object's head sits lower and
+    smaller than a person's, and measuring it as a person puts the wrong box on the wrong thing."""
+    if design:
+        head_r = design.get("headR") or head_r
+        head_y = design.get("headY") or head_y
     """The screen box of a head: (l, t, r, b) in overlay pixels, or None when it is behind the lens."""
     x, y, z = pos_xyz[0], pos_xyz[1] if len(pos_xyz) > 1 else 0.0, pos_xyz[2]
     cy = y + world_h * (FOOT - head_y) / CH
@@ -209,6 +214,69 @@ def roles_in(text):
     return found
 
 
+# Words that name a place rather than an organisation: a place is a set, not a character.
+PLACES = {"america", "britain", "india", "china", "japan", "europe", "london", "new york", "mumbai", "kerala",
+          "gujarat", "bombay", "delhi", "texas", "california", "hollywood", "wall street", "silicon valley"}
+
+
+def object_roles(texts, limit=2):
+    """Named organisations and concepts that should act, not just be named.
+
+    A capitalised proper noun that is not a person role and not a place, said more than once, is a thing the
+    story is about: a company, a bank, a machine, a market. Those become object cast members - the rig's face on
+    a logo slab or a coin - so a beat about the company has the company in it, and no story beat plays with
+    nothing on screen that can act.
+    """
+    seen, counts = {}, {}
+    for t in texts:
+        for m in re.finditer(r"\b([A-Z][a-zA-Z0-9&'-]{2,})\b", t or ""):
+            w = m.group(1)
+            lw = w.lower()
+            if lw in PLACES or lw in ("the", "but", "and", "today", "in"):
+                continue
+            if roles_in(w):
+                continue
+            seen.setdefault(lw, w)
+            counts[lw] = counts.get(lw, 0) + 1
+    picked = [k for k in sorted(counts, key=lambda k: (-counts[k], k)) if counts[k] >= 2][:limit]
+    return [(seen[k], counts[k]) for k in picked]
+
+
+def object_design(name, shape="logo", seed=0):
+    """A named thing as a rig character: a slab or a coin with the rig's face, in a colour of its own."""
+    import hashlib
+    h = int(hashlib.sha1(name.lower().encode()).hexdigest()[:6], 16)
+    hue = h % 360
+    def hsl(hh, ss, ll):
+        import colorsys
+        r, g, b = colorsys.hls_to_rgb(hh / 360.0, ll, ss)
+        return "#%02x%02x%02x" % (int(r * 255), int(g * 255), int(b * 255))
+    body = hsl(hue, 0.45, 0.52)
+    # The face box is the object's own: the same numbers the drawing uses, so the framing gates measure the
+    # thing that is actually on screen instead of a person standing in its place.
+    if shape == "coin":
+        w, top, bot = 600, 380, 1500
+        head_r, head_y = int(w * 0.5), bot - int(min(w * 0.55, (bot - top) * 0.46))
+    else:
+        w, top, bot = 470, 380, 1500
+        head_r, head_y = int(w * 0.46), 620
+    return {
+        "about": "%s, cast as an object: a %s with the rig's face. Not a likeness." % (name, shape),
+        "design": {"object": shape, "headR": head_r, "headY": head_y,
+                   "body": {"top": top, "bot": bot, "w": w, "color": body}, "sign": name},
+        "worldH": 1.66,
+        "light": {"x": 0.75, "y": 0.15, "color": "#ffd9a0", "rim": 0.9, "dark": 0.14},
+        "talks": False, "blink": {"offset": seed % 70}, "breath": {"rate": 2.0, "amp": 3, "phase": seed % 6},
+        "tint": 1, "rest": "idle",
+        "poses": {"idle": {"eyes": "wide", "brows": "neutral", "mouth": "X"},
+                  "listen": {"eyes": "wide", "brows": "up", "mouth": "X"},
+                  "pleased": {"eyes": "happy", "brows": "up", "mouth": "bigSmile"},
+                  "worried": {"eyes": "wide", "brows": "worried", "mouth": "frown"},
+                  "angry": {"eyes": "wide", "brows": "angry", "mouth": "flat"},
+                  "shocked": {"eyes": "pin", "brows": "up", "mouth": "OO"}},
+    }
+
+
 def build(texts, limit=MAX_ROLES):
     """Pick the topic's roles by how often the narration names them, and write their designs.
 
@@ -220,7 +288,13 @@ def build(texts, limit=MAX_ROLES):
         for r in roles_in(t):
             counts[r] = counts.get(r, 0) + 1
     order = sorted(counts, key=lambda r: (-counts[r], r))[:limit]
-    cast, roles = {}, {}
+    cast, roles, names = {}, {}, {}
+    objs = object_roles(texts)
+    for i, (name, n) in enumerate(objs):
+        cid = "obj_%s" % re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
+        cast[cid] = object_design(name, "logo" if i % 2 == 0 else "coin", seed=i * 17)
+        roles.setdefault("_objects", []).append(cid)
+        names[cid] = name
     for role in order:
         ids = []
         for i in range(VARIANTS):
@@ -228,7 +302,7 @@ def build(texts, limit=MAX_ROLES):
             cast[cid] = design_for(role, i)
             ids.append(cid)
         roles[role] = ids
-    return {"_roles": roles, **cast}
+    return {"_roles": roles, "_object_names": names, **cast}
 
 
 def write(project_dir, built):
@@ -239,6 +313,7 @@ def write(project_dir, built):
     """
     built = dict(built)
     roles = built.pop("_roles", {})
+    built.pop("_object_names", None)
     if not roles:
         return {}, {}
     base_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "cast", "default.json")
