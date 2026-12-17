@@ -31,6 +31,13 @@ Read it before writing a scene. The three worked examples are `projects/toysrus/
    the size asked for. Below that it refuses, with both widths and the string, the way a hex colour refuses. A board
    that clips a word is the same defect as a board that draws the wrong word, and a font is never the answer.
 
+## The look, as the engine now builds it
+
+Flat cel fill with an 8 to 12 percent rim on the key side is still the law. On top of it the engine draws a shadow from
+the key light, a contact pool under anything standing on the floor, a letterbox, an S-curve and a vignette. A beat that
+is genuinely night, or a genuinely dark interior, declares it (`"dark": true` or `"mood": "night"`) and the grade drops
+the black floor to zero so the frame can hold real black; everything else is graded into the 0.28-0.45 band.
+
 ## Running it
 
 One still, at any size:

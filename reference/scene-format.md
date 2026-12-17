@@ -34,6 +34,11 @@ its light and its camera, not its look.
 | `camera` | object | `pos [0,1.4,5]`, `look [0,1.2,0]`, `fov 40` | `pos`, `look`, `fov` (degrees), optional `roll` (radians) |
 | `ambient` | number | 1.55 | the hemisphere fill every scene starts with |
 | `key` | number | 2.7 | warm directional key from front-top-left |
+| `key_at` | `[x,y,z]` | `[-6,5,5]` | where the key comes from. The default throws shadows behind the objects; put it behind a shoulder, `[-3.2,3.4,-2.4]`, and they fall into frame |
+| `shadow` | object | on | `{ on, mapSize, extent, bias, normalBias, radius }`: the key light's shadow map. `extent` is the half-width of the shadow camera in metres (14), `mapSize` 2048 |
+| `dark` | bool | false | this beat is night or a dark interior: the grade drops the black floor to zero and framegate lets the frame go under the band, down to 0.06 mean |
+| `mood` | string | none | `"night"` does the same as `dark: true`; a shot in a film can declare it too |
+| `letterbox` | 0..0.2 | 0.128 | bar height per side as a share of the frame; 0.128 leaves 2.39:1 inside a 16:9 render, 0 turns the bars off |
 | `fill` | number | 1.95 | cool directional fill from front-top-right |
 | `bounce` | number | 0.55 | warm bounce from below |
 | `fog` | object | none | `{ tone, near, far }` in metres |
@@ -139,6 +144,21 @@ and `range` make a point light with `decay`; a `direction` (a vector, or `"targe
 directional instead. Every declared light is a practical: the room's base of light is `ambient`, `key`, `fill` and
 `bounce` at the top level, so a beat that wants one dominant source lowers those and raises this one.
 
+Shadows are on by default and only the key casts: one direction, the same one the rim comes from. Every solid form
+casts, the ink hull does not (or the shadow would be a hull's width too big), and anything standing on the floor also
+gets a soft contact pool at its foot, which is the thing that answers "what is this standing on" when the key's shadow
+falls out of frame. An item opts out with `"contact": false`.
+
+A night beat, in full:
+
+    "dark": true, "mood": "night",
+    "ambient": 0.10, "key": 0.07, "fill": 0.03, "bounce": 0.02,
+    "lights": [ { "at": [-0.5, 1.26, -2.85], "tone": "practical:1", "intensity": 5.0, "range": 4.0, "decay": 2.1,
+                  "glow": 0.4, "glow_opacity": 0.22 } ]
+
+`examples/night-room` is exactly that and measures 44% of the picture under 0.05 at a 0.107 mean. The ambient is the
+knob: with ambient at 2.77 against a key of 1.755 the key can only remove a third of the light, and no shadow reads.
+
 ## figures
 
     { "at": [0, 0, 0], "h": 1.82, "variant": 0, "front": true, "facing": "camera", "mouth": "flat",
@@ -163,6 +183,12 @@ box), `hair.style` (`short`, `crop`, `bob`, `bald`, `back`), `hair.sweep` (which
 in for the torso; leave it out for a plain body), `noBlush`. A hat exists in the rig but is not reachable from a
 description yet, so a scene that needs one is a scene with a missing field. Likeness in this style comes from silhouette and two or three recognisable things, not
 from a portrait: a face at 110 px cannot carry one, and a close shot is the only place a face is big enough to try.
+
+## Cards
+
+A typing card is lettered with the brush alphabet, not a font, laid out by measuring the ink width of each word and
+revealed a character at a time against the voice. Cards are composed inside the letterbox bars: the overlay is mapped
+into the content box, so a card never draws across a bar.
 
 ## Text
 
