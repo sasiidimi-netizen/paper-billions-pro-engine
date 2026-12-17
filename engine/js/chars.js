@@ -317,8 +317,11 @@ export function drawObject(g, D, S) {
   const w = B.w, h = bot - top, cy = top + h / 2;
   const lit = (fn, fill) => { g.beginPath(); fn(); g.fillStyle = fill; g.fill(); inkStroke(g, lw); };
   if (kind === 'coin') {
-    lit(() => g.ellipse(cx, cy, w * 0.42, h * 0.44, 0, 0, Math.PI * 2), D.body.color || '#d8b03a');
-    g.beginPath(); g.ellipse(cx, cy, w * 0.32, h * 0.34, 0, 0, Math.PI * 2); g.lineWidth = lw * 1.4; g.strokeStyle = shade(D.body.color || '#d8b03a', -0.3); g.stroke();
+    // the rim is the body: a thick milled edge drawn as part of the coin, not a ring inside it
+    g.beginPath(); g.ellipse(cx, cy, w * 0.44, h * 0.46, 0, 0, Math.PI * 2);
+    g.fillStyle = shade(D.body.color || '#d8b03a', -0.25); g.fill(); inkStroke(g, lw);
+    g.beginPath(); g.ellipse(cx, cy, w * 0.40, h * 0.42, 0, 0, Math.PI * 2);
+    g.fillStyle = D.body.color || '#d8b03a'; g.fill(); inkStroke(g, lw * 0.7);
   } else if (kind === 'server') {
     lit(() => { const x0 = cx - w / 2, y0 = top; g.rect(x0, y0, w, h); }, D.body.color || '#2f3a44');
     for (let i = 0; i < 5; i++) {
@@ -335,27 +338,35 @@ export function drawObject(g, D, S) {
     g.beginPath(); g.moveTo(cx - w / 2, top + h * 0.22); g.lineTo(cx + w / 2, top + h * 0.22);
     g.lineWidth = lw * 0.8; g.strokeStyle = shade(D.body.color || '#8a7f6a', -0.35); g.stroke();
   }
-  // the face: the rig's own eyes and mouth, at the head position the design gives
-  // the face is drawn at faceScale so it reads on a body that is not a head: an object carries a bigger face
-  // than a person does, the same way a mascot does
-  const fr = r * (D.faceScale ?? 1.55);
-  const hy = D.headY || (top + h * 0.34);
-  const eyeD = { ...D, eyeX: D.eyeX ?? 0.30 };
-  eyes(g, cx, hy, fr, S, eyeD);
-  mouth(g, cx, hy + fr * 0.52, fr, S.mouth || 'X', D, S.mouthScale || 1);
-  // 3 px stick arms: full at the shoulder, thin at the wrist, hands at the ends
+  // The face is the rig's own: white sclera with an ink pupil, brows, blush, and the mouth shapes the person
+  // rig uses. On a body that is not a head it is drawn larger - an object carries a mascot-sized face - and
+  // the eyes sit at about a fifth of the face height, the same ratio the person rig uses.
+  const fr = Math.min(w * 0.46, h * 0.40) * (D.faceScale ?? 1.0);
+  const hy = D.headY || (top + h * 0.36);
+  const st2 = { ...S };
+  if (!st2.eyes) st2.eyes = D.eyeStyle || 'wide';
+  const eyeD = { eyeX: 0.34, eyeRx: 0.15, eyeRy: 0.19, browY: 0.40, browW: 0.11, eyeY: -0.04, ...D };
+  eyes(g, cx, hy, fr, st2, eyeD);
+  mouth(g, cx, hy + fr * 0.46, fr, st2.mouth || 'X', D, st2.mouthScale || 1);
+  // blush: two soft discs, the same warm tone the person rig uses
+  for (const sd of [-1, 1]) {
+    g.beginPath(); g.ellipse(cx + sd * fr * 0.62, hy + fr * 0.30, fr * 0.17, fr * 0.10, 0, 0, Math.PI * 2);
+    g.fillStyle = 'rgba(226,120,96,0.35)'; g.fill();
+  }
+  // 3 px stick arms: a shoulder point ON the body edge, ink weight matched to the person rig, a hand at the end
   const restArm = (side) => {
-    const sx2 = cx + (side === 'L' ? -w / 2 : w / 2), sy2 = top + h * 0.34;
-    return { e: [sx2 + (side === 'L' ? -w * 0.16 : w * 0.16), sy2 + h * 0.16],
-             h: [sx2 + (side === 'L' ? -w * 0.1 : w * 0.1), sy2 + h * 0.36], hand: 'open' };
+    const sx2 = cx + (side === 'L' ? -w / 2 : w / 2), sy2 = top + h * 0.40;
+    return { e: [sx2 + (side === 'L' ? -w * 0.20 : w * 0.20), sy2 + h * 0.14],
+             h: [sx2 + (side === 'L' ? -w * 0.16 : w * 0.16), sy2 + h * 0.34], hand: 'open' };
   };
   const A = { L: S.armL || D.armL || restArm('L'), R: S.armR || D.armR || restArm('R') };
   for (const side of ['L', 'R']) {
     const a = A[side]; if (!a) continue;
-    const sh = [cx + (side === 'L' ? -w / 2 : w / 2), top + h * 0.30];
-    g.taper = [0.0, 0.5];
-    strokeLine(g, [sh, a.e, a.h], lw * 0.9);
-    hand(g, a.e, a.h, r * 0.05, a.hand || 'open', a.dir ?? null);
+    const sh = [cx + (side === 'L' ? -w / 2 : w / 2), top + h * 0.40];
+    g.taper = [0.0, 0.42];
+    g.strokeStyle = INK; g.fillStyle = INK;      // the same ink the person rig's limbs use
+    strokeLine(g, [sh, a.e, a.h], lw * 1.7);
+    hand(g, a.e, a.h, fr * 0.07, a.hand || 'open', a.dir ?? null);
   }
   g.restore();
 }
