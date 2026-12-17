@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 
 export const INK = 0x121014;
-const inkMat = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide });
+export const inkMat = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide });
 // the cel ramp: shadow tone, a narrow mid band, lit tone (nearest filtering = hard terminators)
 const ramp = (() => { // the shadow band carries the object's colour, not just its silhouette: at 92 a shadowed face rendered as a hole
 // with an outline round it, which is what makes a dark chair read as a wireframe. 132 keeps the cel step and lets

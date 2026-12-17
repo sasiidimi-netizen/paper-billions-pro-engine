@@ -6,7 +6,7 @@
 // Colour may only be a harvested palette role: "wall:0" means role "wall", colour 0 of 6. A literal hex in a scene
 // description throws, because a hand-picked colour is a style decision and style is locked at the engine.
 import * as THREE from 'three';
-import { mat, box, cyl, plane, floorPlane, glow, pointLight, basic, canvasTex } from './toon.js';
+import { mat, box, cyl, plane, floorPlane, glow, pointLight, basic, canvasTex, inkMat } from './toon.js';
 import { Card, bgPerson, drawPerson } from './chars.js';
 import * as OV from './overlay.js';
 import { rng } from './util.js';
@@ -80,6 +80,72 @@ function buildBin(it, C, rand) {
     const col = C(it.goods.tones[Math.floor(rand() * it.goods.tones.length)], 'bin goods');
     if (rand() < 0.35) g.add(cyl(s / 2, s / 2, s, mat(col), [x, y, z], { outline: 0.006, seg: 14 }));
     else g.add(box(s, s, s, mat(col), [x, y, z], { outline: 0.006 }));
+  }
+  return g;
+}
+
+// ---- A DECLARED SILHOUETTE. What makes a prop read as the thing it is, is its outline: a rocket without fins is a
+// pencil, a toy that is a cube is a box. points are a unit square with y up (0..1); the silhouette is w by h metres and
+// d thick. Optional bands are horizontal strips in palette tones, cut to the silhouette's own width at that height, so a
+// band never sticks out past the outline.
+function shapeGeom(points, w, h, d, grow = 0) {
+  let pts = points.map(([x, y]) => [(x - 0.5) * w, y * h]);
+  if (grow) {
+    const cx = pts.reduce((a, p) => a + p[0], 0) / pts.length, cy = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+    pts = pts.map(([x, y]) => { const dx = x - cx, dy = y - cy, l = Math.hypot(dx, dy) || 1; return [x + (dx / l) * grow, y + (dy / l) * grow]; });
+  }
+  const geo = new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y))), { depth: d, bevelEnabled: false, curveSegments: 4 });
+  geo.translate(0, 0, -d / 2);
+  return geo;
+}
+// the silhouette's own width at one height: the span of the polygon's crossings with that horizontal line
+function spanAt(points, w, h, y) {
+  const pts = points.map(([x, yy]) => [(x - 0.5) * w, yy * h]);
+  let lo = Infinity, hi = -Infinity;
+  for (let i = 0; i < pts.length; i++) {
+    const [x0, y0] = pts[i], [x1, y1] = pts[(i + 1) % pts.length];
+    if ((y0 <= y && y1 >= y) || (y1 <= y && y0 >= y)) {
+      if (Math.abs(y1 - y0) < 1e-9) { lo = Math.min(lo, x0, x1); hi = Math.max(hi, x0, x1); }
+      else { const x = x0 + (y - y0) * (x1 - x0) / (y1 - y0); lo = Math.min(lo, x); hi = Math.max(hi, x); }
+    }
+  }
+  return [lo, hi];
+}
+function buildShape(it, C) {
+  const g = new THREE.Group();
+  const d = it.d ?? 0.16, t = (it.outline ?? 0.008) * 1.5;
+  g.add(new THREE.Mesh(shapeGeom(it.points, it.w, it.h, d), mat(C(it.tone, 'shape tone'))));
+  if (t > 0) { const hull = new THREE.Mesh(shapeGeom(it.points, it.w, it.h, d, t), inkMat); hull.userData.hull = true; g.add(hull); }
+  for (const b of it.bands || []) {
+    let lo = Infinity, hi = -Infinity;
+    for (let k = 0; k <= 10; k++) { const [a, c] = spanAt(it.points, it.w, it.h, (b.y0 + (b.y1 - b.y0) * k / 10) * it.h); lo = Math.min(lo, a); hi = Math.max(hi, c); }
+    if (!isFinite(lo) || hi <= lo) continue;
+    const band = box(hi - lo, (b.y1 - b.y0) * it.h, d * 1.06, mat(C(b.tone, 'shape band')), [(lo + hi) / 2, b.y0 * it.h, 0], { outline: 0 });
+    g.add(band);
+  }
+  return g;
+}
+// ---- a beam between two declared points. A structure that does not meet itself reads as two objects near each other,
+// so a connector is declared by its two ends and the builder orients it between them.
+function buildBeam(it, C) {
+  const a = new THREE.Vector3(...it.from), b = new THREE.Vector3(...it.to);
+  const len = a.distanceTo(b);
+  const g = new THREE.Group();
+  g.add(box(it.w, it.h, len, mat(C(it.tone, 'beam')), [0, 0, 0], { center: true, outline: it.outline ?? 0.008 }));
+  g.position.copy(a.clone().add(b).multiplyScalar(0.5));
+  g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), b.clone().sub(a).normalize());
+  g.userData.placed = true;
+  return g;
+}
+// ---- a lathe: a body whose radius changes along its height, so a taper can change partway instead of running straight
+function buildLathe(it, C) {
+  const g = new THREE.Group();
+  const t = (it.outline ?? 0.01) * 1.5;
+  const prof = it.profile.map(([r, y]) => new THREE.Vector2(r, y));
+  g.add(new THREE.Mesh(new THREE.LatheGeometry(prof, it.seg ?? 40), mat(C(it.tone, 'lathe tone'))));
+  if (t > 0) {
+    const outer = it.profile.map(([r, y], i) => new THREE.Vector2(r + t, i === 0 ? y - t : (i === it.profile.length - 1 ? y + t : y)));
+    const hull = new THREE.Mesh(new THREE.LatheGeometry(outer, it.seg ?? 40), inkMat); hull.userData.hull = true; g.add(hull);
   }
   return g;
 }
@@ -197,13 +263,18 @@ export function buildScene(desc, opt = {}) {
     else if (it.type === 'slab') g = box(it.w, it.h, it.d, mat(C(it.tone, 'slab')), [0, 0, 0], { center: true, outline: 0.008 });
     else if (it.type === 'cyl') g = cyl(it.rt ?? it.r, it.rb ?? it.r, it.h, mat(C(it.tone, 'cylinder')), [0, 0, 0], { seg: it.seg ?? 40, outline: 0.01 });
     else if (it.type === 'cone') g = cyl(0.02, it.r, it.h, mat(C(it.tone, 'cone')), [0, 0, 0], { seg: it.seg ?? 40, outline: 0.01 });
+    else if (it.type === 'shape') g = buildShape(it, C);
+    else if (it.type === 'lathe') g = buildLathe(it, C);
+    else if (it.type === 'beam') g = buildBeam(it, C);
     else throw new Error(`scene: item type "${it.type}" is not a thing this builder can draw`);
     // a box item stands ON its at[] point; a cylinder or cone also declares its height, so its base sits there and it
     // rises from it. (A body at 0.36 with h 12.4 occupies 0.36..12.76, which is what a stacked rocket needs.)
-    const baseY = (it.type === 'cyl' || it.type === 'cone') ? it.at[1] + it.h / 2 : it.at[1];
-    g.position.set(it.at[0], (gr.y || 0) + baseY, it.at[2]);
-    if (it.rot) g.rotation.y = it.rot;
-    if (it.face) g.rotation.y = it.face;
+    if (!g.userData.placed) {
+      const baseY = (it.type === 'cyl' || it.type === 'cone') ? it.at[1] + it.h / 2 : it.at[1];
+      g.position.set(it.at[0], (gr.y || 0) + baseY, it.at[2]);
+      if (it.rot) g.rotation.y = it.rot;
+      if (it.face) g.rotation.y = it.face;
+    }
     scene.add(g); count(g);
   }
   // ---- lights: every one has a place, a colour and a direction, and a lamp you can see in frame
