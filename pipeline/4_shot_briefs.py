@@ -893,13 +893,16 @@ def main(argv=None):
                         # in a room with two figures the thing takes one of their places; in a one-figure room it
                         # takes a second solved place, so the room keeps its person as well as its thing
                         if len(own_order) >= 2:
+                            # beside the figure, at the same depth: two characters in one room stand in the same
+                            # plane, so the thing is the same size on screen as the person it stands with
                             spot = dict(own[own_order[0]])
-                        elif slots:
-                            # the place nearest the lens among the solved ones: a thing standing at the back of
-                            # the room reads as a thumbnail, whatever its scale
-                            cam = SETS[name]["cam"][0]
-                            best_slot = min(slots, key=lambda sl: (sl["pos"][0] - cam[0]) ** 2 + (sl["pos"][2] - cam[2]) ** 2)
-                            spot = {"pos": list(best_slot["pos"]), "rotY": best_slot.get("rotY", 0.0)}
+                            other = own[own_order[1]]["pos"]
+                            side = -1.0 if other[0] > spot["pos"][0] else 1.0
+                            spot["pos"] = [spot["pos"][0] + side * 0.85, spot["pos"][1], spot["pos"][2]]
+                        elif own_order:
+                            # beside the room's own figure, in its plane: same depth means same size on screen
+                            spot = dict(own[own_order[0]])
+                            spot["pos"] = [spot["pos"][0] + 0.9, spot["pos"][1], spot["pos"][2]]
                         else:
                             spot = dict(own[own_order[0]]) if own_order else pl
                         merged[cid] = {"pos": list(spot.get("pos") or pl["pos"]), "rotY": spot.get("rotY", pl["rotY"])}

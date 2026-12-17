@@ -264,13 +264,15 @@ def object_design(name, shape="logo", seed=0, color=None):
     # thing that is actually on screen instead of a person standing in its place.
     # An object stands in a room the way a person does: its body is the person rig's torso height at the same
     # slot, and its face sits where the rig's head sits, so it neither fills the frame nor vanishes in it.
-    w, top, bot = 340, 700, 1500
+    # The rig draws a person from y=355 (top of the head) to y=1500 (feet). An object stands the same way:
+    # its silhouette fills the same span of the canvas, so at one world height it is a figure's size on screen.
+    w, top, bot = 360, 355, 1500
     if shape == "coin":
         head_r = int(w * 0.46)
         head_y = bot - int((bot - top) * 0.46)
     else:
         head_r = int(w * 0.46)
-        head_y = 800
+        head_y = 560
     return {
         "about": "%s, cast as an object: a %s with the rig's face. Not a likeness." % (name, shape),
         "design": {"object": shape, "headR": head_r, "headY": head_y,
