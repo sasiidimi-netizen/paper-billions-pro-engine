@@ -1,8 +1,455 @@
 {
  "acting": {
-  "dotKeys": [],
-  "gusKeys": [],
-  "techKeys": []
+  "dotKeys": [
+   [
+    5.02,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    5.524,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    6.34,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    8.26,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    8.81,
+    "browUp",
+    0.22,
+    "back"
+   ],
+   [
+    9.932,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    11.652,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    12.202,
+    "leanIn",
+    0.22,
+    "back"
+   ],
+   [
+    13.604,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    14.274,
+    "facepalm",
+    0.22,
+    "back"
+   ],
+   [
+    15.66,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    18.28,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    18.595,
+    "leanIn",
+    0.22,
+    "back"
+   ],
+   [
+    19.06,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    19.73,
+    "doubleTake",
+    0.22,
+    "back"
+   ],
+   [
+    20.992,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    21.662,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    23.04,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    28.9,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    29.45,
+    "shakeNo",
+    0.22,
+    "back"
+   ],
+   [
+    30.4,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    34.4,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    34.95,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    36.02,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    36.69,
+    "lookLeft",
+    0.22,
+    "back"
+   ],
+   [
+    38.66,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    40.756,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    41.306,
+    "leanIn",
+    0.22,
+    "back"
+   ],
+   [
+    42.82,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    52.04,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    52.572,
+    "sweatDrop",
+    0.22,
+    "back"
+   ],
+   [
+    53.44,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    62.7,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    63.25,
+    "leanIn",
+    0.22,
+    "back"
+   ],
+   [
+    64.4,
+    "readScreen",
+    0.25,
+    "io"
+   ]
+  ],
+  "gusKeys": [
+   [
+    0.0,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    0.55,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    1.7,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    2.331,
+    "browUp",
+    0.22,
+    "back"
+   ],
+   [
+    3.16,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    3.83,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    4.9,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    6.46,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    7.01,
+    "facepalm",
+    0.22,
+    "back"
+   ],
+   [
+    8.14,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    15.78,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    16.33,
+    "leanIn",
+    0.22,
+    "back"
+   ],
+   [
+    18.16,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    23.16,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    23.71,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    24.8,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    30.52,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    31.07,
+    "frozen",
+    0.22,
+    "back"
+   ],
+   [
+    32.664,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    33.334,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    34.28,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    38.78,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    39.33,
+    "sparkle",
+    0.22,
+    "back"
+   ],
+   [
+    40.636,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    42.94,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    43.22,
+    "leanIn",
+    0.22,
+    "back"
+   ],
+   [
+    43.62,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    47.24,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    47.79,
+    "browUp",
+    0.22,
+    "back"
+   ],
+   [
+    48.74,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    57.16,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    57.71,
+    "leanIn",
+    0.22,
+    "back"
+   ],
+   [
+    58.8,
+    "mugIdle",
+    0.25,
+    "io"
+   ]
+  ],
+  "techKeys": [
+   [
+    43.74,
+    "idle",
+    0.18,
+    "io"
+   ],
+   [
+    44.29,
+    "leanIn",
+    0.22,
+    "back"
+   ],
+   [
+    45.66,
+    "idle",
+    0.25,
+    "io"
+   ],
+   [
+    50.36,
+    "idle",
+    0.18,
+    "io"
+   ],
+   [
+    50.91,
+    "browUp",
+    0.22,
+    "back"
+   ],
+   [
+    51.92,
+    "idle",
+    0.25,
+    "io"
+   ]
+  ]
  },
  "shots": [
   {
@@ -39,7 +486,9 @@
     "sat": 1.34,
     "lift": 0.0
    },
-   "act": {},
+   "act": {
+    "gus": "gusKeys"
+   },
    "hide": [
     "dot"
    ],
@@ -102,7 +551,9 @@
     "sat": 1.34,
     "lift": 0.0
    },
-   "act": {},
+   "act": {
+    "gus": "gusKeys"
+   },
    "hide": [
     "dot"
    ],
@@ -157,7 +608,9 @@
     "sat": 1.34,
     "lift": 0.0
    },
-   "act": {},
+   "act": {
+    "gus": "gusKeys"
+   },
    "hide": [
     "dot"
    ],
@@ -223,7 +676,9 @@
     "sat": 1.22,
     "lift": 0.005
    },
-   "act": {},
+   "act": {
+    "dot": "dotKeys"
+   },
    "hide": [
     "gus"
    ],
@@ -287,7 +742,9 @@
     "sat": 1.22,
     "lift": 0.005
    },
-   "act": {},
+   "act": {
+    "gus": "gusKeys"
+   },
    "hide": [
     "dot"
    ],
@@ -342,7 +799,9 @@
     "sat": 1.22,
     "lift": 0.005
    },
-   "act": {},
+   "act": {
+    "dot": "dotKeys"
+   },
    "hide": [
     "gus"
    ],
@@ -411,7 +870,9 @@
     "sat": 1.46,
     "lift": 0.012
    },
-   "act": {},
+   "act": {
+    "dot": "dotKeys"
+   },
    "hide": [
     "gus"
    ],
@@ -466,7 +927,9 @@
     "sat": 1.46,
     "lift": 0.012
    },
-   "act": {},
+   "act": {
+    "dot": "dotKeys"
+   },
    "hide": [
     "gus"
    ],
@@ -530,7 +993,9 @@
     "sat": 1.34,
     "lift": 0.0
    },
-   "act": {},
+   "act": {
+    "gus": "gusKeys"
+   },
    "hide": [
     "dot"
    ],
@@ -585,7 +1050,9 @@
     "sat": 1.34,
     "lift": 0.0
    },
-   "act": {},
+   "act": {
+    "dot": "dotKeys"
+   },
    "props2d": [
     {
      "kind": "receipt",
@@ -637,7 +1104,9 @@
     "sat": 1.34,
     "lift": 0.0
    },
-   "act": {},
+   "act": {
+    "dot": "dotKeys"
+   },
    "props2d": [
     {
      "kind": "counter",
@@ -700,7 +1169,9 @@
     "sat": 1.22,
     "lift": 0.005
    },
-   "act": {},
+   "act": {
+    "dot": "dotKeys"
+   },
    "hide": [
     "gus",
     "dot"
@@ -787,7 +1258,9 @@
     "sat": 1.22,
     "lift": 0.005
    },
-   "act": {},
+   "act": {
+    "gus": "gusKeys"
+   },
    "hide": [
     "dot"
    ],
@@ -957,7 +1430,9 @@
     "sat": 1.46,
     "lift": 0.012
    },
-   "act": {},
+   "act": {
+    "dot": "dotKeys"
+   },
    "hide": [
     "gus"
    ],
@@ -1022,7 +1497,9 @@
     "sat": 1.46,
     "lift": 0.012
    },
-   "act": {},
+   "act": {
+    "gus": "gusKeys"
+   },
    "hide": [
     "dot"
    ],
@@ -1077,7 +1554,9 @@
     "sat": 1.34,
     "lift": 0.0
    },
-   "act": {},
+   "act": {
+    "gus": "gusKeys"
+   },
    "hide": [
     "dot"
    ],
@@ -1154,7 +1633,9 @@
     "sat": 1.34,
     "lift": 0.0
    },
-   "act": {},
+   "act": {
+    "dot": "dotKeys"
+   },
    "hide": [
     "gus"
    ],
@@ -1219,7 +1700,9 @@
     "sat": 1.34,
     "lift": 0.0
    },
-   "act": {},
+   "act": {
+    "dot": "dotKeys"
+   },
    "hide": [
     "gus"
    ],
@@ -1274,7 +1757,9 @@
     "sat": 1.22,
     "lift": 0.005
    },
-   "act": {},
+   "act": {
+    "gus": "gusKeys"
+   },
    "hide": [
     "dot"
    ],
@@ -1327,7 +1812,9 @@
     "sat": 1.22,
     "lift": 0.005
    },
-   "act": {},
+   "act": {
+    "dot": "dotKeys"
+   },
    "hide": [
     "gus"
    ],
@@ -1382,7 +1869,9 @@
     "sat": 1.22,
     "lift": 0.005
    },
-   "act": {},
+   "act": {
+    "gus": "gusKeys"
+   },
    "hide": [
     "dot"
    ],
@@ -1442,7 +1931,9 @@
     "sat": 1.46,
     "lift": 0.012
    },
-   "act": {},
+   "act": {
+    "tech": "techKeys"
+   },
    "props2d": [
     {
      "kind": "scale",
@@ -1548,7 +2039,9 @@
     "sat": 1.46,
     "lift": 0.012
    },
-   "act": {},
+   "act": {
+    "gus": "gusKeys"
+   },
    "hide": [
     "dot"
    ],
@@ -1649,7 +2142,9 @@
     "sat": 1.34,
     "lift": 0.0
    },
-   "act": {},
+   "act": {
+    "tech": "techKeys"
+   },
    "props2d": [
     {
      "kind": "scale",
@@ -1710,7 +2205,9 @@
     "sat": 1.34,
     "lift": 0.0
    },
-   "act": {}
+   "act": {
+    "dot": "dotKeys"
+   }
   },
   {
    "id": "s030",
@@ -1852,7 +2349,9 @@
     "sat": 1.22,
     "lift": 0.005
    },
-   "act": {},
+   "act": {
+    "gus": "gusKeys"
+   },
    "hide": [
     "dot"
    ],
@@ -2035,7 +2534,9 @@
     "sat": 1.46,
     "lift": 0.012
    },
-   "act": {},
+   "act": {
+    "dot": "dotKeys"
+   },
    "hide": [
     "gus"
    ],

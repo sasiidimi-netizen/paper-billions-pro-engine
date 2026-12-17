@@ -1,0 +1,43 @@
+{
+ "_meta": {
+  "note": "CC0 music beds from Openverse (license=cc0 filter); source page, creator and licence recorded per track."
+ },
+ "tracks": {
+  "tension_drone": {
+   "file": "tension_drone.mp3",
+   "title": "Mechanical Synth Swell.wav",
+   "creator": "Stereo Surgeon",
+   "license": "CC0",
+   "source": "https://freesound.org/people/Stereo%20Surgeon/sounds/261210",
+   "download": "https://cdn.freesound.org/previews/261/261210_2297168-hq.mp3",
+   "bytes": 386072
+  },
+  "somber_piano": {
+   "file": "somber_piano.mp3",
+   "title": "Somber Piano",
+   "creator": "Dusk225",
+   "license": "CC0",
+   "source": "https://freesound.org/people/Dusk225/sounds/410944",
+   "download": "https://cdn.freesound.org/previews/410/410944_4166058-hq.mp3",
+   "bytes": 803633
+  },
+  "cold_blue_drone": {
+   "file": "cold_blue_drone.mp3",
+   "title": "Action music loop with dark ambient drones",
+   "creator": "burning-mir",
+   "license": "CC0",
+   "source": "https://freesound.org/people/burning-mir/sounds/155139",
+   "download": "https://cdn.freesound.org/previews/155/155139_2098884-hq.mp3",
+   "bytes": 698500
+  },
+  "rising_tension": {
+   "file": "rising_tension.mp3",
+   "title": "Riser Hit sfx 046.wav",
+   "creator": "AudioPapkin",
+   "license": "CC0",
+   "source": "https://freesound.org/people/AudioPapkin/sounds/649933",
+   "download": "https://cdn.freesound.org/previews/649/649933_8698658-hq.mp3",
+   "bytes": 128160
+  }
+ }
+}

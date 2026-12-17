@@ -149,10 +149,30 @@ def main(argv=None):
     # music bed: a real stem from --music-dir when one is there, else the procedural bed
     sfx_idx = index_dir(a.sfx_dir) if a.sfx_dir else {}
     music_idx = index_dir(a.music_dir) if a.music_dir else {}
-    music_path = pick_music(music_idx, a.music_name or "",
-                            os.path.join(a.assets, "music", "investigative_pulse.wav"))
-    stem = load_audio(music_path)
-    bed = loop_to(stem, n) * 0.5
+    # ---- per-chapter music: a different CC0 bed per chapter instead of one loop for the whole film
+    chapters = tl.get("chapters") or []
+    real_beds = [k for k in sorted(music_idx) if k not in ("bed",)]
+    if chapters and real_beds:
+        order = [pick_music(music_idx, a.music_name or "", None) if a.music_name else music_idx[k] for k in real_beds]
+        order = [o for o in order if o]
+        bed = np.zeros(n, dtype=np.float32)
+        bounds = [0] + [int(c["t_ms"] * SR / 1000) for c in chapters[1:]] + [n]
+        for i in range(len(bounds) - 1):
+            s0, s1 = bounds[i], min(n, bounds[i + 1])
+            if s1 <= s0: continue
+            track = load_audio(order[i % len(order)]) if order else load_audio(music_path)
+            seg = loop_to(track, s1 - s0) * 0.5
+            k = min(int(0.35 * SR), (s1 - s0) // 2)      # 350 ms crossfade at the chapter seam
+            if k > 0:
+                seg[:k] *= np.linspace(0, 1, k); seg[-k:] *= np.linspace(1, 0, k)
+            bed[s0:s1] += seg
+        music_path = f"{len(order)} CC0 beds, one per chapter"
+        music_idx = {"_per_chapter": True}
+    else:
+        music_path = pick_music(music_idx, a.music_name or "",
+                                os.path.join(a.assets, "music", "investigative_pulse.wav"))
+        stem = load_audio(music_path)
+        bed = loop_to(stem, n) * 0.5
 
     # ducking envelope
     gain = np.full(n, db(-14.0), dtype=np.float32)   # pause level

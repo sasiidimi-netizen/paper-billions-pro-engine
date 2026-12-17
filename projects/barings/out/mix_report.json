@@ -5,17 +5,17 @@
  "music_pause_db": -14.0,
  "silence_windows": 2,
  "lufs_before": {
-  "input_i": -20.74,
-  "input_tp": -2.05,
+  "input_i": -20.71,
+  "input_tp": -1.98,
   "input_lra": 3.3
  },
  "lufs_after": {
-  "input_i": -14.23,
-  "input_tp": -1.45,
+  "input_i": -14.2,
+  "input_tp": -1.4,
   "input_lra": 3.2
  },
  "speech_ratio": 0.698,
- "music_bed": "tension_riser.wav",
+ "music_bed": "5 CC0 beds, one per chapter",
  "music_from_dir": true,
  "sfx_from_dir": 46,
  "sfx_fallback": 106,

@@ -58,6 +58,21 @@ CAST_MAP = {"CHAR_AUTHORITY": "gus", "CHAR_INSIDER": "tech", "CHAR_ANALYST": "do
 PROP_MAP = {"CounterBoard": "counter", "ChartTrack": "chart", "GaugeProp": "gauge", "ScaleProp": "scale",
             "ReceiptMachine": "receipt", "CheckWriter": "receipt", "DestructibleBeam": "gauge", "BalloonProp": "chart"}
 # safe bands on the 1920x1080 overlay: nothing lands on a face, the counter or a lower-third
+# the 18 acting presets, and the words that make the director reach for each one
+ACT_PRESETS = ["lookLeft", "lookRight", "browUp", "browWorried", "sweatDrop", "deadpanShrug", "facepalm",
+               "leanIn", "pointAt", "holdProp", "doubleTake", "sigh", "frozen", "nodYes", "shakeNo", "glare",
+               "sparkle", "stepBack"]
+ACT_CUES = [
+    (("hundred", "million", "billion", "pounds", "dollars", "price", "money", "cost"), "pointAt"),
+    (("nobody", "no one", "never asked", "watching", "hidden", "secret", "account"), "leanIn"),
+    (("collapsed", "could not", "broke", "lost", "gone", "hid"), "sweatDrop"),
+    (("sold", "paid", "bought", "bill", "one pound"), "holdProp"),
+    (("which", "who", "what", "why", "how"), "browUp"),
+    (("lesson", "still", "remember", "never"), "glare"),
+    (("years", "old", "young"), "browWorried"),
+    (("prison", "court", "convicted"), "frozen"),
+    (("safe", "small", "fine", "saved"), "sparkle"),
+]
 # per-shot coverage: a real edit does not put the same camera back on the same room every other shot
 COVER = ["mid", "wide", "close", "mid", "wide", "mid", "close", "wide"]
 OFFSET = [0.0, -0.38, 0.3, 0.46, -0.22, 0.16, -0.48, 0.34]
@@ -141,9 +156,11 @@ def main(argv=None):
 
     acting = {"dotKeys": [], "gusKeys": [], "techKeys": []}
     BASE = {"dot": "readScreen", "gus": "mugIdle", "tech": "idle"}
-    REACT = {"dot": ["shock", "worried", "point", "deflate", "relief", "antic"], "gus": ["mugLook", "point", "shrug", "lean", "mugUp"], "tech": ["raise", "insert", "done", "walk"]}
+    REACT = {"dot": ACT_PRESETS, "gus": ACT_PRESETS, "tech": ACT_PRESETS}
     cast_used, sets_used, shots, cards, audit = set(), {}, [], [], []
+    acting_presets_used = []
     ri = {k: 0 for k in REACT}
+    last_pose = {}
     prev_set, prev_prop, run_len, prop_i = None, None, 0, 0
     last_interrupt = [-45.0]
     share = {}
@@ -250,13 +267,19 @@ def main(argv=None):
                 spec.update({"w": 260, "caption": "", "rot": -0.06})
             props2d.append(spec)
         # ---- acting: continuous keys per character, hitting the shot's first word and its middle
+        pose = None
         for who in subjects:
-            if who not in acting:
+            if who + "Keys" not in acting:
                 continue
             keys = acting[who + "Keys"]
             if not keys or s0 - keys[-1][0] > 0.6:
                 keys.append([round(s0, 3), BASE[who], 0.18, "io"])
-            pose = REACT[who][ri[who] % len(REACT[who])]
+            low = (text or "").lower()
+            pose = next((p for keys, p in ACT_CUES if any(k in low for k in keys)), None)
+            if pose is None or pose == last_pose.get(who):
+                pose = REACT[who][ri[who] % len(REACT[who])]
+            ri[who] += 1
+            last_pose[who] = pose
             ri[who] += 1
             keys.append([round(s0 + min(0.55, (s1 - s0) * 0.35), 3), pose, 0.22, "back"])
             keys.append([round(s1 - 0.12, 3), BASE[who], 0.25, "io"])
@@ -295,6 +318,7 @@ def main(argv=None):
             brief["tag"] = tag
         shots.append(brief)
         cast_used.update(subjects)
+        acting_presets_used.append(pose if subjects else None)
         audit.append({"shot": sh["id"], "kind": "picture", "from": f"{sh['stage']}/{sh.get('room')}",
                       "to": setname, "subjects": subjects, "props": [p["kind"] for p in props2d],
                       "overlays": overlays_out, "camera": (sh.get("camera") or {}).get("move")})
@@ -327,6 +351,8 @@ def main(argv=None):
     json.dump(project, open(os.path.join(proj, "project.json"), "w"), indent=1)
     json.dump({"acting": acting, "shots": shots, "end": round(dur, 3)},
               open(os.path.join(proj, "shots.json"), "w"), indent=1)
+    from collections import Counter as _C
+    print(f"[4] acting presets used: {dict(_C([p for p in acting_presets_used if p]))}")
     json.dump({"source": a.timeline, "shots_in": len(TL["shots"]), "briefs_out": len(shots),
                "sets": list(project["sets"]), "cast": sorted(cast_used), "audit": audit},
               open(os.path.join(proj, "out", "timeline", "briefs.json"), "w"), indent=1)
