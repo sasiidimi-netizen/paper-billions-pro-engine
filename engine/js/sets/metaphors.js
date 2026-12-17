@@ -99,6 +99,10 @@ export function makePaperStackTower(cfg = {}, ctx) {
   const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x15161c, 0.045);
   room(scene, 21);
+  // a table to stack on: a tower standing on nothing reads as a mistake, not as a metaphor
+  scene.add(box(3.4, 0.1, 1.8, basic(0x6b4a33), [0, 0.72, 0], { outline: 0.014 }));
+  for (const sx of [-1.4, 1.4]) scene.add(box(0.14, 0.72, 0.14, basic(0x4f3625), [sx, 0, 0], { outline: 0.01 }));
+  const TABLE = 0.82;
   const sheets = [];
   const R = rng(7);
   for (let i = 0; i < P.sheets; i++) {
@@ -108,7 +112,7 @@ export function makePaperStackTower(cfg = {}, ctx) {
   }
   if (P.label) {
     const t = plate(P.label);
-    scene.add(plane(1.6, 0.4, basic(0xffffff, { map: t.tex }), [0, 0.02, 1.4], [-Math.PI / 2, 0, 0]));
+    scene.add(plane(1.6, 0.4, basic(0xffffff, { map: t.tex }), [0, TABLE + 0.03, 1.4], [-Math.PI / 2, 0, 0]));
   }
   const cards = placeCast(scene, ctx, P.cast || {});
   function update(st) {
@@ -116,31 +120,35 @@ export function makePaperStackTower(cfg = {}, ctx) {
     const shown = Math.max(1, Math.min(sheets.length, Math.round(P.sheets * Math.min(1, (st.progress ?? 1)))));
     sheets.forEach((s, i) => {
       s.m.visible = i < shown;
-      s.m.position.set(s.dx, i * 0.055, 0);
+      s.m.position.set(s.dx, TABLE + i * 0.055, 0);
       s.m.rotation.y = s.rot + Math.sin(t * 0.7 + s.ph) * 0.004;
     });
     for (const c of cards.list || []) c.update && c.update(st);
   }
-  return { scene, cards, update, anchors: { stackTop: [0, P.sheets * 0.055, 0] } };
+  return { scene, cards, update, anchors: { stackTop: [0, TABLE + P.sheets * 0.055, 0] } };
 }
 
 // ----------------------------------------------------- ClubDoorBlacklist
 export function makeClubDoorBlacklist(cfg = {}, ctx) {
-  const P = { names: ['DOT', 'GUS', 'TECH'], admitted: 2, tint: 0x8a2f3a, label: '', ...cfg };
+  const P = { names: [], admitted: 0, tint: 0x8a2f3a, label: '', ...cfg };
   const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x101218, 0.05);
   room(scene, 33);
   // the door: a tall panel with a lit sign over it and a velvet rope across the step
   scene.add(box(1.8, 2.9, 0.16, basic(P.tint), [0, 0, -1.2], { outline: 0.02 }));
   scene.add(box(1.9, 0.16, 0.2, basic(0x2a2d34), [0, 2.9, -1.2], { outline: 0.01 }));
-  const sign = canvasTex(512, 160, (g, w, h) => {
-    g.fillStyle = '#1b1d24'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = '#d8c98a'; g.lineWidth = 8; g.strokeRect(6, 6, w - 12, h - 12);
-    g.fillStyle = '#e8dfb8'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.font = `${fitSize(g, P.label || 'DOOR', 74, w - 60)}px ${FONT}`;
-    g.fillText(P.label || 'DOOR', w / 2, h / 2);
-  });
-  scene.add(plane(1.5, 0.47, basic(0xffffff, { map: sign.tex }), [0, 2.55, -1.11]));
+  // The plate over the door carries the film's own word or nothing at all. A template never invents text:
+  // a made-up word on a sign is a dummy label, and one of those in a film costs the whole film.
+  if (P.label) {
+    const sign = canvasTex(512, 160, (g, w, h) => {
+      g.fillStyle = '#1b1d24'; g.fillRect(0, 0, w, h);
+      g.strokeStyle = '#d8c98a'; g.lineWidth = 8; g.strokeRect(6, 6, w - 12, h - 12);
+      g.fillStyle = '#e8dfb8'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = `${fitSize(g, P.label, 74, w - 60)}px ${FONT}`;
+      g.fillText(P.label, w / 2, h / 2);
+    });
+    scene.add(plane(1.5, 0.47, basic(0xffffff, { map: sign.tex }), [0, 2.55, -1.11]));
+  }
   for (const s of [-1, 1]) scene.add(cyl(0.06, 0.06, 0.9, basic(0xc8a34a), [s * 0.95, 0.9, -0.7], { outline: 0.01 }));
   const rope = box(1.9, 0.05, 0.05, basic(0x7a1f2a), [0, 1.3, -0.7], { outline: 0.008 });
   scene.add(rope);
@@ -153,7 +161,7 @@ export function makeClubDoorBlacklist(cfg = {}, ctx) {
     P.names.slice(0, 8).forEach((n, i) => {
       const y = 56 + i * 44;
       g.fillStyle = INKC; g.fillText(String(n), 26, y);
-      if (i < P.admitted) { g.strokeStyle = '#a02a2a'; g.lineWidth = 4; g.beginPath(); g.moveTo(20, y); g.lineTo(20 + g.measureText(String(n)).width + 10, y); g.stroke(); }
+      if (i < P.admitted) { g.strokeStyle = '#8c1f1f'; g.lineWidth = 7; g.beginPath(); g.moveTo(20, y); g.lineTo(20 + g.measureText(String(n)).width + 10, y); g.stroke(); }
     });
   });
   drawList();
@@ -173,28 +181,68 @@ export function makeClubDoorBlacklist(cfg = {}, ctx) {
 
 // --------------------------------------------------------- TornPaperSplit
 export function makeTornPaperSplit(cfg = {}, ctx) {
-  const P = { gap: 0.35, tilt: 0.04, tint: 0xe9e2d0, label: '', ...cfg };
+  const P = { gap: 0.35, tilt: 0.06, tint: 0xe9e2d0, label: '', ...cfg };
   const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x14151b, 0.05);
   room(scene, 44);
-  // one sheet, torn down the middle: each half is its own mesh, so the gap is a parameter and not a texture
-  const half = (side) => {
-    const tex = canvasTex(256, 512, (g, w, h) => {
-      g.fillStyle = '#' + P.tint.toString(16).padStart(6, '0'); g.fillRect(0, 0, w, h);
-      g.strokeStyle = 'rgba(0,0,0,0.18)'; g.lineWidth = 2;
-      for (let y = 40; y < h - 30; y += 26) { g.beginPath(); g.moveTo(24, y); g.lineTo(w - 24, y); g.stroke(); }
-      // the tear: a ragged edge on the inner side
-      const R = rng(90 + side);
-      g.fillStyle = 'rgba(0,0,0,0)';
-      g.globalCompositeOperation = 'destination-out';
-      g.beginPath(); g.moveTo(side < 0 ? w : 0, 0);
-      for (let y = 0; y <= h; y += 16) g.lineTo((side < 0 ? w : 0) + (R() - 0.5) * 26, y);
-      g.lineTo(side < 0 ? w : 0, h); g.closePath(); g.fill();
-    });
-    const m = plane(1.1, 2.2, basic(0xffffff, { map: tex.tex }), [side * 0.55, 1.6, -0.6]);
-    scene.add(m); return m;
+  // One sheet, torn down the middle. The tear is the geometry: each half's inner edge is a jagged line of
+  // real points, with a pale fibre strip laid along it, and the two halves sit at different angles, so the eye
+  // reads one sheet pulled apart rather than two sheets that happen to be near each other.
+  const halfW = 1.15, halfH = 2.3;
+  const tearPts = (side, seed) => {
+    const R = rng(seed);
+    const pts = [];
+    const n = 26;
+    for (let i = 0; i <= n; i++) {
+      const y = -halfH / 2 + (halfH * i) / n;
+      const j = (R() - 0.5) * 0.075;          // the ragged edge, in metres
+      pts.push(new THREE.Vector2(j, y));
+    }
+    return pts;
   };
-  const left = half(-1), right = half(1);
+  const build = (side, seed, x, rot) => {
+    const g = new THREE.Group();
+    const inner = tearPts(side, seed);
+    const shape = new THREE.Shape();
+    const x0 = side < 0 ? -halfW : 0, x1 = side < 0 ? 0 : halfW;
+    shape.moveTo(x0, -halfH / 2);
+    shape.lineTo(x0, halfH / 2);
+    if (side < 0) { for (let i = inner.length - 1; i >= 0; i--) shape.lineTo(inner[i].x, inner[i].y); }
+    else { for (let i = 0; i < inner.length; i++) shape.lineTo(inner[i].x, inner[i].y); }
+    shape.lineTo(x1, halfH / 2);
+    shape.lineTo(x1, -halfH / 2);
+    shape.closePath();
+    const tex = canvasTex(512, 1024, (gg, w, h) => {
+      gg.fillStyle = '#' + P.tint.toString(16).padStart(6, '0'); gg.fillRect(0, 0, w, h);
+      gg.strokeStyle = 'rgba(40,36,30,0.55)'; gg.lineWidth = 3;
+      for (let y = 90; y < h - 60; y += 34) {           // ruled lines that read as writing at a glance
+        gg.beginPath(); gg.moveTo(56, y); gg.lineTo(w - 56, y); gg.stroke();
+      }
+    });
+    const geo = new THREE.ShapeGeometry(shape);
+    // ShapeGeometry carries world-space UVs, so the paper texture is mapped across the half explicitly
+    const uv = geo.attributes.uv, pos = geo.attributes.position;
+    for (let i = 0; i < uv.count; i++) {
+      uv.setXY(i, (pos.getX(i) - x0) / (x1 - x0), (pos.getY(i) + halfH / 2) / halfH);
+    }
+    const mesh = new THREE.Mesh(geo, basic(0xffffff, { map: tex.tex }));
+    mesh.position.z = 0.001;
+    g.add(mesh);
+    // the ink edge and the fibre: a pale ragged strip along the tear
+    const fib = new THREE.Shape();
+    const off = 0.02 * (side < 0 ? -1 : 1);
+    fib.moveTo(inner[0].x, inner[0].y);
+    for (let i = 1; i < inner.length; i++) fib.lineTo(inner[i].x + off, inner[i].y);
+    for (let i = inner.length - 1; i >= 0; i--) fib.lineTo(inner[i].x, inner[i].y);
+    fib.closePath();
+    g.add(new THREE.Mesh(new THREE.ShapeGeometry(fib), basic(0xfffaf0)));
+    g.position.set(x, 1.55, -0.6);
+    g.rotation.z = rot;
+    scene.add(g);
+    return g;
+  };
+  const left = build(-1, 91, -0.55, P.tilt);
+  const right = build(1, 137, 0.55, -P.tilt * 0.55);
   if (P.label) {
     const t = plate(P.label);
     scene.add(plane(1.5, 0.38, basic(0xffffff, { map: t.tex }), [0, 3.15, -0.6]));
@@ -204,15 +252,16 @@ export function makeTornPaperSplit(cfg = {}, ctx) {
     const t = st.t || 0;
     const g2 = P.gap * (0.6 + 0.4 * Math.sin(t * 0.8));
     left.position.x = -0.55 - g2 / 2; right.position.x = 0.55 + g2 / 2;
-    left.rotation.z = P.tilt * 0.5; right.rotation.z = -P.tilt * 0.5;
+    left.rotation.z = P.tilt + Math.sin(t * 0.5) * 0.004;
+    right.rotation.z = -P.tilt * 0.55 - Math.sin(t * 0.5 + 1) * 0.004;
     for (const c of cards.list || []) c.update && c.update(st);
   }
-  return { scene, cards, update, anchors: { tearCentre: [0, 1.6, -0.6] } };
+  return { scene, cards, update, anchors: { tearCentre: [0, 1.55, -0.6] } };
 }
 
 // --------------------------------------------------------------- CableTrace
 export function makeCableTrace(cfg = {}, ctx) {
-  const P = { cables: 9, traced: 3, tint: 0x2f8fd0, sag: 0.35, label: '', ...cfg };
+  const P = { cables: 9, traced: 3, tint: 0xffd24a, sag: 0.35, label: '', ...cfg };
   const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x0e1016, 0.05);
   room(scene, 55);
@@ -233,6 +282,11 @@ export function makeCableTrace(cfg = {}, ctx) {
     const geo = new THREE.TubeGeometry(curve, 48, isTraced ? 0.075 : 0.032, 8, false);
     const m = new THREE.Mesh(geo, basic(isTraced ? P.tint : cols[i % cols.length]));
     scene.add(m);
+    if (isTraced) {
+      scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 48, 0.115, 8, false),
+        basic(P.tint, { transparent: true, opacity: 0.22 })));
+      scene.add(glow(P.tint, 1.1, [0.2, 1.1, -0.6], 0.35));
+    }
     cables.push({ m, isTraced });
   }
   if (P.label) {

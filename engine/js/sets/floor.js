@@ -25,10 +25,10 @@ const TK_DEFAULT = ['VELO', 'ORBA', 'TANZ', 'MIRA', 'QUIL', 'ZEPH', 'BRAK', 'CIV
 
 export function makeFloor(cfg = {}, ctx) {
   const TK = cfg.tickers || TK_DEFAULT;
-  const BOARD = { label: 'MORE THAN', value: 0, currency: '$', ...(cfg.board || {}) };
+  const BOARD = { label: '', value: 0, currency: '$', ...(cfg.board || {}) };
   const TICK = cfg.boardTicker || ['NYSE ▲', 'SPY ▲', 'DIA ▼', 'QQQ ▲', 'IWM ▼', 'VIX ▲', 'DOW ▼'];
   const CLOCK = { h: 9, m: 30, ...(cfg.clock || {}) };
-  const MON = { title: 'ORDERS IN', count: 100, rows: ['BUY 100', 'BUY 50', 'SELL 200', 'BUY 25', 'SELL 75'], note: 'order', status: 'OK', ...(cfg.monitor || {}) };
+  const MON = { title: '', count: 100, rows: [], note: '', status: '', ...(cfg.monitor || {}) };
   const perRow = MON.perRow ?? Math.max(1, Math.round(MON.count / 10));
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0x120c0a, 9, 26);
@@ -171,10 +171,10 @@ export function makeFloor(cfg = {}, ctx) {
       heroMon.draw((g, w, h) => {
         g.fillStyle = '#0a1410'; g.fillRect(0, 0, w, h);
         g.fillStyle = '#123224'; g.fillRect(0, 0, w, 100);
-        g.font = `60px ${FONT}`; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#e8fff0'; g.fillText(MON.title, 36, 54);
+        g.font = `60px ${FONT}`; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#e8fff0'; { if (MON.title) g.fillText(MON.title, 36, 54); }
         g.textAlign = 'right'; g.fillStyle = '#ffd34a'; g.font = `78px ${FONT}`; g.fillText(fmtInt(k), w - 36, 56);
         const rows = Math.min(10, Math.ceil(k / perRow)), off = Math.floor(T * 8);
-        for (let i = 0; i < rows; i++) { const y = 130 + i * 50; g.fillStyle = i === rows - 1 && Math.floor(T * 10) % 2 ? 'rgba(255,211,74,0.25)' : 'rgba(95,240,142,0.14)'; g.fillRect(30, y, w - 60, 38); g.fillStyle = '#5ff08e'; g.font = `32px ${HAND}`; g.textAlign = 'left'; g.fillText(MON.rows[(i + off) % MON.rows.length], 50, y + 20); g.fillStyle = '#9fc8b4'; g.fillText(MON.note, 330, y + 20); g.textAlign = 'right'; g.fillText(MON.status, w - 60, y + 20); }
+        for (let i = 0; i < rows; i++) { const y = 130 + i * 50; g.fillStyle = i === rows - 1 && Math.floor(T * 10) % 2 ? 'rgba(255,211,74,0.25)' : 'rgba(95,240,142,0.14)'; g.fillRect(30, y, w - 60, 38); g.fillStyle = '#5ff08e'; g.font = `32px ${HAND}`; g.textAlign = 'left'; { const row = MON.rows.length ? MON.rows[(i + off) % MON.rows.length] : ''; if (row) g.fillText(row, 50, y + 20); } g.fillStyle = '#9fc8b4'; if (MON.note) g.fillText(MON.note, 330, y + 20); g.textAlign = 'right'; if (MON.status) g.fillText(MON.status, w - 60, y + 20); }
         if (Math.floor(T * 30) % 7 === 0) { g.fillStyle = 'rgba(255,255,255,0.05)'; g.fillRect(0, 0, w, h); }
       }, k + '|' + Math.floor(T * 10));
       papers(T); papersNear(T);

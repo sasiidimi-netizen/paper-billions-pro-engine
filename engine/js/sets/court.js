@@ -15,7 +15,7 @@ import { dress } from './dress.js';
 
 export function makeCourt(cfg = {}, ctx) {
   const SCL = { left: '', right: '', tilt: 0.3, ...(cfg.scales || {}) };
-  const DOC = { title: 'CLAIM', amount: '', lines: 7, ...(cfg.document || {}) };
+  const DOC = { title: '', amount: '', lines: 7, ...(cfg.document || {}) };
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0x120c08, 6, 15);
   // wood panelling: vertical boards with inset panels and a dado rail

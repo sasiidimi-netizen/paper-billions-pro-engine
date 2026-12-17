@@ -26,7 +26,8 @@ import { dress } from './dress.js';
 
 export function makeDesk(cfg = {}, ctx) {
   const WC = cfg.wallClock === false ? null : { h: 8, m: 1, ...(cfg.wallClock || {}) };
-  const SC = { mode: 'inbox', title: 'INBOX', time: '', sender: 'SYSTEM', subject: '', count: 10, ...(cfg.screen || {}) };
+  // every word on this screen comes from the film's own cfg.screen - the module invents none
+  const SC = { mode: 'inbox', title: '', time: '', sender: '', subject: '', count: 10, ...(cfg.screen || {}) };
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0x0e0a08, 3, 10);
   const wallT = canvasTex(512, 512, (g, w, h) => { paint(g, w, h, '#3e3a44', { top: '#46424e', bottom: '#2a2730', seed: 21 }); });
@@ -87,7 +88,7 @@ export function makeDesk(cfg = {}, ctx) {
     const mouse = box(0.06, 0.022, 0.1, 0x6a6f7c, [kx + 0.33, 0.79, kz + 0.02], { outline: 0.004 }); scene.add(mouse);
   }
   // ---- order-entry screen: two fields that can trade places, a side button, a cancel button, a failure stamp
-  const B = { qty: '1', unit: 'SHARE', price: '', ...(SC.before || {}) }, A = { qty: '', unit: 'SHARES', price: '', ...(SC.after || {}) };
+  const B = { qty: '1', unit: '', price: '', ...(SC.before || {}) }, A = { qty: '', unit: '', price: '', ...(SC.after || {}) };
   function drawOrder(T, cue) {
     const at = (k) => (cue[k] != null && T >= cue[k]);
     const p = cue.swapAt != null ? clamp((T - cue.swapAt) / 0.5) : (cue.state === 'after' ? 1 : 0);
@@ -100,11 +101,11 @@ export function makeDesk(cfg = {}, ctx) {
       if (shk) g.translate(Math.sin(T * 70) * 8, Math.cos(T * 61) * 6);
       g.fillStyle = '#141a24'; g.fillRect(-20, -20, w + 40, h + 40);
       g.fillStyle = '#26334d'; g.fillRect(0, 0, w, 110);
-      g.fillStyle = '#ffffff'; g.font = `62px ${FONT}`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText(SC.title || 'ORDER ENTRY', 40, 58);
+      g.fillStyle = '#ffffff'; g.font = `62px ${FONT}`; g.textBaseline = 'middle'; g.textAlign = 'left'; { if (SC.title) g.fillText(SC.title, 40, 58); };
       g.textAlign = 'right'; g.fillStyle = '#ffd34a'; g.font = `62px ${FONT}`; g.fillText(SC.ticker || '', w - 40, 58);
-      const rows = [{ label: 'QTY', y: 230 }, { label: 'PRICE', y: 420 }];
+      const rows = [{ label: SC.qtyLabel ?? '', y: 230 }, { label: SC.priceLabel ?? '', y: 420 }];
       for (const r of rows) {
-        g.fillStyle = '#9fb0c8'; g.font = `46px ${HAND}`; g.textAlign = 'left'; g.fillText(r.label, 44, r.y + 70);
+        g.fillStyle = '#9fb0c8'; g.font = `46px ${HAND}`; g.textAlign = 'left'; { if (r.label) g.fillText(r.label, 44, r.y + 70); }
         g.fillStyle = swapped ? '#3a1c22' : '#1d2636'; g.fillRect(280, r.y, w - 320, 140);
         g.strokeStyle = swapped ? '#ff5a4a' : '#5a6a86'; g.lineWidth = 6; g.strokeRect(280, r.y, w - 320, 140);
       }
@@ -120,11 +121,11 @@ export function makeDesk(cfg = {}, ctx) {
       // buttons
       const sent = at('sendAt'), sendFlash = sent && T < cue.sendAt + 0.4 && Math.floor((T - cue.sendAt) * 10) % 2 === 0;
       g.fillStyle = sendFlash ? '#ff8a7a' : '#c0392b'; g.fillRect(40, 620, 520, 140); g.strokeStyle = INKC; g.lineWidth = 8; g.strokeRect(40, 620, 520, 140);
-      g.fillStyle = '#ffffff'; g.font = `84px ${FONT}`; g.textAlign = 'center'; g.fillText(SC.side || 'SELL', 300, 694);
-      if (sent) { g.fillStyle = '#5ff08e'; g.font = `44px ${HAND}`; g.textAlign = 'left'; g.fillText('SENT', 590, 694); }
+      g.fillStyle = '#ffffff'; g.font = `84px ${FONT}`; g.textAlign = 'center'; if (SC.side) g.fillText(SC.side, 300, 694);
+      if (sent) { g.fillStyle = '#5ff08e'; g.font = `44px ${HAND}`; g.textAlign = 'left'; if (SC.sentText) g.fillText(SC.sentText, 590, 694); }
       const cp = at('cancelAt');
       g.fillStyle = cp ? '#8a7a2a' : '#3a4152'; g.fillRect(cp ? 724 : 720, cp ? 626 : 620, 520, 140); g.strokeStyle = cp ? '#ffd34a' : INKC; g.lineWidth = 8; g.strokeRect(cp ? 724 : 720, cp ? 626 : 620, 520, 140);
-      g.fillStyle = '#ffffff'; g.font = `76px ${FONT}`; g.textAlign = 'center'; g.fillText(SC.cancelText || 'CANCEL', cp ? 984 : 980, cp ? 700 : 694);
+      g.fillStyle = '#ffffff'; g.font = `76px ${FONT}`; g.textAlign = 'center'; if (SC.cancelText) g.fillText(SC.cancelText, cp ? 984 : 980, cp ? 700 : 694);
       if (fail > 0) {
         g.globalAlpha = fail; const s = 1 + 0.6 * (1 - fail);
         g.translate(w / 2, h / 2 + 20); g.scale(s, s);
@@ -154,8 +155,8 @@ export function makeDesk(cfg = {}, ctx) {
           const y = 130 + i * 74;
           g.fillStyle = i === 0 && Math.floor(T * 12) % 2 ? '#4a3a12' : (i % 2 ? '#1c2432' : '#202a3a'); g.fillRect(20, y, w - 40, 66);
           g.fillStyle = '#d92a20'; g.beginPath(); g.arc(56, y + 33, 12, 0, Math.PI * 2); g.fill();
-          g.fillStyle = '#c8d4e6'; g.font = `40px ${HAND}`; g.textAlign = 'left'; g.fillText(SC.sender, 90, y + 35);
-          g.fillStyle = '#ff5a4a'; g.font = `42px ${FONT}`; g.fillText(SC.subject, 320, y + 36);
+          g.fillStyle = '#c8d4e6'; g.font = `40px ${HAND}`; g.textAlign = 'left'; { if (SC.sender) g.fillText(SC.sender, 90, y + 35); }
+          g.fillStyle = '#ff5a4a'; g.font = `42px ${FONT}`; { if (SC.subject) g.fillText(SC.subject, 320, y + 36); }
         }
         // the unread counter badge, shaking as it climbs
         g.save(); g.translate(w - 170 + (shake ? Math.sin(T * 60) * 6 : 0), h - 150 + (shake ? Math.cos(T * 55) * 5 : 0)); const pulse = shake ? 1 + 0.06 * Math.sin(T * 30) : 1; g.scale(pulse, pulse);

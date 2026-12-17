@@ -52,5 +52,31 @@ for (const b of briefs) {
     else console.log(`ok   ${b.id} card ${String(b.segs.map((s2) => s2[0]).join('').trim().length).padStart(2)} chars typed by ${(typedFrac * 100).toFixed(0)}% (${typedAt.toFixed(2)}s of ${life.toFixed(2)}s), held ${(heldFrac * 100).toFixed(0)}% (${held.toFixed(2)}s)`);
   }
 }
-console.log(bad ? `FAIL: ${bad} prop problem(s)` : `PASS: ${years} year prop(s) hold one value on every frame, ${cards} card(s) finish typing before their shot ends`);
+// 3. No invented words. Every word a sign or plate carries comes from the script's own declared fields. A set
+// module that draws a literal string, or that falls back to one when the film passes no label, is a dummy
+// label waiting to reach a frame - the defect that costs a whole film.
+import { readdirSync } from 'node:fs';
+let sets = 0;
+try {
+  for (const f of readdirSync('engine/js/sets')) {
+    if (!f.endsWith('.js')) continue;
+    const src = readFileSync(`engine/js/sets/${f}`, 'utf8');
+    const lines = src.split('\n');
+    let inBlock = false;
+    lines.forEach((ln, i) => {
+      const t = ln.trim();
+      if (inBlock) { if (t.includes('*/')) inBlock = false; return; }
+      if (t.startsWith('/*')) { if (!t.includes('*/')) inBlock = true; return; }
+      if (t.startsWith('//') || t.startsWith('*')) return;
+      const lit = ln.match(/fillText\(\s*['"`]([^'"`]*)['"`]/);
+      if (lit && /[A-Za-z]{2,}/.test(lit[1])) { console.log(`FAIL engine/js/sets/${f}:${i + 1} draws the literal word "${lit[1]}" the script never declared`); bad++; }
+      if (/(?:label|title|sender|subject|caption|stamp|sticker|word|unit|side|cancelText|sentText|ticker|prefix)\s*\|\|\s*['"`][^'"`]+['"`]/.test(ln)) { console.log(`FAIL engine/js/sets/${f}:${i + 1} falls back to an invented label`); bad++; }
+      const prop = ln.match(/(?:label|title|sender|subject|caption|stamp|sticker|word|unit|ticker|prefix|side|cancelText|sentText)\s*:\s*['"`]([^'"`]*)['"`]/);
+      if (prop && /[A-Za-z]{2,}/.test(prop[1])) { console.log(`FAIL engine/js/sets/${f}:${i + 1} declares the default word "${prop[1]}" the script never passes`); bad++; }
+    });
+    sets++;
+  }
+} catch (e) { console.log(`FAIL cannot read engine/js/sets: ${e.message}`); bad++; }
+
+console.log(bad ? `FAIL: ${bad} prop problem(s)` : `PASS: ${years} year prop(s) hold one value on every frame, ${cards} card(s) finish typing before their shot ends, ${sets} set module(s) draw no invented word`);
 process.exit(bad ? 1 : 0);

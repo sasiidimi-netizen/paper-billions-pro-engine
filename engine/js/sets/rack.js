@@ -27,7 +27,7 @@ export function makeRack(cfg = {}) {
       for (let k = 0; k < 4; k++) { g.fillStyle = R() < 0.5 ? '#4ae08a' : '#5fb0ff'; g.beginPath(); g.arc(w - 120 + k * 22, y + 90, 6, 0, Math.PI * 2); g.fill(); }
     }
     // zip ties + a faded warning sticker
-    g.save(); g.translate(w * 0.7, h * 0.86); g.rotate(-0.08); g.fillStyle = '#e8c22a'; g.fillRect(-120, -40, 240, 80); g.strokeStyle = INKC; g.lineWidth = 6; g.strokeRect(-120, -40, 240, 80); g.fillStyle = INKC; g.font = `34px ${FONT}`; g.textAlign = 'center'; g.fillText('CAUTION', 0, 4); g.restore();
+    g.save(); g.translate(w * 0.7, h * 0.86); g.rotate(-0.08); g.fillStyle = '#e8c22a'; g.fillRect(-120, -40, 240, 80); g.strokeStyle = INKC; g.lineWidth = 6; g.strokeRect(-120, -40, 240, 80); g.fillStyle = INKC; g.font = `34px ${FONT}`; g.textAlign = 'center'; if (cfg.label) g.fillText(cfg.label, 0, 4); g.restore();
   });
   scene.add(plane(1.3, 2.4, mat(0xffffff, { map: patch.tex }), [0, 1.1, -0.65]));
   // side walls: perforated metal with mounting rails
