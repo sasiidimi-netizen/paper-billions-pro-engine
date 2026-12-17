@@ -96,6 +96,7 @@ and it rises from it. `shape` and `beam` place themselves differently and say so
 | `bin` | `w`, `d`, `h`, `tone`, `goods` |
 | `sign` | `w`, `h`, `t`, `tone`, `ink`, `text`, `text_fill`, `underline`; a board with hand lettering painted on its face |
 | `grid` | `cols`, `rows`, `step`, `item`, `tones`, `jitter`, `gap`, `seed`, `face`; one item repeated in a regular pattern - a wall of boxes, a shelf of jars, a grid of pages |
+| `page` | `w`, `h`, `t`, `tone`, `photos`, `blocks`, `lines`, `text`, `px`; a flat sheet carrying print - a newspaper, a form, a letter, a page of a report |
 
 A `sign` board's `at` is its bottom edge, like every other item. Its lettering is fitted, never clipped: the engine
 measures the string in the brush alphabet at `text_fill * face height` (the face is 1024 px wide and `text_fill`, the
@@ -119,6 +120,19 @@ A grid places the same item `cols` x `rows` at `step: [x, y]` metres, starting a
 `item` is any item above and `tones` picks a palette role per cell, so the pattern is drawn rather than stamped;
 `jitter` moves each cell by that share of the step, `gap` skips a share of the cells, `seed` fixes the scatter.
 
+A page is a sheet seen on, and everything on it is placed in fractions of its own width and height:
+
+    { "type": "page", "at": [0.35, 0.78, -2.6], "w": 0.30, "h": 0.40, "tone": "paper:0",
+      "photos": [ { "x": 0.10, "y": 0.14, "w": 0.80, "h": 0.30, "tone": "wall:1" } ],
+      "blocks": [ { "x": 0.10, "y": 0.05, "w": 0.62, "h": 0.028, "tone": "ink:0" },
+                  { "x": 0.10, "y": 0.09, "w": 0.44, "h": 0.016, "tone": "ink:2" } ],
+      "lines":  [ { "x": 0.10, "y": 0.50, "w": 0.80, "rows": 8, "gap": 0.024, "tone": "ink:3" } ],
+      "text":   [ { "text": "THE DAILY", "x": 0.5, "y": 0.005, "size": 0.055, "align": "center" } ] }
+
+`photos` are picture blocks, `blocks` solid bars (a headline, a caption, a rule), `lines` ruled rows of print with the
+last row short like set type, and `text` is hand lettered in the brush alphabet - `y` is the top of the lettering, not
+a baseline, and `align` is `left` (default), `center` or `right`. `px` is the texture's width, 1024 by default.
+
 ## Surfaces: a large flat face with grain and a wash
 
 A wall or a floor that is one flat tone reads as paper. `surface` gives it the smallest honest break that keeps the
@@ -140,8 +154,11 @@ naming a colour:
     "palette": { "shift": { "hue": 0.42, "sat": 0.9, "value": 0.96, "keep": ["skin", "ink"] } }
 
 `hue` is a fraction of the colour wheel added to every role (0.5 takes orange to blue, 0.42 to teal), `sat` and
-`value` are multipliers, and `keep` names the roles that do not move - skin and ink by default, because a palette
-shift moves the room, not the people.
+`value` are multipliers, and `keep` names the roles that do not move. The default is `["skin", "ink", "practical",
+"window", "highlight"]`: a palette shift moves the room, not the people and not the light. A warm practical against a
+cool room is the most reliable device in the reference, so the lamp stays warm while the walls turn - and the bloom
+halo follows the lamp, because it takes its colour from the light. A description that really wants cold light passes
+its own `keep` without those roles.
 
 ## Props that stand on the floor
 

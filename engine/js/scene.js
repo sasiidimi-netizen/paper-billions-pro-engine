@@ -37,7 +37,10 @@ function shiftRgb(rgb, sh) {
   return (to(f(h + 1 / 3)) << 16) | (to(f(h)) << 8) | to(f(h - 1 / 3));
 }
 
-const SHIFT_KEEP = ['skin', 'ink'];   // a palette shift moves the room, not the people: skin and ink stay put
+// A palette shift moves the ROOM, not the people and not the light. Skin and ink stay put, and so do the light
+// source roles: a warm practical against a cool room is the most reliable device in the reference, and rotating the
+// lamp with the walls is what turned it cyan. A description that really wants cold light passes its own `keep`.
+const SHIFT_KEEP = ['skin', 'ink', 'practical', 'window', 'highlight'];
 export function makeResolver(palette, shift) {
   return function colour(spec, what) {
     if (typeof spec !== 'string') throw new Error(`scene: ${what} needs a palette reference like "wood:2", got ${JSON.stringify(spec)}`);
@@ -335,8 +338,61 @@ function buildItemGeom(it, C, ctx = {}) {
   if (it.type === 'shape') return buildShape(it, C);
   if (it.type === 'lathe') return buildLathe(it, C);
   if (it.type === 'beam') return buildBeam(it, C);
+  if (it.type === 'page') return buildPage(it, C, ctx);
   if (it.type === 'grid') return buildGrid(it, C, ctx);
   throw new Error(`scene: item type "${it.type}" is not a thing this builder can draw`);
+}
+
+// ---- a page: a flat sheet seen on, carrying print ---------------------------------------------------------------
+// A document, a newspaper, a form, a letter: the reference uses these constantly as graphic frames. The sheet is a
+// slab, and everything on it is drawn into one canvas in fractions of its own width and height, with any lettering
+// set in the brush alphabet like every other word in the film.
+function buildPage(it, C, ctx = {}) {
+  const g = new THREE.Group();
+  const tone = C(it.tone || 'paper:0', 'page');
+  const t = it.t ?? 0.004;
+  g.add(box(it.w, it.h, t, mat(tone), [0, 0, 0], { center: true, outline: 0.006 }));
+  const px = it.px ?? 1024;
+  const ph = Math.max(64, Math.round(px * it.h / it.w));
+  const paperHex = '#' + tone.toString(16).padStart(6, '0');
+  const inkHex = (role) => '#' + C(role || 'ink:0', 'page ink').toString(16).padStart(6, '0');
+  const ct = canvasTex(px, ph, (c, cw, ch) => {
+    c.fillStyle = paperHex; c.fillRect(0, 0, cw, ch);
+    const X = (f) => f * cw, Y = (f) => f * ch;
+    // a picture block
+    for (const b of it.photos || []) {
+      c.fillStyle = inkHex(b.tone || 'wall:1');
+      c.fillRect(X(b.x), Y(b.y), X(b.w), Y(b.h));
+      if (b.outline !== false) { c.strokeStyle = inkHex('ink:0'); c.lineWidth = Math.max(1, cw * 0.004); c.strokeRect(X(b.x), Y(b.y), X(b.w), Y(b.h)); }
+    }
+    // solid blocks of print: a headline bar, a caption bar
+    for (const b of it.blocks || []) {
+      c.fillStyle = inkHex(b.tone || 'ink:2');
+      c.fillRect(X(b.x), Y(b.y), X(b.w), Y(b.h));
+    }
+    // ruled lines of text, ragged on the last row like set type
+    for (const L of it.lines || []) {
+      const rows = L.rows ?? 6, gap = L.gap ?? 0.018, h = L.weight ?? 0.35;
+      c.fillStyle = inkHex(L.tone || 'ink:3');
+      for (let i = 0; i < rows; i++) {
+        const w = X(L.w) * (i === rows - 1 ? 0.55 : 1);
+        c.fillRect(X(L.x), Y(L.y) + Y(gap) * i, w, Math.max(1, Y(gap) * h));
+      }
+    }
+    // hand lettering: a masthead, a caption, a figure
+    for (const T of it.text || []) {
+      const size = (T.size ?? 0.08) * ch;
+      const wpx = OV.brushTextWidth(T.text, size);
+      const x0 = T.align === 'center' ? X(T.x) - wpx / 2 : T.align === 'right' ? X(T.x) - wpx : X(T.x);
+      // T.y is the TOP of the lettering, not its baseline: the brush glyphs overshoot their advance, so a baseline
+      // placed at the top edge clips the masthead.
+      OV.brushWord(c, T.text, x0, Math.max(size * 0.92, Y(T.y) + size * 0.92), size, inkHex(T.tone || 'ink:0'), { shadow: false, weight: T.weight ?? 0.16 });
+    }
+  });
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(it.w, it.h), basic(0xffffff, { map: ct.tex }));
+  face.position.set(0, it.h / 2, t / 2 + 0.002);
+  g.add(face);
+  return g;
 }
 
 // ---- a grid: N of one item in a regular pattern ----------------------------------------------------------------
