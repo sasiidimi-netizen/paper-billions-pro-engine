@@ -4,11 +4,12 @@
 import * as THREE from 'three';
 import { mat, basic, box, cyl, plane, canvasTex, glow, pointLight } from '../toon.js';
 import { rng } from '../util.js';
-import { windowsTex, inkText, fitSize } from './common.js';
+import { windowsTex, inkText, fitSize, placeCast } from './common.js';
 import { dress } from './dress.js';
 
-export function makeCity(cfg = {}) {
+export function makeCity(cfg = {}, ctx = {}) {
   const scene = new THREE.Scene();
+  const cards = placeCast(scene, ctx, cfg.cast ?? {});
   scene.fog = new THREE.FogExp2(0x1c2546, 0.011);
   const sky = canvasTex(256, 1024, (g, w, h) => {
     const gr = g.createLinearGradient(0, 0, 0, h);
@@ -71,7 +72,7 @@ export function makeCity(cfg = {}) {
     scene.add(glow(0xffcf80, 9, [0, 42.4, -10.6], 0.18));
   }
   const DR = dress('city', scene, cfg);
-  return { scene, setFg: DR.set, fgGroups: Object.keys(DR.groups), cards: {}, update(st) {
+  return { scene, setFg: DR.set, fgGroups: Object.keys(DR.groups), cards, update(st) {
     const T = st.T;
     DR.update(T);
     for (const c of cars) c.g.position.x = c.dir * (-30 + ((T * 9 + c.ph) % 60));

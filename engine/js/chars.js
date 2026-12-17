@@ -249,6 +249,53 @@ function drawHairFront(g, cx, cy, r, H, L) {
 }
 
 // person: def (a cast design) + state S (interpolated pose)
+
+// ------------------------------------------------------------------ hats
+// A hat is how a role reads at a glance in a wide shot: a straw brim on a farmer, a hard hat on a
+// worker, a helmet on a soldier, a cap on a pilot. Drawn in the same brush ink as the rest of the rig.
+function drawHat(g, hx, hy, r, H, L, lw) {
+  const c = H.color || '#3a3a44', top = hy - r * 0.92;
+  const ink = (w = lw) => { g.lineWidth = w; g.strokeStyle = INK; g.stroke(); };
+  g.save();
+  if (H.style === 'widebrim') {
+    g.beginPath(); g.ellipse(hx, top + r * 0.10, r * 1.34, r * 0.24, 0, 0, Math.PI * 2);
+    g.fillStyle = shade(c, -0.10); g.fill(); ink(lw * 1.05);
+    g.beginPath(); g.moveTo(hx - r * 0.64, top + r * 0.08);
+    g.quadraticCurveTo(hx - r * 0.54, top - r * 0.66, hx, top - r * 0.70);
+    g.quadraticCurveTo(hx + r * 0.54, top - r * 0.66, hx + r * 0.64, top + r * 0.08); g.closePath();
+    g.fillStyle = c; g.fill(); ink();
+    g.beginPath(); g.moveTo(hx - r * 0.63, top - r * 0.06); g.lineTo(hx + r * 0.63, top - r * 0.06);
+    g.lineWidth = r * 0.11; g.strokeStyle = shade(c, -0.42); g.stroke();
+  } else if (H.style === 'hardhat') {
+    g.beginPath(); g.ellipse(hx, top + r * 0.06, r * 1.16, r * 0.19, 0, 0, Math.PI * 2);
+    g.fillStyle = shade(c, -0.08); g.fill(); ink(lw);
+    g.beginPath(); g.moveTo(hx - r * 0.78, top + r * 0.04);
+    g.quadraticCurveTo(hx - r * 0.7, top - r * 0.62, hx, top - r * 0.66);
+    g.quadraticCurveTo(hx + r * 0.7, top - r * 0.62, hx + r * 0.78, top + r * 0.04); g.closePath();
+    g.fillStyle = c; g.fill(); ink();
+    g.beginPath(); g.moveTo(hx, top - r * 0.64); g.lineTo(hx, top + r * 0.02); g.lineWidth = r * 0.07; g.strokeStyle = shade(c, -0.3); g.stroke();
+  } else if (H.style === 'helmet') {
+    g.beginPath(); g.moveTo(hx - r * 0.86, top + r * 0.12);
+    g.quadraticCurveTo(hx - r * 0.92, top - r * 0.5, hx, top - r * 0.6);
+    g.quadraticCurveTo(hx + r * 0.92, top - r * 0.5, hx + r * 0.86, top + r * 0.12); g.closePath();
+    g.fillStyle = c; g.fill(); ink();
+    g.beginPath(); g.ellipse(hx, top + r * 0.14, r * 0.9, r * 0.14, 0, 0, Math.PI); g.fillStyle = shade(c, -0.16); g.fill(); ink(lw * 0.8);
+  } else if (H.style === 'cap') {
+    g.beginPath(); g.moveTo(hx - r * 0.8, top + r * 0.02);
+    g.quadraticCurveTo(hx - r * 0.78, top - r * 0.5, hx, top - r * 0.54);
+    g.quadraticCurveTo(hx + r * 0.78, top - r * 0.5, hx + r * 0.8, top + r * 0.02); g.closePath();
+    g.fillStyle = c; g.fill(); ink();
+    g.beginPath(); g.moveTo(hx - r * 0.84, top + r * 0.02); g.quadraticCurveTo(hx, top + r * 0.3, hx + r * 0.9, top + r * 0.04);
+    g.lineTo(hx + r * 0.86, top + r * 0.16); g.quadraticCurveTo(hx, top + r * 0.42, hx - r * 0.9, top + r * 0.14); g.closePath();
+    g.fillStyle = shade(c, -0.2); g.fill(); ink(lw * 0.85);
+  } else if (H.style === 'tophat') {
+    g.beginPath(); g.ellipse(hx, top + r * 0.06, r * 1.1, r * 0.18, 0, 0, Math.PI * 2); g.fillStyle = c; g.fill(); ink();
+    g.beginPath(); g.rect(hx - r * 0.58, top - r * 0.86, r * 1.16, r * 0.92); g.fillStyle = c; g.fill(); ink();
+    g.beginPath(); g.rect(hx - r * 0.58, top - r * 0.1, r * 1.16, r * 0.16); g.fillStyle = shade(c, 0.35); g.fill();
+  }
+  g.restore();
+}
+
 export function drawPerson(g, D, S) {
   const L = S.light || {};
   const cx = 512 + (S.dx || 0), r = D.headR, lw = r * 0.066; // bold brush line
@@ -343,6 +390,7 @@ export function drawPerson(g, D, S) {
     for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + (i - 2) * 0.35; strokeLine(g, [[hx + Math.cos(a) * r * 1.2, hy + Math.sin(a) * r * 1.2], [hx + Math.cos(a) * r * (1.38 + S.shock * 0.12), hy + Math.sin(a) * r * (1.38 + S.shock * 0.12)]], lw * 1.1); }
   }
   drawHairFront(g, hx, hy, r, D.hair, L);
+  if (D.hat && D.hat.style) drawHat(g, hx, hy, r, D.hat, L, lw);
   if (S.hairUp > 0.05 && D.hair.style === 'bob') { for (const k of [-1, 0, 1]) { const bx = hx + k * r * 0.28, by = hy - r * 1.08; const p = () => { g.beginPath(); g.moveTo(bx - r * 0.07, by + r * 0.08); g.quadraticCurveTo(bx + k * r * 0.12, by - r * 0.3 * S.hairUp, bx + k * r * 0.2 + r * 0.03, by - r * 0.36 * S.hairUp); g.quadraticCurveTo(bx + k * r * 0.05, by - r * 0.12 * S.hairUp, bx + r * 0.07, by + r * 0.08); g.closePath(); }; p(); g.fillStyle = D.hair.color; g.fill(); inkStroke(g, lw * 0.8); } }
   g.restore();
   // front arms (hands on the head, a mug raised to the mouth) go over the head; the right arm always comes last

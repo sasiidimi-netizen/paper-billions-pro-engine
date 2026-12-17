@@ -1,0 +1,216 @@
+"""CAST BUILDER - themed character presets for any topic, generated from the 2D JSON rig.
+
+The engine's people are data: cast/default.json holds designs made of headR, skin, body.style,
+hair.style, glasses, hat, worldH and a small pose set (see engine/js/chars.js). A topic that names
+roles the default cast does not have (a farmer, a founder, an engineer, a minister, a trader, a
+soldier) used to fall through to an empty room. This module reads the roles out of the narration and
+writes them as real cast members, so any topic gets people who fit it, with no hand editing.
+
+Nothing here draws: it only emits designs in the schema the rig already reads.
+"""
+from __future__ import annotations
+import hashlib
+import json
+import os
+import re
+
+# ---------------------------------------------------------------- the role library
+# One entry per role: the words that name it, the clothes that read as that job, and the palette.
+# Colours are the engine's flat brush palette (muted, inkable), never pure primaries.
+ROLES = {
+    "farmer": dict(
+        words=["farmer", "farmers", "peasant", "grower", "milkman", "cultivator", "rancher", "vintner"],
+        body=("braces", "#b7a06a"), hair=("short", "#2f241d"), hat="widebrim", hat_color="#d9c48a",
+        glasses=None, skin=["#c68a5a", "#a9713f"], worldH=1.70, prop=None),
+    "worker": dict(
+        words=["worker", "workers", "labourer", "laborer", "docker", "dockworker", "dockworkers", "longshoreman",
+               "stevedore", "loader", "miner", "mechanic", "crew", "rigger", "trucker", "driver", "hauler"],
+        body=("hoodie", "#5f6b4a"), hair=("short", "#33261f"), hat="hardhat", hat_color="#e0a92e",
+        glasses=None, skin=["#c98f60", "#b07a4c"], worldH=1.72, prop=None),
+    "engineer": dict(
+        words=["engineer", "engineers", "technician", "designer", "architect", "inventor", "welder", "fitter"],
+        body=("tie", "#4a6b8a"), hair=("short", "#2b2622"), hat="hardhat", hat_color="#e8d24a",
+        glasses="#3a3a44", skin=["#d8a374", "#b8814f"], worldH=1.74, prop=None),
+    "founder": dict(
+        words=["founder", "entrepreneur", "ceo", "owner", "businessman", "industrialist", "tycoon"],
+        body=("suit", "#3a4356"), hair=("short", "#2a2320"), hat=None, hat_color=None,
+        glasses=None, skin=["#d9a877", "#c08b5c"], worldH=1.76, prop=None),
+    "trader": dict(
+        words=["trader", "traders", "broker", "dealer", "merchant", "banker", "buyer", "speculator"],
+        body=("braces", "#6a6f7a"), hair=("short", "#241f1c"), hat=None, hat_color=None,
+        glasses="#4a4a54", skin=["#dcae84", "#c2946a"], worldH=1.74, prop=None),
+    "minister": dict(
+        words=["minister", "politician", "president", "official", "senator", "governor", "secretary",
+               "prime minister", "statesman", "diplomat"],
+        body=("suit", "#2f3646"), hair=("short", "#8f8b86"), hat=None, hat_color=None,
+        glasses=None, skin=["#d5a276", "#b98a5e"], worldH=1.76, prop=None),
+    "soldier": dict(
+        words=["soldier", "soldiers", "army", "troops", "officer", "general", "guard", "marine", "sailor"],
+        body=("braces", "#5a6342"), hair=("short", "#2a211c"), hat="helmet", hat_color="#5c6a45",
+        glasses=None, skin=["#c98f60", "#a9713f"], worldH=1.76, prop=None),
+    "scientist": dict(
+        words=["scientist", "scientists", "physicist", "chemist", "researcher", "professor", "doctor",
+               "biologist", "astronomer", "mathematician"],
+        body=("cardigan", "#8a7f9c"), hair=("short", "#3a2f28"), hat=None, hat_color=None,
+        glasses="#4a4a54", skin=["#e0b48a", "#c79a6c"], worldH=1.72, prop=None),
+    "pilot": dict(
+        words=["pilot", "pilots", "astronaut", "aviator", "captain", "commander"],
+        body=("hoodie", "#4b5a72"), hair=("short", "#2b2622"), hat="cap", hat_color="#39435a",
+        glasses=None, skin=["#d8a374", "#b8814f"], worldH=1.74, prop=None),
+    "teacher": dict(
+        words=["teacher", "writer", "journalist", "reporter", "editor", "clerk", "student", "poet"],
+        body=("cardigan", "#9a7f6a"), hair=("short", "#33261f"), hat=None, hat_color=None,
+        glasses="#5a4a3a", skin=["#dcae84", "#c2946a"], worldH=1.70, prop=None),
+}
+
+# Two people per role read as a crowd; three starts to look like a cast of clones in a wide shot.
+VARIANTS = 2
+MAX_ROLES = 3
+
+# where a person stands in a set: near enough to read, off the centre line so the set still reads
+SLOTS = [
+    {"pos": [-2.15, 0, 0.15], "rotY": 0.16},
+    {"pos": [2.30, 0, -0.25], "rotY": -0.16},
+    {"pos": [-3.9, 0, -2.4], "rotY": 0.1},
+    {"pos": [4.0, 0, -2.8], "rotY": -0.1},
+]
+
+POSES = {
+    "idle": {"armL": {"e": [330, 1020], "h": [372, 1180], "hand": "open"},
+             "armR": {"e": [700, 1020], "h": [658, 1180], "hand": "open"},
+             "tilt": 0.0, "lean": 0.0, "headDy": 0, "bob": 0, "eyes": "open"},
+    "listen": {"use": "idle", "tilt": -0.05, "headDx": 26, "eyes": "open"},
+    "lookUp": {"use": "idle", "tilt": -0.08, "headDy": -10, "look": [0.3, -1]},
+    "point": {"use": "idle", "armR": {"e": [735, 900], "h": [830, 690], "hand": "open"}, "tilt": -0.05},
+    "work": {"use": "idle", "lean": 0.07, "armL": {"e": [345, 900], "h": [430, 1000], "hand": "grip"},
+             "armR": {"e": [690, 900], "h": [600, 1000], "hand": "grip"}, "tilt": 0.06},
+}
+
+
+def slots_for(cam):
+    """Where a person stands in a set, worked out from that set's own camera.
+
+    One slot table cannot fit every set: the desk camera sits a metre from the desk, the dairy camera is
+    six metres back. The person goes between the camera and what it looks at, a little to one side, on the
+    ground: in frame in a tight set and in frame in a wide one.
+    """
+    try:
+        pos, look = cam[0], cam[1]
+    except Exception:
+        return SLOTS
+    t = 0.95                                    # beside what the shot is looking at, not in front of the lens
+    bx = look[0] + (pos[0] - look[0]) * t
+    bz = look[2] + (pos[2] - look[2]) * t
+    span = max(1.1, min(2.6, abs(bz - look[2]) * 0.9))
+    return [{"pos": [bx - span, 0.0, bz], "rotY": 0.22},
+            {"pos": [bx + span, 0.0, bz - 0.15], "rotY": -0.22},
+            {"pos": [bx - span * 1.6, 0.0, bz - 0.4], "rotY": 0.14},
+            {"pos": [bx + span * 1.6, 0.0, bz - 0.5], "rotY": -0.14}]
+
+
+def _seed(*parts):
+    return int(hashlib.sha1("|".join(str(p) for p in parts).encode()).hexdigest()[:8], 16)
+
+
+def _shift(hex_color, k):
+    """A small deterministic hue-free nudge, so two people in the same clothes are not identical."""
+    h = hex_color.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    f = 1.0 + k
+    return "#%02x%02x%02x" % tuple(max(0, min(255, int(c * f))) for c in (r, g, b))
+
+
+def design_for(role, idx):
+    """One cast member: a design in the rig's own schema, deterministic for (role, idx)."""
+    R = ROLES[role]
+    sd = _seed(role, idx)
+    skin = R["skin"][sd % len(R["skin"])]
+    body_style, body_color = R["body"]
+    hair_style, hair_color = R["hair"]
+    jitter = ((sd >> 3) % 7 - 3) / 100.0
+    d = {
+        "about": ("A %s the engine generated for this topic from the narration's own words. "
+                  "No likeness of a real person." % role),
+        "design": {
+            "headR": 200 + (sd % 3) * 5,
+            "headY": 560 + (sd % 2) * 12,
+            "skin": skin,
+            "body": {"top": 705, "bot": 1318, "w": 404 + (sd % 4) * 10,
+                     "color": _shift(body_color, jitter), "style": body_style},
+            "hair": {"style": hair_style, "color": hair_color},
+            "legs": {"top": 1290, "foot": 1488, "shoe": "#3a2a26"},
+            "eyeX": 0.31,
+            "browY": 0.36,
+            "armW": 2.7,
+        },
+        "worldH": R["worldH"] + (sd % 3) * 0.02,
+        "light": {"x": 0.75, "y": 0.15, "color": "#ffd9a0", "rim": 0.9, "dark": 0.14},
+        "talks": False,
+        "blink": {"offset": sd % 70},
+        "breath": {"rate": 2.1 + (sd % 5) * 0.1, "amp": 4, "phase": sd % 6},
+        "tint": 1,
+        "rest": "idle",
+        "poses": dict(POSES),
+    }
+    if R["glasses"]:
+        d["design"]["glasses"] = R["glasses"]
+    if R.get("hat"):
+        d["design"]["hat"] = {"style": R["hat"], "color": R["hat_color"]}
+    if role in ("farmer", "worker", "soldier") and sd % 2 == 0:
+        d["design"]["moustache"] = "#2b221c"
+    return d
+
+
+def roles_in(text):
+    """Every role the text names, in the order it names them."""
+    low = " " + re.sub(r"[^a-z0-9 ]+", " ", (text or "").lower()) + " "
+    found = []
+    for role, R in ROLES.items():
+        for w in R["words"]:
+            if re.search(r"\b%s\b" % re.escape(w), low):
+                found.append(role)
+                break
+    return found
+
+
+def build(texts, limit=MAX_ROLES):
+    """Pick the topic's roles by how often the narration names them, and write their designs.
+
+    texts: the beats (or any narration text) as a list of strings.
+    returns: {castId: design} plus {role: [castIds]} under "_roles".
+    """
+    counts = {}
+    for t in texts:
+        for r in roles_in(t):
+            counts[r] = counts.get(r, 0) + 1
+    order = sorted(counts, key=lambda r: (-counts[r], r))[:limit]
+    cast, roles = {}, {}
+    for role in order:
+        ids = []
+        for i in range(VARIANTS):
+            cid = "%s%d" % (role, i + 1)
+            cast[cid] = design_for(role, i)
+            ids.append(cid)
+        roles[role] = ids
+    return {"_roles": roles, **cast}
+
+
+def write(project_dir, built):
+    """Write the plan from build() into the project as cast.json, merged over the default cast.
+
+    render_chunks loads project.json "cast" (a file next to the project) and merges the shipped default
+    cast underneath, so a project carries only what its topic added.
+    """
+    built = dict(built)
+    roles = built.pop("_roles", {})
+    if not roles:
+        return {}, {}
+    base_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "cast", "default.json")
+    try:
+        base = json.load(open(base_path))
+    except Exception:
+        base = {}
+    out = {**base, **built}
+    os.makedirs(project_dir, exist_ok=True)
+    json.dump(out, open(os.path.join(project_dir, "cast.json"), "w"), indent=1)
+    return roles, out

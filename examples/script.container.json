@@ -1,0 +1,17 @@
+{
+ "topic": "The Box That Shrank the World",
+ "notes": "Engine verification topic: an unseen subject from a different family (trade and logistics, not dairy and not space). Written to exercise the cast builder (dockworker, engineer, trader, founder), the number binder (1956, 58, 90%) and the labeler.",
+ "chapters": [
+  {
+   "title": "1956",
+   "beats": [
+    {"kind": "narration", "text": "1956, New Jersey. A trucker named Malcom McLean watched dockworkers lift crates one by one onto a ship, and counted the cost of every hand that touched them.", "gap_after_ms": 220},
+    {"kind": "narration", "text": "Loading a ship that way took days and cost fifty eight dollars a ton. McLean had a different idea: put the whole truck body on the deck.", "gap_after_ms": 220},
+    {"kind": "narration", "text": "An engineer named Keith Tantlinger designed a steel box with a twist lock at each corner, so a crane could lift it and a truck could carry it without unpacking a thing.", "gap_after_ms": 220},
+    {"kind": "narration", "text": "Ports that refused the box lost their trade, and ports that rebuilt for it took the world's cargo. Loading costs fell by 90 percent.", "gap_after_ms": 220},
+    {"kind": "narration", "text": "Today, millions of containers cross the sea each year, and almost everything you own spent weeks inside one.", "gap_after_ms": 220}
+   ]
+  }
+ ],
+ "voice_speed": 0.94
+}

@@ -57,7 +57,16 @@ TOPIC_FAMILIES = [
     (("milk", "dairy", "amul", "anand", "cooperative", "co-op", "village", "farmer", "gujarat", "bombay",
       "kurien", "cattle", "buffalo", "polson"),
      ["village_road", "collection", "dairy", "bombay", "village_morning", "milk_train"]),
+    # trade, shipping, logistics, industry: the family that keeps a port or factory story out of a restaurant
+    (("container", "shipping", "port", "cargo", "freight", "dock", "logistics", "trade", "export",
+      "import", "factory", "steel", "railway", "canal", "warehouse", "supply chain", "ton", "shipyard"),
+     ["city", "desk", "boardroom", "map_room", "den", "stage"]),
 ]
+# Sets whose camera cannot hold a person standing on the ground: the city set looks up at skylines from
+# the pavement, so a figure at ground level is under the frame. A topic still gets its people, in the sets
+# that can show them; this list is what keeps a generated farmer from being parked out of shot.
+NO_CAST_SETS = {"city"}
+
 # room names the director emits -> the set that carries that meaning, in preference order
 ROOM_SETS = {
     "office": ["boardroom", "desk", "map_room"],
@@ -145,6 +154,31 @@ def caption_for_set(set_name, text, tag):
             g = m.group(1).lower()
             tag = "ONE COMPANY" if g == "one company" else ("SOLD" if g.startswith("s") else g.upper())
     return tag
+
+
+def structured_label(sh, nums):
+    """The label a shot may show: a field the script declares, never a slice of its sentence.
+
+    Two shapes are allowed, both explicit in the authored script:
+      beat["entities"] = [{"name": "Polson", "role": "dairy"}]   -> "POLSON - DAIRY"
+      beat["numbers"]  = [{"value": 1946, "unit": "year", "label": "GUJARAT"}] -> "GUJARAT"
+    Anything else gets no label: a lower-third that guesses reads as a bug, and a guessed label is worse
+    than no label.
+    """
+    ents = (sh.get("entities") or []) if isinstance(sh, dict) else []
+    for e in ents:
+        name = (e.get("name") or "").strip()
+        role = (e.get("role") or "").strip()
+        if name and role:
+            return ("%s - %s" % (name.upper(), role.upper()))[:26]
+        if name:
+            return name.upper()[:26]
+    nums_s = (sh.get("numbers") or []) if isinstance(sh, dict) else []
+    for n in nums_s:
+        lab = (n.get("label") or "").strip()
+        if lab:
+            return lab.upper()[:18]
+    return ""
 
 
 def pick_set(text, room, prev, used, family=None, ban=()):
@@ -288,6 +322,8 @@ def main(argv=None):
     cast_used, sets_used, shots, cards, audit = set(), {}, [], [], []
     used_props = set()
     used_tags = []          # caption repetition: the same tag twice in a film is a mistake
+    seen_lt = set()         # lower-third stamps already used in this chapter
+    chap_at_list = [(round(c["t_ms"] / 1000.0, 2), c.get("title", "")) for c in (TL.get("chapters") or [])]
     acting_presets_used = []
     ri = {k: 0 for k in REACT}
     last_pose = {}
@@ -297,7 +333,18 @@ def main(argv=None):
     share = {}
     chapters = TL.get("chapters") or []
     chap_at = {round(c["t_ms"] / 1000.0, 2): c["title"] for c in chapters}
-    family = topic_family((TL.get("meta") or {}).get("topic", ""))
+    family = None
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import cast_builder
+    set_roles = {}                 # set -> {role: how many of its beats name that role}
+    beat_text = []
+    try:
+        beat_text = [b.get("text", "") for b in json.load(open(os.path.join(proj, "out", "script.json")))["beats"]]
+    except Exception:
+        beat_text = [sh.get("subtitle", "") for sh in TL["shots"]]
+    family = topic_family(((TL.get("meta") or {}).get("topic", "") + " " + " ".join(beat_text)).lower())
+    cast_plan = cast_builder.build(beat_text)
+    gen_roles = cast_plan.get("_roles") or {}
     # The subtitle is a clipped form of the beat, so a year late in the sentence never reaches it. The narration
     # always says the year, so read the year and its time from the words the voice actually spoke.
     spoken_years = []
@@ -312,6 +359,7 @@ def main(argv=None):
 
     for i, sh in enumerate(TL["shots"]):
         s0, s1 = sh["start_ms"] / 1000.0, sh["end_ms"] / 1000.0
+        chap_i = sum(1 for (ct, _) in chap_at_list if ct <= s0)
         if s1 - s0 < 0.28:
             continue
         # ---- black title card: a typing card, silent, black
@@ -327,6 +375,11 @@ def main(argv=None):
         text = sh.get("subtitle") or ""
         ban = {b.get("set") for b in shots[-3:-1] if b.get("set")}
         setname, forced = pick_set(text, sh.get("room"), prev_set, sets_used, family, ban)
+        for r_ in cast_builder.roles_in(text):
+            slot = set_roles.setdefault(setname, {})
+            if r_ not in slot:
+                slot[r_] = {"count": 0, "first": i}      # first = the beat that introduces the role here
+            slot[r_]["count"] += 1
         # a scene holds for at least two shots: cutting back and forth every other shot reads as a loop, not an edit
         if prev_set and run_len < 2 and not forced:
             setname = prev_set
@@ -382,16 +435,15 @@ def main(argv=None):
                 continue                      # the same number on the next cut is repetition, not data
             used_props.add(sig)
             tag = NUM.noun_tag(text or "", 1, 16)
-            # a counter is labelled with the thing it counts, when the beat names it
-            if nums and nums[0].get("unit") == "" and nums[0].get("noun"):
-                tag = nums[0]["noun"].upper()[:16]
+            # A label is only ever a structured field the script declares: {"name","role"} for a person or
+            # {"value","unit","label"} for a number. A slice of the sentence ("POLSON BOUGHT") is not a label.
+            tag = structured_label(sh, nums)
             if kind == "counter":
                 unit = nums[0]["unit"]
                 if unit == "year":            # a year does not roll up from zero and is never comma-grouped
                     spec.update({"plain": True, "from": nums[0]["value"], "to": nums[0]["value"],
                                  "prefix": "", "suffix": "", "size": 130, "x": 960, "y": 235,
                                  "color": "#ffd34a", "text": tag})
-                    props2d.append(spec)
                     continue
                 spec.update({"from": 0, "to": nums[0]["value"],
                              "prefix": "$" if unit == "$" else "",
@@ -424,9 +476,21 @@ def main(argv=None):
                 spec.update({"tilt": 0.26, "left": nums[0]["text"], "right": nums[1]["text"]})
             elif kind == "receipt":
                 spec.update({"lines": [n["text"] for n in nums[:3]], "text": tag})
+            # A year is not a quantity: whatever prop carried it in (a gauge, a counter board, a chart),
+            # it prints its own value from the first frame and never comma-groups. 1,956 on screen for 1956
+            # is the wrong year as far as a viewer is concerned.
+            if nums and nums[0].get("unit") == "year":
+                spec.update({"kind": "counter", "plain": True, "from": nums[0]["value"],
+                             "to": nums[0]["value"], "prefix": "", "suffix": ""})
             props2d.append(spec)
         for o in sh.get("overlays") or []:
             if o["kind"] == "LowerThird":
+                # one stamp per chapter, and a stamp needs a name: a lower-third that repeats four times in
+                # forty seconds is a loop, not a caption, and a bare number is not a name
+                _key = (chap_i, (o.get("name") or "").strip().upper(), (o.get("sub") or "").strip().upper())
+                if _key in seen_lt or re.fullmatch(r"[\d.,%$]+", (o.get("name") or "").strip()):
+                    continue
+                seen_lt.add(_key)
                 props2d.append({"kind": "lowerthird", "id": o["id"], "in": round(o["in_ms"] / 1000.0, 3),
                                 "out": round(o["out_ms"] / 1000.0, 3), "x": 60, "y": 858,
                                 "name": (o.get("name") or "")[:26], "sub": (o.get("sub") or "")[:40]})
@@ -458,15 +522,6 @@ def main(argv=None):
                                 "prefix": "$" if nums[0].unit == "$" else "",
                                 "suffix": "%" if nums[0].unit == "%" else "",
                                 "text": NUM.noun_tag(text or "", 1, 16), "color": "#ffd34a"})
-            else:
-                tag = caption_for_set(setname, text or "", NUM.noun_tag(text or "", 2, 18))
-                if tag and tag in used_tags:      # the same caption twice is repetition, not a label
-                    tag = ""
-                if tag:
-                    used_tags.append(tag)
-                    props2d.append({"kind": "tagcaption", "id": f"fill{prop_i}", "in": round(s0 + 0.05, 3),
-                                    "out": round(s1 - 0.05, 3), "x": 1470, "y": 300,
-                                    "text": tag, "size": 64})
             prop_i += 1
         # ---- acting: continuous keys per character, hitting the shot's first word and its middle
         pose = None
@@ -499,7 +554,14 @@ def main(argv=None):
         if subjects:
             brief["act"] = {w: w + "Keys" for w in subjects if acting.get(w + "Keys")}
         # only the shot's own subjects are on screen: a set places its cast once, so everyone else is hidden here
-        hide = [w for w in SETS[setname]["cast"] if w not in subjects]
+        # the topic's generated people are on screen only in the beats their own role belongs to
+        mine = set(cast_builder.roles_in(text))
+        if not mine:                       # a beat that names no role still plays to the set's own people
+            here = set_roles.get(setname) or {}
+            lead = sorted(here, key=lambda r: (here[r]["first"], -here[r]["count"], r))[0] if here else None
+            mine = {lead} if lead else set(gen_roles)
+        hide = ([w for w in SETS[setname]["cast"] if w not in subjects]
+                + [cid for role, ids in gen_roles.items() if role not in mine for cid in ids])
         if hide:
             brief["hide"] = hide
         # rule 3: every 45-60 s the film breaks out of the rooms into a full-frame data sequence
@@ -520,7 +582,7 @@ def main(argv=None):
             if not yr:
                 big.pop("plain", None)
             brief["props2d"] = [big] + [p for p in props2d if p["kind"] == "lowerthird"]
-            brief["hide"] = list(SETS[setname]["cast"].keys())
+            brief["hide"] = hide
             brief["interrupt"] = kind
             last_interrupt[0] = s0
         elif props2d:
@@ -570,8 +632,44 @@ def main(argv=None):
             if b.get("set") and i % 9 == 2 and "cutout" not in b:
                 b["cutout"] = {"id": sorted(man)[0], "scale": man[sorted(man)[0]].get("scale", 1.9),
                                "pos": [0.95, 1.0, -1.1], "rotY": -0.18}
+    # ---- the topic's own people: roles named in the narration become cast members, and the sets that
+    # carry their beats get them placed. A topic whose roles the default cast lacks no longer plays to
+    # an empty room. Sets that ship their own cast (the desk, the den, the server) keep it.
+    roles, cast_all = cast_builder.write(proj, cast_plan)
+    if roles:
+        project["cast"] = "cast.json"
+    placed = 0
     for name in dict.fromkeys([s["set"] for s in shots if s.get("set")]):
         cfg = {"cast": SETS[name]["cast"]} if SETS[name]["cast"] else {}
+        if roles and name not in NO_CAST_SETS:
+            here = set_roles.get(name, {})
+            ranked = sorted(here, key=lambda r: (here[r]["first"], -here[r]["count"], r))
+            if not ranked:                      # a set whose beats name no role still gets the topic's people
+                ranked = sorted(roles, key=lambda r: (-len(roles[r]), r))
+            # stand the topic's people where this set's own cast already stands: those positions are known
+            # to be in frame for this camera, so a generated person lands in shot instead of beside it
+            builtin = SETS[name]["cast"]
+            if builtin:
+                base = sorted(builtin.values(), key=lambda p: p["pos"][0])
+                slots = []
+                for k in range(4):
+                    b = base[min(k // 2, len(base) - 1)]["pos"]
+                    side = -1 if k % 2 == 0 else 1
+                    slots.append({"pos": [b[0] + side * (1.0 + 0.85 * (k // 2)), 0.0, b[2] + 0.12],
+                                  "rotY": side * 0.18})
+            else:
+                slots = cast_builder.slots_for(SETS[name]["cam"])
+            members, k = {}, 0
+            for role in ranked:
+                for cid in (roles.get(role) or []):
+                    if k >= len(slots):
+                        break
+                    slot = slots[k]
+                    members[cid] = {"pos": slot["pos"], "rotY": slot["rotY"]}
+                    k += 1
+            if members:
+                cfg["cast"] = members
+                placed += len(members)
         project["sets"][name] = cfg
     if cutouts:
         project["cutouts"] = cutouts
@@ -586,6 +684,7 @@ def main(argv=None):
     lens = [b.get("start", 0) for b in shots]
     print(f"[4] {len(TL['shots'])} director shots -> {len(shots)} engine briefs "
           f"({len(cards)} cards) over {dur:.2f}s, {len(project['sets'])} sets built: {', '.join(project['sets'])}")
+    print(f"[4] cast generated for this topic: {', '.join(sorted(roles)) or 'none'}; placed {placed}")
     print(f"[4] cast on screen: {', '.join(sorted(cast_used)) or 'none'}; props drawn: "
           f"{sum(len(b.get('props2d', [])) for b in shots)}")
     if len(lens) != len(set(lens)):

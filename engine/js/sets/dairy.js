@@ -14,6 +14,7 @@
 import * as THREE from 'three';
 import { mat, basic, box, cyl, plane, canvasTex, glow, pointLight } from '../toon.js';
 import { rng, clamp } from '../util.js';
+import { placeCast } from './common.js';
 
 export const FG_DAIRY = {
   village_road: ['villageFgRoad'],
@@ -34,6 +35,38 @@ function fgSet(scene, names) {
 export const DAIRY_CAM = [[0.0, 1.60, 6.0], [0.0, 1.50, -10.0], 46];
 const BACKDROP_Z = -8;
 const HORIZON = 0.55;                      // the painted horizon sits at 55% of the backdrop's height
+
+
+// Ambient motion every set gets: the painted backdrop drifts a hair against the 3D props, dust crosses the
+// light, and the key lamp breathes. It costs a few dozen vertices and it is the difference between a held
+// shot and a still frame.
+function ambient(scene, opts = {}) {
+  const bd = scene.children.find((c) => c.isMesh && Math.abs(c.position.z - BACKDROP_Z) < 0.01);
+  const lamp = scene.children.find((c) => c.isPointLight);
+  const R = rng(77), parts = [];
+  for (let i = 0; i < (opts.dust ?? 16); i++) {
+    const m = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.05 + R() * 0.07, 0.05 + R() * 0.07),
+      new THREE.MeshBasicMaterial({ color: 0xffe6b8, transparent: true, opacity: 0.10 + R() * 0.16, depthWrite: false }));
+    m.position.set(-9 + R() * 18, 0.4 + R() * 4.2, -7.2 + R() * 4.6);
+    scene.add(m);
+    parts.push({ m, sp: 0.05 + R() * 0.11, ph: R() * 6.28 });
+  }
+  const baseY = bd ? bd.position.y : 0;
+  return (st = {}) => {
+    const T = st.T ?? 0;
+    if (bd) {
+      bd.position.x = Math.sin(T * 0.12) * (opts.drift ?? 0.22);
+      bd.position.y = baseY + Math.sin(T * 0.09 + 1.0) * 0.045;
+    }
+    for (const p of parts) {
+      p.m.position.y += p.sp * 0.016;
+      p.m.position.x += Math.sin(T * 0.7 + p.ph) * 0.002;
+      if (p.m.position.y > 4.8) p.m.position.y = 0.35;
+    }
+    if (lamp) lamp.intensity = (opts.lamp ?? lamp.intensity) * (1 + Math.sin(T * 1.7) * 0.06);
+  };
+}
 
 function backdrop(scene, draw, w = 32, h = 18) {
   // sized to overfill the widest and highest preset (eye raised 1.0, fov 51) so no preset ever shows the edge of the
@@ -144,8 +177,10 @@ function wheelTex() {
 }
 
 // ---------------------------------------------------------------- village road
-export function makeVillageRoad(cfg = {}) {
+export function makeVillageRoad(cfg = {}, ctx = {}) {
   const scene = new THREE.Scene();
+  const cards = placeCast(scene, ctx, cfg.cast ?? {});
+  const amb = ambient(scene);
   scene.fog = new THREE.FogExp2(0x2b2a30, 0.006);
   backdrop(scene, (g, w, h) => {
     const hz = h * HORIZON;
@@ -214,12 +249,14 @@ export function makeVillageRoad(cfg = {}) {
   scene.add(pointLight(0xffb070, 26, 20, [-1.5, 1.8, -3.0]));
   const F = fgSet(scene, FG_DAIRY.village_road);
   { const g = F.groups.villageFgRoad; g.add(cyl(0.16, 0.20, 0.46, 0xb9a98a, [-3.0, 0, 1.9], { outline: 0.02 })); }
-  return { scene, setFg: F.set, fgGroups: Object.keys(F.groups), cards: [], update() {} };
+  return { scene, setFg: F.set, fgGroups: Object.keys(F.groups), cards, update(st) { amb(st); } };
 }
 
 // ---------------------------------------------------------------- collection point
-export function makeCollection(cfg = {}) {
+export function makeCollection(cfg = {}, ctx = {}) {
   const scene = new THREE.Scene();
+  const cards = placeCast(scene, ctx, cfg.cast ?? {});
+  const amb = ambient(scene);
   backdrop(scene, (g, w, h) => {
     const hz = h * HORIZON;
     skyWash(g, w, h, [[0, '#141d38'], [0.5, '#3f4f63'], [0.8, '#9c8a68'], [1, '#dcbb84']], hz);
@@ -264,14 +301,16 @@ export function makeCollection(cfg = {}) {
   const F = fgSet(scene, FG_DAIRY.collection);
   { const g = F.groups.collFgScale; g.add(box(0.55, 0.30, 0.34, 0x9a8a63, [-3.2, 0, 1.9], { outline: 0.02 })); }
   return {
-    scene, setFg: F.set, fgGroups: Object.keys(F.groups), cards: [],
-    update(st) { scaleG.rotation.z = Math.sin(st.T * 1.6) * 0.010; },
+    scene, setFg: F.set, fgGroups: Object.keys(F.groups), cards,
+    update(st) { amb(st); scaleG.rotation.z = Math.sin(st.T * 1.6) * 0.010; },
   };
 }
 
 // ---------------------------------------------------------------- the dairy
-export function makeDairy(cfg = {}) {
+export function makeDairy(cfg = {}, ctx = {}) {
   const scene = new THREE.Scene();
+  const cards = placeCast(scene, ctx, cfg.cast ?? {});
+  const amb = ambient(scene);
   backdrop(scene, (g, w, h) => {
     const hz = h * HORIZON;
     skyWash(g, w, h, [[0, '#101a33'], [0.55, '#2b3c58'], [0.85, '#6d6a70'], [1, '#b9a58a']], hz);
@@ -318,12 +357,14 @@ export function makeDairy(cfg = {}) {
   scene.add(pointLight(0x9fd0ff, 16, 18, [3.0, 2.6, -5]));
   const F = fgSet(scene, FG_DAIRY.dairy);
   { const g = F.groups.dairyFgPipe; g.add(hcyl(0.07, 0.07, 1.5, 0x9aa2ab, [3.4, 0.16, 1.9], { outline: 0.015 })); }
-  return { scene, setFg: F.set, fgGroups: Object.keys(F.groups), cards: [], update() {} };
+  return { scene, setFg: F.set, fgGroups: Object.keys(F.groups), cards, update(st) { amb(st); } };
 }
 
 // ---------------------------------------------------------------- Bombay
-export function makeBombay(cfg = {}) {
+export function makeBombay(cfg = {}, ctx = {}) {
   const scene = new THREE.Scene();
+  const cards = placeCast(scene, ctx, cfg.cast ?? {});
+  const amb = ambient(scene);
   backdrop(scene, (g, w, h) => {
     const hz = h * HORIZON;
     skyWash(g, w, h, [[0, '#241a34'], [0.4, '#6a3f4a'], [0.7, '#c07048'], [0.88, '#e9a862'], [1, '#f3cf9a']], hz);
@@ -376,12 +417,14 @@ export function makeBombay(cfg = {}) {
   scene.add(pointLight(0xffb060, 26, 18, [2, 2.2, -2]));
   const F = fgSet(scene, FG_DAIRY.bombay);
   { const g = F.groups.bombayFgWater; g.add(box(0.5, 0.45, 0.5, 0x3a3a40, [-3.0, 0, 1.9], { outline: 0.02 })); }
-  return { scene, setFg: F.set, fgGroups: Object.keys(F.groups), cards: [], update() {} };
+  return { scene, setFg: F.set, fgGroups: Object.keys(F.groups), cards, update(st) { amb(st); } };
 }
 
 // ---------------------------------------------------------------- village morning
-export function makeVillageMorning(cfg = {}) {
+export function makeVillageMorning(cfg = {}, ctx = {}) {
   const scene = new THREE.Scene();
+  const cards = placeCast(scene, ctx, cfg.cast ?? {});
+  const amb = ambient(scene);
   scene.fog = new THREE.FogExp2(0x3a4152, 0.010);
   backdrop(scene, (g, w, h) => {
     const hz = h * HORIZON;
@@ -425,12 +468,14 @@ export function makeVillageMorning(cfg = {}) {
   scene.add(pointLight(0xffc080, 22, 16, [-1.5, 1.8, -2.0]));
   const F = fgSet(scene, FG_DAIRY.village_morning);
   { const g = F.groups.villageFgWell; g.add(box(0.44, 0.34, 0.44, 0x6a5238, [2.8, 0, 1.9], { outline: 0.02 })); }
-  return { scene, setFg: F.set, fgGroups: Object.keys(F.groups), cards: [], update() {} };
+  return { scene, setFg: F.set, fgGroups: Object.keys(F.groups), cards, update(st) { amb(st); } };
 }
 
 // ---------------------------------------------------------------- the milk train
-export function makeMilkTrain(cfg = {}) {
+export function makeMilkTrain(cfg = {}, ctx = {}) {
   const scene = new THREE.Scene();
+  const cards = placeCast(scene, ctx, cfg.cast ?? {});
+  const amb = ambient(scene);
   backdrop(scene, (g, w, h) => {
     const hz = h * HORIZON;
     skyWash(g, w, h, [[0, '#141c30'], [0.48, '#3b4157'], [0.78, '#8a6a5a'], [1, '#d3a06a']], hz);
@@ -484,7 +529,7 @@ export function makeMilkTrain(cfg = {}) {
   scene.add(new THREE.DirectionalLight(0xffd0a0, 1.2).translateX(-5).translateY(7).translateZ(6));
   const F = fgSet(scene, FG_DAIRY.milk_train);
   { const g = F.groups.trainFgRail; g.add(box(0.5, 0.5, 0.5, 0x4a4a52, [-3.0, 0, 1.9], { outline: 0.02 })); }
-  return { scene, setFg: F.set, fgGroups: Object.keys(F.groups), cards: [], update() {} };
+  return { scene, setFg: F.set, fgGroups: Object.keys(F.groups), cards, update(st) { amb(st); } };
 }
 
 export const DAIRY_SETS = { village_road: makeVillageRoad, collection: makeCollection, dairy: makeDairy,

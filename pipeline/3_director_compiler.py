@@ -175,6 +175,38 @@ def prop_data(kind, text):
             "nums": [{"value": n.value, "unit": n.unit, "text": n.text, "noun": n.noun} for n in nums]}
 
 
+def hook_words(text, lo=3, hi=6):
+    """The short hook a black card carries: three to six words of the beat it belongs to.
+
+    A card is a stamp, not a sentence: it says the beat's key phrase while the voice says the rest. It
+    never stops mid-clause, because the cut is chosen here.
+    """
+    t = " ".join((text or "").split())
+    if not t:
+        return ""
+    words = t.split()
+    tail = {"the", "a", "an", "of", "to", "and", "in", "on", "that", "which", "had", "has", "have",
+            "for", "with", "at", "by", "as", "its", "their", "his", "her", "it", "was", "were", "is",
+            "own", "owns", "bought", "buy", "sold", "sell", "joined", "join", "poured", "pour", "stopped",
+            "stop", "collected", "collect", "processed", "process", "goes", "go", "could", "can", "made",
+            "make", "built", "build", "took", "take", "gave", "give", "said", "say", "kept", "keep"}
+    best = ""
+    for n in range(hi, lo - 1, -1):
+        if n > len(words):
+            continue
+        cand = words[:n]
+        while len(cand) > lo and cand[-1].lower().strip(",.;:") in tail:
+            cand.pop()
+        if len(cand) < lo:
+            continue
+        best = " ".join(cand)
+        joined = " ".join(words[:n])
+        j = joined.find(", ")
+        if 0 < j <= 46 and len(joined[:j].split()) >= lo:
+            best = joined[:j]
+        break
+    return best.rstrip(" ,.;:-")
+
 def clip_words(text: str, limit: int) -> str:
     """Cut a caption at a word boundary. A hard character slice leaves the last
     word half-drawn on screen, which reads as a rendering fault, not a caption."""
@@ -439,7 +471,7 @@ def main(argv=None):
             sh["transition"] = "cut"
             sh["room"] = "none"
             sh["props"], sh["overlays"], sh["characters"], sh["splits"] = [], [], [], []
-            sh["subtitle"] = txt
+            sh["subtitle"] = hook_words(txt) or txt
             sh["camera"] = {"move": "static", "scale": 1.0}
 
     for s in shots:
@@ -467,7 +499,9 @@ def main(argv=None):
         "audio": {"master": "audio/master_audio.wav", "music": "audio/music.wav",
                   "narration": "audio/narration.wav", "words": "audio/words.json",
                   "lufs": tokens["audio"]["master_lufs"],
-                  "silences": [{"start_ms": c["in_ms"], "end_ms": c["out_ms"]} for c in cards]},
+                  "silences": [{"start_ms": c["in_ms"], "end_ms": c["out_ms"]} for c in cards]
+                               + [{"start_ms": x["start_ms"], "end_ms": x["end_ms"]} for x in shots
+                                  if x.get("stage") == "BlackTitleCard"]},
         "shots": shots, "sfx": sfx, "title_cards": cards, "chapters": chapters,
     }
     json.dump(timeline, open(a.out, "w"), indent=1)

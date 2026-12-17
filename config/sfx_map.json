@@ -1,21 +1,99 @@
 {
-  "_meta": {"engine": "paper-billions-engine", "note": "event -> sfx file + gain offset dB. All WAVs are generated procedurally by pipeline/4_asset_factory.py, so the pack is $0 and license-free."},
-  "events": {
-    "whip_pan":      {"file": "whoosh_whip.wav",  "db": -6.0,  "trigger": "transition", "lead_ms": 0},
-    "cut":           {"file": "tick.wav",         "db": -14.0, "trigger": "beat_cut",   "lead_ms": 0},
-    "prop_pop":      {"file": "pop.wav",          "db": -8.0,  "trigger": "prop_enter", "lead_ms": 0},
-    "polaroid":      {"file": "shutter.wav",      "db": -7.0,  "trigger": "overlay",    "lead_ms": 0},
-    "slam":          {"file": "thud_slam.wav",    "db": -4.0,  "trigger": "prop_impact","lead_ms": 0},
-    "dust":          {"file": "dust_puff.wav",    "db": -12.0, "trigger": "prop_impact","lead_ms": 60},
-    "write":         {"file": "pen_write.wav",    "db": -10.0, "trigger": "check_writer","lead_ms": 0},
-    "counter_tick":  {"file": "tick.wav",         "db": -12.0, "trigger": "counter_roll","lead_ms": 0},
-    "cash":          {"file": "cash_ding.wav",    "db": -7.0,  "trigger": "money_beat", "lead_ms": 0},
-    "glass":         {"file": "glass_clink.wav",  "db": -10.0, "trigger": "dinner_beat","lead_ms": 0},
-    "rain":          {"file": "rain_loop.wav",    "db": -20.0, "trigger": "weather_loop","lead_ms": 0},
-    "beam_crack":    {"file": "thud_slam.wav",    "db": -5.0,  "trigger": "destructible","lead_ms": 0},
-    "balloon_pop":   {"file": "pop.wav",          "db": -3.0,  "trigger": "balloon",    "lead_ms": 0}
+  "_meta": {
+    "engine": "paper-billions-engine",
+    "note": "event -> sfx file + gain offset dB. All WAVs are generated procedurally by pipeline/4_asset_factory.py, so the pack is $0 and license-free."
   },
-  "ducking": {"music_under_speech_db": -22.0, "music_in_pause_db": -14.0,
-              "hard_cut_ms_range": [800, 1500], "fade_out_ms": 40},
-  "master": {"target_lufs": -14.0, "true_peak_db": -1.5}
+  "events": {
+    "whip_pan": {
+      "file": "whoosh_whip.wav",
+      "db": -13.0,
+      "trigger": "transition",
+      "lead_ms": 0
+    },
+    "cut": {
+      "file": "tick.wav",
+      "db": -14.0,
+      "trigger": "beat_cut",
+      "lead_ms": 0
+    },
+    "prop_pop": {
+      "file": "pop.wav",
+      "db": -8.0,
+      "trigger": "prop_enter",
+      "lead_ms": 0
+    },
+    "polaroid": {
+      "file": "shutter.wav",
+      "db": -7.0,
+      "trigger": "overlay",
+      "lead_ms": 0
+    },
+    "slam": {
+      "file": "thud_slam.wav",
+      "db": -4.0,
+      "trigger": "prop_impact",
+      "lead_ms": 0
+    },
+    "dust": {
+      "file": "dust_puff.wav",
+      "db": -12.0,
+      "trigger": "prop_impact",
+      "lead_ms": 60
+    },
+    "write": {
+      "file": "pen_write.wav",
+      "db": -10.0,
+      "trigger": "check_writer",
+      "lead_ms": 0
+    },
+    "counter_tick": {
+      "file": "tick.wav",
+      "db": -12.0,
+      "trigger": "counter_roll",
+      "lead_ms": 0
+    },
+    "cash": {
+      "file": "cash_ding.wav",
+      "db": -7.0,
+      "trigger": "money_beat",
+      "lead_ms": 0
+    },
+    "glass": {
+      "file": "glass_clink.wav",
+      "db": -10.0,
+      "trigger": "dinner_beat",
+      "lead_ms": 0
+    },
+    "rain": {
+      "file": "rain_loop.wav",
+      "db": -20.0,
+      "trigger": "weather_loop",
+      "lead_ms": 0
+    },
+    "beam_crack": {
+      "file": "thud_slam.wav",
+      "db": -5.0,
+      "trigger": "destructible",
+      "lead_ms": 0
+    },
+    "balloon_pop": {
+      "file": "pop.wav",
+      "db": -3.0,
+      "trigger": "balloon",
+      "lead_ms": 0
+    }
+  },
+  "ducking": {
+    "music_under_speech_db": -22.0,
+    "music_in_pause_db": -14.0,
+    "hard_cut_ms_range": [
+      800,
+      1500
+    ],
+    "fade_out_ms": 40
+  },
+  "master": {
+    "target_lufs": -14.0,
+    "true_peak_db": -1.5
+  }
 }
