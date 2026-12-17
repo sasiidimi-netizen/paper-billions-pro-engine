@@ -183,25 +183,20 @@ def topic_family(topic):
 
 
 # ---- caption fit: a caption may only name a place the shot actually is -------------------------
-PLACE_WORDS = {"GUJARAT", "ANAND", "BOMBAY", "INDIA", "AMUL"}   # KERALA stays: it is the man's origin, not a claim about the shot
-SET_PLACE = {"village_road": "GUJARAT", "village_morning": "GUJARAT", "milk_train": "GUJARAT",
-             "collection": "ANAND", "dairy": "ANAND", "bombay": "BOMBAY"}
-
-
-def caption_for_set(set_name, text, tag):
-    """A caption must fit the shot. A place word stays only on the shot that is that place, and a city
-    shot reads on the trade the beat describes, never on the village it is not."""
+# Which places belong to which set is the FILM's business, so the film declares it in its own project.json:
+#   "place_map": {"village_road": "GUJARAT", "dairy": "ANAND"},  "place_words": ["GUJARAT", "ANAND", "BOMBAY"]
+# The engine carries no place names at all. A project that declares none gets no place filtering, which is the
+# correct behaviour for a film whose places are not in question.
+def caption_for_set(set_name, text, tag, place_map=None, place_words=None):
+    """A caption must fit the shot. A place word stays only on the shot that is that place."""
     if not tag:
         return tag
-    place = SET_PLACE.get(set_name)
-    kept = [w for w in tag.split() if w not in PLACE_WORDS or w == place]
+    place_map = place_map or {}
+    place_words = set(place_words or ())
+    place = place_map.get(set_name)
+    kept = [w for w in tag.split() if w not in place_words or w == place]
     if kept and kept != tag.split():
         tag = " ".join(kept)
-    if set_name == "bombay":
-        m = re.search(r"\b(one company|company|sold|sells?|market|prices?)\b", text, re.I)
-        if m:
-            g = m.group(1).lower()
-            tag = "ONE COMPANY" if g == "one company" else ("SOLD" if g.startswith("s") else g.upper())
     return tag
 
 
@@ -209,8 +204,8 @@ def structured_label(sh, nums):
     """The label a shot may show: a field the script declares, never a slice of its sentence.
 
     Two shapes are allowed, both explicit in the authored script:
-      beat["entities"] = [{"name": "Polson", "role": "dairy"}]   -> "POLSON - DAIRY"
-      beat["numbers"]  = [{"value": 1946, "unit": "year", "label": "GUJARAT"}] -> "GUJARAT"
+      beat["entities"] = [{"name": "<a person>", "role": "<their role>"}] -> "NAME - ROLE"
+      beat["numbers"]  = [{"value": 1946, "unit": "year", "label": "<a place>"}] -> "<A PLACE>"
     Anything else gets no label: a lower-third that guesses reads as a bug, and a guessed label is worse
     than no label.
     """
@@ -430,8 +425,12 @@ MOODS = {"warm_amber": {"warm": 0.075, "sat": 1.34, "lift": 0.0, "gam": 1.10, "c
          "cold_blue": {"warm": -0.035, "sat": 1.14, "lift": 0.006, "gam": 1.15, "con": 1.15, "vig": 0.44,
                        "flrMin": 0.080, "flrTint": [0.060, 0.072, 0.092]},
          "crisis_red": {"warm": 0.10, "sat": 1.42, "lift": 0.030, "gam": 1.10, "con": 1.09, "vig": 0.40,
-                        "flrMin": 0.105, "flrTint": [0.105, 0.082, 0.070]}}
-MOOD_ORDER = ["warm_amber", "cold_blue", "crisis_red"]
+                        "flrMin": 0.105, "flrTint": [0.105, 0.082, 0.070]},
+         # a story that happened in the past is not lit like a story happening now: sepia is the archive look, and
+         # it is a grade like any other rather than a filter applied to one film
+         "historical_sepia": {"warm": 0.055, "sat": 0.72, "lift": 0.018, "gam": 1.06, "con": 1.12, "vig": 0.40,
+                              "flrMin": 0.085, "flrTint": [0.105, 0.088, 0.066]}}
+MOOD_ORDER = ["warm_amber", "cold_blue", "crisis_red", "historical_sepia"]
 # The director names a transition for every shot and the sound already carries the whoosh, but the names were
 # dropped on the way in, so every cut in the film landed hard against a whip sound. The engine enters a shot one
 # of three ways: a hard cut, a whip (camera swing plus horizontal blur over the first frames) or a flash.
@@ -439,9 +438,17 @@ TRANSITIONS = {"WhipPan": "whip", "NestedZoomOut": "whip", "FlashCut": "flash", 
 # The grade follows the story, not the shot counter: the incumbent's scale is warm and lit, the small challenger
 # is cold and thin, the fall is red. A beat that says none of these words falls back to the rotation, so a topic
 # without this vocabulary still varies.
-MOOD_WORDS = [("crisis_red", ("bankrupt", "filed for", "collapse", "crisis", "shut down", "layoff", "debt", "crash")),
-              ("warm_amber", ("stores", "thousands", "said no", "refused", "dominat", "empire", "every town")),
-              ("cold_blue", ("website", "red envelope", "too small", "a few", "kept going", "streaming", "subscription", "threat", "rival"))]
+# The words describe the beat, not a company: a film about a mine disaster and a film about a bank run both
+# reach for crisis_red on the same kind of sentence. Nothing here names a subject.
+MOOD_WORDS = [("crisis_red", ("bankrupt", "filed for", "collapse", "collapsed", "crisis", "shut down", "closed",
+                              "layoff", "debt", "crash", "died", "dead", "poison", "sick", "lawsuit", "sued",
+                              "refused", "refuse", "denied", "buried", "fire", "flood")),
+              ("warm_amber", ("thousands", "hundreds", "every town", "empire", "dominat", "biggest", "largest",
+                              "boom", "profitable", "record", "grew", "growth", "wealth", "sold")),
+              ("cold_blue", ("small", "a few", "tiny", "kept going", "survived", "quiet", "waiting", "alone",
+                             "hidden", "unknown", "paper", "ledger", "record", "number")),
+              ("historical_sepia", ("in 19", "in 18", "that year", "back then", "at the time", "a century",
+                                    "decades", "long before", "the old", "the first"))]
 
 
 def mood_for(text, i, frac=0.0):
