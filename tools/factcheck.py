@@ -24,6 +24,69 @@ def words(s):
     return [w for w in re.findall(r"[a-z0-9$%]+", s.lower()) if w not in STOP and len(w) > 2]
 
 
+ONES = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
+        "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15,
+        "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19}
+TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90}
+SCALE = {"hundred": 100, "thousand": 1000, "million": 10 ** 6, "billion": 10 ** 9, "trillion": 10 ** 12}
+
+
+def spelled_numbers(text):
+    """The numbers a narration says out loud.
+
+    The schema tells an author to spell numbers out ("more than fifty dead by nineteen twenty seven"), and a gate
+    that reads digits only reports zero figures on exactly the sentences that carry the film. This reads the words
+    and returns the values as strings, so they compare against FACTS.md the same way a digit does.
+    """
+    toks = re.findall(r"[a-z]+", (text or "").lower())
+    out, cur, i = [], None, 0
+    while i < len(toks):
+        t = toks[i]
+        if t in ONES or t in TENS:
+            v = ONES.get(t, TENS.get(t))
+            if cur is None:
+                cur = v
+            elif cur == 19 and 10 <= v < 100:
+                cur = 1900 + v                      # "nineteen twenty..." starts a year
+            elif cur < 100 and v < 100:
+                cur += v
+            else:
+                cur += v
+            i += 1
+            continue
+        if t in SCALE:
+            cur = (cur if cur is not None else 1) * SCALE[t]
+            i += 1
+            continue
+        if t == "and" and cur is not None:
+            i += 1
+            continue
+        if cur is not None:
+            out.append(cur)
+            cur = None
+        i += 1
+    if cur is not None:
+        out.append(cur)
+    return [str(v) for v in out]
+
+
+SCALED = re.compile(r"(\d[\d,\.]*)\s*(thousand|million|billion|trillion|k|m|bn)\b", re.I)
+SCALE_V = {"thousand": 10 ** 3, "k": 10 ** 3, "million": 10 ** 6, "m": 10 ** 6, "billion": 10 ** 9,
+           "bn": 10 ** 9, "trillion": 10 ** 12}
+
+
+def scaled_numbers(text):
+    """'$50 million' and '50m' are the same claim as 50000000, and a fact file may write either."""
+    out = []
+    for m in SCALED.finditer(text or ""):
+        try:
+            v = float(m.group(1).replace(",", ""))
+        except ValueError:
+            continue
+        out.append(str(int(v * SCALE_V[m.group(2).lower()])))
+    return out
+
+
 def norm_num(s):
     return re.sub(r"[\s,$£€]", "", s.lower()).replace("percent", "%")
 
@@ -67,8 +130,21 @@ def main():
         beats += list(act.get("beats") or [])
     spoken_nums = {}
     for b in beats:
-        for n in NUM.findall(b.get("text", "")):
+        txt = b.get("text", "")
+        for n in NUM.findall(txt):
             spoken_nums.setdefault(norm_num(n), []).append(b.get("id"))
+        for n in spelled_numbers(txt):
+            spoken_nums.setdefault(n, []).append(b.get("id"))
+    # a script that plainly counts something but yields no figure means the gate cannot see the claims, which is
+    # worse than no gate: it prints PASS. Say so instead.
+    if beats and not spoken_nums:
+        joined = " ".join(b.get("text", "") for b in beats).lower()
+        if re.search(r"\d", joined) or re.search(r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten|"
+                                                  r"twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|"
+                                                  r"hundred|thousand|million|billion)\b", joined):
+            problems.append({"kind": "figures_unreadable",
+                             "detail": "the narration states figures but the gate found none: it cannot verify "
+                                       "claims it cannot read"})
 
     if not fact_lines:
         problems.append({"kind": "no_claims", "detail": "FACTS.md carries no claim lines: an empty claim set cannot "
@@ -78,7 +154,7 @@ def main():
         for l in fact_lines:
             if not re.search(r"https?://|\b(19|20)\d{2}\b\s*(?:report|filing|article)?|\[\d+\]|\((?:source|src)", l, re.I) and "source:" not in l.lower():
                 problems.append({"kind": "no_source", "detail": l[:160]})
-        have = norm_num(facts_text)
+        have = norm_num(facts_text) + " " + " ".join(spelled_numbers(facts_text) + scaled_numbers(facts_text))
         for n, ids in spoken_nums.items():
             if n not in have:
                 problems.append({"kind": "number_not_in_facts", "value": n, "beats": ids})

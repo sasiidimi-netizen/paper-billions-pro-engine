@@ -155,6 +155,67 @@ async function main() {
     else console.error(`[signs] ${name}: none`);
   }
   const kindOf = {}; for (const [name, cfg] of Object.entries(P.sets || {})) kindOf[name] = cfg.kind || name;
+  // ---- the slot repair. A slot is solved for a body; when a generated figure lands inside furniture, the room
+  // does not ship that way: the figure moves to the nearest place in the same room that passes the same test, and
+  // a figure that cannot be placed anywhere is reported. This runs once at build time, before any frame.
+  const _bx = (o) => new THREE.Box3().setFromObject(o);
+  const repaired = [];
+  for (const [name, S] of Object.entries(sets)) {
+    const cards = S.cards || {};
+    const ids = Object.keys(cards);
+    if (!ids.length) continue;
+    const figRoots = new Set(ids.map((c) => cards[c].group));
+    const inFig = (o) => { for (let n = o; n; n = n.parent) if (figRoots.has(n)) return true; return false; };
+    const furn = [], furnObj = [];
+    S.scene.traverse((o) => {
+      if (!o.isMesh || inFig(o)) return;
+      const m = o.material;
+      if (!m || m.transparent || (m.opacity != null && m.opacity < 0.999) || m.depthWrite === false) return;
+      const b = _bx(o), sz = b.getSize(new THREE.Vector3());
+      if (sz.x > 14 || sz.y > 14 || sz.z > 14) return;
+      furn.push(b); furnObj.push(o);
+    });
+    if (!furn.length) continue;
+    // the repair needs a camera to cast from, and the shot cameras are built later: probe with this set's own
+    // first camera preset, which is the framing the figure will actually be judged in
+    const firstShot = TL.shots.find((sh) => sh.set === name && !sh.type && sh.cam);
+    const probe = new THREE.PerspectiveCamera(firstShot?.cam?.fov || 46, W / H, 0.1, 100);
+    probe.position.set(...(firstShot?.cam?.pos || [0, 1.5, 3.5]));
+    if (firstShot?.cam?.look) probe.lookAt(new THREE.Vector3(...firstShot.cam.look));
+    probe.updateMatrixWorld(true);
+    const pos = (cfg) => { const p = new THREE.Vector3(); cfg.group.getWorldPosition(p); return p; };
+    const buried = (card, at) => {
+      const h = (card.group.userData && card.group.userData.worldH) || card.mesh?.geometry?.parameters?.height || 1.6;
+      // buried means the middle of the body is inside a box, or the head is hidden behind one. Legs behind a
+      // table top is a different fault (the figure should be seated) and is not repaired by walking away from it.
+      const c = new THREE.Vector3(at.x, h * 0.5, at.z);
+      if (furn.some((b) => b.containsPoint(c))) return true;
+      const head = new THREE.Vector3(at.x, h * 0.9, at.z);
+      const dir = head.clone().sub(probe.position), dist = dir.length(); dir.normalize();
+      const ray = new THREE.Raycaster(probe.position, dir, 0, dist - 0.02);
+      return ray.intersectObjects(furnObj, false).some((q) => !inFig(q.object));
+    };
+    for (const cid of ids) {
+      const card = cards[cid];
+      const at = pos(card);
+      if (!buried(card, at)) continue;
+      const cands = [];
+      for (const dx of [0.6, -0.6, 1.2, -1.2, 0.9, -0.9, 1.8, -1.8, 2.4, -2.4]) cands.push(new THREE.Vector3(at.x + dx, at.y, at.z));
+      for (const dz of [0.6, -0.6, 1.0, -1.0, 1.6, -1.6]) cands.push(new THREE.Vector3(at.x, at.y, at.z + dz));
+      for (const other of ids) if (other !== cid) cands.push(pos(cards[other]));
+      const free = cands.find((c2) => !buried(card, c2));
+      if (free) {
+        card.group.position.x = free.x; card.group.position.z = free.z;
+        repaired.push(`${name}/${cid}`);
+      } else {
+        // no place in the room passes: the film plays with the set's own cast rather than a body inside a box.
+        // A figure half-swallowed by furniture is worse than one that is not there, and the room still has people.
+        card.group.visible = false;
+        console.error(`[cast] ${name}/${cid} is inside furniture and no free place passes: falling back to the set's own cast`);
+      }
+    }
+  }
+  if (repaired.length) console.error(`[cast] moved out of furniture: ${repaired.join(', ')}`);
   for (const sh of TL.shots) {
     if (sh.type) continue;
     if (!sets[sh.set]) throw new Error(`shot ${sh.id}: set "${sh.set}" is not built (add it to project.json "sets")`);

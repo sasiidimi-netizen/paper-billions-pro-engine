@@ -75,6 +75,7 @@ const browser = await puppeteer.launch({
 });
 const page = await browser.newPage();
 page.on('pageerror', (e) => console.error('[pageerror]', e.message));
+page.on('console', (m) => { if (m.type() === 'error') console.error('[page]', m.text()); });
 await page.goto(`http://127.0.0.1:${srv.address().port}/index.html?w=${W}&h=${H}&nopre=1`, { waitUntil: 'load' });
 await page.waitForFunction('window.__ready === true || !!window.__error', { timeout: 600000, polling: 500 });
 const err = await page.evaluate(() => window.__error);
