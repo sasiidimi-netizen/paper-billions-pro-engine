@@ -374,7 +374,7 @@ PRESETS = ["wide", "over_shoulder", "close", "low", "top"]
 # A mood is a whole look, not a nudge: warmth, saturation, lift, gamma, contrast and vignette all move together,
 # so two moods are told apart at a glance and one mood holds a whole beat together.
 MOODS = {"warm_amber": {"warm": 0.075, "sat": 1.34, "lift": 0.0, "gam": 1.10, "con": 1.09, "vig": 0.32,
-                         "flrMin": 0.085, "flrTint": [0.090, 0.078, 0.066]},
+                         "flrMin": 0.105, "flrTint": [0.090, 0.078, 0.066]},
          "cold_blue": {"warm": -0.035, "sat": 1.14, "lift": 0.006, "gam": 1.15, "con": 1.15, "vig": 0.44,
                        "flrMin": 0.080, "flrTint": [0.060, 0.072, 0.092]},
          "crisis_red": {"warm": 0.10, "sat": 1.42, "lift": 0.030, "gam": 1.10, "con": 1.09, "vig": 0.40,

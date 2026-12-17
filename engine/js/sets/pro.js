@@ -13,6 +13,7 @@
 import * as THREE from 'three';
 import { mat, basic, box, cyl, plane, canvasTex, glow, bokehDisc, pointLight } from '../toon.js';
 import { rng, clamp } from '../util.js';
+import { mix } from '../chars.js';
 import { FONT, HAND, paint, inkText, fitSize, placeCast } from './common.js';
 import { deskLamp, pendant, sconce, plant, books, frameArt } from './dress.js';
 
@@ -35,6 +36,12 @@ function fgSet(scene, names) {
   return { groups, set(list) { for (const [k, g] of Object.entries(groups)) g.visible = (list || []).includes(k); } };
 }
 function wallAndFloor(scene, o) {
+  // A floor you cannot see the colour of is a void with lines on it. The floor albedo is lifted here, once, for
+  // every room that uses this helper, so a room lit for mood still reads as boards or tile underfoot.
+  o = { ...o, floor: mix(o.floor, '#ffffff', 0.18) };
+  // a room's shadow side is lit by its own bounce: without it a chair under the table renders as an outline with
+  // nothing inside it, which is the wireframe read. This is the room's fill, not a lift on the grade.
+  scene.add(new THREE.AmbientLight(0x6a5a48, 0.34));
   const wallT = canvasTex(512, 512, (g, w, h) => paint(g, w, h, o.wall, { top: o.wallTop || o.wall, bottom: o.wallBot || o.wall, seed: o.seed || 3 }), { repeat: [5, 2] });
   scene.add(plane(14, 4.2, mat(0xffffff, { map: wallT.tex }), [0, 2.1, o.z ?? -3.2]));
   const floorT = canvasTex(512, 512, (g, w, h) => {
@@ -92,7 +99,7 @@ export function makeBoardroom(cfg = {}, ctx) {
   scene.add(box(4.6, 0.12, 1.5, 0x4a3524, [0, 0.78, -0.2], { outline: 0.018 }));
   for (const x of [-1.6, 1.6]) scene.add(box(0.34, 0.78, 1.0, 0x3a2a1c, [x, 0, -0.2], { outline: 0.014 }));
   // papers are paper: an emissive sheet under a lamp reads as a glowing screen on the table
-  for (let i = 0; i < 7; i++) scene.add(box(0.3, 0.012, 0.42, 0xded6c4, [-1.9 + i * 0.62, 0.9, -0.2 + (i % 2 ? 0.34 : -0.3)], { outline: 0.004 }));
+  for (let i = 0; i < 7; i++) scene.add(box(0.3, 0.012, 0.42, basic(0xe8e2d2), [-1.9 + i * 0.62, 0.9, -0.2 + (i % 2 ? 0.34 : -0.3)], { outline: 0.004 }));
   // a boardroom table has chairs down both sides: a long table with no chairs is a bench
   const boardChair = (x, z, rot) => {
     const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rot || 0; scene.add(g);
@@ -107,12 +114,12 @@ export function makeBoardroom(cfg = {}, ctx) {
   for (const x of [-2.5, 2.7]) { scene.add(box(0.44, 0.82, 0.44, 0x24282f, [x, 0, 1.0], { outline: 0.012 })); scene.add(box(0.46, 0.56, 0.09, 0x2c3138, [x, 0.82, 1.0], { outline: 0.01 })); }
   for (const x of [-1.6, 0.4, 2.2]) { const p = pendant(scene, [x, 2.75, -0.5], { scale: 1.1, shade: 0x6a4a22, i: 2.0, dist: 7 }); scene.add(p); }
   scene.add(new THREE.HemisphereLight(0x9aa2c0, 0x2c2018, 0.42));
-  scene.add(pointLight(0xffd4a0, 2.4, 10, [0, 2.5, 2.4]));
+  scene.add(pointLight(0xffe6cc, 1.8, 10, [0, 2.5, 2.4]));
   const cards = placeCast(scene, ctx, cfg.cast ?? { dot: { pos: [-0.9, 0, 1.15], worldH: 1.6 }, gus: { pos: [1.0, 0, 1.0], worldH: 1.76 } });
   const F = fgSet(scene, FG_PRO.boardroom);
   { const g = F.groups.boardFgWide; g.add(deskLamp(g, [-2.1, 0.8, 1.9], { scale: 1.1 })); g.add(box(0.5, 0.3, 0.4, 0x2a2f36, [-1.2, 0.8, 2.0], { outline: 0.01 })); }
   { const g = F.groups.boardFgScreen; g.add(box(0.9, 0.5, 0.06, 0x1a1f26, [-1.9, 1.0, 1.5], { outline: 0.012 })); }
-  const bokeh = cityBokeh(scene, 16, 5, [-3.5, 4.5, 1.2, 2.6, -3.2, -2.6]);
+  const bokeh = cityBokeh(scene, 14, 5, [-1.7, 2.9, 1.35, 2.45, -3.15, -2.9]);
   const signText = cfg.sign ?? '';
   return {
     scene, setFg: F.set, fgGroups: Object.keys(F.groups), cards,

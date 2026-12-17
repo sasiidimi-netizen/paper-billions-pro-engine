@@ -6,11 +6,26 @@ import * as THREE from 'three';
 export const INK = 0x121014;
 const inkMat = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide });
 // the cel ramp: shadow tone, a narrow mid band, lit tone (nearest filtering = hard terminators)
-const ramp = (() => { const d = new Uint8Array([92, 92, 92, 255, 168, 168, 168, 255, 255, 255, 255, 255]); const t = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true; return t; })();
+const ramp = (() => { // the shadow band carries the object's colour, not just its silhouette: at 92 a shadowed face rendered as a hole
+// with an outline round it, which is what makes a dark chair read as a wireframe. 132 keeps the cel step and lets
+// every set's fill show through the shadow.
+  const d = new Uint8Array([132, 132, 132, 255, 196, 196, 196, 255, 255, 255, 255, 255]); const t = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true; return t; })();
 export const CEL_RAMP = ramp;
 
 export function mat(color, o = {}) {
   return new THREE.MeshToonMaterial({ color, gradientMap: ramp, emissive: o.emissive ?? 0x000000, emissiveIntensity: o.ei ?? 1, map: o.map ?? null, emissiveMap: o.emissiveMap ?? null, transparent: !!o.transparent, opacity: o.opacity ?? 1 });
+}
+// No object face may render as a hole. A colour darker than the face floor is lifted toward white until its
+// brightest channel reaches the floor, so a dark chair shows its own colour and its outline is the edge of a
+// shape you can already see. Lamps, screens and fire pass their own materials and are not touched.
+const FACE_FLOOR = 0.45;
+export function liftFace(c) {
+  if (typeof c !== 'number') return c;
+  const r = (c >> 16) & 255, g = (c >> 8) & 255, b = c & 255;
+  const l = Math.max(r, g, b) / 255;
+  if (l >= FACE_FLOOR || l < 0.004) return c;
+  const k = FACE_FLOOR / l, cl = (v) => Math.min(255, Math.round(v * k));
+  return (cl(r) << 16) | (cl(g) << 8) | cl(b);
 }
 export function basic(color, o = {}) {
   return new THREE.MeshBasicMaterial({ color, map: o.map ?? null, transparent: !!o.transparent, opacity: o.opacity ?? 1, depthWrite: o.depthWrite ?? true, side: o.side ?? THREE.FrontSide, toneMapped: false, blending: o.add ? THREE.AdditiveBlending : THREE.NormalBlending });
@@ -19,7 +34,7 @@ export function basic(color, o = {}) {
 // box with outline. pos = centre of the bottom face unless o.center
 export function box(w, h, d, material, pos = [0, 0, 0], o = {}) {
   const g = new THREE.Group();
-  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), typeof material === 'object' && material.isMaterial ? material : mat(material, o));
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), typeof material === 'object' && material.isMaterial ? material : mat(liftFace(material), o));
   m.castShadow = o.cast ?? false; m.receiveShadow = o.receive ?? true;
   g.add(m);
   const t = (o.outline ?? 0.012) * 1.5;
