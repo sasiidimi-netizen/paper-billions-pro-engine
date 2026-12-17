@@ -63,6 +63,56 @@ export const PROPS = {
     { k: 'line', x1: 0.64, y1: 0.70, x2: 0.95, y2: 0.70, lw: 0.35 },
     { k: 'line', x1: 0.64, y1: 0.88, x2: 0.95, y2: 0.88, lw: 0.35 },
   ] },
+  // ---- furniture: a set is furniture plus a wall, so these carry a scene as much as the small props do
+  workbench: { w: 2.2, h: 1.0, shapes: [
+    { k: 'rect', x: 0, y: 0.22, w: 1, h: 0.22, fill: '#b9843f', lw: 0.9 },
+    { k: 'rect', x: 0.02, y: 0.44, w: 0.96, h: 0.06, fill: '#8d6029', lw: 0.6 },
+    { k: 'rect', x: 0.06, y: 0.50, w: 0.08, h: 0.50, fill: '#8d6029', lw: 0.6 },
+    { k: 'rect', x: 0.86, y: 0.50, w: 0.08, h: 0.50, fill: '#8d6029', lw: 0.6 },
+    { k: 'rect', x: 0.06, y: 0.74, w: 0.88, h: 0.05, fill: '#a9762f', lw: 0.5 },
+    { k: 'rect', x: 0.14, y: 0.06, w: 0.26, h: 0.16, fill: '#8f95a3', lw: 0.6 },
+  ] },
+  boardTable: { w: 2.6, h: 1.0, shapes: [
+    { k: 'round', x: 0, y: 0.20, w: 1, h: 0.20, r: 0.4, fill: '#7a4a2e', lw: 1 },
+    { k: 'rect', x: 0.42, y: 0.38, w: 0.16, h: 0.52, fill: '#6a3f27', lw: 0.7 },
+    { k: 'rect', x: 0.30, y: 0.88, w: 0.40, h: 0.10, fill: '#6a3f27', lw: 0.7 },
+    { k: 'rect', x: 0.10, y: 0.12, w: 0.16, h: 0.09, fill: '#f4ecd8', lw: 0.4 },
+    { k: 'rect', x: 0.72, y: 0.12, w: 0.16, h: 0.09, fill: '#f4ecd8', lw: 0.4 },
+  ] },
+  labBench: { w: 2.0, h: 1.0, shapes: [
+    { k: 'rect', x: 0, y: 0.24, w: 1, h: 0.16, fill: '#9aa1ad', lw: 0.9 },
+    { k: 'rect', x: 0.04, y: 0.40, w: 0.92, h: 0.58, fill: '#7f8794', lw: 0.7 },
+    { k: 'line', x1: 0.04, y1: 0.58, x2: 0.96, y2: 0.58, lw: 0.5 },
+    { k: 'line', x1: 0.50, y1: 0.40, x2: 0.50, y2: 0.98, lw: 0.5 },
+    { k: 'rect', x: 0.12, y: 0.08, w: 0.14, h: 0.16, fill: '#c9ccd4', lw: 0.5 },
+    { k: 'rect', x: 0.34, y: 0.12, w: 0.10, h: 0.12, fill: 'accent1', lw: 0.4 },
+  ] },
+  filingWall: { w: 2.0, h: 1.4, shapes: [
+    { k: 'rect', x: 0, y: 0, w: 1, h: 1, fill: '#8f95a3', lw: 1 },
+    { k: 'line', x1: 0, y1: 0.25, x2: 1, y2: 0.25, lw: 0.6 },
+    { k: 'line', x1: 0, y1: 0.50, x2: 1, y2: 0.50, lw: 0.6 },
+    { k: 'line', x1: 0, y1: 0.75, x2: 1, y2: 0.75, lw: 0.6 },
+    { k: 'line', x1: 0.50, y1: 0, x2: 0.50, y2: 1, lw: 0.6 },
+    { k: 'rect', x: 0.20, y: 0.10, w: 0.12, h: 0.05, fill: '#3a3f4a', lw: 0.3 },
+    { k: 'rect', x: 0.70, y: 0.35, w: 0.12, h: 0.05, fill: '#3a3f4a', lw: 0.3 },
+    { k: 'rect', x: 0.20, y: 0.60, w: 0.12, h: 0.05, fill: '#3a3f4a', lw: 0.3 },
+  ] },
+  vaultDoor: { w: 1.0, h: 1.4, shapes: [
+    { k: 'round', x: 0.02, y: 0.02, w: 0.96, h: 0.96, r: 0.06, fill: '#6f7683', lw: 1 },
+    { k: 'ellipse', x: 0.20, y: 0.26, w: 0.60, h: 0.48, fill: '#3a3f4a', lw: 0.8 },
+    { k: 'line', x1: 0.5, y1: 0.30, x2: 0.5, y2: 0.70, lw: 0.6 },
+    { k: 'line', x1: 0.28, y1: 0.50, x2: 0.72, y2: 0.50, lw: 0.6 },
+    { k: 'rect', x: 0.44, y: 0.84, w: 0.12, h: 0.12, fill: 'accent0', lw: 0.4 },
+  ] },
+  counter: { w: 2.4, h: 0.9, shapes: [
+    { k: 'rect', x: 0, y: 0.18, w: 1, h: 0.14, fill: '#b9843f', lw: 0.9 },
+    { k: 'rect', x: 0.02, y: 0.32, w: 0.96, h: 0.68, fill: '#9a6c31', lw: 0.7 },
+    { k: 'line', x1: 0.02, y1: 0.52, x2: 0.98, y2: 0.52, lw: 0.5 },
+    { k: 'line', x1: 0.02, y1: 0.72, x2: 0.98, y2: 0.72, lw: 0.5 },
+    { k: 'rect', x: 0.10, y: 0.04, w: 0.18, h: 0.14, fill: '#f4ecd8', lw: 0.4 },
+    { k: 'rect', x: 0.36, y: 0.02, w: 0.14, h: 0.16, fill: '#e0b45a', lw: 0.4 },
+  ] },
+
   // ---- cameras and film
   camera: { w: 1.4, h: 1, shapes: [
     // light body, dark lens: a camera has to read as an object in a bright film, not as a hole in it

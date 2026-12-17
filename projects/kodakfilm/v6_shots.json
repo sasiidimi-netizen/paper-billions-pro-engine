@@ -227,10 +227,12 @@
    "text": "Sometimes a company doesn't miss the future.",
    "voice": "narrator",
    "primitive": "scene",
-   "set": "board",
+   "set": "boardroom",
    "cast": [],
    "holds": [],
-   "props": [],
+   "props": [
+    "document"
+   ],
    "duration_s": 4.01
   },
   {
@@ -239,7 +241,7 @@
    "text": "It sees it, and protects the past instead.",
    "voice": "narrator",
    "primitive": "scene",
-   "set": "board",
+   "set": "vault",
    "cast": [],
    "holds": [],
    "props": [

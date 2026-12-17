@@ -449,13 +449,19 @@ export function drawScene(ctx, W, H, scene) {
   ctx.save();
   ctx.fillStyle = PALETTE.paper; ctx.fillRect(0, 0, W, H);
   const horizon = drawRoom(ctx, W, H, scene.room || {});
-  for (const pr of (scene.props || [])) {
-    // props are drawn between the set and the figures unless a layer says otherwise
-    if ((pr.layer || 'mid') !== 'mid') continue;
+  const layer = (want) => (scene.props || []).filter((pr) => (pr.layer || 'mid') === want);
+  for (const pr of layer('back')) {
+    try { drawPropRef(ctx, pr); } catch (e) { console.warn('prop ' + pr.id + ' failed:', e.message); }
+  }
+  for (const pr of layer('mid')) {
+    // furniture sits behind the cast unless a shot says otherwise, so 'mid' is drawn before the figures
     try { drawPropRef(ctx, pr); } catch (e) { console.warn('prop ' + pr.id + ' failed:', e.message); }
   }
   for (const fig of (scene.figures || [])) {
     drawFigure(ctx, fig.x, fig.groundY ?? horizon + (H - horizon) * 0.55, fig.h ?? H * 0.5, fig.design, fig.pose || {});
+  }
+  for (const pr of layer('front')) {
+    try { drawPropRef(ctx, pr); } catch (e) { console.warn('prop ' + pr.id + ' failed:', e.message); }
   }
   grainAndVignette(ctx, W, H, scene.grain ?? 0.13);
   ctx.restore();

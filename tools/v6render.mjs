@@ -44,13 +44,24 @@ for (const shot of spec.shots) {
 
 // ---- sets: a set is a room, a light and where the cast stands. Data, so a new set is an entry, not code.
 const SETS = {
-  workshop: { room: { warm: true }, figures: [{ x: 0.36, h: 0.72 }, { x: 0.66, h: 0.68 }], props: [] },
-  boardroom: { room: { warm: false }, figures: [{ x: 0.34, h: 0.70 }, { x: 0.62, h: 0.72 }, { x: 0.82, h: 0.66 }], props: [] },
-  lab: { room: { warm: false }, figures: [{ x: 0.40, h: 0.70 }, { x: 0.70, h: 0.68 }], props: [] },
-  desk: { room: { warm: true }, figures: [{ x: 0.30, h: 0.68 }], props: [] },
+  // a set is a room plus furniture. The furniture is drawn from the prop library, so a new set is an entry here
+  // and a new room is a prop, not code.
+  workshop: { room: { warm: true }, figures: [{ x: 0.44, h: 0.70 }, { x: 0.70, h: 0.66 }],
+    props: [{ id: 'workbench', x: 0.02, y: 0.52, w: 0.40, h: 0.34, layer: 'mid' },
+            { id: 'filingWall', x: 0.74, y: 0.22, w: 0.20, h: 0.34, layer: 'back' },
+            { id: 'crate', x: 0.02, y: 0.30, w: 0.09, h: 0.12, layer: 'back' }] },
+  boardroom: { room: { warm: false, picture: false }, figures: [{ x: 0.30, h: 0.68 }, { x: 0.60, h: 0.70 }],
+    props: [{ id: 'boardTable', x: 0.16, y: 0.56, w: 0.66, h: 0.26, layer: 'mid' },
+            { id: 'filingWall', x: 0.02, y: 0.20, w: 0.16, h: 0.30, layer: 'back' }] },
+  lab: { room: { warm: false, window: true, picture: false }, figures: [{ x: 0.34, h: 0.68 }, { x: 0.64, h: 0.66 }],
+    props: [{ id: 'labBench', x: 0.48, y: 0.54, w: 0.40, h: 0.32, layer: 'mid' },
+            { id: 'crate', x: 0.06, y: 0.34, w: 0.10, h: 0.14, layer: 'back' }] },
+  desk: { room: { warm: true }, figures: [{ x: 0.28, h: 0.66 }],
+    props: [{ id: 'workbench', x: 0.10, y: 0.56, w: 0.50, h: 0.30, layer: 'mid' }] },
+  vault: { room: { warm: false, window: false, picture: false }, figures: [],
+    props: [{ id: 'vaultDoor', x: 0.42, y: 0.16, w: 0.22, h: 0.42, layer: 'back' }] },
   board: { room: { warm: true }, figures: [], props: [] },
 };
-
 function shotData(shot) {
   const set = SETS[shot.set] || SETS.workshop;
   const roles = shot.cast || [];
@@ -65,9 +76,13 @@ function shotData(shot) {
   });
   return {
     id: shot.id, primitive: shot.primitive, layout: shot.layout || 'two-columns', style: shot.style || 'ink',
-    room: set.room, figures, props: (shot.props || []).map((id, i) => ({
-      id, x: W * (0.12 + i * 0.22), y: H * 0.62, w: W * 0.16, h: H * 0.26, layer: 'mid',
-    })),
+    room: set.room, figures,
+    props: [
+      ...(set.props || []).map((pr) => ({ ...pr, x: W * pr.x, y: H * pr.y, w: W * pr.w, h: H * pr.h })),
+      ...(shot.props || []).map((id, i) => ({
+        id, x: W * (0.16 + i * 0.26), y: H * 0.62, w: W * 0.14, h: H * 0.22, layer: 'front',
+      })),
+    ],
     corkItems: (shot.items || []).map((id) => ({ prop: id, label: '' })),
     // a split shot can give each panel its own content; without that, three panels of the same person say one
     // thing three times
