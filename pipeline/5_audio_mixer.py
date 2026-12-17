@@ -12,7 +12,7 @@ from __future__ import annotations
 import argparse, json, os, subprocess, sys, wave
 import numpy as np
 
-FFMPEG = "/opt/instinct/media/bin/ffmpeg"
+FFMPEG = os.environ.get("FFMPEG") or ("/opt/instinct/media/bin/ffmpeg" if os.path.exists("/opt/instinct/media/bin/ffmpeg") else "ffmpeg")
 SR = 44100
 BLOCK = int(SR * 0.02)   # 20ms gain blocks
 

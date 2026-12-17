@@ -17,7 +17,7 @@ from __future__ import annotations
 import argparse, asyncio, json, os, subprocess, sys
 from pathlib import Path
 
-FFMPEG = "/opt/instinct/media/bin/ffmpeg"
+FFMPEG = os.environ.get("FFMPEG") or ("/opt/instinct/media/bin/ffmpeg" if os.path.exists("/opt/instinct/media/bin/ffmpeg") else "ffmpeg")
 os.environ.setdefault("PATH", "/usr/local/bin:/usr/bin:/bin")
 
 def load_cfg(p): return json.load(open(p))
