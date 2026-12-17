@@ -19,12 +19,17 @@ Every rule here is generic: it names no film, no company and no topic.
   4. UNLABELLED NUMBER.  A number on screen is labelled from its first frame. A counter with no label is a
      defect, not texture.
 
+  6. CLIPPED TEXT.  A sign board is a fixed width and the lettering has to fit inside it. Every sign in a
+     description is re-measured in the brush alphabet by the engine's own fitting law (tools/textfit.mjs), so this
+     fails on a frame that was already drawn: it reads the description, not the pixels. A board whose string cannot
+     fit even at the minimum lettering fails, and so does a fit check that could not run.
+
   5. LUMA BAND.  A still's mean luma must sit inside 0.28-0.45. A beat that is genuinely night, or a genuinely
      dark interior, may go below the floor only when its description says so: "dark": true, "mood": "night", or
      grade.night. Nothing else exempts it. A still that cannot be read fails.
 """
 from __future__ import annotations
-import argparse, json, os, re, subprocess, sys
+import argparse, json, os, re, shutil, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FF = os.environ.get("FFMPEG", "ffmpeg")
@@ -55,6 +60,50 @@ LUMA_FLOOR = 0.28
 LUMA_CEIL = 0.45
 MAX_BLACK_SEGMENT = 0.3
 MAX_BLACK_SHARE = 0.02
+
+
+TEXTFIT = os.path.join(ROOT, "tools", "textfit.mjs")
+
+
+def sign_entries(desc, prefix=""):
+    """One entry per sign board in a description: the string, the size the engine would ask for, the face width."""
+    out = []
+    for i, it in enumerate((desc or {}).get("items") or []):
+        if not isinstance(it, dict) or it.get("type") != "sign":
+            continue
+        w, h = it.get("w"), it.get("h")
+        if not w or not h:
+            continue
+        ch = round(1024 * h / w)
+        out.append({"field": "%sitems[%d].text on a sign board %sx%s m" % (prefix, i, w, h),
+                    "text": it.get("text") or "", "size": ch * (it.get("text_fill") or 0.55), "maxW": 1024})
+    return out
+
+
+def check_text(entries):
+    """Rule 6. Ask the engine's own fit law whether each board's string fits. Returns failures."""
+    if not entries:
+        return []
+    node = shutil.which("node") or "node"
+    try:
+        r = subprocess.run([node, TEXTFIT], input=json.dumps(entries), capture_output=True, text=True, timeout=120)
+    except Exception as e:
+        return ["TEXT: the fit check could not run (%s), so no board can be certified" % e]
+    try:
+        rows = json.loads(r.stdout)
+    except Exception:
+        tail = (r.stderr or "no output").strip().splitlines()[-1][:200]
+        return ["TEXT: the fit check printed nothing readable (%s), so no board can be certified" % tail]
+    fails = []
+    for row in rows:
+        if row.get("ok"):
+            print("  text  %-46s %-18s ink %6.1f px of a %6.1f px box, scale %.2f"
+                  % (row.get("field", ""), json.dumps(row.get("text", "")), row.get("width", 0),
+                     row.get("box", 0), row.get("scale", 1)))
+        else:
+            print("  text  %-46s %-18s DOES NOT FIT" % (row.get("field", ""), json.dumps(row.get("text", ""))))
+            fails.append("TEXT: " + row.get("error", "a sign's text does not fit its board"))
+    return fails
 
 
 def still_mean_luma(png):
@@ -184,15 +233,20 @@ def main():
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
     if a.still and not a.project:
-        # a still on its own: rule 5 is the only rule that can be checked without a cut
-        print("framegate: rule 5, luma band, on %s" % os.path.basename(a.still))
+        # a still on its own: rules 5 and 6 are what can be checked without a cut
+        print("framegate: rules 5 and 6 on %s" % os.path.basename(a.still))
         fails = check_still(a.still, a.desc)
+        if a.desc:
+            try:
+                fails += check_text(sign_entries(json.load(open(a.desc))))
+            except Exception as e:
+                fails.append("TEXT: could not read the description (%s), so no board can be certified" % e)
         for f in fails:
             print("FAIL " + f)
         if a.json:
             print(json.dumps({"still": a.still, "desc": a.desc, "failures": fails,
                               "verdict": "FAIL" if fails else "PASS"}))
-        print("PASS luma band" if not fails else "FAIL luma band")
+        print("PASS luma band and text fit" if not fails else "FAIL")
         sys.exit(1 if fails else 0)
     if not a.project:
         print("framegate: give --project, or --still for a single frame")
@@ -204,6 +258,9 @@ def main():
     fps = P.get("fps", 30)
     sets = P.get("sets") or {}
     errors, notes = [], []
+    for name, st in sets.items():
+        if isinstance(st, dict) and st.get("desc"):
+            errors += check_text(sign_entries(st["desc"], prefix="%s: " % name))
 
     # ---- 1. black
     video = a.video or (os.path.join(proj, "out", "film.mp4") if os.path.exists(os.path.join(proj, "out", "film.mp4")) else None)

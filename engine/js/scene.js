@@ -6,7 +6,7 @@
 // Colour may only be a harvested palette role: "wall:0" means role "wall", colour 0 of 6. A literal hex in a scene
 // description throws, because a hand-picked colour is a style decision and style is locked at the engine.
 import * as THREE from 'three';
-import { mat, box, cyl, plane, floorPlane, glow, pointLight, basic, canvasTex, inkMat } from './toon.js';
+import { mat, box, cyl, plane, floorPlane, glow, pointLight, basic, canvasTex, inkMat, liftFace } from './toon.js';
 import { Card, bgPerson, drawPerson } from './chars.js';
 import * as OV from './overlay.js';
 import { rng } from './util.js';
@@ -170,16 +170,25 @@ function buildLathe(it, C) {
 function buildSign(it, C, fonts) {
   const g = new THREE.Group();
   const tone = C(it.tone, 'sign board');
-  g.add(box(it.w, it.h, it.t, mat(tone), [0, 0, 0], { center: true, outline: 0.01 }));
+  // `at` is the board's BOTTOM, like every other item; the box is centred, so it lifts by half its height. Without
+  // this the board hangs half below the floor and the lettering lands on the floor line.
+  g.add(box(it.w, it.h, it.t, mat(tone), [0, it.h / 2, 0], { center: true, outline: 0.01 }));
   const inkHex = '#' + C(it.ink, 'sign ink').toString(16).padStart(6, '0');
-  const boardHex = '#' + tone.toString(16).padStart(6, '0');
+  // the face is an unlit texture, so it is filled with the same lifted tone the lit box faces get; filled with the raw
+  // palette role it read as a dark panel inside a bright frame.
+  const boardHex = '#' + liftFace(tone).toString(16).padStart(6, '0');
   const ch = Math.round(1024 * it.h / it.w);
+  // the board is the fixed width here and the lettering flexes: measure the string in the brush alphabet, shrink it
+  // to sit inside the board with its margin, and throw rather than draw a word that runs off the edge.
+  const asked = ch * (it.text_fill || 0.55);
+  const fit = OV.fitBrushText(it.text ?? '', asked, 1024, {
+    field: `a sign board ${it.w}x${it.h} m (${1024}x${ch} px face)`,
+  });
   const ct = canvasTex(1024, ch, (c, cw, chh) => {
     c.fillStyle = boardHex; c.fillRect(0, 0, cw, chh);
     // hand lettering, not a font: the same brush alphabet the film's titles use, so the board is part of the drawing
-    const size = chh * (it.text_fill || 0.55);
-    const probe = document.createElement('canvas').getContext('2d');
-    const wpx = OV.brushWord(probe, it.text, 0, size, size, inkHex, { shadow: false }) - 0;
+    const size = fit.size;
+    const wpx = OV.brushTextWidth(it.text ?? '', size);
     OV.brushWord(c, it.text, (cw - wpx) / 2, chh * 0.78, size, inkHex, { shadow: false });
     if (it.underline !== false) {
       const y = chh * 0.90, pad = size * 0.10;
@@ -193,7 +202,7 @@ function buildSign(it, C, fonts) {
     }
   });
   const face = new THREE.Mesh(new THREE.PlaneGeometry(it.w * 0.96, it.h * 0.9), basic(0xffffff, { map: ct.tex }));
-  face.position.z = it.t / 2 + 0.004;
+  face.position.set(0, it.h / 2, it.t / 2 + 0.004);
   g.add(face);
   return g;
 }

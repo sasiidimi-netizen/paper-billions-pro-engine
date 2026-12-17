@@ -164,6 +164,38 @@ const glyph = (ch) => GLYPHS[ch] || GLYPHS[ch.toUpperCase()] || GLYPHS[' '];
 export const missingGlyphs = (text) => [...new Set([...text].filter((ch) => !GLYPHS[ch] && !GLYPHS[ch.toUpperCase()]))];
 const hsh = (n) => { const s = Math.sin(n * 91.7 + 13.3) * 43758.5; return s - Math.floor(s); };
 function glyphMetrics(text, size) { let w = 0; for (const ch of text) w += (glyph(ch).w + 0.12) * size * 0.62; return w - 0.12 * size * 0.62; }
+
+// ---- fitting: a board is a fixed width, the lettering is what flexes ------------------------------------------
+// The advance a string occupies in the brush alphabet, plus one brush stroke, so what is measured is the ink box
+// and not the pen advance.
+export function brushTextWidth(text, size) {
+  if (!text) return 0;
+  return Math.max(0, glyphMetrics(text, size)) + size * 0.17;
+}
+
+// The smallest lettering a box may shrink to before it refuses the string. Below this the word stops being a word,
+// and a board that draws an unreadable word has the same defect as one that clips a readable one.
+export const TEXT_MIN_SCALE = 0.34;
+const FIT_MARGIN = 0.08;            // share of the box kept clear at each side, so ink never touches the edge
+
+// Fit `text` into `maxW`. Returns { size, width, box, scale }: the size to draw at, the ink width at that size, the
+// clear width it had to fit in, and the scale it was shrunk by. Throws when it cannot fit even at TEXT_MIN_SCALE,
+// naming the field, both widths and the string - a loud failure teaches the author, a clipped word teaches nobody.
+export function fitBrushText(text, size, maxW, o = {}) {
+  const margin = o.margin ?? FIT_MARGIN, minScale = o.minScale ?? TEXT_MIN_SCALE;
+  const inner = maxW * (1 - 2 * margin);
+  const w0 = brushTextWidth(text, size);
+  if (w0 <= inner) return { size, width: w0, box: inner, scale: 1 };
+  const scale = inner / w0;
+  if (scale < minScale) {
+    throw new Error(
+      `text does not fit: ${JSON.stringify(text)} needs ${w0.toFixed(1)}px of ink at size ${size.toFixed(1)} and ` +
+      `${o.field ?? 'this field'} allows ${inner.toFixed(1)}px. The smallest lettering allowed is ` +
+      `${(size * minScale).toFixed(1)}px, which still needs ${(w0 * minScale).toFixed(1)}px. Widen the box, shorten ` +
+      `the string, or lower text_fill.`);
+  }
+  return { size: size * scale, width: inner, box: inner, scale };
+}
 function strokePts(pts, ox, oy, gw, gh) {
   const out = []; for (let i = 0; i < pts.length; i++) { const [x, y] = pts[i]; if (i) { const [px, py] = pts[i - 1]; const n = Math.max(1, Math.ceil(Math.hypot((x - px) * gw, (y - py) * gh) / 4)); for (let k = 1; k <= n; k++) out.push([ox + (px + (x - px) * k / n) * gw, oy + (py + (y - py) * k / n) * gh]); } else out.push([ox + x * gw, oy + y * gh]); }
   return out;
@@ -192,6 +224,8 @@ function paintStroke(g, P, W, color, seed, mode) {
   }
 }
 export function brushWord(g, text, x, baseline, size, fill, o = {}) {
+  // o.fitW: the width this word has to live inside. The lettering shrinks to fit, or the call throws; it never clips.
+  if (o.fitW) size = fitBrushText(text, size, o.fitW, o).size;
   const W = size * (o.weight ?? 0.17), seed0 = o.seed ?? 1;
   const letters = []; let xx = x;
   [...text].forEach((ch, i) => {

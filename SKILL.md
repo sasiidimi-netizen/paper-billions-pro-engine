@@ -10,7 +10,7 @@ where the camera stands, who is in the shot.
 Read it before writing a scene. The three worked examples are `projects/toysrus/scene.json`,
 `projects/spacex/scene.json` and `projects/spacex/close_musk.json`.
 
-## The five rules
+## The six rules
 
 1. **A scene is data.** If the description cannot say something, say which field is missing. Never stand a box in for a
    prop, never special-case a scene in code, and never add a "room" that the engine can look up by name.
@@ -25,6 +25,11 @@ Read it before writing a scene. The three worked examples are `projects/toysrus/
 5. **Light like the reference: one dominant source.** A room's base of light is `ambient`/`key`/`fill`/`bounce`; a beat
    with a real source declares it as a practical with an intensity, a range and a falloff, and lets the far side of the
    frame go dark. Aim a scene at mean luma 0.28 to 0.45. Go darker only for a genuinely night beat, and say so.
+
+6. **A word on a board is never clipped.** A board is a fixed width and the lettering is what flexes: the engine
+   measures the string in the brush alphabet and shrinks it to sit inside the board with an 8% margin, down to 34% of
+   the size asked for. Below that it refuses, with both widths and the string, the way a hex colour refuses. A board
+   that clips a word is the same defect as a board that draws the wrong word, and a font is never the answer.
 
 ## Running it
 

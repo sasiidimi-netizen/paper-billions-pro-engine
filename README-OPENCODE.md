@@ -72,6 +72,9 @@ cast designs, the shot breakdown, the timing, the narration text.
 - **No new drawing path for one prop.** If the format cannot express it, report the missing field, or use the `shape`
   item (a declared polygon) or the `lathe` item (a declared profile). Do not add a special case to `scene.js`.
 - **No fonts for on-screen text.** All text and every sign face uses the brush alphabet in `overlay.js`.
+- **No clipped word.** A board's lettering is fitted by the engine and refuses to be drawn when it cannot fit, so a
+  sign that needs a longer word needs a wider board, not a smaller font. `node tools/textfit.mjs` measures a string
+  against a box before you render.
 - **No AI wording anywhere on screen.** No "AI generated", no tool credit, no watermark, no disclaimer.
 
 ## The style law, stated as law
@@ -87,7 +90,10 @@ cast designs, the shot breakdown, the timing, the narration text.
    receives none of it. A room's base of light is `ambient`/`key`/`fill`/`bounce`; the practical is what the eye believes.
 5. **A figure is cast, not drawn.** A height in metres, a place, a facing, and a `design` that adjusts the rig. Likeness
    comes from silhouette plus two or three recognisable things. A face only carries a likeness in a close shot.
-6. **Never a template.** See above. This is the rule the whole engine exists to enforce.
+6. **A word on a board is never clipped, and a prop stands on the floor.** The board is fixed and the lettering
+   flexes, down to 34% of the size you asked for, and then it refuses. `at` is the base of a slab, cyl, cone or sign,
+   so a table is a top plus legs; a top on its own is a floating plank.
+7. **Never a template.** See above. This is the rule the whole engine exists to enforce.
 
 ## Verify before you call it done
 
@@ -100,5 +106,9 @@ A single still is checked on its own, against the luma band under both BT.601 an
 when either one is outside 0.28-0.45 unless the description itself declares `"dark": true` or `"mood": "night"`:
 
     python3 tools/framegate.py --still examples/worked-example/frame.png --desc examples/worked-example/scene.json
+
+That one call runs rule 5 (luma band) and rule 6 (every sign board in the description is re-measured in the brush
+alphabet, so a clipped word fails a frame that has already been drawn). `examples/sign-fit/` holds a board that fits
+and `too-long.json`, the same board with a string that cannot, which throws when you render it.
 
 A check that cannot fail is not a check. If a gate reads nothing, it must fail, not pass.

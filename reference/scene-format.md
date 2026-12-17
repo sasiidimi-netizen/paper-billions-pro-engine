@@ -90,6 +90,33 @@ and it rises from it. `shape` and `beam` place themselves differently and say so
 | `bin` | `w`, `d`, `h`, `tone`, `goods` |
 | `sign` | `w`, `h`, `t`, `tone`, `ink`, `text`, `text_fill`, `underline`; a board with hand lettering painted on its face |
 
+A `sign` board's `at` is its bottom edge, like every other item. Its lettering is fitted, never clipped: the engine
+measures the string in the brush alphabet at `text_fill * face height` (the face is 1024 px wide and `text_fill`, the
+share of the board's height the caps ask for, defaults to 0.55), keeps 8% of the width clear at each side, and shrinks
+the lettering until it fits. If that would take it below 34% of the asked size it refuses, naming the field and giving
+both widths:
+
+    text does not fit: "Cap'n McCain's" needs 4335.5px of ink at size 634.9 and a sign board 0.62x0.62 m
+    (1024x1024 px face) allows 860.2px. The smallest lettering allowed is 215.9px, which still needs 1474.1px.
+    Widen the box, shorten the string, or lower text_fill.
+
+`tools/textfit.mjs` measures a string the same way from the command line, and framegate rule 6 re-measures every sign in
+a description, so a clipped board fails the gate even on a frame that has already been drawn.
+
+## Props that stand on the floor
+
+`at` is the **base** of a `slab`, `cyl`, `cone` and `sign`, not its centre. A table is therefore a top slab plus legs:
+a single slab with its base at table height is a floating plank, because nothing connects it to the floor.
+
+    { "type": "slab", "at": [0, 0.72, 0], "w": 1.2, "h": 0.06, "d": 0.7, "tone": "wood:1" },
+    { "type": "slab", "at": [-0.52, 0, -0.28], "w": 0.06, "h": 0.72, "d": 0.06, "tone": "wood:0" },
+    { "type": "slab", "at": [ 0.52, 0, -0.28], "w": 0.06, "h": 0.72, "d": 0.06, "tone": "wood:0" },
+    { "type": "slab", "at": [-0.52, 0,  0.28], "w": 0.06, "h": 0.72, "d": 0.06, "tone": "wood:0" },
+    { "type": "slab", "at": [ 0.52, 0,  0.28], "w": 0.06, "h": 0.72, "d": 0.06, "tone": "wood:0" }
+
+A pedestal, a counter and a cabinet are the same idea with a solid body instead of four legs: the worked example's desk
+is one body slab from the floor up and a thin top on it.
+
 `goods` is `{ size, tones: [role, ...], step, deep, gap, jitter, count, shape: ["ball", "box-lie", ...] }`: `size` is
 metres, `tones` are the only colours the goods may take (colour is legitimately large-area here), `step` the spacing
 along the board, `deep` how many rows front to back, `gap` the chance of an empty slot, `jitter` the size variation.
