@@ -468,7 +468,10 @@ async function main() {
         if (Math.abs(r.cx) < 0.05) break;
         const c = sh.cam, tanY = Math.tan(c.fov * Math.PI / 360), aspect = W / H;
         camera.matrixWorld.extractBasis(right, up, fwd);
-        const sx = r.cx * r.d * tanY * aspect * 0.5;
+        // a small recentring only. Unbounded, this walked s014's camera 2 m sideways and the shot lost its
+        // subject entirely: a courtroom wall with nobody in it. A camera that is already framing the room does
+        // not need to be slid across it.
+        const sx = Math.max(-0.25, Math.min(0.25, r.cx * r.d * tanY * aspect * 0.5));
         const move = right.clone().multiplyScalar(sx);
         const tryPos = [c.pos[0] + move.x, c.pos[1], c.pos[2] + move.z];
         const tryLook = [c.look[0] + move.x, c.look[1], c.look[2] + move.z];
