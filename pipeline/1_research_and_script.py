@@ -80,7 +80,7 @@ def wikipedia_research(topic: str, offline_dir: str | None = None) -> dict:
                 out["summary_error"] = str(e)[:200]
     if resolved:
         slug, s = resolved
-        out["summary"] = s.get("extract", "")
+        out["summary"] = article_body(s.get("extract", ""))
         out["title"] = s.get("title", topic)
         out["page"] = s.get("title")
         out["sources"].append(f"https://en.wikipedia.org/wiki/{slug}")
@@ -95,7 +95,7 @@ def wikipedia_research(topic: str, offline_dir: str | None = None) -> dict:
         j = json.loads(_get(api))
         pages = j.get("query", {}).get("pages", {})
         page = next(iter(pages.values())) if pages else {}
-        out["extract"] = page.get("extract", "")[:60000]
+        out["extract"] = article_body(page.get("extract", ""))[:60000]
     except Exception as e:
         out["extract_error"] = str(e)[:200]
     if not out["extract"] and cache and os.path.exists(cache):
@@ -115,6 +115,21 @@ def wikipedia_research(topic: str, offline_dir: str | None = None) -> dict:
 MONEY = re.compile(r"(?:\$|£|€|¥)\s?\d[\d,.]*\s?(?:billion|million|trillion|thousand|bn|m|k)?|\d[\d,.]*\s?(?:guilders|dollars|euros|pounds|florins|marks)")
 YEAR = re.compile(r"\b(1[5-9]\d\d|20\d\d)\b")
 NUM = re.compile(r"\b\d[\d,.]*\s?(?:%|percent|billion|million|trillion|thousand|x|times)?\b")
+
+END_SECTIONS = re.compile(r"^\s*(?:={2,}\s*)?(references|see also|external links|further reading|notes|"
+                          r"bibliography|citations|sources|footnotes|works cited|gallery)\b", re.I | re.M)
+
+
+def article_body(t: str) -> str:
+    """The article and nothing else.
+
+    A Wikipedia extract ends with its apparatus - the reference list, see-also, external links - and a plaintext
+    dump runs them together with the prose. The apparatus is what the reader never reads, so it is cut here rather
+    than filtered out later: everything from the first end-matter heading onward is dropped.
+    """
+    m = END_SECTIONS.search(t)
+    return t[:m.start()] if m and m.start() > 200 else t
+
 
 def strip_markup(t: str) -> str:
     """Article text as sentences: no HTML, no citation markers, no image or table caption fragments."""

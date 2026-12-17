@@ -907,7 +907,7 @@ def main(argv=None):
     roles, cast_all = cast_builder.write(proj, cast_plan)
     if roles:
         project["cast"] = "cast.json"
-    placed = 0
+    cast_placed = 0
     signs_out = {}
     for name in dict.fromkeys([s["set"] for s in shots if s.get("set")]):
         if name not in SETS:
@@ -984,6 +984,15 @@ def main(argv=None):
                         one_object = True
                         if len(merged) >= (2 if named else 1):
                             break
+                # the topic's own people, not the stock cast, take the room's places. A radium girl belongs in the
+                # radium factory: a generated person standing where the set's own first figure stands is in frame
+                # for this camera, and the stock figure it displaces was only ever a stand-in.
+                for cid, pl in members.items():
+                    if cid.startswith("obj_") or len(merged) >= 2:
+                        continue
+                    merged[cid] = {"pos": list(pl["pos"]), "rotY": pl["rotY"]}
+                    if cid in (cast_all or {}) and (cast_all[cid] or {}).get("worldH"):
+                        merged[cid]["worldH"] = cast_all[cid]["worldH"]
                 taken = own_order[0] if (one_object and len(own_order) >= 2) else None   # the thing stands in that place
                 for cid in own_order:
                     if len(merged) >= 2:
@@ -992,7 +1001,7 @@ def main(argv=None):
                         continue
                     merged.setdefault(cid, own[cid])
                 cfg["cast"] = merged
-                placed += len(members)
+                cast_placed += len(members)
         if signs_out.get(name):
             cfg["signs"] = signs_out[name]
         project["sets"][name] = cfg
@@ -1080,7 +1089,12 @@ def main(argv=None):
     lens = [b.get("start", 0) for b in shots]
     print(f"[4] {len(TL['shots'])} director shots -> {len(shots)} engine briefs "
           f"({len(cards)} cards) over {dur:.2f}s, {len(project['sets'])} sets built: {', '.join(project['sets'])}")
-    print(f"[4] cast generated for this topic: {', '.join(sorted(roles)) or 'none'}; placed {placed}")
+    n_cast_sets = sum(1 for cfg in project["sets"].values() if cfg.get("cast"))
+    print(f"[4] cast generated for this topic: {', '.join(sorted(roles)) or 'none'}; "
+          f"{cast_placed} generated figure(s) placed, {n_cast_sets}/{len(project['sets'])} sets inhabited")
+    if not n_cast_sets:
+        sys.exit("error: not one set has a figure in it: a film whose every room is empty is not a film. "
+                 "Check the set configs and the cast build before rendering.")
     print(f"[4] cast on screen: {', '.join(sorted(cast_used)) or 'none'}; props drawn: "
           f"{sum(len(b.get('props2d', [])) for b in shots)}")
     if len(lens) != len(set(lens)):
