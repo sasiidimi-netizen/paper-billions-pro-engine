@@ -7,6 +7,7 @@
 // description throws, because a hand-picked colour is a style decision and style is locked at the engine.
 import * as THREE from 'three';
 import { mat, box, cyl, plane, floorPlane, glow, pointLight, basic, canvasTex } from './toon.js';
+import { Card, bgPerson, drawPerson } from './chars.js';
 import { rng } from './util.js';
 
 const HEX6 = /^#?[0-9a-fA-F]{6}$/;
@@ -101,6 +102,29 @@ function buildSign(it, C, fonts) {
   return g;
 }
 
+// ---- a figure: a real height in metres, a place, a facing, and which light lands on it. The drawing is the style
+// layer's own cast construction (chars.js) - a figure costs the description a height and a place, not new drawing code.
+function buildFigure(f, C, camera) {
+  const def = bgPerson(f.variant ?? 0, f.front !== false);
+  const card = new Card((g, D, S) => drawPerson(g, D, S), def, { worldH: f.h || 1.65 });
+  // the card's own quad must not show: the drawn figure is a cut-out, so the pixels around it are discarded rather
+  // than shaded, and the quad never draws a face of its own
+  card.mat.transparent = false; card.mat.alphaTest = 0.5; card.mat.alphaToCoverage = false; card.mat.depthWrite = true;
+  // The card stays IN the ink pass. Hiding it there leaves the room's depth at its pixels, and the ink pass then draws
+  // the shelf edges behind the figure straight across its face. The pass masks an alphaTest mesh with its own texture,
+  // so the figure's silhouette is what the ink sees - the same path the film's cast takes.
+  card.group.position.set(f.at[0], f.at[1] || 0, f.at[2]);
+  const light = { x: f.light?.x ?? -0.6, y: f.light?.y ?? -0.5 };
+  if (f.light?.tone) light.color = '#' + C(f.light.tone, 'figure light').toString(16).padStart(6, '0');
+  const state = { t: 0, mouth: f.mouth || 'flat', look: f.look || [0, 0], browRaise: f.browRaise || 0,
+                  lean: f.lean || 0, tilt: f.tilt || 0, light,
+                  armL: f.armL, armR: f.armR, armsFront: f.armsFront, walk: f.walk };
+  card.set(state, f.tint ?? 1);
+  if (f.facing === 'camera' || f.facing === undefined) card.face(camera);
+  else card.group.rotation.y = f.facing;
+  return card;
+}
+
 export function buildScene(desc, opt = {}) {
   const palette = opt.palette || {};
   const C = makeResolver(palette);
@@ -180,6 +204,10 @@ export function buildScene(desc, opt = {}) {
   camera.lookAt(new THREE.Vector3(...(cam.look || [0, 1.2, 0])));
   if (cam.roll) camera.rotateZ(cam.roll);
   camera.updateMatrixWorld(true);
+  // ---- figures last, because a figure faces the camera it is in
+  const figures = [];
+  for (const f of desc.figures || []) { const card = buildFigure(f, C, camera); scene.add(card.group); figures.push(card); }
   meta.palette_roles = [...new Set([...JSON.stringify(desc).matchAll(/"([a-z_]+):?\d*"/g)].map((m) => m[1]))].sort();
-  return { scene, camera, meta };
+  meta.figures = figures.length;
+  return { scene, camera, meta, figures };
 }
