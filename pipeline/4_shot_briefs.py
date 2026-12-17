@@ -84,7 +84,7 @@ SETS = {
     # front of a witness standing at the bar, and the figure fills the frame with his head through the top edge.
     # This room is deep, so its over-shoulder sits back at the bench and looks down the room.
     "court": {"cast": {}, "cam": ([-0.7, 1.75, 0.9], [0, 1.6, -2.4], 50), "fg": "courtFgTable",
-              "camPresets": {"over_shoulder": {"pos": [0.62, 1.62, 1.05], "look": [-0.35, 1.30, -1.35], "fov": 42}}},
+              "camPresets": {"over_shoulder": {"pos": [0.62, 1.44, 1.05], "look": [-0.35, 0.94, -1.35], "fov": 42}}},
     "city": {"cast": {}, "cam": ([1.5, 0.6, 12.0], [0, 13.5, -16.0], 50), "fg": "cityFg"},
     # the space family: a film about orbit does not sit in the boardroom
     "orbit": {"cast": {}, "cam": ([0.0, 1.65, 4.8], [0, 0.95, -2.0], 46), "fg": "orbitFgLimb"},
@@ -739,6 +739,15 @@ def move_for(cam, cycle):
     return {}
 
 
+def _scaled_move(mv, preset):
+    """A pan written for a wide is too much of a pan in a close or an over-shoulder: the same 0.28 m swing that
+    slides a wide along a room throws a head clean out of the top of a tight frame, which is what happened to the
+    court's over-shoulder. Scale the swing by how tight the framing is."""
+    if preset in ("close", "over_shoulder") and mv.get("pan"):
+        return {**mv, "pan": [round(v * 0.4, 3) for v in mv["pan"]]}
+    return mv
+
+
 def _planned(cam, pic_i):
     """The scheduled move, unless the director asked for a 3D camera path on a push."""
     mv = MOVE_PLAN[pic_i % len(MOVE_PLAN)]
@@ -1086,7 +1095,7 @@ def main(argv=None):
         # the beat's own sentence rides with the brief: the coverage gate reads the picture against the words
         # that are spoken over it, and it cannot do that if the sentence stops at the director's timeline
         brief = {"id": sh["id"], "set": setname, "text": text or "", "start": round(s0, 3), "beat": f"act{sh.get('act', 1)}",
-                 "cam": cam, "move": move_for(_planned(sh.get("camera") or {}, pic_i), i),
+                 "cam": cam, "move": _scaled_move(move_for(_planned(sh.get("camera") or {}, pic_i), i), preset),
                  "fg": [SETS[setname]["fg"]] if SETS[setname].get("fg") else [], "armW": {w: (1.9 if framing == "close" else 2.7) for w in subjects},
                  "preset": preset, "mood": mood,
                  "grade": dict(MOODS[mood])}

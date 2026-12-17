@@ -114,6 +114,26 @@ for (const s of pick) {
     if (fig.overlap > 0.10) faults.push({ kind: 'inside_furniture', figure: fig.id, share: fig.overlap, detail: 'a set piece takes ' + Math.round(fig.overlap * 100) + '% of the body volume' });
     if (fig.torsoHits) faults.push({ kind: 'prop_through_torso', figure: fig.id, share: fig.torsoHits.share,
                                      detail: `${fig.torsoHits.what} takes ${Math.round(fig.torsoHits.share * 100)}% of the torso` });
+    // COMPOSITION: a head centre in the upper third, not the bottom half with blank wall above. A person standing
+    // in the lower half of the frame with empty wall above is a camera aimed at the wrong thing, and it recurs on
+    // every set unless it is a rule.
+    if (fig.headBox) {
+      const [hl, ht, hr, hb] = fig.headBox;
+      const cy = (ht + hb) / 2 / H;
+      const preset = (spec.shots.find((q) => q.id === r.shot) || {}).preset || 'wide';
+      // a wide is allowed to sit a figure low in the frame - it is showing the room - so the band applies to the
+      // presets that are about the person. (f00025, an accepted frame, has its head centre at 56% and is a wide.)
+      // 50%, calibrated on frames: f00253's head centre sits at 47% and reads as a good medium shot, the court's
+      // over-shoulder at 57% is a camera aimed over the man's head
+      if (preset !== 'wide' && cy > 0.50)
+        faults.push({ kind: 'head_too_low', figure: fig.id, detail: `head centre at ${Math.round(cy * 100)}% of frame height` });
+      // 25%: the court's bad frames measured 31-38% empty above the head, the court's own tightest good frame 24%,
+      // so the line sits between them. Main's brief was 'under about 20%'; this is the calibrated version.
+      if (preset !== 'wide' && ht / H > 0.25)
+        faults.push({ kind: 'empty_band_above_head', figure: fig.id, detail: `${Math.round(ht / H * 100)}% of the frame is empty above the head` });
+    }
+    if (fig.faceCross) faults.push({ kind: 'face_crossed', figure: fig.id, share: fig.faceCross.share,
+                                     detail: `${fig.faceCross.what} crosses ${Math.round(fig.faceCross.share * 100)}% of the face` });
     if (fig.faceBlock) faults.push({ kind: 'prop_in_face', figure: fig.id, share: fig.faceBlock.share,
                                      detail: `${fig.faceBlock.what} covers ${Math.round(fig.faceBlock.share * 100)}% of the head` });
     if (fig.cut) faults.push({ kind: 'cut_by_frame', figure: fig.id, edge: fig.cut });

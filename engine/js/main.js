@@ -708,13 +708,18 @@ async function main() {
       // a prop does not have to cross the ray to the head centre to be in the subject's face. Project the head
       // as a box and every piece between the lens and the figure as a box, and measure the overlap: that is what
       // the eye sees. The ray test alone missed a tool standing squarely in front of a face.
-      let faceBlock = null;
+      let faceBlock = null, faceCross = null, headBox = null, faceBox = null;
       {
         const hp = new THREE.Vector3(); g.getWorldPosition(hp);
         const hcy = hp.y + (card.headY ?? h * 0.55);
         const rN = (card.headPixels(camera, H) / (H / 2));
         const hv = new THREE.Vector3(hp.x, hcy, hp.z).project(camera);
         const head = { l: hv.x - rN, r: hv.x + rN, t: hv.y + rN, b: hv.y - rN };
+        // the face is the lower 60% of the head: the eyes and mouth, which nothing may cross
+        const face = { l: head.l, r: head.r, t: head.b + (head.t - head.b) * 0.60, b: head.b };
+        const px = (v) => [Math.round((v.l + 1) / 2 * W), Math.round((1 - v.t) / 2 * H),
+                           Math.round((v.r + 1) / 2 * W), Math.round((1 - v.b) / 2 * H)];
+        headBox = px(head); faceBox = px(face);
         // the figure's own distance ALONG the axis, not the 3D distance to its feet: comparing a piece's axis
         // distance with a hypotenuse made a panel standing behind the subject read as in front of his face.
         const figAlong = new THREE.Vector3(hp.x, hcy, hp.z).sub(camera.position)
@@ -738,6 +743,14 @@ async function main() {
           const oh = Math.max(0, Math.min(t, head.t) - Math.max(b, head.b));
           const share = (ow * oh) / headArea;
           if ((r - l) * (t - b) > 0.7 * 4) continue;   // a piece that fills most of the frame is the room, not a prop
+          const fw = Math.max(0, Math.min(r, face.r) - Math.max(l, face.l));
+          const fh = Math.max(0, Math.min(t, face.t) - Math.max(b, face.b));
+          const fshare = (fw * fh) / Math.max(1e-6, (face.r - face.l) * (face.t - face.b));
+          // 25%, not 8%: f00253, an accepted frame, has a bench tool crossing 20% of the face and reads fine, while
+          // s001's tool crosses 33% and is the fault. The threshold is calibrated on those two frames.
+          if (fshare > 0.25 && (!faceCross || fshare > faceCross.share)) {
+            faceCross = { share: +fshare.toFixed(2), what: describe(x.o) };
+          }
           if (share > 0.25 && (!faceBlock || share > faceBlock.share)) {
             faceBlock = { share: +share.toFixed(2), what: describe(x.o) };
           }
@@ -780,7 +793,8 @@ async function main() {
         const hit = ray.intersectObjects(furniture.map((x) => x.o), false).find((q) => q.distance < dist - 0.02);
         if (hit) hipBlockerTop = +_b3(hit.object).max.y.toFixed(2);
       }
-      figures.push({ id: cid, worldH: +h.toFixed(2), visible: seen, blockers, faceBlock, torsoHits, cut,
+      figures.push({ id: cid, worldH: +h.toFixed(2), visible: seen, blockers, faceBlock, faceCross, torsoHits, cut,
+                     headBox, faceBox,
                      hidden: Object.entries(seen).filter(([, v]) => !v).map(([k]) => k),
                      centreInside, overlap: +worstOverlap.toFixed(2), hipBlockerTop });
     }
