@@ -16,9 +16,21 @@ on:
         required: false
         default: "How Barings Bank Collapsed"
       chapters:
-        description: "chapters (film mode)"
+        description: "chapters (film mode, only used when no script is given)"
         required: false
         default: "3"
+      project:
+        description: "project folder for the film (film mode)"
+        required: false
+        default: "projects/barings"
+      script:
+        description: "authored script to film (film mode); empty = build one from the topic"
+        required: false
+        default: "examples/script.barings.json"
+      voice:
+        description: "voice engine: edge | kokoro | recorded"
+        required: false
+        default: "edge"
       size:
         description: "frame size"
         required: false
@@ -53,7 +65,10 @@ jobs:
           npm install --no-audit --no-fund
 
       - name: python deps
-        run: pip install -r requirements.txt
+        run: |
+          # the CPU wheel keeps the local voice (kokoro) install small; the default wheel drags in CUDA
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
 
       - name: webgl smoke test (30 frames at the requested size)
         if: github.event_name == 'push' || inputs.mode == 'smoke'
@@ -76,11 +91,14 @@ jobs:
         if: inputs.mode == 'film'
         run: |
           # authored script is the default path; the Wikipedia compiler is the fallback when no script is given
-          if [ -f examples/script.barings.json ]; then
-            python run.py --project projects/barings --script examples/script.barings.json \
+          PROJ="${{ inputs.project }}"
+          if [ -n "${{ inputs.script }}" ] && [ -f "${{ inputs.script }}" ]; then
+            python run.py --project "$PROJ" --script "${{ inputs.script }}" \
+              --voice-engine "${{ inputs.voice }}" \
               --size "${{ inputs.size }}" --stages research,tts,director,briefs,voice,mouths,mix
           else
-            python run.py --project projects/barings --topic "${{ inputs.topic }}" --chapters "${{ inputs.chapters }}" \
+            python run.py --project "$PROJ" --topic "${{ inputs.topic }}" --chapters "${{ inputs.chapters }}" \
+              --voice-engine "${{ inputs.voice }}" \
               --size "${{ inputs.size }}" --stages research,tts,director,briefs,voice,mouths,mix
           fi
 
@@ -88,18 +106,18 @@ jobs:
         if: inputs.mode == 'film'
         run: |
           for i in $(seq 1 40); do
-            out=$(node tools/render_chunks.mjs --project projects/barings --out projects/barings/out/frames \
+            out=$(node tools/render_chunks.mjs --project "${{ inputs.project }}" --out "${{ inputs.project }}/out/frames" \
               --chunk 120 --budget 1200 --size "${{ inputs.size }}" 2>&1)
             echo "$out" | tail -3
             echo "$out" | grep -q "^DONE" && break
           done
-          ls projects/barings/out/frames | wc -l
+          ls "${{ inputs.project }}/out/frames" | wc -l
 
       - name: encode, mux, checks
         if: inputs.mode == 'film'
         run: |
-          python run.py --project projects/barings --stages encode
-          python run.py --project projects/barings --stages checks || true
+          python run.py --project "${{ inputs.project }}" --stages encode
+          python run.py --project "${{ inputs.project }}" --stages checks || true
 
       - name: upload film
         if: inputs.mode == 'film'
@@ -107,9 +125,9 @@ jobs:
         with:
           name: film
           path: |
-            projects/barings/out/film.mp4
-            projects/barings/out/frames/f00000.jpg
-            projects/barings/out/frames/f00060.jpg
-            projects/barings/out/timeline/shots.json
-            projects/barings/out/mix_report.json
+            ${{ inputs.project }}/out/film.mp4
+            ${{ inputs.project }}/out/frames/f00000.jpg
+            ${{ inputs.project }}/out/frames/f00060.jpg
+            ${{ inputs.project }}/out/timeline/shots.json
+            ${{ inputs.project }}/out/mix_report.json
           if-no-files-found: error
