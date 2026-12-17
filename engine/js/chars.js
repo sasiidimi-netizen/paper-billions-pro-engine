@@ -319,10 +319,10 @@ export function drawObject(g, D, S) {
   if (kind === 'coin') {
     // A coin is one disc standing on the floor: the milled edge is the outer ellipse, the face sits in it.
     // No second ring inside - a ring inside a disc reads as a plate on a wall, not as money.
-    const ry = Math.min(w * 0.55, h * 0.46), ccy = bot - ry;
-    g.beginPath(); g.ellipse(cx, ccy, w * 0.5, ry, 0, 0, Math.PI * 2);
+    const ry = h * 0.46, ccy = bot - ry;   // a tall standing disc, the height of the rig's torso
+    g.beginPath(); g.ellipse(cx, ccy, w * 0.55, ry, 0, 0, Math.PI * 2);
     g.fillStyle = shade(D.body.color || '#d8b03a', -0.22); g.fill(); inkStroke(g, lw);
-    g.beginPath(); g.ellipse(cx, ccy, w * 0.44, ry * 0.88, 0, 0, Math.PI * 2);
+    g.beginPath(); g.ellipse(cx, ccy, w * 0.48, ry * 0.90, 0, 0, Math.PI * 2);
     g.fillStyle = D.body.color || '#d8b03a'; g.fill();
   } else if (kind === 'server') {
     lit(() => { const x0 = cx - w / 2, y0 = top; g.rect(x0, y0, w, h); }, D.body.color || '#2f3a44');

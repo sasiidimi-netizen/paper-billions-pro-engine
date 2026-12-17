@@ -219,6 +219,18 @@ PLACES = {"america", "britain", "india", "china", "japan", "europe", "london", "
           "gujarat", "bombay", "delhi", "texas", "california", "hollywood", "wall street", "silicon valley"}
 
 
+def declared_colour(texts, name):
+    """A colour the script declares for this entity, if it declares one. Nothing else is used: a colour picked
+    here would fight the name the moment the brand's own colour is not that."""
+    for t in texts:
+        for e in (t if isinstance(t, dict) else {}).get("entities") or []:
+            if (e.get("name") or "").strip().lower() == name.lower():
+                c = (e.get("color") or e.get("colour") or "").strip()
+                if c:
+                    return c if c.startswith("#") else "#" + c
+    return None
+
+
 def object_roles(texts, limit=2):
     """Named organisations and concepts that should act, not just be named.
 
@@ -242,24 +254,23 @@ def object_roles(texts, limit=2):
     return [(seen[k], counts[k]) for k in picked]
 
 
-def object_design(name, shape="logo", seed=0):
+NEUTRAL = "#8c8579"   # the rig's own neutral: an object with no declared colour wears this, never a guess
+
+
+def object_design(name, shape="logo", seed=0, color=None):
     """A named thing as a rig character: a slab or a coin with the rig's face, in a colour of its own."""
-    import hashlib
-    h = int(hashlib.sha1(name.lower().encode()).hexdigest()[:6], 16)
-    hue = h % 360
-    def hsl(hh, ss, ll):
-        import colorsys
-        r, g, b = colorsys.hls_to_rgb(hh / 360.0, ll, ss)
-        return "#%02x%02x%02x" % (int(r * 255), int(g * 255), int(b * 255))
-    body = hsl(hue, 0.45, 0.52)
+    body = color or NEUTRAL
     # The face box is the object's own: the same numbers the drawing uses, so the framing gates measure the
     # thing that is actually on screen instead of a person standing in its place.
+    # An object stands in a room the way a person does: its body is the person rig's torso height at the same
+    # slot, and its face sits where the rig's head sits, so it neither fills the frame nor vanishes in it.
+    w, top, bot = 340, 700, 1500
     if shape == "coin":
-        w, top, bot = 600, 380, 1500
-        head_r, head_y = int(w * 0.5), bot - int(min(w * 0.55, (bot - top) * 0.46))
+        head_r = int(w * 0.46)
+        head_y = bot - int((bot - top) * 0.46)
     else:
-        w, top, bot = 470, 380, 1500
-        head_r, head_y = int(w * 0.46), 620
+        head_r = int(w * 0.46)
+        head_y = 800
     return {
         "about": "%s, cast as an object: a %s with the rig's face. Not a likeness." % (name, shape),
         "design": {"object": shape, "headR": head_r, "headY": head_y,
@@ -277,7 +288,7 @@ def object_design(name, shape="logo", seed=0):
     }
 
 
-def build(texts, limit=MAX_ROLES):
+def build(texts, limit=MAX_ROLES, entities=None):
     """Pick the topic's roles by how often the narration names them, and write their designs.
 
     texts: the beats (or any narration text) as a list of strings.
@@ -292,7 +303,8 @@ def build(texts, limit=MAX_ROLES):
     objs = object_roles(texts)
     for i, (name, n) in enumerate(objs):
         cid = "obj_%s" % re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
-        cast[cid] = object_design(name, "logo" if i % 2 == 0 else "coin", seed=i * 17)
+        cast[cid] = object_design(name, "logo" if i % 2 == 0 else "coin", seed=i * 17,
+                                  color=declared_colour(entities or [], name))
         roles.setdefault("_objects", []).append(cid)
         names[cid] = name
     for role in order:

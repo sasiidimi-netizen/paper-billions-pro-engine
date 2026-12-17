@@ -66,6 +66,9 @@ TOPIC_FAMILIES = [
 # the pavement, so a figure at ground level is under the frame. A topic still gets its people, in the sets
 # that can show them; this list is what keeps a generated farmer from being parked out of shot.
 NO_CAST_SETS = {"city"}
+# Rooms whose camera presets cannot hold a standing object in frame at this size. The set keeps its own cast;
+# a thing the lens cannot hold is not put in the room until that set's slots are re-solved for objects.
+NO_OBJECT_SETS = {"vault"}
 
 # every set a topic family owns: reachable only while that family is the active one
 FAMILY_SETS = {st for _keys, _sets in TOPIC_FAMILIES for st in _sets}
@@ -264,6 +267,7 @@ def fix_framing(shots, sets_cfg, W=1920, H=1080, designs=None):
             continue
         base = dict(cam)
         best = None
+        fallback, fallback_score = None, worst
         for pull in [0, 0.15, 0.3, 0.5, 0.8, 1.1]:
             for extra in [0, 3, 6]:
                 for shift in [0.0, 0.15, -0.15, 0.3, -0.3]:
@@ -272,6 +276,8 @@ def fix_framing(shots, sets_cfg, W=1920, H=1080, designs=None):
                                  round(base["pos"][2] + (base["pos"][2] - base["look"][2]) * pull, 3)],
                          "look": list(base["look"]), "fov": base["fov"] + extra}
                     w2, f2 = measure(c)
+                    if w2 > fallback_score:            # keep the best room this search can buy, even short of the bar
+                        fallback, fallback_score = c, w2
                     if w2 >= FRAME_MARGIN and all(0.065 <= f <= cap for f in f2):
                         best = c
                         break
@@ -279,8 +285,8 @@ def fix_framing(shots, sets_cfg, W=1920, H=1080, designs=None):
                     break
             if best:
                 break
-        if best:
-            sh["cam"] = best
+        if best or fallback:
+            sh["cam"] = best or fallback
             moved += 1
     return moved
 
@@ -504,7 +510,11 @@ def main(argv=None):
     except Exception:
         beat_text = [sh.get("subtitle", "") for sh in TL["shots"]]
     family = topic_family(((TL.get("meta") or {}).get("topic", "") + " " + " ".join(beat_text)).lower())
-    cast_plan = cast_builder.build(beat_text)
+    try:
+        beats = json.load(open(os.path.join(proj, "out", "script.json")))["beats"]
+    except Exception:
+        beats = [{"text": t} for t in beat_text]
+    cast_plan = cast_builder.build(beat_text, entities=beats)
     gen_roles = cast_plan.get("_roles") or {}
     obj_names = cast_plan.get("_object_names") or {}
     # The subtitle is a clipped form of the beat, so a year late in the sentence never reaches it. The narration
@@ -872,18 +882,33 @@ def main(argv=None):
                 merged = {}
                 # a named thing stands where this set's own first figure stands: that position is known to be
                 # in frame for this camera, and a figure's place is a place, whatever shape stands in it
-                one_object = False
+                one_object = name in NO_OBJECT_SETS
+                if one_object:
+                    members = {c: p for c, p in members.items() if not c.startswith("obj_")}
                 for cid, pl in members.items():
                     named = (obj_names.get(cid) or "").lower() in words.lower()
                     if cid.startswith("obj_") and not one_object and (named or not merged):
                         # one named thing per room: two of them standing together read as clutter, and the
                         # thing the beat is about is the one the words name
-                        spot = dict(own[own_order[0]]) if own_order else pl
+                        # in a room with two figures the thing takes one of their places; in a one-figure room it
+                        # takes a second solved place, so the room keeps its person as well as its thing
+                        if len(own_order) >= 2:
+                            spot = dict(own[own_order[0]])
+                        elif slots:
+                            # the place nearest the lens among the solved ones: a thing standing at the back of
+                            # the room reads as a thumbnail, whatever its scale
+                            cam = SETS[name]["cam"][0]
+                            best_slot = min(slots, key=lambda sl: (sl["pos"][0] - cam[0]) ** 2 + (sl["pos"][2] - cam[2]) ** 2)
+                            spot = {"pos": list(best_slot["pos"]), "rotY": best_slot.get("rotY", 0.0)}
+                        else:
+                            spot = dict(own[own_order[0]]) if own_order else pl
                         merged[cid] = {"pos": list(spot.get("pos") or pl["pos"]), "rotY": spot.get("rotY", pl["rotY"])}
+                        if spot.get("worldH"):
+                            merged[cid]["worldH"] = spot["worldH"]   # the same scale the figure there has
                         one_object = True
-                        if len(merged) >= 2:
+                        if len(merged) >= (2 if named else 1):
                             break
-                taken = own_order[0] if (one_object and own_order) else None   # the thing stands in that place
+                taken = own_order[0] if (one_object and len(own_order) >= 2) else None   # the thing stands in that place
                 for cid in own_order:
                     if len(merged) >= 2:
                         break
@@ -897,7 +922,39 @@ def main(argv=None):
         project["sets"][name] = cfg
     if cutouts:
         project["cutouts"] = cutouts
+    # a named thing is on screen in the beats that name it: standing in every room of the film turns a story
+    # into wallpaper, and it keeps a room's places for the people the beat is about
+    sub_by_id = {x.get("id"): (x.get("subtitle") or "") for x in TL.get("shots") or []}
+    for sh in shots:
+        cfg = project["sets"].get(sh.get("set")) or {}
+        named = (sub_by_id.get(sh.get("id")) or "").lower()
+        hide = set(sh.get("hide") or [])
+        for cid in list((cfg.get("cast") or {})):
+            if cid.startswith("obj_") and (obj_names.get(cid) or "").lower() not in named:
+                hide.add(cid)
+        if hide:
+            sh["hide"] = sorted(hide)
     framed = fix_framing(shots, project["sets"], designs=cast_all)
+    # a room whose camera cannot hold the thing does not show it: the person carries the beat instead
+    dropped = 0
+    for sh in shots:
+        cam = sh.get("cam")
+        if not cam:
+            continue
+        placed = (project["sets"].get(sh.get("set")) or {}).get("cast") or {}
+        hide = set(sh.get("hide") or [])
+        for cid, p in placed.items():
+            if not cid.startswith("obj_") or cid in hide:
+                continue
+            b = cast_builder.head_box(cam, p.get("pos") or [0, 0, 0], p.get("worldH") or 1.66,
+                                      design=(cast_all or {}).get(cid))
+            if not b or min(b[0], 1920 - b[2], b[1], 1080 - b[3]) < 0.06 * 1920:
+                hide.add(cid)
+                dropped += 1
+        if hide:
+            sh["hide"] = sorted(hide)
+    if dropped:
+        print(f"[4] {dropped} shot(s) could not frame the thing in the room, so the person carries the beat")
     if framed:
         print(f"[4] opened {framed} shot(s) until every figure had {int(FRAME_MARGIN * 100)}% of room")
     dodged = dodge_heads(shots, project["sets"])

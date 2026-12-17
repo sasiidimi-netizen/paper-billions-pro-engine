@@ -1519,13 +1519,13 @@
   "about": "Netflix, cast as an object: a logo with the rig's face. Not a likeness.",
   "design": {
    "object": "logo",
-   "headR": 216,
-   "headY": 620,
+   "headR": 156,
+   "headY": 800,
    "body": {
-    "top": 380,
+    "top": 700,
     "bot": 1500,
-    "w": 470,
-    "color": "#a9bb4d"
+    "w": 340,
+    "color": "#8c8579"
    },
    "sign": "Netflix"
   },
@@ -1585,13 +1585,13 @@
   "about": "Blockbuster, cast as an object: a coin with the rig's face. Not a likeness.",
   "design": {
    "object": "coin",
-   "headR": 300,
-   "headY": 1170,
+   "headR": 156,
+   "headY": 1132,
    "body": {
-    "top": 380,
+    "top": 700,
     "bot": 1500,
-    "w": 600,
-    "color": "#b8bb4d"
+    "w": 340,
+    "color": "#8c8579"
    },
    "sign": "Blockbuster"
   },
