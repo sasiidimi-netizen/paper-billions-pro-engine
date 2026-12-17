@@ -145,6 +145,44 @@ function handTargets(mode, side, bodyW, bodyTop, bodyH, upper, fore, swing, bend
            wy: ey + Math.cos(swingA) * fore };
 }
 
+// where a held prop goes, in the same units drawFigure uses, so a shot can put an object in a hand instead of
+// near it
+export function handPoint(x, groundY, h, pose = {}, side = 1) {
+  const HEAD = 0.43 * h, headR = HEAD / 2, headCy = groundY - h + headR + h * 0.015;
+  const neckY = headCy + headR * 0.80;
+  const torsoW = h * 0.20;
+  const hipY = groundY - h * 0.30;
+  if ((pose.hands || null) === 'hold') {
+    return { x: x + side * torsoW * 0.22, y: neckY + h * 0.19 + h * 0.015 };
+  }
+  return { x: x + side * torsoW * 0.52, y: hipY - h * 0.02 };
+}
+
+export function drawHandOver(ctx, x, y, h, desc = {}) {
+  const d = figureDescriptor(desc);
+  const r = Math.max(6, h * 0.026);
+  ctx.save();
+  const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.2, x, y, r * 1.3);
+  g.addColorStop(0, shade(d.skin, 1.12));
+  g.addColorStop(1, shade(d.skin, 0.84));
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.ellipse(x, y, r * 1.05, r * 1.15, -0.15, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = PALETTE.ink; ctx.lineWidth = Math.max(2.2, h * 0.0038); ctx.stroke();
+  // the thumb, over the prop
+  ctx.beginPath();
+  ctx.ellipse(x + r * 0.55, y - r * 0.35, r * 0.42, r * 0.62, -0.5, 0, Math.PI * 2);
+  ctx.fillStyle = shade(d.skin, 1.04); ctx.fill();
+  ctx.strokeStyle = PALETTE.ink; ctx.lineWidth = Math.max(1.8, h * 0.003); ctx.stroke();
+  // the fold of the fingers
+  ctx.beginPath();
+  ctx.moveTo(x - r * 0.6, y + r * 0.35);
+  ctx.quadraticCurveTo(x, y + r * 0.7, x + r * 0.6, y + r * 0.3);
+  ctx.strokeStyle = shade(d.skin, 0.55); ctx.lineWidth = Math.max(1.4, h * 0.0024); ctx.stroke();
+  ctx.restore();
+}
+
 export function drawFigure(ctx, x, groundY, h, desc, pose = {}) {
   // Proportions are the style. A head at 43% of the figure's height with a bean torso and thin noodle limbs reads as
   // an illustrated character; a small head on a rectangular torso reads as a Flash puppet, which is what the first
@@ -192,6 +230,15 @@ export function drawFigure(ctx, x, groundY, h, desc, pose = {}) {
   }
 
   contactShadow(ctx, 0, groundY, h, 1.0);
+  if (pose.shadowAlpha) {
+    // a second, tighter shadow right under the shoes: in a dark room the soft one disappears and the figure floats
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(0, groundY, h * 0.13, h * 0.022, 0, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(12,8,4,${pose.shadowAlpha})`;
+    ctx.fill();
+    ctx.restore();
+  }
 
   // ---- torso: a rounded bean, shaded with a soft gradient from the lit side
   const grad = ctx.createLinearGradient(-torsoW * 0.6, neckY, torsoW * 0.8, hipY);
@@ -199,11 +246,11 @@ export function drawFigure(ctx, x, groundY, h, desc, pose = {}) {
   grad.addColorStop(0.55, d.shirt);
   grad.addColorStop(1, shade(d.shirt, 0.74));
   ctx.beginPath();
-  ctx.moveTo(-torsoW * 0.52, neckY + h * 0.02);
-  ctx.bezierCurveTo(-torsoW * 0.72, neckY + h * 0.10, -torsoW * 0.60, hipY - h * 0.03, -torsoW * 0.34, hipY);
-  ctx.bezierCurveTo(-torsoW * 0.10, hipY + h * 0.014, torsoW * 0.10, hipY + h * 0.014, torsoW * 0.34, hipY);
-  ctx.bezierCurveTo(torsoW * 0.60, hipY - h * 0.03, torsoW * 0.72, neckY + h * 0.10, torsoW * 0.52, neckY + h * 0.02);
-  ctx.quadraticCurveTo(0, neckY - h * 0.012, -torsoW * 0.52, neckY + h * 0.02);
+  ctx.moveTo(-torsoW * 0.62, neckY + h * 0.01);
+  ctx.bezierCurveTo(-torsoW * 0.86, neckY + h * 0.07, -torsoW * 0.66, hipY - h * 0.04, -torsoW * 0.36, hipY);
+  ctx.bezierCurveTo(-torsoW * 0.12, hipY + h * 0.016, torsoW * 0.12, hipY + h * 0.016, torsoW * 0.36, hipY);
+  ctx.bezierCurveTo(torsoW * 0.66, hipY - h * 0.04, torsoW * 0.86, neckY + h * 0.07, torsoW * 0.62, neckY + h * 0.01);
+  ctx.quadraticCurveTo(0, neckY - h * 0.02, -torsoW * 0.62, neckY + h * 0.01);
   ctx.closePath();
   ctx.fillStyle = grad; ctx.fill();
   ctx.strokeStyle = PALETTE.ink; ctx.lineWidth = INK; ctx.lineJoin = 'round'; ctx.stroke();
@@ -225,13 +272,13 @@ export function drawFigure(ctx, x, groundY, h, desc, pose = {}) {
 
   // ---- arms: thin curved strokes with a hand at the end, and a pose decides where the hand is
   const armW = Math.max(2.0, h * 0.015);
-  const shoulderY = neckY + h * 0.03;
+  const shoulderY = neckY + h * 0.055;
   const upper = h * 0.16, fore = h * 0.15;
   const handMode = pose.hands || null;
   for (const side of [-1, 1]) {
     const swing = (pose.arms ?? 0.10) * side;
     let ex, ey, wx, wy;
-    const sx = side * torsoW * 0.50;
+    const sx = side * torsoW * 0.74;
     if (handMode === 'folded') {
       ex = side * torsoW * 0.58; ey = neckY + h * 0.16;
       wx = -side * torsoW * 0.30; wy = neckY + h * 0.13;
@@ -339,9 +386,12 @@ export function drawFigure(ctx, x, groundY, h, desc, pose = {}) {
     ctx.bezierCurveTo(hw * 0.30, headCy - hh * 0.92, hw * 0.96, headCy - hh * 0.78, hw * 0.96, headCy - hh * 0.30);
     ctx.bezierCurveTo(hw * 0.80, headCy - hh * 0.62, -hw * 0.80, headCy - hh * 0.62, -hw * 0.96, headCy - hh * 0.30);
   } else if (hs === 'flat') {
-    ctx.moveTo(-hw * 1.00, headCy - hh * 0.30);
-    ctx.bezierCurveTo(-hw * 1.02, headCy - hh * 1.02, hw * 1.02, headCy - hh * 1.02, hw * 1.00, headCy - hh * 0.30);
-    ctx.bezierCurveTo(hw * 0.72, headCy - hh * 0.34, -hw * 0.72, headCy - hh * 0.34, -hw * 1.00, headCy - hh * 0.30);
+    // a side-parted block: high on one side, swept across, with a corner that breaks the round silhouette
+    ctx.moveTo(-hw * 1.04, headCy + hh * 0.02);
+    ctx.bezierCurveTo(-hw * 1.16, headCy - hh * 0.78, -hw * 0.60, headCy - hh * 1.16, hw * 0.10, headCy - hh * 1.14);
+    ctx.bezierCurveTo(hw * 0.86, headCy - hh * 1.12, hw * 1.14, headCy - hh * 0.72, hw * 1.06, headCy + hh * 0.02);
+    ctx.bezierCurveTo(hw * 0.96, headCy - hh * 0.42, hw * 0.62, headCy - hh * 0.70, hw * 0.16, headCy - hh * 0.66);
+    ctx.bezierCurveTo(-hw * 0.30, headCy - hh * 0.62, -hw * 0.74, headCy - hh * 0.40, -hw * 1.04, headCy + hh * 0.02);
   } else {                                   // short: a swept fringe that reaches the temples
     ctx.moveTo(-hw * 1.04, headCy + hh * 0.16);
     ctx.bezierCurveTo(-hw * 1.16, headCy - hh * 0.85, -hw * 0.40, headCy - hh * 1.10, 0, headCy - hh * 1.08);
@@ -400,12 +450,16 @@ export function drawFigure(ctx, x, groundY, h, desc, pose = {}) {
     for (const side of [-1, 1]) {
       ctx.beginPath();
       ctx.ellipse(side * eyeX, eyeY, eyeR * 2.5, eyeR * 2.1, 0, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(210,232,240,0.30)'; ctx.fill();
+      ctx.fillStyle = 'rgba(196,226,238,0.42)'; ctx.fill();
       ctx.strokeStyle = PALETTE.ink; ctx.lineWidth = INK * 0.9; ctx.stroke();
       ctx.beginPath();
-      ctx.moveTo(side * eyeX - eyeR * 1.5, eyeY - eyeR * 0.9);
-      ctx.lineTo(side * eyeX - eyeR * 0.2, eyeY + eyeR * 1.0);
-      ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = INK * 0.7; ctx.stroke();
+      ctx.moveTo(side * eyeX - eyeR * 1.6, eyeY - eyeR * 0.8);
+      ctx.lineTo(side * eyeX - eyeR * 0.3, eyeY + eyeR * 1.0);
+      ctx.strokeStyle = 'rgba(255,255,255,0.62)'; ctx.lineWidth = INK * 0.8; ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(side * eyeX + eyeR * 0.4, eyeY - eyeR * 1.2);
+      ctx.lineTo(side * eyeX + eyeR * 1.1, eyeY - eyeR * 0.5);
+      ctx.strokeStyle = 'rgba(255,255,255,0.40)'; ctx.lineWidth = INK * 0.6; ctx.stroke();
     }
     ctx.beginPath();
     ctx.moveTo(-eyeX + eyeR * 2.2, eyeY); ctx.lineTo(eyeX - eyeR * 2.2, eyeY);

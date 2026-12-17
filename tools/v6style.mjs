@@ -24,7 +24,7 @@ try { ({ default: puppeteer } = await import('puppeteer')); } catch (e) { consol
 const html = `<!doctype html><html><body style="margin:0;background:#000">
 <canvas id="c" width="${W}" height="${H}"></canvas>
 <script type="module">
-import { PALETTE, drawScene, drawRoom, drawFigure, setPropRenderer, grainAndVignette } from '/engine/js/v6/scene2d.js';
+import { PALETTE, drawScene, drawRoom, drawFigure, handPoint, drawHandOver, setPropRenderer, grainAndVignette } from '/engine/js/v6/scene2d.js';
 import { drawProp } from '/engine/js/v6/props.js';
 import { drawSplitPanels, drawCorkboard } from '/engine/js/v6/primitives.js';
 import { applyLight } from '/engine/js/v6/light.js';
@@ -47,10 +47,24 @@ function bokeh(x, y, r, col) {
 function frame1() {                                    // close-up dialogue, a camera between them
   drawRoom(ctx, W, H, { warm: true, wall: '#e7cba2', floor: '#96663a', window: true, windowX: 0.60, picture: false });
   // a bench under the hands, so the props have something to be on
-  drawProp(ctx, 'workbench', W * 0.04, H * 0.62, W * 0.42, H * 0.34, {});
+  drawProp(ctx, 'workbench', W * 0.04, H * 0.66, W * 0.42, H * 0.30, {});
+  // the camera is IN his hands: figure, then the body of the camera between the hands, then the fingers over it
   drawFigure(ctx, W * 0.36, H * 0.98, H * 0.94, ENG, { bodyType: 'straight', hands: 'hold' });
-  drawProp(ctx, 'camera', W * 0.235, H * 0.70, W * 0.14, H * 0.16, {});
+  const hp = handPoint(W * 0.36, H * 0.98, H * 0.94, { hands: 'hold' }, -1);
+  const hp2 = handPoint(W * 0.36, H * 0.98, H * 0.94, { hands: 'hold' }, 1);
+  drawProp(ctx, 'camera', hp.x - H * 0.025, hp.y - H * 0.085, (hp2.x - hp.x) + H * 0.05, H * 0.13, {});
+  drawHandOver(ctx, hp.x, hp.y + H * 0.012, H * 0.94, ENG);
+  drawHandOver(ctx, hp2.x, hp2.y + H * 0.012, H * 0.94, ENG);
   drawFigure(ctx, W * 0.74, H * 0.99, H * 0.88, BOSS, { bodyType: 'broad', hands: 'hip' });
+  drawProp(ctx, 'document', W * 0.55, H * 0.70, W * 0.13, H * 0.16, {});
+  // foreground: the near corner of the bench, darker than the room, so the frame has three depths
+  ctx.save();
+  ctx.fillStyle = '#7d5a30';
+  ctx.beginPath();
+  ctx.moveTo(0, H * 0.90); ctx.lineTo(W * 0.30, H * 0.86); ctx.lineTo(W * 0.34, H); ctx.lineTo(0, H);
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = PALETTE.ink; ctx.lineWidth = 4; ctx.stroke();
+  ctx.restore();
   applyLight(ctx, W, H, 'window-left');
   grainAndVignette(ctx, W, H, 0.035);
 }
@@ -70,7 +84,15 @@ function frame2() {                                    // night room: dusk skyli
   ctx.restore();
   drawProp(ctx, 'deskLamp', W * 0.60, H * 0.46, W * 0.16, H * 0.30, {});
   drawProp(ctx, 'deskPhone', W * 0.14, H * 0.66, W * 0.16, H * 0.14, {});
-  drawFigure(ctx, W * 0.42, H * 0.98, H * 0.80, BOSS, { bodyType: 'broad', hands: 'pockets' });
+  drawFigure(ctx, W * 0.42, H * 0.93, H * 0.78, BOSS, { bodyType: 'broad', hands: 'pockets', shadowAlpha: 0.45 });
+  // foreground: a chair back nearest the camera, dark and out of focus
+  ctx.save();
+  ctx.fillStyle = 'rgba(20,16,14,0.92)';
+  ctx.beginPath();
+  ctx.moveTo(W * 0.70, H); ctx.lineTo(W * 0.74, H * 0.72); ctx.lineTo(W * 0.80, H * 0.70);
+  ctx.lineTo(W * 0.92, H * 0.72); ctx.lineTo(W * 0.96, H); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(240,230,210,0.12)'; ctx.lineWidth = 6; ctx.stroke();
+  ctx.restore();
   applyLight(ctx, W, H, 'bulb');
   grainAndVignette(ctx, W, H, 0.035);
 }
@@ -95,7 +117,7 @@ function frame3() {                                    // three panels, three mo
 }
 
 function frame4() {                                    // a legible document on an editorial desk
-  drawRoom(ctx, W, H, { warm: true, wall: '#efe7d6', floor: '#c9b391', window: false, picture: false });
+  drawRoom(ctx, W, H, { warm: true, wall: '#c8bda6', floor: '#8a7a5f', window: false, picture: false });
   const dw = W * 0.46, dh = dw * 1.28, dx = (W - dw) / 2, dy = H * 0.10;
   // the page
   ctx.save();
@@ -131,7 +153,7 @@ function frame4() {                                    // a legible document on 
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText('BANKRUPT', 0, 0);
   ctx.restore();
-  applyLight(ctx, W, H, 'pendant');
+  applyLight(ctx, W, H, 'pendant', { strength: 1.15 });
   grainAndVignette(ctx, W, H, 0.035);
 }
 
