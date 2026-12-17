@@ -106,7 +106,8 @@
      "tone": "ink:0",
      "align": "center"
     }
-   ]
+   ],
+   "px": 2560
   },
   {
    "type": "page",
@@ -218,7 +219,8 @@
      "tone": "ink:2",
      "align": "left"
     }
-   ]
+   ],
+   "px": 2560
   }
  ],
  "lights": [

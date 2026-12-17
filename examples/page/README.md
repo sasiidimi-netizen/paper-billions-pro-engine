@@ -22,3 +22,6 @@ Two things that will cost an afternoon if they are not known:
   hung at the wall's line is inside the wall and does not render. These sheets sit at z -3.86 against a wall at -4.00.
 - A sheet and its print are placed together: the printed face is a plane at half the sheet's height, so the sheet's own
   box is lifted to match. A page whose print sits in its top half and a coloured lip below it is that offset coming back.
+- The print is a texture `px` pixels wide (1024 by default). A wide shot is fine at that; a push in magnifies it and the
+  ink goes soft, so a page a camera move ends on wants `px` at 2560. This scene uses 2560 because
+  `projects/page-push/` pushes in on its masthead.

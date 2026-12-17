@@ -38,6 +38,16 @@ the key light, a contact pool under anything standing on the floor, a letterbox,
 is genuinely night, or a genuinely dark interior, declares it (`"dark": true` or `"mood": "night"`) and the grade drops
 the black floor to zero so the frame can hold real black; everything else is graded into the 0.28-0.45 band.
 
+The order of those two things is not a preference. The black point comes first, then the light on top of it: a warm
+practical in a cool room is what makes a frame read as the reference, but a warm lamp in a bright room is just a lamp.
+A dark frame with one warm source in it is the look; a bright frame with a warm source in it is a cartoon with a lamp.
+The palette shift keeps `practical`, `window` and `highlight` out of the rotation for that reason - the room turns
+cold, the light stays warm - and a description that wants cold light passes its own `keep` list.
+
+A page's print is a texture `px` pixels wide, 1024 by default. A wide shot is fine at that; a push in magnifies the
+print and it goes soft, so a page that a camera move ends on wants `px` at 2560. `projects/page-push/` is a three
+second push on a masthead at the film's own settings and is the worked example.
+
 ## Running it
 
 One still, at any size:
