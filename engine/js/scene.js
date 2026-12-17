@@ -8,6 +8,7 @@
 import * as THREE from 'three';
 import { mat, box, cyl, plane, floorPlane, glow, pointLight, basic, canvasTex } from './toon.js';
 import { Card, bgPerson, drawPerson } from './chars.js';
+import * as OV from './overlay.js';
 import { rng } from './util.js';
 
 const HEX6 = /^#?[0-9a-fA-F]{6}$/;
@@ -88,13 +89,26 @@ function buildSign(it, C, fonts) {
   const g = new THREE.Group();
   const tone = C(it.tone, 'sign board');
   g.add(box(it.w, it.h, it.t, mat(tone), [0, 0, 0], { center: true, outline: 0.01 }));
-  const ct = canvasTex(1024, Math.round(1024 * it.h / it.w), (c, cw, ch) => {
-    c.fillStyle = '#' + C(it.tone, 'sign board').toString(16).padStart(6, '0');
-    c.fillRect(0, 0, cw, ch);
-    c.fillStyle = '#' + C(it.ink, 'sign ink').toString(16).padStart(6, '0');
-    c.font = `${Math.round(ch * (it.text_fill || 0.6))}px ${fonts && fonts.sign ? fonts.sign : 'sans-serif'}`;
-    c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.fillText(it.text, cw / 2, ch * 0.54);
+  const inkHex = '#' + C(it.ink, 'sign ink').toString(16).padStart(6, '0');
+  const boardHex = '#' + tone.toString(16).padStart(6, '0');
+  const ch = Math.round(1024 * it.h / it.w);
+  const ct = canvasTex(1024, ch, (c, cw, chh) => {
+    c.fillStyle = boardHex; c.fillRect(0, 0, cw, chh);
+    // hand lettering, not a font: the same brush alphabet the film's titles use, so the board is part of the drawing
+    const size = chh * (it.text_fill || 0.55);
+    const probe = document.createElement('canvas').getContext('2d');
+    const wpx = OV.brushWord(probe, it.text, 0, size, size, inkHex, { shadow: false }) - 0;
+    OV.brushWord(c, it.text, (cw - wpx) / 2, chh * 0.78, size, inkHex, { shadow: false });
+    if (it.underline !== false) {
+      const y = chh * 0.90, pad = size * 0.10;
+      c.save(); c.strokeStyle = inkHex; c.lineCap = 'round';
+      for (const [k, wd] of [[0, 0.030], [1, 0.016]]) {
+        c.lineWidth = chh * wd; c.beginPath();
+        for (let i = 0; i <= 24; i++) { const x = (cw - wpx) / 2 - pad + (wpx + pad * 2) * i / 24; const yy = y + k * chh * 0.05 + Math.sin(i * 0.7 + k) * chh * 0.004; i ? c.lineTo(x, yy) : c.moveTo(x, yy); }
+        c.stroke();
+      }
+      c.restore();
+    }
   });
   const face = new THREE.Mesh(new THREE.PlaneGeometry(it.w * 0.96, it.h * 0.9), basic(0xffffff, { map: ct.tex }));
   face.position.z = it.t / 2 + 0.004;
@@ -102,8 +116,6 @@ function buildSign(it, C, fonts) {
   return g;
 }
 
-// ---- a figure: a real height in metres, a place, a facing, and which light lands on it. The drawing is the style
-// layer's own cast construction (chars.js) - a figure costs the description a height and a place, not new drawing code.
 function buildFigure(f, C, camera) {
   const def = bgPerson(f.variant ?? 0, f.front !== false);
   // a design descriptor adjusts the cast construction - hair style and colour, the body colour, the skin - so a figure

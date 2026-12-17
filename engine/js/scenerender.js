@@ -65,7 +65,26 @@ async function main() {
   function renderStill() {
     composer.render();
     ov.clearRect(0, 0, 1920, 1080);
-    for (const t of desc.text || []) OV.tag(ov, t.text, 1, t.x, t.y, t.size || 48, css(t.fill || 'paper:0'));
+    for (const t of desc.text || []) {
+      const fill = css(t.fill || 'paper:0');
+      ov.save();
+      if (t.tilt) { ov.translate(t.x, t.y); ov.rotate(t.tilt); ov.translate(-t.x, -t.y); }
+      if (t.style === 'tag') OV.tag(ov, t.text, 1, t.x, t.y, t.size || 48, fill);
+      else {
+        // hand lettering: the film's brush alphabet, with a hand-drawn underline, because a font on a slab is not drawn
+        const w = OV.brushWord(ov, t.text, t.x, t.y + (t.size || 48) * 0.8, t.size || 48, fill);
+        if (t.underline) {
+          const y = t.y + (t.size || 48) * 1.02, pad = (t.size || 48) * 0.12;
+          ov.strokeStyle = fill; ov.lineCap = 'round';
+          for (const [k, wd] of [[0, 0.075], [1, 0.04]]) {
+            ov.lineWidth = (t.size || 48) * wd; ov.beginPath();
+            for (let i = 0; i <= 24; i++) { const x = t.x - pad + (w - t.x + pad * 2) * i / 24; const yy = y + k * (t.size || 48) * 0.14 + Math.sin(i * 0.8 + k) * (t.size || 48) * 0.012; i ? ov.lineTo(x, yy) : ov.moveTo(x, yy); }
+            ov.stroke();
+          }
+        }
+      }
+      ov.restore();
+    }
     return true;
   }
   window.renderStill = renderStill;
