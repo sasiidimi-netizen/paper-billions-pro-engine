@@ -22,7 +22,10 @@ export function fitSize(g, text, size, maxW, font = FONT) {
 export function paint(g, w, h, base, o = {}) {
   const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, o.top || base); gr.addColorStop(1, o.bottom || base); g.fillStyle = gr; g.fillRect(0, 0, w, h);
   const R = rng(o.seed || 1);
-  for (let i = 0; i < (o.blotches ?? 26); i++) { const x = R() * w, y = R() * h, r = 20 + R() * 90; const rg = g.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, `rgba(0,0,0,${0.05 + R() * 0.07})`); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  // grime is a suggestion, not weather. A texture tiled across a whole wall magnifies every blotch, so a big
+  // surface passes a lower blotchAlpha and gets a wall instead of a cloud
+  const ba = o.blotchAlpha ?? 1;
+  for (let i = 0; i < (o.blotches ?? 26); i++) { const x = R() * w, y = R() * h, r = 20 + R() * 90; const rg = g.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, `rgba(0,0,0,${(0.05 + R() * 0.07) * ba})`); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
   g.globalAlpha = 0.08; g.strokeStyle = '#ffffff'; g.lineWidth = 2;
   for (let i = 0; i < (o.strokes ?? 30); i++) { const x = R() * w, y = R() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 20 + R() * 60, y + (R() - 0.5) * 6); g.stroke(); }
   g.globalAlpha = 1;

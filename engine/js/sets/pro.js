@@ -42,7 +42,7 @@ function wallAndFloor(scene, o) {
   // a room's shadow side is lit by its own bounce: without it a chair under the table renders as an outline with
   // nothing inside it, which is the wireframe read. This is the room's fill, not a lift on the grade.
   scene.add(new THREE.AmbientLight(0x6a5a48, 0.34));
-  const wallT = canvasTex(512, 512, (g, w, h) => paint(g, w, h, o.wall, { top: o.wallTop || o.wall, bottom: o.wallBot || o.wall, seed: o.seed || 3 }), { repeat: [5, 2] });
+  const wallT = canvasTex(512, 512, (g, w, h) => paint(g, w, h, o.wall, { top: o.wallTop || o.wall, bottom: o.wallBot || o.wall, seed: o.seed || 3, blotchAlpha: 0.35, blotches: 40 }), { repeat: [5, 2] });
   scene.add(plane(14, 4.2, mat(0xffffff, { map: wallT.tex }), [0, 2.1, o.z ?? -3.2]));
   const floorT = canvasTex(512, 512, (g, w, h) => {
     paint(g, w, h, o.floor, { seed: (o.seed || 3) + 7 });
@@ -54,7 +54,7 @@ function wallAndFloor(scene, o) {
 function cityBokeh(scene, n, seed, area, o = {}) {
   const R = rng(seed), out = [];
   for (let i = 0; i < n; i++) {
-    const b = bokehDisc(R() < 0.7 ? (o.warm ?? 0xffc77a) : 0x9fd0ff, 0.1 + R() * 0.18,
+    const b = bokehDisc(R() < 0.7 ? (o.warm ?? 0xffc77a) : 0x9fd0ff, 0.08 + R() * (o.maxR ? (o.maxR - 0.08) : 0.18),
       [area[0] + R() * (area[1] - area[0]), area[2] + R() * (area[3] - area[2]), area[4] + R() * (area[5] - area[4])], 0.16 + R() * 0.3);
     scene.add(b); out.push([b, R() * 10, b.material.opacity]);
   }
@@ -89,7 +89,9 @@ function screenTex(scene, w, h, pos, rotY = 0) {
 export function makeBoardroom(cfg = {}, ctx) {
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0x0d1018, 7, 20);
-  wallAndFloor(scene, { wall: '#2c3340', wallTop: '#39414f', wallBot: '#232a35', floor: '#3a3026', seed: 11, z: -3.4 });
+  // a blue-grey wall under a warm grade turns maroon and reads as a smear rather than a wall: the boardroom wall
+  // is a warm neutral, so the grade warms it instead of recolouring it, and the pendants light it from above
+  wallAndFloor(scene, { wall: '#4b463d', wallTop: '#585247', wallBot: '#39352e', floor: '#3a3026', seed: 11, z: -3.4 });
   const win = nightWindow(scene, 5.2, 2.2, [0.6, 1.95, -3.36], 21);
   for (const x of [-2.0, 0.6, 3.2]) scene.add(box(0.1, 2.3, 0.12, 0x1b2028, [x, 0, -3.3], { outline: 0.012 }));
   scene.add(box(5.4, 0.1, 0.14, 0x1b2028, [0.6, 2.28, -3.3], { outline: 0.012 }));
@@ -119,7 +121,9 @@ export function makeBoardroom(cfg = {}, ctx) {
   const F = fgSet(scene, FG_PRO.boardroom);
   { const g = F.groups.boardFgWide; g.add(deskLamp(g, [-2.1, 0.8, 1.9], { scale: 1.1 })); g.add(box(0.5, 0.3, 0.4, 0x2a2f36, [-1.2, 0.8, 2.0], { outline: 0.01 })); }
   { const g = F.groups.boardFgScreen; g.add(box(0.9, 0.5, 0.06, 0x1a1f26, [-1.9, 1.0, 1.5], { outline: 0.012 })); }
-  const bokeh = cityBokeh(scene, 14, 5, [-1.7, 2.9, 1.35, 2.45, -3.15, -2.9]);
+  // the lights belong behind the glass: the window runs x -2.0..3.2, y 0.85..3.05 at z -3.36, so the field is
+  // held inside that rectangle with a margin, or discs read as bokeh floating on the wall beside the window
+  const bokeh = cityBokeh(scene, 14, 5, [-1.6, 2.8, 1.05, 2.85, -3.30, -3.20], { maxR: 0.17 });
   const signText = cfg.sign ?? '';
   return {
     scene, setFg: F.set, fgGroups: Object.keys(F.groups), cards,
