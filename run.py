@@ -43,6 +43,9 @@ def main():
     ap.add_argument("--topic", default=None)
     ap.add_argument("--chapters", type=int, default=5)
     ap.add_argument("--stages", default="all")
+    ap.add_argument("--script", default=None,
+                    help="an authored script.json (schemas/script.schema.json). This is the DEFAULT path: it skips "
+                         "research entirely. Without it the Wikipedia compiler writes the script.")
     ap.add_argument("--size", default="960x540")
     ap.add_argument("--budget", type=float, default=90.0)
     ap.add_argument("--chunk", type=int, default=55, help="frames per browser session")
@@ -58,10 +61,15 @@ def main():
 
     for st in stages:
         if st == "research":
-            if not a.topic:
-                sys.exit("error: --topic is needed for the research stage")
-            run(py(os.path.join(PIPE, "1_research_and_script.py"), "--topic", a.topic,
-                   "--chapters", str(a.chapters), "--out", out))
+            if a.script:
+                # authored script: validate it and skip research completely
+                run(py(os.path.join(PIPE, "1b_script_ingest.py"), "--script", os.path.abspath(a.script),
+                       "--out", out, "--voices", os.path.join(ROOT, "config", "voices.json")))
+            else:
+                if not a.topic:
+                    sys.exit("error: --topic is needed when no --script is given")
+                run(py(os.path.join(PIPE, "1_research_and_script.py"), "--topic", a.topic,
+                       "--chapters", str(a.chapters), "--out", out))
         elif st == "tts":
             run(py(os.path.join(PIPE, "2_tts_and_align.py"), "--script", os.path.join(out, "script.json"),
                    "--voices", os.path.join(ROOT, "config", "voices.json"), "--out", out, "--model", "base"))

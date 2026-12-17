@@ -1,0 +1,2120 @@
+{
+ "acting": {
+  "dotKeys": [],
+  "gusKeys": [],
+  "techKeys": []
+ },
+ "shots": [
+  {
+   "id": "s000",
+   "set": "vault",
+   "start": 0.0,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.12,
+     1.68,
+     4.04
+    ],
+    "look": [
+     0.0,
+     1.14,
+     0.2
+    ],
+    "fov": 51
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "vaultFgTable"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "wide",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "act": {},
+   "hide": [
+    "dot"
+   ],
+   "props2d": [
+    {
+     "kind": "counter",
+     "id": "c1b0_CounterBoard_0",
+     "in": 0.06,
+     "out": 1.78,
+     "x": 960,
+     "y": 235,
+     "text": "THE PRICE",
+     "from": 0,
+     "to": 100,
+     "prefix": "",
+     "size": 130,
+     "color": "#ffd34a"
+    }
+   ],
+   "tag": {
+    "text": "COLD OPEN",
+    "t0": 0.05,
+    "t1": 0.45,
+    "x": 110,
+    "y": 165,
+    "size": 62
+   }
+  },
+  {
+   "id": "s001",
+   "set": "vault",
+   "start": 1.82,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.34,
+     1.72,
+     2.15
+    ],
+    "look": [
+     -0.23,
+     1.14,
+     0.2
+    ],
+    "fov": 40
+   },
+   "move": {
+    "push": 0.045
+   },
+   "fg": [
+    "vaultFgTable"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "act": {},
+   "hide": [
+    "dot"
+   ],
+   "props2d": [
+    {
+     "kind": "receipt",
+     "id": "c1b0_ReceiptMachine_1",
+     "in": 1.88,
+     "out": 3.24,
+     "x": 430,
+     "y": 560,
+     "text": "THE BET",
+     "lines": [
+      "ONE ORDER",
+      "ONE BAD DAY",
+      "TOTAL: ALL OF IT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s002",
+   "set": "map_room",
+   "start": 3.28,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.66,
+     1.68,
+     4.0
+    ],
+    "look": [
+     0.48,
+     1.14,
+     0.4
+    ],
+    "fov": 53
+   },
+   "move": {
+    "push": 0.04
+   },
+   "fg": [
+    "mapFgTable"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "wide",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "act": {},
+   "hide": [
+    "dot"
+   ],
+   "props2d": [
+    {
+     "kind": "counter",
+     "id": "c1b0_CounterBoard_2",
+     "in": 3.34,
+     "out": 4.98,
+     "x": 960,
+     "y": 235,
+     "text": "THE PEAK",
+     "from": 0,
+     "to": 100,
+     "prefix": "",
+     "size": 130,
+     "color": "#ffd34a"
+    },
+    {
+     "kind": "lowerthird",
+     "id": "lt2",
+     "in": 3.4,
+     "out": 5.02,
+     "x": 372,
+     "y": 858,
+     "w": 620,
+     "name": "IN LONDON, A BANK FOUNDED",
+     "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDES"
+    }
+   ]
+  },
+  {
+   "id": "s003",
+   "set": "vault",
+   "start": 5.02,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.51,
+     1.41,
+     1.84
+    ],
+    "look": [
+     0.28,
+     1.14,
+     0.2
+    ],
+    "fov": 35
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "vaultFgTable"
+   ],
+   "armW": {
+    "dot": 1.9
+   },
+   "preset": "close",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "act": {},
+   "hide": [
+    "gus"
+   ],
+   "props2d": [
+    {
+     "kind": "scale",
+     "id": "c1b0_ScaleProp_3",
+     "in": 5.08,
+     "out": 6.42,
+     "x": 1490,
+     "y": 560,
+     "text": "LONDON BANK",
+     "tilt": 0.26,
+     "left": "PAID",
+     "right": "KEPT"
+    },
+    {
+     "kind": "polaroid",
+     "id": "ps3",
+     "in": 5.22,
+     "out": 6.46,
+     "x": 1520,
+     "y": 620,
+     "w": 280,
+     "caption": "IT",
+     "rot": -0.07
+    }
+   ]
+  },
+  {
+   "id": "s004",
+   "set": "vault",
+   "start": 6.46,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     -0.1,
+     1.68,
+     4.04
+    ],
+    "look": [
+     -0.13,
+     1.14,
+     0.2
+    ],
+    "fov": 52
+   },
+   "move": {
+    "push": 0.045
+   },
+   "fg": [
+    "vaultFgTable"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "wide",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "act": {},
+   "hide": [
+    "dot"
+   ],
+   "props2d": [
+    {
+     "kind": "counter",
+     "id": "c1b0_CounterBoard_4",
+     "in": 6.52,
+     "out": 8.22,
+     "x": 960,
+     "y": 235,
+     "text": "THE FALL",
+     "from": 0,
+     "to": 100,
+     "prefix": "",
+     "size": 130,
+     "color": "#ffd34a"
+    }
+   ]
+  },
+  {
+   "id": "s005",
+   "set": "restaurant",
+   "start": 8.26,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.16,
+     1.68,
+     3.92
+    ],
+    "look": [
+     0.1,
+     1.14,
+     0.2
+    ],
+    "fov": 53
+   },
+   "move": {
+    "push": -0.035
+   },
+   "fg": [
+    "restFgTwo"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "act": {},
+   "hide": [
+    "gus"
+   ],
+   "props2d": [
+    {
+     "kind": "receipt",
+     "id": "c1b0_ReceiptMachine_5",
+     "in": 8.32,
+     "out": 9.872,
+     "x": 1490,
+     "y": 560,
+     "text": "THE SALE",
+     "lines": [
+      "ONE ORDER",
+      "ONE BAD DAY",
+      "TOTAL: ALL OF IT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s006",
+   "type": "card",
+   "start": 10.052,
+   "beat": "card",
+   "segs": [
+    [
+     "one account, one man",
+     10.152,
+     11.502
+    ]
+   ],
+   "size": 108
+  },
+  {
+   "id": "s007",
+   "set": "restaurant",
+   "start": 11.652,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.96,
+     1.72,
+     2.09
+    ],
+    "look": [
+     0.2,
+     1.14,
+     0.2
+    ],
+    "fov": 40
+   },
+   "move": {
+    "push": 0.04
+   },
+   "fg": [
+    "restFgTwo"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   },
+   "act": {},
+   "hide": [
+    "gus"
+   ],
+   "props2d": [
+    {
+     "kind": "counter",
+     "id": "c1b2_CounterBoard_7",
+     "in": 11.712,
+     "out": 13.484,
+     "x": 960,
+     "y": 235,
+     "text": "THE PRICE",
+     "from": 0,
+     "to": 100,
+     "prefix": "",
+     "size": 130,
+     "color": "#ffd34a"
+    }
+   ]
+  },
+  {
+   "id": "s008",
+   "set": "boardroom",
+   "start": 13.724,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.0,
+     1.72,
+     4.38
+    ],
+    "look": [
+     0.0,
+     1.18,
+     0.6
+    ],
+    "fov": 53
+   },
+   "move": {
+    "push": 0.045
+   },
+   "fg": [
+    "boardFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   },
+   "act": {},
+   "hide": [
+    "gus"
+   ],
+   "props2d": [
+    {
+     "kind": "scale",
+     "id": "c1b3_ScaleProp_8",
+     "in": 13.784,
+     "out": 15.74,
+     "x": 1490,
+     "y": 560,
+     "text": "FIVE EIGHTS",
+     "tilt": 0.26,
+     "left": "PAID",
+     "right": "KEPT"
+    },
+    {
+     "kind": "lowerthird",
+     "id": "lt8",
+     "in": 13.844,
+     "out": 15.78,
+     "x": 372,
+     "y": 858,
+     "w": 620,
+     "name": "THE FIVE EIGHTS ACCOUNT",
+     "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDES"
+    }
+   ]
+  },
+  {
+   "id": "s009",
+   "set": "boardroom",
+   "start": 15.78,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.24,
+     1.76,
+     2.52
+    ],
+    "look": [
+     -0.23,
+     1.18,
+     0.6
+    ],
+    "fov": 39
+   },
+   "move": {
+    "push": -0.035
+   },
+   "fg": [
+    "boardFgWide"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "act": {},
+   "hide": [
+    "dot"
+   ],
+   "props2d": [
+    {
+     "kind": "counter",
+     "id": "c1b3_CounterBoard_9",
+     "in": 15.84,
+     "out": 18.24,
+     "x": 960,
+     "y": 235,
+     "text": "THE PEAK",
+     "from": 0,
+     "to": 100,
+     "prefix": "",
+     "size": 130,
+     "color": "#ffd34a"
+    }
+   ]
+  },
+  {
+   "id": "s010",
+   "set": "desk",
+   "start": 18.28,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.48,
+     1.52,
+     2.83
+    ],
+    "look": [
+     0.18,
+     1.12,
+     0.15
+    ],
+    "fov": 52
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "deskFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "act": {},
+   "props2d": [
+    {
+     "kind": "receipt",
+     "id": "c1b3_ReceiptMachine_10",
+     "in": 18.34,
+     "out": 19.14,
+     "x": 1490,
+     "y": 560,
+     "text": "THE BET",
+     "lines": [
+      "ONE ORDER",
+      "ONE BAD DAY",
+      "TOTAL: ALL OF IT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s011",
+   "set": "desk",
+   "start": 19.18,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     1.23,
+     1.56,
+     1.51
+    ],
+    "look": [
+     0.28,
+     1.12,
+     0.15
+    ],
+    "fov": 41
+   },
+   "move": {
+    "push": 0.04
+   },
+   "fg": [
+    "deskFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "act": {},
+   "props2d": [
+    {
+     "kind": "counter",
+     "id": "c1b3_CounterBoard_11",
+     "in": 19.24,
+     "out": 20.812,
+     "x": 960,
+     "y": 235,
+     "text": "THE FALL",
+     "from": 0,
+     "to": 100,
+     "prefix": "",
+     "size": 130,
+     "color": "#ffd34a"
+    },
+    {
+     "kind": "polaroid",
+     "id": "ps11",
+     "in": 19.38,
+     "out": 20.852,
+     "x": 1520,
+     "y": 620,
+     "w": 280,
+     "caption": "HOLD",
+     "rot": -0.07
+    }
+   ]
+  },
+  {
+   "id": "s012",
+   "set": "vault",
+   "start": 21.112,
+   "beat": "act2",
+   "cam": {
+    "pos": [
+     -0.1,
+     1.68,
+     4.04
+    ],
+    "look": [
+     -0.13,
+     1.14,
+     0.2
+    ],
+    "fov": 51
+   },
+   "move": {
+    "push": -0.035
+   },
+   "fg": [
+    "vaultFgTable"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "act": {},
+   "hide": [
+    "gus",
+    "dot"
+   ],
+   "props2d": [
+    {
+     "kind": "scale",
+     "id": "int21",
+     "in": 21.162,
+     "out": 23.11,
+     "x": 960,
+     "y": 520,
+     "w": 760,
+     "h": 420,
+     "size": 64,
+     "series": [
+      8,
+      12,
+      10,
+      18,
+      26,
+      24,
+      38,
+      52,
+      49,
+      71,
+      96
+     ],
+     "from": 0.05,
+     "to": 0.9,
+     "r": 190,
+     "tilt": 0.3,
+     "left": "PAID",
+     "right": "KEPT",
+     "text": "THE NUMBER",
+     "lines": [
+      "ONE ORDER",
+      "ONE BAD DAY",
+      "TOTAL: ALL OF IT"
+     ]
+    }
+   ],
+   "interrupt": "scale",
+   "tag": {
+    "text": "THE ERROR ACCOUNT",
+    "t0": 21.16,
+    "t1": 21.56,
+    "x": 110,
+    "y": 165,
+    "size": 62
+   }
+  },
+  {
+   "id": "s013",
+   "set": "vault",
+   "start": 23.16,
+   "beat": "act2",
+   "cam": {
+    "pos": [
+     0.88,
+     1.72,
+     2.15
+    ],
+    "look": [
+     0.1,
+     1.14,
+     0.2
+    ],
+    "fov": 40
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "vaultFgTable"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "act": {},
+   "hide": [
+    "dot"
+   ],
+   "props2d": [
+    {
+     "kind": "gauge",
+     "id": "c2b0_GaugeProp_13",
+     "in": 23.22,
+     "out": 24.88,
+     "x": 430,
+     "y": 560,
+     "text": "NICK LEESON",
+     "from": 0.1,
+     "to": 0.86,
+     "r": 130
+    },
+    {
+     "kind": "lowerthird",
+     "id": "lt13",
+     "in": 23.28,
+     "out": 24.92,
+     "x": 372,
+     "y": 858,
+     "w": 620,
+     "name": "NICK LEESON WAS SENT",
+     "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDES"
+    }
+   ]
+  },
+  {
+   "id": "s014",
+   "set": "city",
+   "start": 24.92,
+   "beat": "act2",
+   "cam": {
+    "pos": [
+     1.35,
+     0.78,
+     18.16
+    ],
+    "look": [
+     -0.29,
+     13.5,
+     -16.0
+    ],
+    "fov": 53
+   },
+   "move": {
+    "push": 0.045
+   },
+   "fg": [
+    "cityFg"
+   ],
+   "armW": {},
+   "preset": "wide",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "props2d": [
+    {
+     "kind": "chart",
+     "id": "c2b0_ChartTrack_14",
+     "in": 24.98,
+     "out": 26.84,
+     "x": 1490,
+     "y": 560,
+     "text": "THE PEAK",
+     "series": [
+      8,
+      14,
+      11,
+      22,
+      30,
+      26,
+      44,
+      60,
+      52,
+      78,
+      96
+     ],
+     "w": 470,
+     "h": 250
+    }
+   ]
+  },
+  {
+   "id": "s015",
+   "set": "city",
+   "start": 26.88,
+   "beat": "act2",
+   "cam": {
+    "pos": [
+     2.46,
+     0.82,
+     1.36
+    ],
+    "look": [
+     0.2,
+     13.5,
+     -16.0
+    ],
+    "fov": 39
+   },
+   "move": {
+    "push": 0.04
+   },
+   "fg": [
+    "cityFg"
+   ],
+   "armW": {},
+   "preset": "over_shoulder",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   },
+   "props2d": [
+    {
+     "kind": "scale",
+     "id": "c2b0_ScaleProp_15",
+     "in": 26.94,
+     "out": 28.86,
+     "x": 1490,
+     "y": 560,
+     "text": "NICK LEESON",
+     "tilt": 0.26,
+     "left": "PAID",
+     "right": "KEPT"
+    }
+   ]
+  },
+  {
+   "id": "s016",
+   "set": "stage",
+   "start": 28.9,
+   "beat": "act2",
+   "cam": {
+    "pos": [
+     0.0,
+     1.74,
+     4.28
+    ],
+    "look": [
+     0.0,
+     1.2,
+     -0.3
+    ],
+    "fov": 52
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "stageFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   },
+   "act": {},
+   "hide": [
+    "gus"
+   ],
+   "props2d": [
+    {
+     "kind": "chart",
+     "id": "c2b0_ChartTrack_16",
+     "in": 28.96,
+     "out": 30.48,
+     "x": 1490,
+     "y": 560,
+     "text": "THE FALL",
+     "series": [
+      8,
+      14,
+      11,
+      22,
+      30,
+      26,
+      44,
+      60,
+      52,
+      78,
+      96
+     ],
+     "w": 470,
+     "h": 250
+    }
+   ]
+  },
+  {
+   "id": "s017",
+   "set": "stage",
+   "start": 30.52,
+   "beat": "act2",
+   "cam": {
+    "pos": [
+     0.24,
+     1.78,
+     2.03
+    ],
+    "look": [
+     -0.23,
+     1.2,
+     -0.3
+    ],
+    "fov": 41
+   },
+   "move": {
+    "push": 0.045
+   },
+   "fg": [
+    "stageFgWide"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   },
+   "act": {},
+   "hide": [
+    "dot"
+   ],
+   "props2d": [
+    {
+     "kind": "receipt",
+     "id": "c2b0_ReceiptMachine_17",
+     "in": 30.58,
+     "out": 32.544,
+     "x": 430,
+     "y": 560,
+     "text": "THE SALE",
+     "lines": [
+      "ONE ORDER",
+      "ONE BAD DAY",
+      "TOTAL: ALL OF IT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s018",
+   "set": "vault",
+   "start": 32.784,
+   "beat": "act2",
+   "cam": {
+    "pos": [
+     0.42,
+     1.68,
+     4.04
+    ],
+    "look": [
+     0.18,
+     1.14,
+     0.2
+    ],
+    "fov": 51
+   },
+   "move": {
+    "push": -0.035
+   },
+   "fg": [
+    "vaultFgTable"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "wide",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "act": {},
+   "hide": [
+    "dot"
+   ],
+   "props2d": [
+    {
+     "kind": "counter",
+     "id": "c2b1_CounterBoard_18",
+     "in": 32.844,
+     "out": 34.36,
+     "x": 960,
+     "y": 235,
+     "text": "THE PRICE",
+     "from": 0,
+     "to": 100,
+     "prefix": "",
+     "size": 130,
+     "color": "#ffd34a"
+    },
+    {
+     "kind": "lowerthird",
+     "id": "lt18",
+     "in": 32.904,
+     "out": 34.4,
+     "x": 372,
+     "y": 858,
+     "w": 620,
+     "name": "BY THE END, THE HOLE",
+     "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDES"
+    },
+    {
+     "kind": "polaroid",
+     "id": "ps18",
+     "in": 32.984,
+     "out": 34.4,
+     "x": 1520,
+     "y": 620,
+     "w": 280,
+     "caption": "THE",
+     "rot": -0.07
+    }
+   ]
+  },
+  {
+   "id": "s019",
+   "set": "den",
+   "start": 34.4,
+   "beat": "act2",
+   "cam": {
+    "pos": [
+     0.52,
+     1.7,
+     3.8
+    ],
+    "look": [
+     0.28,
+     1.2,
+     -0.35
+    ],
+    "fov": 52
+   },
+   "move": {
+    "push": 0.04
+   },
+   "fg": [
+    "denFgTwo"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "act": {},
+   "hide": [
+    "gus"
+   ],
+   "props2d": [
+    {
+     "kind": "chart",
+     "id": "c2b1_ChartTrack_19",
+     "in": 34.46,
+     "out": 36.1,
+     "x": 1490,
+     "y": 560,
+     "text": "THE CURVE",
+     "series": [
+      8,
+      14,
+      11,
+      22,
+      30,
+      26,
+      44,
+      60,
+      52,
+      78,
+      96
+     ],
+     "w": 470,
+     "h": 250
+    }
+   ]
+  },
+  {
+   "id": "s020",
+   "set": "den",
+   "start": 36.14,
+   "beat": "act2",
+   "cam": {
+    "pos": [
+     0.45,
+     1.74,
+     1.76
+    ],
+    "look": [
+     -0.13,
+     1.2,
+     -0.35
+    ],
+    "fov": 41
+   },
+   "move": {
+    "push": 0.045
+   },
+   "fg": [
+    "denFgTwo"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "act": {},
+   "hide": [
+    "gus"
+   ],
+   "props2d": [
+    {
+     "kind": "counter",
+     "id": "c2b1_CounterBoard_20",
+     "in": 36.2,
+     "out": 38.74,
+     "x": 960,
+     "y": 235,
+     "text": "THE PEAK",
+     "from": 0,
+     "to": 100,
+     "prefix": "",
+     "size": 130,
+     "color": "#ffd34a"
+    }
+   ]
+  },
+  {
+   "id": "s021",
+   "set": "restaurant",
+   "start": 38.78,
+   "beat": "act2",
+   "cam": {
+    "pos": [
+     0.16,
+     1.68,
+     3.92
+    ],
+    "look": [
+     0.1,
+     1.14,
+     0.2
+    ],
+    "fov": 51
+   },
+   "move": {
+    "push": -0.035
+   },
+   "fg": [
+    "restFgTwo"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "wide",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "act": {},
+   "hide": [
+    "dot"
+   ],
+   "props2d": [
+    {
+     "kind": "gauge",
+     "id": "c2b1_GaugeProp_21",
+     "in": 38.84,
+     "out": 40.496,
+     "x": 430,
+     "y": 560,
+     "text": "HOLE EIGHT",
+     "from": 0.1,
+     "to": 0.86,
+     "r": 130
+    }
+   ]
+  },
+  {
+   "id": "s022",
+   "set": "restaurant",
+   "start": 40.756,
+   "beat": "act2",
+   "cam": {
+    "pos": [
+     0.14,
+     1.72,
+     2.09
+    ],
+    "look": [
+     -0.29,
+     1.14,
+     0.2
+    ],
+    "fov": 40
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "restFgTwo"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "act": {},
+   "hide": [
+    "gus"
+   ],
+   "props2d": [
+    {
+     "kind": "receipt",
+     "id": "c2b2_ReceiptMachine_22",
+     "in": 40.816,
+     "out": 42.66,
+     "x": 1490,
+     "y": 560,
+     "text": "THE BET",
+     "lines": [
+      "ONE ORDER",
+      "ONE BAD DAY",
+      "TOTAL: ALL OF IT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s023",
+   "set": "vault",
+   "start": 42.94,
+   "beat": "act3",
+   "cam": {
+    "pos": [
+     0.46,
+     1.68,
+     4.04
+    ],
+    "look": [
+     0.2,
+     1.14,
+     0.2
+    ],
+    "fov": 53
+   },
+   "move": {
+    "push": 0.04
+   },
+   "fg": [
+    "vaultFgTable"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "wide",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "act": {},
+   "hide": [
+    "dot"
+   ],
+   "props2d": [
+    {
+     "kind": "lowerthird",
+     "id": "lt23",
+     "in": 43.06,
+     "out": 43.74,
+     "x": 372,
+     "y": 858,
+     "w": 620,
+     "name": "IN FEBRUARY NINETEEN",
+     "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDES"
+    }
+   ],
+   "tag": {
+    "text": "ONE POUND",
+    "t0": 42.99,
+    "t1": 43.39,
+    "x": 110,
+    "y": 165,
+    "size": 62
+   }
+  },
+  {
+   "id": "s024",
+   "set": "server",
+   "start": 43.74,
+   "beat": "act3",
+   "cam": {
+    "pos": [
+     0.55,
+     1.6,
+     3.28
+    ],
+    "look": [
+     0.0,
+     1.12,
+     -0.5
+    ],
+    "fov": 51
+   },
+   "move": {
+    "push": -0.035
+   },
+   "fg": [
+    "srvFgTech"
+   ],
+   "armW": {
+    "tech": 2.7
+   },
+   "preset": "wide",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   },
+   "act": {},
+   "props2d": [
+    {
+     "kind": "scale",
+     "id": "c3b0_ScaleProp_24",
+     "in": 43.8,
+     "out": 45.74,
+     "x": 1490,
+     "y": 560,
+     "text": "FEBRUARY NINETEEN",
+     "tilt": 0.26,
+     "left": "PAID",
+     "right": "KEPT"
+    }
+   ]
+  },
+  {
+   "id": "s025",
+   "set": "court",
+   "start": 45.78,
+   "beat": "act3",
+   "cam": {
+    "pos": [
+     -1.23,
+     1.93,
+     1.63
+    ],
+    "look": [
+     -0.23,
+     1.6,
+     -2.4
+    ],
+    "fov": 52
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "courtFgTable"
+   ],
+   "armW": {},
+   "preset": "wide",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   },
+   "props2d": [
+    {
+     "kind": "chart",
+     "id": "fall25",
+     "in": 45.83,
+     "out": 47.19,
+     "x": 1490,
+     "y": 560,
+     "w": 470,
+     "h": 250,
+     "series": [
+      10,
+      18,
+      26,
+      22,
+      40,
+      62,
+      90,
+      78,
+      120
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s026",
+   "set": "map_room",
+   "start": 47.24,
+   "beat": "act3",
+   "cam": {
+    "pos": [
+     0.66,
+     1.68,
+     4.0
+    ],
+    "look": [
+     0.48,
+     1.14,
+     0.4
+    ],
+    "fov": 53
+   },
+   "move": {
+    "push": 0.045
+   },
+   "fg": [
+    "mapFgTable"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "wide",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   },
+   "act": {},
+   "hide": [
+    "dot"
+   ],
+   "props2d": [
+    {
+     "kind": "receipt",
+     "id": "c3b0_ReceiptMachine_26",
+     "in": 47.3,
+     "out": 48.82,
+     "x": 1490,
+     "y": 560,
+     "text": "THE SALE",
+     "lines": [
+      "ONE ORDER",
+      "ONE BAD DAY",
+      "TOTAL: ALL OF IT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s027",
+   "set": "court",
+   "start": 48.86,
+   "beat": "act3",
+   "cam": {
+    "pos": [
+     0.38,
+     1.97,
+     -0.35
+    ],
+    "look": [
+     0.28,
+     1.6,
+     -2.4
+    ],
+    "fov": 39
+   },
+   "move": {
+    "push": 0.04
+   },
+   "fg": [
+    "courtFgTable"
+   ],
+   "armW": {},
+   "preset": "over_shoulder",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "props2d": [
+    {
+     "kind": "counter",
+     "id": "fall27",
+     "in": 48.91,
+     "out": 50.31,
+     "x": 1470,
+     "y": 300,
+     "from": 0,
+     "to": 1000000,
+     "size": 120
+    }
+   ]
+  },
+  {
+   "id": "s028",
+   "set": "server",
+   "start": 50.36,
+   "beat": "act3",
+   "cam": {
+    "pos": [
+     0.33,
+     1.6,
+     3.28
+    ],
+    "look": [
+     -0.13,
+     1.12,
+     -0.5
+    ],
+    "fov": 52
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "srvFgTech"
+   ],
+   "armW": {
+    "tech": 2.7
+   },
+   "preset": "wide",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "act": {},
+   "props2d": [
+    {
+     "kind": "scale",
+     "id": "c3b0_ScaleProp_28",
+     "in": 50.42,
+     "out": 52.0,
+     "x": 430,
+     "y": 560,
+     "text": "FEBRUARY NINETEEN",
+     "tilt": 0.26,
+     "left": "PAID",
+     "right": "KEPT"
+    },
+    {
+     "kind": "lowerthird",
+     "id": "lt28",
+     "in": 50.48,
+     "out": 52.04,
+     "x": 372,
+     "y": 858,
+     "w": 620,
+     "name": "IN FEBRUARY NINETEEN",
+     "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDES"
+    }
+   ]
+  },
+  {
+   "id": "s029",
+   "set": "desk",
+   "start": 52.04,
+   "beat": "act3",
+   "cam": {
+    "pos": [
+     0.34,
+     1.52,
+     2.83
+    ],
+    "look": [
+     0.1,
+     1.12,
+     0.15
+    ],
+    "fov": 53
+   },
+   "move": {
+    "push": 0.045
+   },
+   "fg": [
+    "deskFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "act": {}
+  },
+  {
+   "id": "s030",
+   "set": "court",
+   "start": 53.56,
+   "beat": "act3",
+   "cam": {
+    "pos": [
+     -1.33,
+     1.93,
+     1.63
+    ],
+    "look": [
+     -0.29,
+     1.6,
+     -2.4
+    ],
+    "fov": 51
+   },
+   "move": {
+    "push": -0.035
+   },
+   "fg": [
+    "courtFgTable"
+   ],
+   "armW": {},
+   "preset": "wide",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "props2d": [
+    {
+     "kind": "chart",
+     "id": "c3b0_ChartTrack_30",
+     "in": 53.62,
+     "out": 54.948,
+     "x": 1490,
+     "y": 560,
+     "text": "THE PEAK",
+     "series": [
+      8,
+      14,
+      11,
+      22,
+      30,
+      26,
+      44,
+      60,
+      52,
+      78,
+      96
+     ],
+     "w": 470,
+     "h": 250
+    }
+   ]
+  },
+  {
+   "id": "s031",
+   "set": "court",
+   "start": 55.228,
+   "beat": "act3",
+   "cam": {
+    "pos": [
+     0.26,
+     1.97,
+     -0.35
+    ],
+    "look": [
+     0.2,
+     1.6,
+     -2.4
+    ],
+    "fov": 40
+   },
+   "move": {
+    "push": 0.04
+   },
+   "fg": [
+    "courtFgTable"
+   ],
+   "armW": {},
+   "preset": "over_shoulder",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "props2d": [
+    {
+     "kind": "gauge",
+     "id": "c3b1_GaugeProp_31",
+     "in": 55.288,
+     "out": 57.12,
+     "x": 1490,
+     "y": 560,
+     "text": "LEESON CONVICTED",
+     "from": 0.1,
+     "to": 0.86,
+     "r": 130
+    }
+   ]
+  },
+  {
+   "id": "s032",
+   "set": "map_room",
+   "start": 57.16,
+   "beat": "act3",
+   "cam": {
+    "pos": [
+     0.36,
+     1.68,
+     4.0
+    ],
+    "look": [
+     0.3,
+     1.14,
+     0.4
+    ],
+    "fov": 53
+   },
+   "move": {
+    "push": 0.045
+   },
+   "fg": [
+    "mapFgTable"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "wide",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "act": {},
+   "hide": [
+    "dot"
+   ],
+   "props2d": [
+    {
+     "kind": "chart",
+     "id": "c3b1_ChartTrack_32",
+     "in": 57.22,
+     "out": 58.88,
+     "x": 1490,
+     "y": 560,
+     "text": "THE FALL",
+     "series": [
+      8,
+      14,
+      11,
+      22,
+      30,
+      26,
+      44,
+      60,
+      52,
+      78,
+      96
+     ],
+     "w": 470,
+     "h": 250
+    },
+    {
+     "kind": "polaroid",
+     "id": "ps32",
+     "in": 57.36,
+     "out": 58.92,
+     "x": 1520,
+     "y": 620,
+     "w": 280,
+     "caption": "COURT.",
+     "rot": -0.07
+    }
+   ]
+  },
+  {
+   "id": "s033",
+   "set": "court",
+   "start": 58.92,
+   "beat": "act3",
+   "cam": {
+    "pos": [
+     -0.74,
+     1.76,
+     -0.68
+    ],
+    "look": [
+     -0.23,
+     1.6,
+     -2.4
+    ],
+    "fov": 35
+   },
+   "move": {
+    "push": -0.035
+   },
+   "fg": [
+    "courtFgTable"
+   ],
+   "armW": {},
+   "preset": "close",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   },
+   "props2d": [
+    {
+     "kind": "gauge",
+     "id": "c3b1_GaugeProp_33",
+     "in": 58.98,
+     "out": 61.24,
+     "x": 1490,
+     "y": 560,
+     "text": "LEESON CONVICTED",
+     "from": 0.1,
+     "to": 0.86,
+     "r": 130
+    },
+    {
+     "kind": "lowerthird",
+     "id": "lt33",
+     "in": 59.04,
+     "out": 61.12,
+     "x": 372,
+     "y": 858,
+     "w": 620,
+     "name": "LEESON WAS CONVICTED",
+     "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDES"
+    }
+   ]
+  },
+  {
+   "id": "s034",
+   "set": "court",
+   "start": 61.28,
+   "beat": "act3",
+   "cam": {
+    "pos": [
+     -0.55,
+     1.93,
+     1.63
+    ],
+    "look": [
+     0.18,
+     1.6,
+     -2.4
+    ],
+    "fov": 52
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "courtFgTable"
+   ],
+   "armW": {},
+   "preset": "wide",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   },
+   "props2d": [
+    {
+     "kind": "receipt",
+     "id": "c3b1_ReceiptMachine_34",
+     "in": 61.34,
+     "out": 62.66,
+     "x": 1490,
+     "y": 560,
+     "text": "THE BET",
+     "lines": [
+      "ONE ORDER",
+      "ONE BAD DAY",
+      "TOTAL: ALL OF IT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s035",
+   "set": "boardroom",
+   "start": 62.7,
+   "beat": "act3",
+   "cam": {
+    "pos": [
+     0.46,
+     1.72,
+     4.38
+    ],
+    "look": [
+     0.28,
+     1.18,
+     0.6
+    ],
+    "fov": 53
+   },
+   "move": {
+    "push": 0.04
+   },
+   "fg": [
+    "boardFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   },
+   "act": {},
+   "hide": [
+    "gus"
+   ],
+   "props2d": [
+    {
+     "kind": "gauge",
+     "id": "c3b1_GaugeProp_35",
+     "in": 62.76,
+     "out": 64.48,
+     "x": 1490,
+     "y": 560,
+     "text": "LEESON CONVICTED",
+     "from": 0.1,
+     "to": 0.86,
+     "r": 130
+    }
+   ]
+  },
+  {
+   "id": "s036",
+   "set": "court",
+   "start": 64.52,
+   "beat": "act3",
+   "cam": {
+    "pos": [
+     -0.3,
+     1.97,
+     -0.35
+    ],
+    "look": [
+     -0.13,
+     1.6,
+     -2.4
+    ],
+    "fov": 39
+   },
+   "move": {
+    "push": -0.035
+   },
+   "fg": [
+    "courtFgTable"
+   ],
+   "armW": {},
+   "preset": "over_shoulder",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "props2d": [
+    {
+     "kind": "scale",
+     "id": "c3b1_ScaleProp_36",
+     "in": 64.58,
+     "out": 66.444,
+     "x": 1490,
+     "y": 560,
+     "text": "LEESON CONVICTED",
+     "tilt": 0.26,
+     "left": "PAID",
+     "right": "KEPT"
+    }
+   ]
+  },
+  {
+   "id": "s037",
+   "type": "card",
+   "start": 66.784,
+   "beat": "card",
+   "segs": [
+    [
+     "the error was never small",
+     66.884,
+     67.534
+    ]
+   ],
+   "size": 108
+  }
+ ],
+ "end": 68.084
+}

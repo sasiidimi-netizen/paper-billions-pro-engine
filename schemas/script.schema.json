@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://paper-billions-pro-engine/schemas/script.schema.json",
+  "title": "Authored script (the default input path)",
+  "description": "Write this by hand or with any chat model. The engine turns it into a film: edge-tts voices each beat, faster-whisper times every word, the director cuts on those words, and the shot-brief compiler dresses each cut. Everything except topic/chapters/beats is optional.",
+  "type": "object",
+  "required": ["topic", "chapters"],
+  "additionalProperties": true,
+  "properties": {
+    "topic": {"type": "string", "description": "The film's title/subject, used for the title card and the run name."},
+    "notes": {"type": "string", "description": "Free text for the author; ignored by the engine."},
+    "sources": {"type": "array", "items": {"type": "string"},
+      "description": "URLs the numbers came from. Recorded in the film's metadata; the engine does not verify them."},
+    "chapters": {
+      "type": "array", "minItems": 1, "maxItems": 8,
+      "description": "One entry per chapter. A 20-30 minute film is 5-8 chapters of 500-800 words; a test cut is 2-3.",
+      "items": {
+        "type": "object",
+        "required": ["title", "beats"],
+        "additionalProperties": false,
+        "properties": {
+          "title": {"type": "string", "description": "Chapter name. Shown on the chapter card and as the marker tag."},
+          "beats": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["kind", "text"],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {"enum": ["narration", "dialogue", "black_card"],
+                  "description": "narration = the narrator; dialogue = one acted line by a character voice; black_card = a silent full-black typing card (no audio)."},
+                "text": {"type": "string",
+                  "description": "Exactly what is spoken or typed. SPELL OUT NUMBERS ('eight hundred and twenty-seven million', not '827 million'): the voice reads digits as words and the word timeline is built from this text."},
+                "voice": {"type": "string",
+                  "description": "narrator (default) or a character id from config/voices.json: CHAR_EVERYMAN, CHAR_ANALYST, CHAR_INSIDER, CHAR_AUTHORITY. Only narration/dialogue need it.",
+                  "default": "narrator"},
+                "prosody": {"enum": ["cold_open", "standard", "reveal"], "default": "standard",
+                  "description": "The narrator's prosody preset (rate/pitch). 'reveal' also adds a short measured pause before the line."},
+                "gap_after_ms": {"type": "integer", "minimum": 0, "maximum": 3000, "default": 120,
+                  "description": "Silence after this beat, in milliseconds."},
+                "prop": {"enum": ["auto", "CounterBoard", "ChartTrack", "GaugeProp", "ScaleProp", "ReceiptMachine", "DestructibleBeam", "BalloonProp", "CheckWriter", "none"],
+                  "default": "auto",
+                  "description": "The data prop this beat should carry. 'auto' lets the director pick from the words."}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
