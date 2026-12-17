@@ -155,6 +155,10 @@ async function main() {
     else console.error(`[signs] ${name}: none`);
   }
   const kindOf = {}; for (const [name, cfg] of Object.entries(P.sets || {})) kindOf[name] = cfg.kind || name;
+  // AMBIENT FILL, every set. A set places its own practicals, which left the room around them nearly black - a lit
+  // island in a void. One hemisphere fill per set gives the room a base of light to sit in; a beat that wants to be
+  // dark asks for it in its mood grade instead of relying on having no ambient at all.
+  for (const S of Object.values(sets)) if (S && S.scene) S.scene.add(new THREE.HemisphereLight(0xb9c6d8, 0x2a2018, 0.85));
   // ---- the slot repair. A slot is solved for a body; when a generated figure lands inside furniture, the room
   // does not ship that way: the figure moves to the nearest place in the same room that passes the same test, and
   // a figure that cannot be placed anywhere is reported. This runs once at build time, before any frame.
@@ -275,9 +279,14 @@ async function main() {
   // FAST: bloom pass off
   composer.addPass(new OutputPass());
   // grade: true blacks, more saturation (more again on close-ups), mid-tone contrast, highlight shoulder, vignette
-  const G = { sat: 1.35, satClose: 1.45, vig: 0.38, vigClose: 0.48, warm: 0.03, lift: 0.0, ...(P.grade || {}) };
+  // BRIGHTNESS DEFAULTS. The old defaults (lift 0, flrMin 0, vig 0.38) are what produced a 0.15 mean luma with 42% of
+  // the picture under 0.08 - a dark void with a lit subject standing in it. A normal beat now lifts the mid-tones and
+  // puts a floor under the blacks, so a room reads as a lit room. A suspense or crisis beat opts back out with its own
+  // grade (lift: 0, flrMin: 0, vig: 0.5), which is the only place deep dark grading is allowed.
+  const G = { sat: 1.35, satClose: 1.45, vig: 0.26, vigClose: 0.34, warm: 0.035, lift: 0.13, flrMin: 0.075,
+              flrTint: [0.075, 0.068, 0.060], ...(P.grade || {}) };
   const grade = new ShaderPass({
-    uniforms: { tDiffuse: { value: null }, lift: { value: 0.0 }, warm: { value: 0 }, sat: { value: 1.35 }, gam: { value: 1.12 }, con: { value: 1.08 }, vig: { value: 0.4 }, flrMin: { value: 0.0 }, flrTint: { value: new THREE.Vector3(0.05, 0.05, 0.06) }, aspect: { value: W / H } },
+    uniforms: { tDiffuse: { value: null }, lift: { value: 0.13 }, warm: { value: 0 }, sat: { value: 1.35 }, gam: { value: 1.12 }, con: { value: 1.08 }, vig: { value: 0.26 }, flrMin: { value: 0.075 }, flrTint: { value: new THREE.Vector3(0.075, 0.068, 0.060) }, aspect: { value: W / H } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
     fragmentShader: `uniform sampler2D tDiffuse; uniform float lift, warm, sat, vig, aspect, gam, con, flrMin; uniform vec3 flrTint; varying vec2 vUv;
       vec3 shoulder(vec3 x){ float k = 0.8; vec3 s = k + (1.0 - k) * 0.78 * (1.0 - exp(-(x - k) / ((1.0 - k) * 0.78))); return mix(x, s, step(k, x)); }

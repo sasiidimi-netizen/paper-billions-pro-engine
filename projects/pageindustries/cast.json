@@ -1,0 +1,208 @@
+{
+ "obj_radium": {
+  "about": "PAGE INDUSTRIES frame role. Not a real person.",
+  "design": {
+   "object": "logo",
+   "headR": 165,
+   "headY": 560,
+   "body": {
+    "top": 355,
+    "bot": 1500,
+    "w": 360,
+    "color": "#2f3f5c"
+   },
+   "sign": "Radium",
+   "hair": {
+    "style": "short",
+    "color": "#241c16"
+   }
+  },
+  "worldH": 1.66,
+  "light": {
+   "x": 0.75,
+   "y": 0.15,
+   "color": "#ffd9a0",
+   "rim": 0.9,
+   "dark": 0.14
+  },
+  "talks": false,
+  "blink": {
+   "offset": 0
+  },
+  "breath": {
+   "rate": 2.0,
+   "amp": 3,
+   "phase": 0
+  },
+  "tint": 1,
+  "rest": "idle",
+  "poses": {
+   "idle": {
+    "eyes": "wide",
+    "brows": "neutral",
+    "mouth": "X"
+   },
+   "listen": {
+    "eyes": "wide",
+    "brows": "up",
+    "mouth": "X"
+   },
+   "pleased": {
+    "eyes": "happy",
+    "brows": "up",
+    "mouth": "bigSmile"
+   },
+   "worried": {
+    "eyes": "wide",
+    "brows": "worried",
+    "mouth": "frown"
+   },
+   "angry": {
+    "eyes": "wide",
+    "brows": "angry",
+    "mouth": "flat"
+   },
+   "shocked": {
+    "eyes": "pin",
+    "brows": "up",
+    "mouth": "OO"
+   }
+  }
+ },
+ "worker1": {
+  "about": "PAGE INDUSTRIES frame role. Not a real person.",
+  "design": {
+   "headR": 210,
+   "headY": 560,
+   "skin": "#c98f60",
+   "body": {
+    "top": 705,
+    "bot": 1318,
+    "w": 424,
+    "color": "#8a6a3a",
+    "style": "hoodie"
+   },
+   "hair": {
+    "style": "bob",
+    "color": "#2e211d"
+   },
+   "legs": {
+    "top": 1290,
+    "foot": 1488,
+    "shoe": "#3a2a26"
+   },
+   "eyeX": 0.31,
+   "browY": 0.36,
+   "armW": 2.7,
+   "moustache": "#2b221c",
+   "glasses": "#3a3a3a"
+  },
+  "worldH": 1.76,
+  "light": {
+   "x": 0.75,
+   "y": 0.15,
+   "color": "#ffd9a0",
+   "rim": 0.9,
+   "dark": 0.14
+  },
+  "talks": false,
+  "blink": {
+   "offset": 18
+  },
+  "breath": {
+   "rate": 2.4000000000000004,
+   "amp": 4,
+   "phase": 2
+  },
+  "tint": 1,
+  "rest": "idle",
+  "poses": {
+   "idle": {
+    "armL": {
+     "e": [
+      330,
+      1020
+     ],
+     "h": [
+      372,
+      1180
+     ],
+     "hand": "open"
+    },
+    "armR": {
+     "e": [
+      700,
+      1020
+     ],
+     "h": [
+      658,
+      1180
+     ],
+     "hand": "open"
+    },
+    "tilt": 0.0,
+    "lean": 0.0,
+    "headDy": 0,
+    "bob": 0,
+    "eyes": "open"
+   },
+   "listen": {
+    "use": "idle",
+    "tilt": -0.05,
+    "headDx": 26,
+    "eyes": "open"
+   },
+   "lookUp": {
+    "use": "idle",
+    "tilt": -0.08,
+    "headDy": -10,
+    "look": [
+     0.3,
+     -1
+    ]
+   },
+   "point": {
+    "use": "idle",
+    "armR": {
+     "e": [
+      735,
+      900
+     ],
+     "h": [
+      830,
+      690
+     ],
+     "hand": "open"
+    },
+    "tilt": -0.05
+   },
+   "work": {
+    "use": "idle",
+    "lean": 0.07,
+    "armL": {
+     "e": [
+      345,
+      900
+     ],
+     "h": [
+      430,
+      1000
+     ],
+     "hand": "grip"
+    },
+    "armR": {
+     "e": [
+      690,
+      900
+     ],
+     "h": [
+      600,
+      1000
+     ],
+     "hand": "grip"
+    },
+    "tilt": 0.06
+   }
+  }
+ }
+}

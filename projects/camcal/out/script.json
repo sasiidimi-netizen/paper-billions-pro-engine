@@ -1,0 +1,165 @@
+{
+ "topic": "Kodak",
+ "concept_class": "authored",
+ "place": "",
+ "thing": "Kodak",
+ "wpm": 160,
+ "acts": [
+  {
+   "act": 1,
+   "title": "a camera with no film",
+   "beats": [
+    {
+     "id": "c1b0",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "card": "",
+     "text": "In 1975, a young engineer at Kodak built something strange: a camera with no film.",
+     "act": 1,
+     "on_screen": {},
+     "gap_after_ms": 550
+    },
+    {
+     "id": "c1b1",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "card": "",
+     "text": "It was heavy, slow, and the pictures were blurry.",
+     "act": 1,
+     "on_screen": {},
+     "gap_after_ms": 350
+    },
+    {
+     "id": "c1b2",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "card": "",
+     "text": "But it worked.",
+     "act": 1,
+     "on_screen": {},
+     "gap_after_ms": 350
+    },
+    {
+     "id": "c1b3",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "card": "",
+     "text": "He showed it to the bosses.",
+     "act": 1,
+     "on_screen": {},
+     "gap_after_ms": 350
+    },
+    {
+     "id": "c1b4",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "card": "",
+     "text": "They didn't celebrate.",
+     "act": 1,
+     "on_screen": {},
+     "gap_after_ms": 350
+    },
+    {
+     "id": "c1b5",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "card": "",
+     "text": "They worried.",
+     "act": 1,
+     "on_screen": {},
+     "gap_after_ms": 350
+    },
+    {
+     "id": "c1b6",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "card": "",
+     "text": "Kodak made its money from film, and this machine didn't need any.",
+     "act": 1,
+     "on_screen": {},
+     "gap_after_ms": 350
+    },
+    {
+     "id": "c1b7",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "card": "",
+     "text": "So they kept it quiet and went on selling film.",
+     "act": 1,
+     "on_screen": {},
+     "gap_after_ms": 550
+    },
+    {
+     "id": "c1b8",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "card": "",
+     "text": "Other companies didn't wait.",
+     "act": 1,
+     "on_screen": {},
+     "gap_after_ms": 350
+    },
+    {
+     "id": "c1b9",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "card": "",
+     "text": "Cameras went digital, and then they moved into phones.",
+     "act": 1,
+     "on_screen": {},
+     "gap_after_ms": 550
+    },
+    {
+     "id": "c1b10",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "card": "",
+     "text": "Kodak, the company that invented the idea, ended up filing for bankruptcy.",
+     "act": 1,
+     "on_screen": {},
+     "gap_after_ms": 550
+    },
+    {
+     "id": "c1b11",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "card": "",
+     "text": "Sometimes a company doesn't miss the future.",
+     "act": 1,
+     "on_screen": {},
+     "gap_after_ms": 350
+    },
+    {
+     "id": "c1b12",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "card": "",
+     "text": "It sees it, and protects the past instead.",
+     "act": 1,
+     "on_screen": {},
+     "gap_after_ms": 350
+    }
+   ]
+  }
+ ],
+ "word_count": 100,
+ "est_narration_s": 37.5,
+ "sources": [],
+ "facts_used": [],
+ "voice_speed": 1.0,
+ "authored": true,
+ "source_file": "/tmp/pbpro/projects/kodakfilm/authored.json"
+}

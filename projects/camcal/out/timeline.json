@@ -1,0 +1,599 @@
+{
+ "meta": {
+  "topic": "Kodak",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "duration_ms": 38697,
+  "demo": false,
+  "style_tokens": "config/style_tokens.json",
+  "resolution_label": "1080p"
+ },
+ "audio": {
+  "master": "audio/master_audio.wav",
+  "music": "audio/music.wav",
+  "narration": "audio/narration.wav",
+  "words": "audio/words.json",
+  "lufs": -14,
+  "silences": [
+   {
+    "start_ms": 4700,
+    "end_ms": 6662
+   },
+   {
+    "start_ms": 19546,
+    "end_ms": 22555
+   },
+   {
+    "start_ms": 31561,
+    "end_ms": 33111
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "s000",
+   "start_ms": 0,
+   "end_ms": 1660,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "office",
+   "transition": "cut",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "In 1975, a young engineer at Kodak built something strange: a camera with no film.",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "cross",
+     "x_pct": 70,
+     "head": "heads/char_authority_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s001",
+   "start_ms": 1660,
+   "end_ms": 4700,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "street",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "In 1975, a young engineer at Kodak built something strange: a camera with no film.",
+   "props": [
+    {
+     "kind": "ChartTrack",
+     "id": "c1b0_ChartTrack_1",
+     "in_ms": 1720,
+     "out_ms": 4660,
+     "position": "center",
+     "text": "1975",
+     "value": 1975.0,
+     "unit": "year",
+     "nums": [
+      {
+       "value": 1975.0,
+       "unit": "year",
+       "text": "1975",
+       "noun": "young"
+      }
+     ],
+     "impact_ms": 3180,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "cross",
+     "x_pct": 26,
+     "head": "heads/char_insider_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s002",
+   "start_ms": 4700,
+   "end_ms": 6662,
+   "act": 1,
+   "stage": "BlackTitleCard",
+   "room": "none",
+   "transition": "cut",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "In 1975, a young engineer",
+   "props": [],
+   "overlays": [],
+   "characters": [],
+   "splits": [],
+   "card_declared": false
+  },
+  {
+   "id": "s003",
+   "start_ms": 6662,
+   "end_ms": 10208,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "screen",
+   "transition": "cut",
+   "camera": {
+    "move": "pan_ud",
+    "scale": 1.0
+   },
+   "subtitle": "It was heavy, slow, and the pictures were blurry.",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "cross",
+     "x_pct": 30,
+     "head": "heads/char_authority_closed.png",
+     "glasses": true,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s004",
+   "start_ms": 10208,
+   "end_ms": 11216,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "dinner",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "But it worked.",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "hold",
+     "x_pct": 70,
+     "head": "heads/char_insider_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s005",
+   "start_ms": 11216,
+   "end_ms": 12965,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "skyline",
+   "transition": "cut",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "He showed it to the bosses.",
+   "props": [],
+   "overlays": [
+    {
+     "kind": "SpeedParticles",
+     "id": "sp5",
+     "in_ms": 11216,
+     "out_ms": 12615,
+     "mode": "speedlines"
+    }
+   ],
+   "characters": [
+    {
+     "id": "CHAR_ANALYST",
+     "name": "Analyst",
+     "voice": "CHAR_ANALYST",
+     "pose": "point",
+     "x_pct": 74,
+     "head": "heads/char_analyst_closed.png",
+     "glasses": true,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s006",
+   "start_ms": 12965,
+   "end_ms": 15414,
+   "act": 1,
+   "stage": "Stage3DVault",
+   "room": "office",
+   "transition": "cut",
+   "camera": {
+    "move": "pull_back",
+    "scale": 1.0
+   },
+   "subtitle": "They didn't celebrate.",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "cross",
+     "x_pct": 70,
+     "head": "heads/char_authority_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s008",
+   "start_ms": 15414,
+   "end_ms": 19546,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "vault",
+   "transition": "cut",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "Kodak made its money from film, and this machine didn't need any.",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_ANALYST",
+     "name": "Analyst",
+     "voice": "CHAR_ANALYST",
+     "pose": "point",
+     "x_pct": 26,
+     "head": "heads/char_analyst_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s009",
+   "start_ms": 19546,
+   "end_ms": 22555,
+   "act": 1,
+   "stage": "BlackTitleCard",
+   "room": "none",
+   "transition": "cut",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "So they kept it quiet",
+   "props": [],
+   "overlays": [],
+   "characters": [],
+   "splits": [],
+   "card_declared": false
+  },
+  {
+   "id": "s010",
+   "start_ms": 22555,
+   "end_ms": 24278,
+   "act": 1,
+   "stage": "Stage3DTrack",
+   "room": "dinner",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "pan_ud",
+    "scale": 1.0
+   },
+   "subtitle": "Other companies didn't wait.",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "hold",
+     "x_pct": 70,
+     "head": "heads/char_insider_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s011",
+   "start_ms": 24278,
+   "end_ms": 27725,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "screen",
+   "transition": "cut",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "Cameras went digital, and then they moved into phones.",
+   "props": [],
+   "overlays": [
+    {
+     "kind": "SpeedParticles",
+     "id": "sp11",
+     "in_ms": 24278,
+     "out_ms": 27175,
+     "mode": "speedlines"
+    }
+   ],
+   "characters": [
+    {
+     "id": "CHAR_ANALYST",
+     "name": "Analyst",
+     "voice": "CHAR_ANALYST",
+     "pose": "point",
+     "x_pct": 74,
+     "head": "heads/char_analyst_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s012",
+   "start_ms": 27725,
+   "end_ms": 30780,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "vault",
+   "transition": "cut",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "Kodak, the company that invented the idea, ended up filing for bankruptcy.",
+   "props": [],
+   "overlays": [
+    {
+     "kind": "LowerThird",
+     "id": "lt12",
+     "in_ms": 27845,
+     "out_ms": 29925,
+     "name": "A CAMERA WITH NO FILM",
+     "pose": "hold",
+     "sub": "KODAK"
+    }
+   ],
+   "characters": [
+    {
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "cross",
+     "x_pct": 70,
+     "head": "heads/char_authority_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s013",
+   "start_ms": 30780,
+   "end_ms": 31561,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "office",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "Kodak, the company that invented the idea, ended up filing for bankruptcy.",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "hold",
+     "x_pct": 30,
+     "head": "heads/char_insider_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s014",
+   "start_ms": 31561,
+   "end_ms": 33111,
+   "act": 1,
+   "stage": "BlackTitleCard",
+   "room": "none",
+   "transition": "cut",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "Kodak, the company that invented",
+   "props": [],
+   "overlays": [],
+   "characters": [],
+   "splits": [],
+   "card_declared": false
+  },
+  {
+   "id": "s015",
+   "start_ms": 33111,
+   "end_ms": 35786,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "office",
+   "transition": "cut",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "Sometimes a company doesn't miss the future.",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "cross",
+     "x_pct": 30,
+     "head": "heads/char_authority_closed.png",
+     "glasses": true,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s016",
+   "start_ms": 35786,
+   "end_ms": 38347,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "dinner",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "pan_lr",
+    "scale": 1.0
+   },
+   "subtitle": "It sees it, and protects the past instead.",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "hold",
+     "x_pct": 70,
+     "head": "heads/char_insider_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  }
+ ],
+ "sfx": [
+  {
+   "t_ms": 0,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 1660,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 1720,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 10208,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 14383,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 22555,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 30780,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 35786,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  }
+ ],
+ "title_cards": [],
+ "chapters": [
+  {
+   "t_ms": 0,
+   "title": "a camera with no film"
+  }
+ ]
+}
