@@ -113,6 +113,14 @@ export const PROPS = {
     { k: 'rect', x: 0.36, y: 0.02, w: 0.14, h: 0.16, fill: '#e0b45a', lw: 0.4 },
   ] },
 
+  chair: { w: 0.7, h: 1.0, shapes: [
+    { k: 'rect', x: 0.10, y: 0.52, w: 0.80, h: 0.10, fill: '#8d6029', lw: 0.8 },
+    { k: 'rect', x: 0.14, y: 0.10, w: 0.72, h: 0.44, fill: '#a9762f', lw: 0.8 },
+    { k: 'rect', x: 0.16, y: 0.62, w: 0.08, h: 0.38, fill: '#7a5222', lw: 0.6 },
+    { k: 'rect', x: 0.76, y: 0.62, w: 0.08, h: 0.38, fill: '#7a5222', lw: 0.6 },
+    { k: 'rect', x: 0.14, y: 0.20, w: 0.72, h: 0.08, fill: '#b9843f', lw: 0.4 },
+  ] },
+
   // ---- cameras and film
   camera: { w: 1.4, h: 1, shapes: [
     // light body, dark lens: a camera has to read as an object in a bright film, not as a hole in it
