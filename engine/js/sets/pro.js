@@ -22,6 +22,10 @@ export const FG_PRO = {
   stage: ['stageFgMic', 'stageFgWide'],
   restaurant: ['restFgTwo', 'restFgTable'],
   map_room: ['mapFgTable', 'mapFgWall'],
+  orbit: ['orbitFgLimb'],
+  satellite: ['satPanelFg'],
+  rocket: ['rocketFgPad'],
+  earth: ['earthFgArc'],
 };
 
 // ---------------------------------------------------------------- shared dressing bits
@@ -297,4 +301,138 @@ export function makeMapRoom(cfg = {}, ctx) {
   };
 }
 
-export const PRO_SETS = { boardroom: makeBoardroom, vault: makeVault, stage: makeStage, restaurant: makeRestaurant, map_room: makeMapRoom };
+
+// ---------------------------------------------------------------- SPACE FAMILY
+// A topic about orbit, satellites, rockets or a planet must not sit in the boardroom. These four sets are
+// built to the same contract as the rest and carry the same cast hooks (none placed: a space shot is the
+// object and the sky), so a space film reads as a space film.
+function starField(scene, n, seed = 5) {
+  const R = rng(seed);
+  const g = new THREE.BufferGeometry();
+  const pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    pos[i * 3] = (R() - 0.5) * 26; pos[i * 3 + 1] = (R() - 0.5) * 16; pos[i * 3 + 2] = -2 - R() * 22;
+    const w = 0.55 + R() * 0.45, warm = R() > 0.8;
+    col[i * 3] = w; col[i * 3 + 1] = warm ? w * 0.88 : w; col[i * 3 + 2] = warm ? w * 0.7 : w;
+  }
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const m = new THREE.PointsMaterial({ size: 0.06, vertexColors: true, transparent: true, opacity: 0.95, sizeAttenuation: true });
+  const pts = new THREE.Points(g, m); scene.add(pts);
+  return pts;
+}
+function satellite(scene, pos, scale = 1) {
+  const g = new THREE.Group(); g.position.set(...pos); g.scale.setScalar(scale); scene.add(g);
+  g.add(box(0.5, 0.5, 0.5, 0xe8e2d2, [0, 0, 0], { outline: 0.012 }));
+  g.add(box(1.5, 0.06, 0.62, 0x3f6fc4, [-1.05, 0, 0], { outline: 0.01 }));
+  g.add(box(1.5, 0.06, 0.62, 0x3f6fc4, [1.05, 0, 0], { outline: 0.01 }));
+  g.add(box(0.1, 0.1, 0.1, 0xffd34a, [0, 0.32, 0], { outline: 0.006 }));
+  const dish = new THREE.Mesh(new THREE.SphereGeometry(0.26, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2.4), mat(0xe8e2d2));
+  dish.rotation.x = Math.PI; dish.position.set(0, -0.32, 0); g.add(dish);
+  return g;
+}
+export function makeOrbit(cfg = {}, ctx) {
+  const scene = new THREE.Scene();
+  starField(scene, 1100, 9);
+  const earth = new THREE.Mesh(new THREE.SphereGeometry(7.2, 48, 36), mat(0x1d4f7a, { emissive: 0x0b2036 }));
+  earth.position.set(-1.2, -7.4, -5.5); scene.add(earth);
+  const atmo = new THREE.Mesh(new THREE.SphereGeometry(7.45, 48, 36), basic(0x78dcff, { transparent: true, opacity: 0.14 }));
+  atmo.position.copy(earth.position); scene.add(atmo);
+  const sats = [];
+  for (let i = 0; i < 7; i++) sats.push(satellite(scene, [(i - 3) * 1.35, 0.9 + Math.sin(i) * 0.5, -1.6 - (i % 3) * 1.1], 0.5 + (i % 3) * 0.12));
+  scene.add(new THREE.HemisphereLight(0xc8d8f0, 0x141c2c, 1.15));
+  scene.add(new THREE.DirectionalLight(0xffffff, 1.6).translateX(4).translateY(5).translateZ(4));
+  scene.add(pointLight(0xfff0d0, 3.0, 30, [5, 6, 4]));
+  const F = fgSet(scene, FG_PRO.orbit);
+  { const g = F.groups.orbitFgLimb; g.add(plane(9, 3.2, basic(0x0b1220, { transparent: true, opacity: 0.85 }), [0, -2.4, 1.6])); }
+  return {
+    scene, setFg: F.set, fgGroups: Object.keys(F.groups), cards: [],
+    update(st) {
+      const T = st.T;
+      earth.rotation.y = T * 0.05;
+      sats.forEach((s, i) => { s.position.x += Math.sin(T * 0.25 + i) * 0.0016; s.rotation.y = T * 0.2 + i; });
+    },
+  };
+}
+export function makeSatellite(cfg = {}, ctx) {
+  const scene = new THREE.Scene();
+  starField(scene, 900, 13);
+  const hero = satellite(scene, [0.1, 0.75, -1.1], 1.9);
+  hero.rotation.set(0.18, -0.5, 0.08);
+  const earthEdge = new THREE.Mesh(new THREE.SphereGeometry(9.5, 40, 28), mat(0x24597f, { emissive: 0x0a1a2a }));
+  earthEdge.position.set(2.6, -10.2, -6.0); scene.add(earthEdge);
+  scene.add(new THREE.HemisphereLight(0xc8d8f0, 0x141c2c, 1.1));
+  scene.add(new THREE.DirectionalLight(0xffffff, 1.7).translateX(-4).translateY(5).translateZ(3));
+  scene.add(pointLight(0xfff0d0, 3.0, 22, [-4, 5, 3]));
+  const F = fgSet(scene, FG_PRO.satellite);
+  { const g = F.groups.satPanelFg; g.add(box(1.1, 0.06, 0.4, 0x2b4a86, [1.5, -0.9, 1.2], { outline: 0.012 })); }
+  return {
+    scene, setFg: F.set, fgGroups: Object.keys(F.groups), cards: [],
+    update(st) { hero.rotation.y = -0.5 + Math.sin(st.T * 0.3) * 0.12; },
+  };
+}
+export function makeRocket(cfg = {}, ctx) {
+  const scene = new THREE.Scene();
+  starField(scene, 500, 21);
+  // The set units here render about twice their nominal size on screen, so the vehicle is built small and
+  // placed around the frame centre: a stack that runs off the top is a rendering fault, not a style.
+  const veh = new THREE.Group(); veh.position.set(0, 0.1, -1.0); scene.add(veh);
+  veh.add(box(0.55, 1.5, 0.55, 0xf1ebdd, [0, 0, 0], { outline: 0.008 }));       // stack
+  veh.add(box(0.44, 0.34, 0.44, 0xe2452f, [0, 0.92, 0], { outline: 0.007 }));   // nose section
+  veh.add(box(0.24, 0.2, 0.24, 0xe2452f, [0, 1.19, 0], { outline: 0.006 }));    // tip
+  for (const sgn of [-1, 1]) veh.add(box(0.07, 0.44, 0.3, 0xe2452f, [sgn * 0.32, -0.9, 0], { outline: 0.005 }));
+  scene.add(box(3.6, 0.18, 1.7, 0x2a2a30, [0, -1.35, -1.0], { outline: 0.01 }));  // the pad
+  for (const sgn of [-1, 1]) scene.add(box(0.05, 1.3, 0.05, 0x4a4a54, [sgn * 0.9, -0.6, -1.6], { outline: 0.004 }));
+  const flame = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 12), basic(0xffb347, { transparent: true, opacity: 0.85 }));
+  flame.position.set(0, -0.78, -1.0); flame.scale.set(1.0, 1.6, 1.0); scene.add(flame);
+  const smoke = cityBokeh(scene, 10, 7, [-1.6, 1.6, -1.2, -0.7, -1.4, -0.5]);
+  scene.add(new THREE.HemisphereLight(0xc8d8f0, 0x1a1410, 1.15));
+  scene.add(new THREE.DirectionalLight(0xffffff, 1.7).translateX(3).translateY(4).translateZ(4));
+  scene.add(pointLight(0xffb347, 3.0, 12, [0, -0.8, -0.4]));
+  const F = fgSet(scene, FG_PRO.rocket);
+  { const g = F.groups.rocketFgPad; g.add(box(1.6, 0.1, 0.5, 0x1f1f24, [0, -1.5, 0.4], { outline: 0.008 })); }
+  return {
+    scene, setFg: F.set, fgGroups: Object.keys(F.groups), cards: [],
+    update(st) { const T = st.T; flame.material.opacity = 0.6 + Math.sin(T * 18) * 0.2; smoke(T); },
+  };
+}
+export function makeEarth(cfg = {}, ctx) {
+  const scene = new THREE.Scene();
+  starField(scene, 700, 31);
+  const globe = new THREE.Group(); globe.position.set(0.4, 0.6, -2.2); scene.add(globe);
+  const land = canvasTex(512, 256, (g, w, h) => {
+    const R = rng(77);
+    g.fillStyle = '#1d5c88'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 26; i++) {
+      g.beginPath();
+      const cx = R() * w, cy = h * 0.15 + R() * h * 0.7, rr = 14 + R() * 46;
+      for (let k = 0; k <= 12; k++) {
+        const a = (k / 12) * Math.PI * 2, rad = rr * (0.6 + R() * 0.6);
+        const x = cx + Math.cos(a) * rad * 1.5, y = cy + Math.sin(a) * rad * 0.7;
+        k ? g.lineTo(x, y) : g.moveTo(x, y);
+      }
+      g.closePath(); g.fillStyle = R() > 0.45 ? '#2f7a4a' : '#6f6a3a'; g.fill();
+    }
+  }, {});
+  const globeMat = basic(0xffffff, { map: land.tex });
+  globe.add(new THREE.Mesh(new THREE.SphereGeometry(1.55, 40, 30), globeMat));
+  for (let i = 0; i < 9; i++) {
+    const lat = -1.1 + i * 0.26;
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(Math.cos(lat) * 1.56, 0.006, 6, 48), basic(0x9fd8ff, { transparent: true, opacity: 0.35 }));
+    ring.rotation.x = Math.PI / 2; ring.position.y = Math.sin(lat) * 1.56; globe.add(ring);
+  }
+  const halo = new THREE.Mesh(new THREE.SphereGeometry(1.68, 36, 26), basic(0x78dcff, { transparent: true, opacity: 0.1 }));
+  globe.add(halo);
+  scene.add(new THREE.HemisphereLight(0xc8d8f0, 0x101826, 1.05));
+  scene.add(new THREE.DirectionalLight(0xffffff, 1.9).translateX(-4).translateY(3.5).translateZ(3));
+  scene.add(pointLight(0xfff0d0, 2.8, 18, [-4, 3.5, 3]));
+  const F = fgSet(scene, FG_PRO.earth);
+  { const g = F.groups.earthFgArc; g.add(plane(8, 2.4, basic(0x060a12, { transparent: true, opacity: 0.9 }), [0, -2.6, 1.2])); }
+  return {
+    scene, setFg: F.set, fgGroups: Object.keys(F.groups), cards: [],
+    update(st) { globe.rotation.y = st.T * 0.12; },
+  };
+}
+
+export const PRO_SETS = { boardroom: makeBoardroom, vault: makeVault, stage: makeStage, restaurant: makeRestaurant,
+  map_room: makeMapRoom, orbit: makeOrbit, satellite: makeSatellite, rocket: makeRocket, earth: makeEarth };

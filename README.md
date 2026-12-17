@@ -221,6 +221,32 @@ then the procedural WAV. Four CC0 foley files were added for the frequent cues (
 `title_hit`), with title, creator, licence and source page in `assets/sfx/LICENSES.json`. Both example projects now
 resolve **every** cue to a real file.
 
+### Labels and numbers (no placeholders, ever)
+
+- There are no canned captions. The label pools that shipped "THE CURVE", "THE PRICE", "ONE BAD DAY" and the
+  rest are gone from `pipeline/3_director_compiler.py` and from `engine/js/props2d.js`.
+- Every counter, chart, gauge and receipt carries a number **the beat actually says**. `pipeline/beatnum.py`
+  reads spelled-out numbers ("five point two billion dollars" -> the 5.2 billion form, "thirteen thousand one
+  hundred and eighty two" -> 13,182) and the brief binds that value to the prop. A data prop on a beat with no
+  number is not drawn at all; the shot falls back to a short caption built from the beat's own words.
+- Counters roll in the same compact units as their label, so a rolling number can never print raw billions
+  across the frame.
+- Lower thirds carry the chapter title and the film topic in a box measured from the text. Polaroids are off:
+  the engine has no photo content for them and a blank card reads as a fault.
+- `tools/visual_qa.py` is the gate. It reads the briefs and the resolved timeline, and with `--video` it also
+  samples the encoded film at 1 fps. It fails on canned captions, placeholder values (0 to 100, 0 to 1000000,
+  0.1 to 0.86), canned chart series, a caption that is a sentence, a box too small for its text, a polaroid
+  with no image, a receipt with no lines, a blank frame, bright text on the frame edge, and a film whose topic
+  has a visual family but does not use it.
+
+### Topic families
+
+A film's subject picks its set pool. A space topic (satellite, starlink, rocket, orbit, spacex, mars, moon,
+nasa, asteroid, telescope, launch, cosmos, planet) draws from `orbit`, `satellite`, `rocket` and `earth`, which
+are built to the same contract as the room sets and keep their own framing (a room camera preset has no person
+to walk toward and cropped the object out of frame). Other topics keep the room sets. A beat that names a
+court, a city or a map still pulls those sets, so a space film can cut to a courtroom.
+
 ## 7. Checks
 
 ```bash

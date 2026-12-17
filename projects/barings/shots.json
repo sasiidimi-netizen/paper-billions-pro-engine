@@ -398,10 +398,11 @@
      "out": 1.08,
      "x": 960,
      "y": 235,
-     "text": "THE PRICE",
+     "text": "LONDON",
      "from": 0,
-     "to": 100,
+     "to": 79.0,
      "prefix": "",
+     "suffix": "",
      "size": 130,
      "color": "#ffd34a"
     }
@@ -454,22 +455,6 @@
    },
    "hide": [
     "dot"
-   ],
-   "props2d": [
-    {
-     "kind": "receipt",
-     "id": "c1b0_ReceiptMachine_1",
-     "in": 1.18,
-     "out": 4.68,
-     "x": 430,
-     "y": 560,
-     "text": "THE BET",
-     "lines": [
-      "ONE ORDER",
-      "ONE BAD DAY",
-      "TOTAL: ALL OF IT"
-     ]
-    }
    ]
   },
   {
@@ -518,28 +503,13 @@
    ],
    "props2d": [
     {
-     "kind": "counter",
-     "id": "c1b0_CounterBoard_2",
-     "in": 4.78,
-     "out": 8.22,
-     "x": 960,
-     "y": 235,
-     "text": "THE PEAK",
-     "from": 0,
-     "to": 100,
-     "prefix": "",
-     "size": 130,
-     "color": "#ffd34a"
-    },
-    {
      "kind": "lowerthird",
      "id": "lt2",
      "in": 4.84,
      "out": 6.92,
-     "x": 372,
+     "x": 60,
      "y": 858,
-     "w": 620,
-     "name": "IN LONDON, A BANK FOUNDED",
+     "name": "COLD OPEN",
      "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDES"
     }
    ]
@@ -587,31 +557,6 @@
    },
    "hide": [
     "gus"
-   ],
-   "props2d": [
-    {
-     "kind": "scale",
-     "id": "c1b0_ScaleProp_3",
-     "in": 8.32,
-     "out": 8.872,
-     "x": 1490,
-     "y": 560,
-     "text": "LONDON BANK",
-     "tilt": 0.26,
-     "left": "PAID",
-     "right": "KEPT"
-    },
-    {
-     "kind": "polaroid",
-     "id": "ps3",
-     "in": 8.46,
-     "out": 8.912,
-     "x": 1520,
-     "y": 620,
-     "w": 280,
-     "caption": "8",
-     "rot": -0.07
-    }
    ]
   },
   {
@@ -651,22 +596,6 @@
    },
    "hide": [
     "dot"
-   ],
-   "props2d": [
-    {
-     "kind": "counter",
-     "id": "c1b0_CounterBoard_4",
-     "in": 8.972,
-     "out": 9.872,
-     "x": 960,
-     "y": 235,
-     "text": "THE FALL",
-     "from": 0,
-     "to": 100,
-     "prefix": "",
-     "size": 130,
-     "color": "#ffd34a"
-    }
    ]
   },
   {
@@ -745,19 +674,10 @@
      "out": 15.74,
      "x": 1490,
      "y": 560,
-     "text": "THE CURVE",
+     "text": "EIGHTS",
      "series": [
-      8,
-      14,
-      11,
-      22,
-      30,
-      26,
-      44,
-      60,
-      52,
-      78,
-      96
+      5.0,
+      40.0
      ],
      "w": 470,
      "h": 250
@@ -806,28 +726,13 @@
    ],
    "props2d": [
     {
-     "kind": "counter",
-     "id": "c1b3_CounterBoard_8",
-     "in": 15.84,
-     "out": 18.24,
-     "x": 960,
-     "y": 235,
-     "text": "THE PRICE",
-     "from": 0,
-     "to": 100,
-     "prefix": "",
-     "size": 130,
-     "color": "#ffd34a"
-    },
-    {
      "kind": "lowerthird",
      "id": "lt8",
      "in": 15.9,
      "out": 17.98,
-     "x": 372,
+     "x": 60,
      "y": 858,
-     "w": 620,
-     "name": "THE FIVE EIGHTS ACCOUNT",
+     "name": "COLD OPEN",
      "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDES"
     }
    ]
@@ -868,21 +773,7 @@
    },
    "act": {
     "dot": "dotKeys"
-   },
-   "props2d": [
-    {
-     "kind": "gauge",
-     "id": "c1b3_GaugeProp_9",
-     "in": 18.34,
-     "out": 19.74,
-     "x": 430,
-     "y": 560,
-     "text": "FIVE EIGHTS",
-     "from": 0.1,
-     "to": 0.86,
-     "r": 130
-    }
-   ]
+   }
   },
   {
    "id": "s010",
@@ -920,23 +811,7 @@
    },
    "act": {
     "dot": "dotKeys"
-   },
-   "props2d": [
-    {
-     "kind": "counter",
-     "id": "c1b3_CounterBoard_10",
-     "in": 19.84,
-     "out": 20.812,
-     "x": 960,
-     "y": 235,
-     "text": "THE PEAK",
-     "from": 0,
-     "to": 100,
-     "prefix": "",
-     "size": 130,
-     "color": "#ffd34a"
-    }
-   ]
+   }
   },
   {
    "id": "s011",
@@ -976,7 +851,7 @@
    },
    "props2d": [
     {
-     "kind": "scale",
+     "kind": "counter",
      "id": "int21",
      "in": 21.162,
      "out": 24.51,
@@ -984,36 +859,17 @@
      "y": 520,
      "w": 760,
      "h": 420,
-     "size": 64,
-     "series": [
-      8,
-      12,
-      10,
-      18,
-      26,
-      24,
-      38,
-      52,
-      49,
-      71,
-      96
-     ],
-     "from": 0.05,
-     "to": 0.9,
-     "r": 190,
-     "tilt": 0.3,
-     "left": "PAID",
-     "right": "KEPT",
-     "text": "THE NUMBER",
-     "lines": [
-      "ONE ORDER",
-      "ONE BAD DAY",
-      "TOTAL: ALL OF IT"
-     ]
+     "size": 96,
+     "from": 0,
+     "to": 25.0,
+     "prefix": "",
+     "suffix": "",
+     "text": "25",
+     "color": "#ffd34a"
     }
    ],
    "hide": [],
-   "interrupt": "scale",
+   "interrupt": "counter",
    "tag": {
     "text": "THE ERROR ACCOUNT",
     "t0": 21.16,
@@ -1061,16 +917,14 @@
    },
    "props2d": [
     {
-     "kind": "scale",
-     "id": "c2b0_ScaleProp_12",
-     "in": 24.62,
-     "out": 26.52,
-     "x": 1490,
-     "y": 560,
+     "kind": "tagcaption",
+     "id": "fill0",
+     "in": 24.61,
+     "out": 26.51,
+     "x": 1470,
+     "y": 300,
      "text": "NICK LEESON",
-     "tilt": 0.26,
-     "left": "PAID",
-     "right": "KEPT"
+     "size": 64
     }
    ]
   },
@@ -1114,38 +968,13 @@
    ],
    "props2d": [
     {
-     "kind": "chart",
-     "id": "c2b0_ChartTrack_13",
-     "in": 26.62,
-     "out": 28.04,
-     "x": 430,
-     "y": 560,
-     "text": "THE FALL",
-     "series": [
-      8,
-      14,
-      11,
-      22,
-      30,
-      26,
-      44,
-      60,
-      52,
-      78,
-      96
-     ],
-     "w": 470,
-     "h": 250
-    },
-    {
      "kind": "lowerthird",
      "id": "lt13",
      "in": 26.68,
      "out": 28.08,
-     "x": 372,
+     "x": 60,
      "y": 858,
-     "w": 620,
-     "name": "NICK LEESON WAS SENT",
+     "name": "THE ERROR ACCOUNT",
      "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDES"
     }
    ]
@@ -1189,22 +1018,6 @@
    },
    "hide": [
     "dot"
-   ],
-   "props2d": [
-    {
-     "kind": "receipt",
-     "id": "c2b0_ReceiptMachine_14",
-     "in": 28.14,
-     "out": 29.4,
-     "x": 1490,
-     "y": 560,
-     "text": "THE SALE",
-     "lines": [
-      "ONE ORDER",
-      "ONE BAD DAY",
-      "TOTAL: ALL OF IT"
-     ]
-    }
    ]
   },
   {
@@ -1246,32 +1059,6 @@
    },
    "hide": [
     "gus"
-   ],
-   "props2d": [
-    {
-     "kind": "chart",
-     "id": "c2b0_ChartTrack_15",
-     "in": 29.5,
-     "out": 31.544,
-     "x": 1490,
-     "y": 560,
-     "text": "THE CURVE",
-     "series": [
-      8,
-      14,
-      11,
-      22,
-      30,
-      26,
-      44,
-      60,
-      52,
-      78,
-      96
-     ],
-     "w": 470,
-     "h": 250
-    }
    ]
   },
   {
@@ -1336,10 +1123,11 @@
      "out": 33.82,
      "x": 960,
      "y": 235,
-     "text": "THE FALL",
+     "text": "END",
      "from": 0,
-     "to": 100,
+     "to": 827000000.0,
      "prefix": "",
+     "suffix": "",
      "size": 130,
      "color": "#ffd34a"
     }
@@ -1387,40 +1175,14 @@
    ],
    "props2d": [
     {
-     "kind": "receipt",
-     "id": "c2b1_ReceiptMachine_18",
-     "in": 33.92,
-     "out": 37.3,
-     "x": 430,
-     "y": 560,
-     "text": "THE BET",
-     "lines": [
-      "ONE ORDER",
-      "ONE BAD DAY",
-      "TOTAL: ALL OF IT"
-     ]
-    },
-    {
      "kind": "lowerthird",
      "id": "lt18",
      "in": 33.98,
      "out": 36.06,
-     "x": 372,
+     "x": 60,
      "y": 858,
-     "w": 620,
-     "name": "BY THE END, THE HOLE",
+     "name": "THE ERROR ACCOUNT",
      "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDES"
-    },
-    {
-     "kind": "polaroid",
-     "id": "ps18",
-     "in": 34.06,
-     "out": 35.86,
-     "x": 1520,
-     "y": 620,
-     "w": 280,
-     "caption": "THE",
-     "rot": -0.07
     }
    ]
   },
@@ -1467,22 +1229,6 @@
    },
    "hide": [
     "gus"
-   ],
-   "props2d": [
-    {
-     "kind": "counter",
-     "id": "c2b1_CounterBoard_19",
-     "in": 37.4,
-     "out": 39.42,
-     "x": 960,
-     "y": 235,
-     "text": "THE PRICE",
-     "from": 0,
-     "to": 100,
-     "prefix": "",
-     "size": 130,
-     "color": "#ffd34a"
-    }
    ]
   },
   {
@@ -1528,20 +1274,6 @@
    },
    "hide": [
     "gus"
-   ],
-   "props2d": [
-    {
-     "kind": "scale",
-     "id": "c2b1_ScaleProp_20",
-     "in": 39.52,
-     "out": 40.496,
-     "x": 1490,
-     "y": 560,
-     "text": "HOLE EIGHT",
-     "tilt": 0.26,
-     "left": "PAID",
-     "right": "KEPT"
-    }
    ]
   },
   {
@@ -1625,16 +1357,19 @@
    ],
    "props2d": [
     {
-     "kind": "gauge",
+     "kind": "counter",
      "id": "c3b0_GaugeProp_22",
      "in": 43.0,
      "out": 45.66,
-     "x": 1490,
-     "y": 560,
-     "text": "FEBRUARY NINETEEN",
-     "from": 0.1,
-     "to": 0.86,
-     "r": 130
+     "x": 960,
+     "y": 235,
+     "text": "FEBRUARY",
+     "from": 0,
+     "to": 114.0,
+     "prefix": "",
+     "suffix": "",
+     "size": 130,
+     "color": "#ffd34a"
     }
    ],
    "tag": {
@@ -1692,10 +1427,9 @@
      "id": "lt23",
      "in": 45.82,
      "out": 47.9,
-     "x": 372,
+     "x": 60,
      "y": 858,
-     "w": 620,
-     "name": "IN FEBRUARY NINETEEN",
+     "name": "ONE POUND",
      "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDES"
     }
    ]
@@ -1739,20 +1473,6 @@
    },
    "hide": [
     "dot"
-   ],
-   "props2d": [
-    {
-     "kind": "scale",
-     "id": "c3b0_ScaleProp_24",
-     "in": 48.58,
-     "out": 49.96,
-     "x": 1490,
-     "y": 560,
-     "text": "FEBRUARY NINETEEN",
-     "tilt": 0.26,
-     "left": "PAID",
-     "right": "KEPT"
-    }
    ]
   },
   {
@@ -1845,16 +1565,19 @@
    },
    "props2d": [
     {
-     "kind": "gauge",
+     "kind": "counter",
      "id": "c3b1_GaugeProp_27",
      "in": 55.288,
      "out": 58.02,
-     "x": 1490,
-     "y": 560,
-     "text": "LEESON CONVICTED",
-     "from": 0.1,
-     "to": 0.86,
-     "r": 130
+     "x": 960,
+     "y": 235,
+     "text": "LEESON",
+     "from": 0,
+     "to": 4.0,
+     "prefix": "",
+     "suffix": "",
+     "size": 130,
+     "color": "#ffd34a"
     }
    ]
   },
@@ -1896,28 +1619,13 @@
    },
    "props2d": [
     {
-     "kind": "receipt",
-     "id": "c3b1_ReceiptMachine_28",
-     "in": 58.12,
-     "out": 61.24,
-     "x": 1490,
-     "y": 560,
-     "text": "THE BET",
-     "lines": [
-      "ONE ORDER",
-      "ONE BAD DAY",
-      "TOTAL: ALL OF IT"
-     ]
-    },
-    {
      "kind": "lowerthird",
      "id": "lt28",
      "in": 58.18,
      "out": 60.26,
-     "x": 372,
+     "x": 60,
      "y": 858,
-     "w": 620,
-     "name": "LEESON WAS CONVICTED",
+     "name": "ONE POUND",
      "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDES"
     }
    ]
@@ -1961,20 +1669,6 @@
    },
    "hide": [
     "gus"
-   ],
-   "props2d": [
-    {
-     "kind": "gauge",
-     "id": "c3b1_GaugeProp_29",
-     "in": 61.34,
-     "out": 63.54,
-     "x": 1490,
-     "y": 560,
-     "text": "LEESON CONVICTED",
-     "from": 0.1,
-     "to": 0.86,
-     "r": 130
-    }
    ]
   },
   {
@@ -2009,16 +1703,14 @@
    },
    "props2d": [
     {
-     "kind": "scale",
-     "id": "c3b1_ScaleProp_30",
-     "in": 63.64,
-     "out": 65.32,
-     "x": 1490,
-     "y": 560,
-     "text": "LEESON CONVICTED",
-     "tilt": 0.26,
-     "left": "PAID",
-     "right": "KEPT"
+     "kind": "tagcaption",
+     "id": "fill1",
+     "in": 63.63,
+     "out": 65.31,
+     "x": 1470,
+     "y": 300,
+     "text": "LEESON SINGAPORE",
+     "size": 64
     }
    ]
   },
@@ -2056,16 +1748,14 @@
    },
    "props2d": [
     {
-     "kind": "gauge",
-     "id": "c3b1_GaugeProp_31",
-     "in": 65.42,
-     "out": 66.444,
-     "x": 1490,
-     "y": 560,
-     "text": "LEESON CONVICTED",
-     "from": 0.1,
-     "to": 0.86,
-     "r": 130
+     "kind": "tagcaption",
+     "id": "fill2",
+     "in": 65.41,
+     "out": 66.734,
+     "x": 1470,
+     "y": 300,
+     "text": "LEESON SINGAPORE",
+     "size": 64
     }
    ]
   },

@@ -8,7 +8,7 @@
    "f0": 0,
    "f1": 72,
    "type": "pic",
-   "set": "restaurant",
+   "set": "orbit",
    "move": {
     "push": 0.05
    },
@@ -22,7 +22,7 @@
    "f0": 72,
    "f1": 129,
    "type": "pic",
-   "set": "restaurant",
+   "set": "orbit",
    "move": {
     "push": 0.05
    },
@@ -36,7 +36,7 @@
    "f0": 129,
    "f1": 189,
    "type": "pic",
-   "set": "den",
+   "set": "satellite",
    "move": {
     "pan": [
      0.35,
@@ -54,7 +54,7 @@
    "f0": 189,
    "f1": 223,
    "type": "pic",
-   "set": "den",
+   "set": "satellite",
    "move": {
     "pan": [
      0,
@@ -84,7 +84,7 @@
    "f0": 265,
    "f1": 361,
    "type": "pic",
-   "set": "restaurant",
+   "set": "orbit",
    "move": {},
    "preset": "wide",
    "mood": "cold_blue"
@@ -96,7 +96,7 @@
    "f0": 361,
    "f1": 460,
    "type": "pic",
-   "set": "desk",
+   "set": "rocket",
    "move": {
     "push": 0.05
    },
@@ -110,7 +110,7 @@
    "f0": 460,
    "f1": 494,
    "type": "pic",
-   "set": "desk",
+   "set": "rocket",
    "move": {
     "push": -0.035
    },
@@ -124,7 +124,7 @@
    "f0": 494,
    "f1": 567,
    "type": "pic",
-   "set": "city",
+   "set": "earth",
    "move": {
     "push": 0.05
    },
@@ -150,7 +150,7 @@
    "f0": 606,
    "f1": 706,
    "type": "pic",
-   "set": "city",
+   "set": "earth",
    "move": {
     "push": 0.05
    },
@@ -164,7 +164,7 @@
    "f0": 706,
    "f1": 786,
    "type": "pic",
-   "set": "vault",
+   "set": "satellite",
    "move": {
     "pan": [
      0.35,
@@ -182,7 +182,7 @@
    "f0": 786,
    "f1": 894,
    "type": "pic",
-   "set": "vault",
+   "set": "rocket",
    "move": {
     "pan": [
      0,
@@ -190,7 +190,7 @@
      0
     ]
    },
-   "preset": "over_shoulder",
+   "preset": "wide",
    "mood": "cold_blue"
   },
   {
@@ -200,7 +200,7 @@
    "f0": 894,
    "f1": 976,
    "type": "pic",
-   "set": "server",
+   "set": "desk",
    "move": {},
    "preset": "wide",
    "mood": "cold_blue"
@@ -212,7 +212,7 @@
    "f0": 976,
    "f1": 1026,
    "type": "pic",
-   "set": "server",
+   "set": "desk",
    "move": {
     "push": 0.05
    },
@@ -226,7 +226,7 @@
    "f0": 1026,
    "f1": 1061,
    "type": "pic",
-   "set": "boardroom",
+   "set": "earth",
    "move": {
     "push": 0.04
    },
@@ -240,11 +240,11 @@
    "f0": 1061,
    "f1": 1185,
    "type": "pic",
-   "set": "boardroom",
+   "set": "den",
    "move": {
     "push": 0.05
    },
-   "preset": "over_shoulder",
+   "preset": "wide",
    "mood": "crisis_red"
   },
   {

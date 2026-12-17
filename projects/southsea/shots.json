@@ -80,14 +80,26 @@
     "io"
    ],
    [
-    25.62,
+    22.26,
     "readScreen",
     0.18,
     "io"
    ],
    [
-    26.17,
+    22.81,
     "doubleTake",
+    0.22,
+    "back"
+   ],
+   [
+    25.5,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    26.17,
+    "frozen",
     0.22,
     "back"
    ],
@@ -99,7 +111,7 @@
    ],
    [
     29.77,
-    "frozen",
+    "shakeNo",
     0.22,
     "back"
    ],
@@ -111,12 +123,24 @@
    ],
    [
     32.79,
-    "shakeNo",
+    "sparkle",
     0.22,
     "back"
    ],
    [
     34.628,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    35.161,
+    "lookLeft",
+    0.22,
+    "back"
+   ],
+   [
+    35.808,
     "readScreen",
     0.25,
     "io"
@@ -129,7 +153,7 @@
    ],
    [
     43.154,
-    "sparkle",
+    "browUp",
     0.22,
     "back"
    ],
@@ -155,42 +179,6 @@
    ],
    [
     0.88,
-    "mugIdle",
-    0.25,
-    "io"
-   ],
-   [
-    22.26,
-    "mugIdle",
-    0.18,
-    "io"
-   ],
-   [
-    22.81,
-    "browUp",
-    0.22,
-    "back"
-   ],
-   [
-    25.5,
-    "mugIdle",
-    0.25,
-    "io"
-   ],
-   [
-    34.748,
-    "mugIdle",
-    0.18,
-    "io"
-   ],
-   [
-    35.161,
-    "sweatDrop",
-    0.22,
-    "back"
-   ],
-   [
-    35.808,
     "mugIdle",
     0.25,
     "io"
@@ -269,20 +257,6 @@
    },
    "hide": [
     "dot"
-   ],
-   "props2d": [
-    {
-     "kind": "scale",
-     "id": "a1b0_ScaleProp_0",
-     "in": 0.06,
-     "out": 0.96,
-     "x": 430,
-     "y": 560,
-     "text": "LONDON SOUTH",
-     "tilt": 0.26,
-     "left": "PAID",
-     "right": "KEPT"
-    }
    ],
    "tag": {
     "text": "COLD OPEN",
@@ -380,38 +354,13 @@
    ],
    "props2d": [
     {
-     "kind": "chart",
-     "id": "a1b0_ChartTrack_2",
-     "in": 4.66,
-     "out": 6.008,
-     "x": 1490,
-     "y": 560,
-     "text": "THE CURVE",
-     "series": [
-      8,
-      14,
-      11,
-      22,
-      30,
-      26,
-      44,
-      60,
-      52,
-      78,
-      96
-     ],
-     "w": 470,
-     "h": 250
-    },
-    {
      "kind": "lowerthird",
      "id": "lt2",
      "in": 4.72,
      "out": 6.048,
-     "x": 372,
+     "x": 60,
      "y": 858,
-     "w": 620,
-     "name": "IN LONDON, THE SOUTH SEA",
+     "name": "COLD OPEN",
      "sub": "HOW THE SOUTH SEA BUBBLE BURST"
     }
    ]
@@ -507,25 +456,14 @@
    },
    "props2d": [
     {
-     "kind": "chart",
-     "id": "fall5",
+     "kind": "tagcaption",
+     "id": "fill0",
      "in": 10.266,
      "out": 12.69,
-     "x": 1490,
-     "y": 560,
-     "w": 470,
-     "h": 250,
-     "series": [
-      10,
-      18,
-      26,
-      22,
-      40,
-      62,
-      90,
-      78,
-      120
-     ]
+     "x": 1470,
+     "y": 300,
+     "text": "STORY ABOUT",
+     "size": 64
     }
    ]
   },
@@ -563,16 +501,14 @@
    },
    "props2d": [
     {
-     "kind": "scale",
-     "id": "a1b3_ScaleProp_6",
-     "in": 12.8,
-     "out": 15.296,
-     "x": 1490,
-     "y": 560,
-     "text": "THIS STORY",
-     "tilt": 0.26,
-     "left": "PAID",
-     "right": "KEPT"
+     "kind": "tagcaption",
+     "id": "fill1",
+     "in": 12.79,
+     "out": 15.286,
+     "x": 1470,
+     "y": 300,
+     "text": "STORY ABOUT",
+     "size": 64
     }
    ]
   },
@@ -659,26 +595,28 @@
    ],
    "props2d": [
     {
-     "kind": "gauge",
+     "kind": "counter",
      "id": "a1b4_GaugeProp_8",
      "in": 16.596,
      "out": 18.44,
-     "x": 1490,
-     "y": 560,
-     "text": "THIRTY DAYS",
-     "from": 0.1,
-     "to": 0.86,
-     "r": 130
+     "x": 960,
+     "y": 235,
+     "text": "DAYS",
+     "from": 0,
+     "to": 30.0,
+     "prefix": "",
+     "suffix": "",
+     "size": 130,
+     "color": "#ffd34a"
     },
     {
      "kind": "lowerthird",
      "id": "lt8",
      "in": 16.656,
      "out": 18.48,
-     "x": 372,
+     "x": 60,
      "y": 858,
-     "w": 620,
-     "name": "THIRTY DAYS.",
+     "name": "COLD OPEN",
      "sub": "HOW THE SOUTH SEA BUBBLE BURST"
     }
    ]
@@ -722,7 +660,7 @@
     "boardFgWide"
    ],
    "armW": {
-    "gus": 2.7
+    "dot": 2.7
    },
    "preset": "wide",
    "mood": "warm_amber",
@@ -732,7 +670,7 @@
     "lift": 0.0
    },
    "act": {
-    "gus": "gusKeys"
+    "dot": "dotKeys"
    },
    "hide": [
     "dot",
@@ -740,7 +678,7 @@
    ],
    "props2d": [
     {
-     "kind": "gauge",
+     "kind": "counter",
      "id": "int22",
      "in": 22.31,
      "out": 25.57,
@@ -748,35 +686,16 @@
      "y": 520,
      "w": 760,
      "h": 420,
-     "size": 64,
-     "series": [
-      8,
-      12,
-      10,
-      18,
-      26,
-      24,
-      38,
-      52,
-      49,
-      71,
-      96
-     ],
-     "from": 0.05,
-     "to": 0.9,
-     "r": 190,
-     "tilt": 0.3,
-     "left": "PAID",
-     "right": "KEPT",
-     "text": "THE NUMBER",
-     "lines": [
-      "ONE ORDER",
-      "ONE BAD DAY",
-      "TOTAL: ALL OF IT"
-     ]
+     "size": 96,
+     "from": 0,
+     "to": 200000.0,
+     "prefix": "",
+     "suffix": "",
+     "text": "200,000",
+     "color": "#ffd34a"
     }
    ],
-   "interrupt": "gauge"
+   "interrupt": "counter"
   },
   {
    "id": "s011",
@@ -821,43 +740,6 @@
    },
    "hide": [
     "gus"
-   ],
-   "props2d": [
-    {
-     "kind": "chart",
-     "id": "a5b1_ChartTrack_11",
-     "in": 25.68,
-     "out": 29.18,
-     "x": 1490,
-     "y": 560,
-     "text": "THE PEAK",
-     "series": [
-      8,
-      14,
-      11,
-      22,
-      30,
-      26,
-      44,
-      60,
-      52,
-      78,
-      96
-     ],
-     "w": 470,
-     "h": 250
-    },
-    {
-     "kind": "polaroid",
-     "id": "ps11",
-     "in": 25.82,
-     "out": 27.62,
-     "x": 1520,
-     "y": 620,
-     "w": 280,
-     "caption": "GIVEN",
-     "rot": -0.07
-    }
    ]
   },
   {
@@ -900,23 +782,7 @@
    },
    "act": {
     "dot": "dotKeys"
-   },
-   "props2d": [
-    {
-     "kind": "counter",
-     "id": "a5b1_CounterBoard_12",
-     "in": 29.28,
-     "out": 32.2,
-     "x": 960,
-     "y": 235,
-     "text": "THE PEAK",
-     "from": 0,
-     "to": 100,
-     "prefix": "",
-     "size": 130,
-     "color": "#ffd34a"
-    }
-   ]
+   }
   },
   {
    "id": "s013",
@@ -955,26 +821,13 @@
    },
    "props2d": [
     {
-     "kind": "gauge",
-     "id": "a5b1_GaugeProp_13",
-     "in": 32.3,
-     "out": 34.708,
-     "x": 1490,
-     "y": 560,
-     "text": "RISK",
-     "from": 0.1,
-     "to": 0.86,
-     "r": 130
-    },
-    {
      "kind": "lowerthird",
      "id": "lt13",
      "in": 32.36,
      "out": 34.44,
-     "x": 372,
+     "x": 60,
      "y": 858,
-     "w": 620,
-     "name": "MARKETING WAS HANDLED",
+     "name": "PAYOFF",
      "sub": "HOW THE SOUTH SEA BUBBLE BURST"
     }
    ]
@@ -1004,7 +857,7 @@
     "boardFgWide"
    ],
    "armW": {
-    "gus": 2.7
+    "dot": 2.7
    },
    "preset": "wide",
    "mood": "cold_blue",
@@ -1014,26 +867,10 @@
     "lift": 0.005
    },
    "act": {
-    "gus": "gusKeys"
+    "dot": "dotKeys"
    },
    "hide": [
-    "dot"
-   ],
-   "props2d": [
-    {
-     "kind": "counter",
-     "id": "a5b1_CounterBoard_14",
-     "in": 34.808,
-     "out": 35.708,
-     "x": 960,
-     "y": 235,
-     "text": "THE FALL",
-     "from": 0,
-     "to": 100,
-     "prefix": "",
-     "size": 130,
-     "color": "#ffd34a"
-    }
+    "gus"
    ]
   },
   {
@@ -1086,34 +923,7 @@
    },
    "act": {
     "tech": "techKeys"
-   },
-   "props2d": [
-    {
-     "kind": "chart",
-     "id": "a5b3_ChartTrack_16",
-     "in": 37.588,
-     "out": 40.68,
-     "x": 1490,
-     "y": 560,
-     "text": "THE FALL",
-     "series": [
-      4,
-      6,
-      9,
-      14,
-      22,
-      35,
-      58,
-      91,
-      120,
-      96,
-      61,
-      33
-     ],
-     "w": 470,
-     "h": 250
-    }
-   ]
+   }
   },
   {
    "id": "s017",
@@ -1151,21 +961,7 @@
    },
    "act": {
     "tech": "techKeys"
-   },
-   "props2d": [
-    {
-     "kind": "gauge",
-     "id": "a5b3_GaugeProp_17",
-     "in": 40.78,
-     "out": 42.264,
-     "x": 430,
-     "y": 560,
-     "text": "SOUTH BUBBLE",
-     "from": 0.1,
-     "to": 0.86,
-     "r": 130
-    }
-   ]
+   }
   },
   {
    "id": "s018",
@@ -1206,32 +1002,6 @@
    },
    "hide": [
     "gus"
-   ],
-   "props2d": [
-    {
-     "kind": "chart",
-     "id": "a5b4_ChartTrack_18",
-     "in": 42.664,
-     "out": 44.508,
-     "x": 1490,
-     "y": 560,
-     "text": "THE CURVE",
-     "series": [
-      8,
-      14,
-      11,
-      22,
-      30,
-      26,
-      44,
-      60,
-      52,
-      78,
-      96
-     ],
-     "w": 470,
-     "h": 250
-    }
    ]
   }
  ],

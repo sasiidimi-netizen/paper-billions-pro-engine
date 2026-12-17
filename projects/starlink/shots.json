@@ -2,111 +2,39 @@
  "acting": {
   "dotKeys": [
    [
-    2.4,
+    29.795,
     "readScreen",
     0.18,
     "io"
    ],
    [
-    2.95,
-    "lookLeft",
+    30.345,
+    "pointAt",
     0.22,
     "back"
    ],
    [
-    4.18,
+    32.42,
     "readScreen",
     0.25,
     "io"
    ],
    [
-    4.85,
+    33.09,
     "browUp",
     0.22,
     "back"
    ],
    [
-    6.18,
+    34.08,
     "readScreen",
     0.25,
     "io"
    ],
    [
-    6.701,
-    "sweatDrop",
-    0.22,
-    "back"
-   ],
-   [
-    7.325,
-    "readScreen",
-    0.25,
-    "io"
-   ],
-   [
-    12.045,
+    35.37,
     "readScreen",
     0.18,
-    "io"
-   ],
-   [
-    12.595,
-    "pointAt",
-    0.22,
-    "back"
-   ],
-   [
-    15.2,
-    "readScreen",
-    0.25,
-    "io"
-   ],
-   [
-    15.726,
-    "pointAt",
-    0.22,
-    "back"
-   ],
-   [
-    16.36,
-    "readScreen",
-    0.25,
-    "io"
-   ],
-   [
-    26.195,
-    "readScreen",
-    0.18,
-    "io"
-   ],
-   [
-    26.745,
-    "doubleTake",
-    0.22,
-    "back"
-   ],
-   [
-    29.675,
-    "readScreen",
-    0.25,
-    "io"
-   ],
-   [
-    34.2,
-    "readScreen",
-    0.18,
-    "io"
-   ],
-   [
-    34.61,
-    "pointAt",
-    0.22,
-    "back"
-   ],
-   [
-    35.25,
-    "readScreen",
-    0.25,
     "io"
    ],
    [
@@ -122,123 +50,35 @@
     "io"
    ]
   ],
-  "gusKeys": [
-   [
-    0.0,
-    "mugIdle",
-    0.18,
-    "io"
-   ],
-   [
-    0.55,
-    "lookLeft",
-    0.22,
-    "back"
-   ],
-   [
-    2.28,
-    "mugIdle",
-    0.25,
-    "io"
-   ],
-   [
-    8.845,
-    "mugIdle",
-    0.18,
-    "io"
-   ],
-   [
-    9.395,
-    "browUp",
-    0.22,
-    "back"
-   ],
-   [
-    11.925,
-    "mugIdle",
-    0.25,
-    "io"
-   ],
-   [
-    23.52,
-    "mugIdle",
-    0.18,
-    "io"
-   ],
-   [
-    24.07,
-    "pointAt",
-    0.22,
-    "back"
-   ],
-   [
-    26.075,
-    "mugIdle",
-    0.25,
-    "io"
-   ]
-  ],
-  "techKeys": [
-   [
-    29.795,
-    "idle",
-    0.18,
-    "io"
-   ],
-   [
-    30.345,
-    "pointAt",
-    0.22,
-    "back"
-   ],
-   [
-    32.42,
-    "idle",
-    0.25,
-    "io"
-   ],
-   [
-    33.09,
-    "browUp",
-    0.22,
-    "back"
-   ],
-   [
-    34.08,
-    "idle",
-    0.25,
-    "io"
-   ]
-  ]
+  "gusKeys": [],
+  "techKeys": []
  },
  "shots": [
   {
    "id": "s000",
-   "set": "restaurant",
+   "set": "orbit",
    "start": 0.0,
    "beat": "act1",
    "cam": {
     "pos": [
      0.0,
-     1.68,
-     3.92
+     1.65,
+     4.8
     ],
     "look": [
      0.0,
-     1.14,
-     0.2
+     0.95,
+     -2.0
     ],
-    "fov": 51
+    "fov": 45
    },
    "move": {
     "push": 0.05
    },
    "fg": [
-    "restFgTwo"
+    "orbitFgLimb"
    ],
-   "armW": {
-    "gus": 2.7
-   },
+   "armW": {},
    "preset": "wide",
    "mood": "warm_amber",
    "grade": {
@@ -246,12 +86,6 @@
     "sat": 1.34,
     "lift": 0.0
    },
-   "act": {
-    "gus": "gusKeys"
-   },
-   "hide": [
-    "dot"
-   ],
    "props2d": [
     {
      "kind": "counter",
@@ -260,10 +94,11 @@
      "out": 2.36,
      "x": 960,
      "y": 235,
-     "text": "THE PRICE",
+     "text": "SATELLITES",
      "from": 0,
-     "to": 100,
+     "to": 11000.0,
      "prefix": "",
+     "suffix": "",
      "size": 130,
      "color": "#ffd34a"
     }
@@ -279,31 +114,29 @@
   },
   {
    "id": "s001",
-   "set": "restaurant",
+   "set": "orbit",
    "start": 2.4,
    "beat": "act1",
    "cam": {
     "pos": [
-     0.24,
-     1.72,
-     2.09
+     -0.38,
+     1.65,
+     4.8
     ],
     "look": [
      -0.23,
-     1.14,
-     0.2
+     0.95,
+     -2.0
     ],
-    "fov": 40
+    "fov": 46
    },
    "move": {
     "push": 0.05
    },
    "fg": [
-    "restFgTwo"
+    "orbitFgLimb"
    ],
-   "armW": {
-    "dot": 2.7
-   },
+   "armW": {},
    "preset": "over_shoulder",
    "mood": "warm_amber",
    "grade": {
@@ -311,30 +144,36 @@
     "sat": 1.34,
     "lift": 0.0
    },
-   "act": {
-    "dot": "dotKeys"
-   },
-   "hide": [
-    "gus"
+   "props2d": [
+    {
+     "kind": "tagcaption",
+     "id": "fill0",
+     "in": 2.45,
+     "out": 4.25,
+     "x": 1470,
+     "y": 300,
+     "text": "SATELLITES EARTH",
+     "size": 64
+    }
    ]
   },
   {
    "id": "s002",
-   "set": "den",
+   "set": "satellite",
    "start": 4.3,
    "beat": "act1",
    "cam": {
     "pos": [
-     0.36,
-     1.7,
-     3.8
+     0.6,
+     1.5,
+     4.3
     ],
     "look": [
-     0.18,
-     1.2,
-     -0.35
+     0.28,
+     0.8,
+     -1.2
     ],
-    "fov": 53
+    "fov": 45
    },
    "move": {
     "pan": [
@@ -344,11 +183,9 @@
     ]
    },
    "fg": [
-    "denFgTwo"
+    "satPanelFg"
    ],
-   "armW": {
-    "dot": 2.7
-   },
+   "armW": {},
    "preset": "wide",
    "mood": "warm_amber",
    "grade": {
@@ -356,67 +193,36 @@
     "sat": 1.34,
     "lift": 0.0
    },
-   "act": {
-    "dot": "dotKeys"
-   },
-   "hide": [
-    "gus"
-   ],
    "props2d": [
-    {
-     "kind": "chart",
-     "id": "c1b0_ChartTrack_2",
-     "in": 4.36,
-     "out": 6.26,
-     "x": 1490,
-     "y": 560,
-     "text": "THE CURVE",
-     "series": [
-      8,
-      14,
-      11,
-      22,
-      30,
-      26,
-      44,
-      60,
-      52,
-      78,
-      96
-     ],
-     "w": 470,
-     "h": 250
-    },
     {
      "kind": "lowerthird",
      "id": "lt2",
      "in": 4.42,
      "out": 6.3,
-     "x": 372,
+     "x": 60,
      "y": 858,
-     "w": 620,
-     "name": "ELEVEN THOUSAND",
+     "name": "COLD OPEN",
      "sub": "ELON MUSK'S STARLINK IS EATING THE SKY"
     }
    ]
   },
   {
    "id": "s003",
-   "set": "den",
+   "set": "satellite",
    "start": 6.3,
    "beat": "act1",
    "cam": {
     "pos": [
-     1.13,
-     1.74,
-     1.76
+     0.76,
+     1.5,
+     4.3
     ],
     "look": [
-     0.28,
-     1.2,
-     -0.35
+     0.38,
+     0.8,
+     -1.2
     ],
-    "fov": 39
+    "fov": 43
    },
    "move": {
     "pan": [
@@ -426,11 +232,9 @@
     ]
    },
    "fg": [
-    "denFgTwo"
+    "satPanelFg"
    ],
-   "armW": {
-    "dot": 2.7
-   },
+   "armW": {},
    "preset": "over_shoulder",
    "mood": "cold_blue",
    "grade": {
@@ -438,26 +242,16 @@
     "sat": 1.22,
     "lift": 0.005
    },
-   "act": {
-    "dot": "dotKeys"
-   },
-   "hide": [
-    "gus"
-   ],
    "props2d": [
     {
-     "kind": "counter",
-     "id": "c1b0_CounterBoard_3",
-     "in": 6.36,
-     "out": 7.285,
-     "x": 960,
-     "y": 235,
-     "text": "THE PEAK",
-     "from": 0,
-     "to": 100,
-     "prefix": "",
-     "size": 130,
-     "color": "#ffd34a"
+     "kind": "tagcaption",
+     "id": "fill1",
+     "in": 6.35,
+     "out": 7.395,
+     "x": 1470,
+     "y": 300,
+     "text": "SATELLITES EARTH",
+     "size": 64
     }
    ]
   },
@@ -477,29 +271,27 @@
   },
   {
    "id": "s005",
-   "set": "restaurant",
+   "set": "orbit",
    "start": 8.845,
    "beat": "act1",
    "cam": {
     "pos": [
      0.16,
-     1.68,
-     3.92
+     1.65,
+     4.8
     ],
     "look": [
      0.1,
-     1.14,
-     0.2
+     0.95,
+     -2.0
     ],
-    "fov": 53
+    "fov": 47
    },
    "move": {},
    "fg": [
-    "restFgTwo"
+    "orbitFgLimb"
    ],
-   "armW": {
-    "gus": 2.7
-   },
+   "armW": {},
    "preset": "wide",
    "mood": "cold_blue",
    "grade": {
@@ -507,63 +299,50 @@
     "sat": 1.22,
     "lift": 0.005
    },
-   "act": {
-    "gus": "gusKeys"
-   },
-   "hide": [
-    "dot"
-   ],
    "props2d": [
     {
-     "kind": "gauge",
-     "id": "c1b2_GaugeProp_5",
-     "in": 8.905,
-     "out": 11.855,
-     "x": 430,
-     "y": 560,
-     "text": "COMPANY THEM",
-     "from": 0.1,
-     "to": 0.86,
-     "r": 130
+     "kind": "tagcaption",
+     "id": "fill2",
+     "in": 8.895,
+     "out": 11.995,
+     "x": 1470,
+     "y": 300,
+     "text": "COMPANY PUT",
+     "size": 64
     }
    ]
   },
   {
    "id": "s006",
-   "set": "desk",
+   "set": "rocket",
    "start": 12.045,
    "beat": "act2",
    "cam": {
     "pos": [
-     -0.3,
-     1.52,
-     2.83
+     -0.28,
+     1.45,
+     6.8
     ],
     "look": [
      -0.29,
-     1.12,
-     0.15
+     0.55,
+     -1.0
     ],
-    "fov": 51
+    "fov": 45
    },
    "move": {
     "push": 0.05
    },
    "fg": [
-    "deskFgWide"
+    "rocketFgPad"
    ],
-   "armW": {
-    "dot": 2.7
-   },
+   "armW": {},
    "preset": "wide",
    "mood": "crisis_red",
    "grade": {
     "warm": 0.11,
     "sat": 1.46,
     "lift": 0.012
-   },
-   "act": {
-    "dot": "dotKeys"
    },
    "props2d": [
     {
@@ -573,10 +352,11 @@
      "out": 15.28,
      "x": 960,
      "y": 235,
-     "text": "THE FALL",
+     "text": "STARLINK",
      "from": 0,
-     "to": 100,
-     "prefix": "",
+     "to": 5200000000.0,
+     "prefix": "$",
+     "suffix": "",
      "size": 130,
      "color": "#ffd34a"
     }
@@ -592,31 +372,29 @@
   },
   {
    "id": "s007",
-   "set": "desk",
+   "set": "rocket",
    "start": 15.32,
    "beat": "act2",
    "cam": {
     "pos": [
-     1.11,
-     1.56,
-     1.51
+     0.54,
+     1.45,
+     6.8
     ],
     "look": [
      0.2,
-     1.12,
-     0.15
+     0.55,
+     -1.0
     ],
-    "fov": 40
+    "fov": 46
    },
    "move": {
     "push": -0.035
    },
    "fg": [
-    "deskFgWide"
+    "rocketFgPad"
    ],
-   "armW": {
-    "dot": 2.7
-   },
+   "armW": {},
    "preset": "over_shoulder",
    "mood": "crisis_red",
    "grade": {
@@ -624,59 +402,42 @@
     "sat": 1.46,
     "lift": 0.012
    },
-   "act": {
-    "dot": "dotKeys"
-   },
    "props2d": [
     {
-     "kind": "chart",
-     "id": "c2b0_ChartTrack_7",
-     "in": 15.38,
-     "out": 16.44,
-     "x": 1490,
-     "y": 560,
-     "text": "THE PEAK",
-     "series": [
-      8,
-      14,
-      11,
-      22,
-      30,
-      26,
-      44,
-      60,
-      52,
-      78,
-      96
-     ],
-     "w": 470,
-     "h": 250
+     "kind": "tagcaption",
+     "id": "fill3",
+     "in": 15.37,
+     "out": 16.43,
+     "x": 1470,
+     "y": 300,
+     "text": "STARLINK BROUGHT",
+     "size": 64
     }
    ]
   },
   {
    "id": "s008",
-   "set": "city",
+   "set": "earth",
    "start": 16.48,
    "beat": "act2",
    "cam": {
     "pos": [
-     1.83,
-     0.78,
-     18.16
+     0.2,
+     1.55,
+     4.5
     ],
     "look": [
-     0.0,
-     13.5,
-     -16.0
+     0.3,
+     0.7,
+     -2.0
     ],
-    "fov": 53
+    "fov": 47
    },
    "move": {
     "push": 0.05
    },
    "fg": [
-    "cityFg"
+    "earthFgArc"
    ],
    "armW": {},
    "preset": "wide",
@@ -688,28 +449,13 @@
    },
    "props2d": [
     {
-     "kind": "counter",
-     "id": "c2b0_CounterBoard_8",
-     "in": 16.54,
-     "out": 18.86,
-     "x": 960,
-     "y": 235,
-     "text": "THE PRICE",
-     "from": 0,
-     "to": 100,
-     "prefix": "",
-     "size": 130,
-     "color": "#ffd34a"
-    },
-    {
      "kind": "lowerthird",
      "id": "lt8",
      "in": 16.6,
      "out": 18.68,
-     "x": 372,
+     "x": 60,
      "y": 858,
-     "w": 620,
-     "name": "STARLINK BROUGHT IN FIVE",
+     "name": "THE BUSINESS",
      "sub": "ELON MUSK'S STARLINK IS EATING THE SKY"
     }
    ]
@@ -730,27 +476,27 @@
   },
   {
    "id": "s010",
-   "set": "city",
+   "set": "earth",
    "start": 20.195,
    "beat": "act2",
    "cam": {
     "pos": [
-     2.42,
-     0.82,
-     1.36
+     0.5,
+     1.55,
+     4.5
     ],
     "look": [
-     0.18,
-     13.5,
-     -16.0
+     0.48,
+     0.7,
+     -2.0
     ],
-    "fov": 40
+    "fov": 46
    },
    "move": {
     "push": 0.05
    },
    "fg": [
-    "cityFg"
+    "earthFgArc"
    ],
    "armW": {},
    "preset": "over_shoulder",
@@ -762,7 +508,7 @@
    },
    "props2d": [
     {
-     "kind": "chart",
+     "kind": "counter",
      "id": "int20",
      "in": 20.245,
      "out": 23.47,
@@ -770,54 +516,35 @@
      "y": 520,
      "w": 760,
      "h": 420,
-     "size": 64,
-     "series": [
-      8,
-      12,
-      10,
-      18,
-      26,
-      24,
-      38,
-      52,
-      49,
-      71,
-      96
-     ],
-     "from": 0.05,
-     "to": 0.9,
-     "r": 190,
-     "tilt": 0.3,
-     "left": "PAID",
-     "right": "KEPT",
-     "text": "THE NUMBER",
-     "lines": [
-      "ONE ORDER",
-      "ONE BAD DAY",
-      "TOTAL: ALL OF IT"
-     ]
+     "size": 96,
+     "from": 0,
+     "to": 13600000.0,
+     "prefix": "",
+     "suffix": "",
+     "text": "13.6M",
+     "color": "#ffd34a"
     }
    ],
    "hide": [],
-   "interrupt": "chart"
+   "interrupt": "counter"
   },
   {
    "id": "s011",
-   "set": "vault",
+   "set": "satellite",
    "start": 23.52,
    "beat": "act2",
    "cam": {
     "pos": [
-     0.58,
-     1.68,
-     4.04
+     0.76,
+     1.5,
+     4.3
     ],
     "look": [
-     0.28,
-     1.14,
-     0.2
+     0.38,
+     0.8,
+     -1.2
     ],
-    "fov": 53
+    "fov": 45
    },
    "move": {
     "pan": [
@@ -827,11 +554,9 @@
     ]
    },
    "fg": [
-    "vaultFgTable"
+    "satPanelFg"
    ],
-   "armW": {
-    "gus": 2.7
-   },
+   "armW": {},
    "preset": "wide",
    "mood": "warm_amber",
    "grade": {
@@ -839,57 +564,36 @@
     "sat": 1.34,
     "lift": 0.0
    },
-   "act": {
-    "gus": "gusKeys"
-   },
-   "hide": [
-    "dot"
-   ],
    "props2d": [
     {
-     "kind": "receipt",
-     "id": "c2b1_ReceiptMachine_11",
-     "in": 23.58,
-     "out": 26.005,
-     "x": 430,
-     "y": 560,
-     "text": "THE BET",
-     "lines": [
-      "ONE ORDER",
-      "ONE BAD DAY",
-      "TOTAL: ALL OF IT"
-     ]
-    },
-    {
-     "kind": "polaroid",
-     "id": "ps11",
-     "in": 23.72,
-     "out": 25.52,
-     "x": 1520,
-     "y": 620,
-     "w": 280,
-     "caption": "174",
-     "rot": -0.07
+     "kind": "tagcaption",
+     "id": "fill4",
+     "in": 23.57,
+     "out": 26.145,
+     "x": 1470,
+     "y": 300,
+     "text": "PEOPLE PAY",
+     "size": 64
     }
    ]
   },
   {
    "id": "s012",
-   "set": "vault",
+   "set": "rocket",
    "start": 26.195,
    "beat": "act3",
    "cam": {
     "pos": [
-     0.5,
-     1.72,
-     2.15
+     -0.02,
+     1.45,
+     6.8
     ],
     "look": [
      -0.13,
-     1.14,
-     0.2
+     0.55,
+     -1.0
     ],
-    "fov": 39
+    "fov": 45
    },
    "move": {
     "pan": [
@@ -899,36 +603,31 @@
     ]
    },
    "fg": [
-    "vaultFgTable"
+    "rocketFgPad"
    ],
-   "armW": {
-    "dot": 2.7
-   },
-   "preset": "over_shoulder",
+   "armW": {},
+   "preset": "wide",
    "mood": "cold_blue",
    "grade": {
     "warm": -0.025,
     "sat": 1.22,
     "lift": 0.005
    },
-   "act": {
-    "dot": "dotKeys"
-   },
-   "hide": [
-    "gus"
-   ],
    "props2d": [
     {
-     "kind": "gauge",
+     "kind": "counter",
      "id": "c3b0_GaugeProp_12",
      "in": 26.255,
      "out": 29.755,
-     "x": 1490,
-     "y": 560,
-     "text": "SPACEX LAUNCHED",
-     "from": 0.1,
-     "to": 0.86,
-     "r": 130
+     "x": 960,
+     "y": 235,
+     "text": "SPACEX",
+     "from": 0,
+     "to": 13182.0,
+     "prefix": "",
+     "suffix": "",
+     "size": 130,
+     "color": "#ffd34a"
     }
    ],
    "tag": {
@@ -942,28 +641,28 @@
   },
   {
    "id": "s013",
-   "set": "server",
+   "set": "desk",
    "start": 29.795,
    "beat": "act3",
    "cam": {
     "pos": [
-     0.71,
-     1.6,
-     3.28
+     0.34,
+     1.52,
+     2.83
     ],
     "look": [
      0.1,
      1.12,
-     -0.5
+     0.15
     ],
     "fov": 52
    },
    "move": {},
    "fg": [
-    "srvFgTech"
+    "deskFgWide"
    ],
    "armW": {
-    "tech": 2.7
+    "dot": 2.7
    },
    "preset": "wide",
    "mood": "cold_blue",
@@ -973,7 +672,7 @@
     "lift": 0.005
    },
    "act": {
-    "tech": "techKeys"
+    "dot": "dotKeys"
    },
    "props2d": [
     {
@@ -981,29 +680,28 @@
      "id": "lt13",
      "in": 29.915,
      "out": 31.995,
-     "x": 372,
+     "x": 60,
      "y": 858,
-     "w": 620,
-     "name": "SPACEX LAUNCHED THIRTEEN",
+     "name": "THE COST",
      "sub": "ELON MUSK'S STARLINK IS EATING THE SKY"
     }
    ]
   },
   {
    "id": "s014",
-   "set": "server",
+   "set": "desk",
    "start": 32.54,
    "beat": "act3",
    "cam": {
     "pos": [
-     0.59,
-     1.64,
-     1.42
+     0.29,
+     1.56,
+     1.51
     ],
     "look": [
      -0.29,
      1.12,
-     -0.5
+     0.15
     ],
     "fov": 41
    },
@@ -1011,10 +709,10 @@
     "push": 0.05
    },
    "fg": [
-    "srvFgTech"
+    "deskFgWide"
    ],
    "armW": {
-    "tech": 2.7
+    "dot": 2.7
    },
    "preset": "over_shoulder",
    "mood": "cold_blue",
@@ -1024,58 +722,77 @@
     "lift": 0.005
    },
    "act": {
-    "tech": "techKeys"
-   },
-   "props2d": [
-    {
-     "kind": "chart",
-     "id": "c3b0_ChartTrack_14",
-     "in": 32.6,
-     "out": 34.16,
-     "x": 430,
-     "y": 560,
-     "text": "THE CURVE",
-     "series": [
-      8,
-      14,
-      11,
-      22,
-      30,
-      26,
-      44,
-      60,
-      52,
-      78,
-      96
-     ],
-     "w": 470,
-     "h": 250
-    }
-   ]
+    "dot": "dotKeys"
+   }
   },
   {
    "id": "s015",
-   "set": "boardroom",
+   "set": "earth",
    "start": 34.2,
    "beat": "act3",
    "cam": {
     "pos": [
-     0.34,
-     1.72,
-     4.38
+     0.54,
+     1.55,
+     4.5
     ],
     "look": [
-     0.2,
-     1.18,
-     0.6
+     0.5,
+     0.7,
+     -2.0
     ],
-    "fov": 51
+    "fov": 45
    },
    "move": {
     "push": 0.04
    },
    "fg": [
-    "boardFgWide"
+    "earthFgArc"
+   ],
+   "armW": {},
+   "preset": "wide",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   },
+   "props2d": [
+    {
+     "kind": "tagcaption",
+     "id": "fill5",
+     "in": 34.25,
+     "out": 35.32,
+     "x": 1470,
+     "y": 300,
+     "text": "SPACEX THESE",
+     "size": 64
+    }
+   ]
+  },
+  {
+   "id": "s016",
+   "set": "den",
+   "start": 35.37,
+   "beat": "act3",
+   "cam": {
+    "pos": [
+     0.06,
+     1.7,
+     3.8
+    ],
+    "look": [
+     0.0,
+     1.2,
+     -0.35
+    ],
+    "fov": 52
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "denFgTwo"
    ],
    "armW": {
     "dot": 2.7
@@ -1092,77 +809,6 @@
    },
    "hide": [
     "gus"
-   ],
-   "props2d": [
-    {
-     "kind": "gauge",
-     "id": "c3b0_GaugeProp_15",
-     "in": 34.26,
-     "out": 35.18,
-     "x": 1490,
-     "y": 560,
-     "text": "SPACEX LAUNCHED",
-     "from": 0.1,
-     "to": 0.86,
-     "r": 130
-    }
-   ]
-  },
-  {
-   "id": "s016",
-   "set": "boardroom",
-   "start": 35.37,
-   "beat": "act3",
-   "cam": {
-    "pos": [
-     0.62,
-     1.76,
-     2.52
-    ],
-    "look": [
-     0.0,
-     1.18,
-     0.6
-    ],
-    "fov": 40
-   },
-   "move": {
-    "push": 0.05
-   },
-   "fg": [
-    "boardFgWide"
-   ],
-   "armW": {
-    "dot": 2.7
-   },
-   "preset": "over_shoulder",
-   "mood": "crisis_red",
-   "grade": {
-    "warm": 0.11,
-    "sat": 1.46,
-    "lift": 0.012
-   },
-   "act": {
-    "dot": "dotKeys"
-   },
-   "hide": [
-    "gus"
-   ],
-   "props2d": [
-    {
-     "kind": "counter",
-     "id": "c3b1_CounterBoard_16",
-     "in": 35.43,
-     "out": 39.255,
-     "x": 960,
-     "y": 235,
-     "text": "THE PEAK",
-     "from": 0,
-     "to": 100,
-     "prefix": "",
-     "size": 130,
-     "color": "#ffd34a"
-    }
    ]
   },
   {

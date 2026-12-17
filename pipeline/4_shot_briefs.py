@@ -19,6 +19,9 @@ usage: 4_shot_briefs.py --timeline out/timeline.json --project DIR [--size 960x5
 from __future__ import annotations
 import argparse, json, math, os, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import beatnum as NUM
+
 # ---------------------------------------------------------------- set table
 # Every set here places cast members and has a foreground group, so no shot is an empty room.
 # cam: (pos, look, fov) for a medium two-shot; close-ups are derived from it.
@@ -33,7 +36,17 @@ SETS = {
     "map_room": {"cast": {"gus": {"pos": [-0.5, 0, 0.7], "worldH": 1.78}, "dot": {"pos": [1.5, 0, 0.5], "worldH": 1.62}}, "cam": ([0.35, 1.5, 3.35], [0.3, 1.14, 0.4], 46), "fg": "mapFgTable"},
     "court": {"cast": {}, "cam": ([-0.7, 1.75, 0.9], [0, 1.6, -2.4], 50), "fg": "courtFgTable"},
     "city": {"cast": {}, "cam": ([1.5, 0.6, 12.0], [0, 13.5, -16.0], 50), "fg": "cityFg"},
+    # the space family: a film about orbit does not sit in the boardroom
+    "orbit": {"cast": {}, "cam": ([0.0, 1.65, 4.8], [0, 0.95, -2.0], 46), "fg": "orbitFgLimb"},
+    "satellite": {"cast": {}, "cam": ([0.3, 1.5, 4.3], [0.1, 0.8, -1.2], 44), "fg": "satPanelFg"},
+    "rocket": {"cast": {}, "cam": ([0.2, 1.45, 6.8], [0, 0.55, -1.0], 46), "fg": "rocketFgPad"},
+    "earth": {"cast": {}, "cam": ([0.2, 1.55, 4.5], [0.3, 0.7, -2.0], 46), "fg": "earthFgArc"},
 }
+# a topic pulls its own visual family: the film's subject decides the set pool, not a fixed rotation
+TOPIC_FAMILIES = [
+    (("satellite", "starlink", "space", "rocket", "orbit", "spacex", "mars", "moon", "nasa", "asteroid",
+      "telescope", "launch", "cosmos", "planet"), ["orbit", "satellite", "rocket", "earth"]),
+]
 # room names the director emits -> the set that carries that meaning, in preference order
 ROOM_SETS = {
     "office": ["boardroom", "desk", "map_room"],
@@ -84,9 +97,25 @@ BAND = {
 }
 
 
-def pick_set(text, room, prev, used):
+def topic_family(topic):
+    low = (topic or "").lower()
+    for keys, sets_ in TOPIC_FAMILIES:
+        if any(k in low for k in keys):
+            return sets_
+    return None
+
+
+def pick_set(text, room, prev, used, family=None):
     """(set, forced): forced means the beat's own words pulled it there."""
     low = (text or "").lower()
+    if family:
+        for keys, s2 in KEYWORD_SETS:
+            if s2 in ("court", "city", "map_room") and any(k in low for k in keys) and s2 != prev:
+                return s2, True
+        for s2 in family:
+            if s2 != prev:
+                return s2, False
+        return family[0], False
     for keys, s in KEYWORD_SETS:
         if any(k in low for k in keys) and s != prev:
             return s, True
@@ -109,9 +138,17 @@ MOODS = {"warm_amber": {"warm": 0.075, "sat": 1.34, "lift": 0.0},
 MOOD_ORDER = ["warm_amber", "cold_blue", "crisis_red"]
 
 
+SPACE_SETS = ("orbit", "satellite", "rocket", "earth")
+
+
 def cam_for(setname, preset, look_shift=0.0):
     pos, look, fov = SETS[setname]["cam"]
     pos, look = list(pos), list(look)
+    if setname in SPACE_SETS:
+        # a room preset walks the camera in toward a person. A space set has no person to walk
+        # toward and the preset cropped the object out of frame, so it keeps its own framing.
+        return {"pos": [round(pos[0] + look_shift * 0.35, 2), pos[1], pos[2]],
+                "look": [round(look[0], 2), look[1], look[2]], "fov": fov}
     if look_shift:
         look[0] += look_shift
     if preset == "close":
@@ -195,6 +232,7 @@ def main(argv=None):
     BASE = {"dot": "readScreen", "gus": "mugIdle", "tech": "idle"}
     REACT = {"dot": ACT_PRESETS, "gus": ACT_PRESETS, "tech": ACT_PRESETS}
     cast_used, sets_used, shots, cards, audit = set(), {}, [], [], []
+    used_props = set()
     acting_presets_used = []
     ri = {k: 0 for k in REACT}
     last_pose = {}
@@ -204,6 +242,7 @@ def main(argv=None):
     share = {}
     chapters = TL.get("chapters") or []
     chap_at = {round(c["t_ms"] / 1000.0, 2): c["title"] for c in chapters}
+    family = topic_family((TL.get("meta") or {}).get("topic", ""))
 
     for i, sh in enumerate(TL["shots"]):
         s0, s1 = sh["start_ms"] / 1000.0, sh["end_ms"] / 1000.0
@@ -220,14 +259,19 @@ def main(argv=None):
             continue
 
         text = sh.get("subtitle") or ""
-        setname, forced = pick_set(text, sh.get("room"), prev_set, sets_used)
+        setname, forced = pick_set(text, sh.get("room"), prev_set, sets_used, family)
         # a scene holds for at least two shots: cutting back and forth every other shot reads as a loop, not an edit
         if prev_set and run_len < 2 and not forced:
             setname = prev_set
         # rule 4 by construction: no set may hold more than 20% of the film, so a set that is nearly full hands the
         # shot to the least-used set that can carry it
         if share.get(setname, 0.0) + (s1 - s0) > 0.20 * dur:
-            cands = [k for k in SETS if k != prev_set and share.get(k, 0.0) + (s1 - s0) <= 0.20 * dur]
+            # the cap keeps one set from holding the film, but it must not drag a space film back into
+            # the interior sets: the candidates come from the topic's own family first
+            pool = list(family) if family else list(SETS)
+            cands = [k for k in pool if k != prev_set and share.get(k, 0.0) + (s1 - s0) <= 0.20 * dur]
+            if not cands:
+                cands = [k for k in SETS if k != prev_set and share.get(k, 0.0) + (s1 - s0) <= 0.20 * dur]
             if cands:
                 setname = min(cands, key=lambda k: share.get(k, 0.0))
         sets_used[setname] = SETS[setname]
@@ -262,48 +306,77 @@ def main(argv=None):
             prev_prop = kind
             spec = {"kind": kind, "id": p["id"], "in": round(max(s0 + 0.06, p["in_ms"] / 1000.0), 3),
                     "out": round(min(s1 - 0.04, p["out_ms"] / 1000.0), 3),
-                    "x": band["x"], "y": band["y"], "text": p.get("text", "")[:18]}
+                    "x": band["x"], "y": band["y"], "text": ""}
+            nums = p.get("nums") or []
+            if kind in ("counter", "chart", "gauge", "receipt", "scale") and not nums:
+                continue                      # no real number in this beat: no prop
+            sig = nums[0]["text"]          # one number, one prop: a chart and a counter of the same value is repetition
+            if sig in used_props:
+                continue                      # the same number on the next cut is repetition, not data
+            used_props.add(sig)
+            tag = NUM.noun_tag(text or "", 1, 16)
             if kind == "counter":
-                spec.update({"from": 0, "to": p.get("value") or 100, "prefix": "", "size": 130,
-                             "x": 960, "y": 235, "color": "#ffd34a"})
+                unit = nums[0]["unit"]
+                spec.update({"from": 0, "to": nums[0]["value"],
+                             "prefix": "$" if unit == "$" else "",
+                             "suffix": "%" if unit == "%" else "",
+                             "size": 130, "x": 960, "y": 235, "color": "#ffd34a",
+                             "text": tag})
             elif kind == "chart":
-                spec.update({"series": p.get("series") or [8, 14, 11, 22, 30, 26, 44, 60, 52, 78, 96],
-                             "w": 470, "h": 250})
+                if len(nums) < 2:
+                    # one number is a counter, not a curve: a chart needs a real series
+                    spec.update({"kind": "counter", "from": 0, "to": nums[0]["value"],
+                                 "prefix": "$" if nums[0]["unit"] == "$" else "",
+                                 "suffix": "%" if nums[0]["unit"] == "%" else "",
+                                 "size": 130, "x": 960, "y": 235, "color": "#ffd34a",
+                                 "text": tag})
+                else:
+                    spec.update({"series": [n["value"] for n in nums], "w": 470, "h": 250,
+                                 "text": tag})
             elif kind == "gauge":
-                spec.update({"from": 0.1, "to": 0.86, "r": 130})
+                if nums[0]["unit"] == "%":
+                    spec.update({"from": 0.0, "to": max(0.0, min(1.0, nums[0]["value"] / 100.0)), "r": 130,
+                                 "text": tag})
+                else:
+                    spec.update({"kind": "counter", "from": 0, "to": nums[0]["value"],
+                                 "prefix": "$" if nums[0]["unit"] == "$" else "", "suffix": "",
+                                 "size": 130, "x": 960, "y": 235, "color": "#ffd34a",
+                                 "text": tag})
             elif kind == "scale":
-                spec.update({"tilt": 0.26, "left": "PAID", "right": "KEPT"})
+                if len(nums) < 2:
+                    continue
+                spec.update({"tilt": 0.26, "left": nums[0]["text"], "right": nums[1]["text"]})
             elif kind == "receipt":
-                spec.update({"lines": ["ONE ORDER", "ONE BAD DAY", "TOTAL: ALL OF IT"]})
+                spec.update({"lines": [n["text"] for n in nums[:3]], "text": tag})
             props2d.append(spec)
         for o in sh.get("overlays") or []:
             if o["kind"] == "LowerThird":
                 props2d.append({"kind": "lowerthird", "id": o["id"], "in": round(o["in_ms"] / 1000.0, 3),
-                                "out": round(o["out_ms"] / 1000.0, 3), "x": 372, "y": 858, "w": 620,
+                                "out": round(o["out_ms"] / 1000.0, 3), "x": 60, "y": 858,
                                 "name": (o.get("name") or "")[:26], "sub": (o.get("sub") or "")[:40]})
                 overlays_out.append(o["kind"])
-            elif o["kind"] == "PolaroidSnap":
-                props2d.append({"kind": "polaroid", "id": o["id"], "in": round(o["in_ms"] / 1000.0, 3),
-                                "out": round(o["out_ms"] / 1000.0, 3), "x": 1520, "y": 620, "w": 280,
-                                "caption": (o.get("caption") or "")[:18], "rot": -0.07})
-                overlays_out.append(o["kind"])
-        # zero empty shots: a picture with nothing in it is a mistake, not a choice
+            # (PolaroidSnap dropped: no photo content exists for it, and a blank card is a fault)
+        # zero empty shots: a picture with nothing in it is a mistake, not a choice.
+        # The filler is a caption built from the beat's own words, or the beat's own number as a
+        # counter. No fabricated series, no placeholder value.
         if not props2d and (layout == "scene" or not subjects):
-            # a scene shot with no story object still carries a data prop, rotating the vocabulary so three
-            # exterior beats in a row do not show the same chart three times
-            kind = ("chart", "counter", "gauge", "polaroid")[prop_i % 4]
-            prop_i += 1
-            spec = {"kind": kind, "id": f"fall{i}", "in": round(s0 + 0.05, 3), "out": round(s1 - 0.05, 3),
-                    "x": BAND["right"]["x"], "y": BAND["right"]["y"]}
-            if kind == "chart":
-                spec.update({"w": 470, "h": 250, "series": [10, 18, 26, 22, 40, 62, 90, 78, 120]})
-            elif kind == "counter":
-                spec.update({"from": 0, "to": 1000000, "size": 120, "x": 1470, "y": 300})
-            elif kind == "gauge":
-                spec.update({"from": 0.1, "to": 0.82, "r": 120})
+            nums = NUM.parse(text or "")
+            sig = nums[0].text if nums else None
+            if nums and sig not in used_props:
+                used_props.add(sig)
+                props2d.append({"kind": "counter", "id": f"fill{prop_i}", "in": round(s0 + 0.05, 3),
+                                "out": round(s1 - 0.05, 3), "x": 1470, "y": 300, "size": 120,
+                                "from": 0, "to": nums[0].value,
+                                "prefix": "$" if nums[0].unit == "$" else "",
+                                "suffix": "%" if nums[0].unit == "%" else "",
+                                "text": NUM.noun_tag(text or "", 1, 16), "color": "#ffd34a"})
             else:
-                spec.update({"w": 260, "caption": "", "rot": -0.06})
-            props2d.append(spec)
+                tag = NUM.noun_tag(text or "", 2, 18)
+                if tag:
+                    props2d.append({"kind": "tagcaption", "id": f"fill{prop_i}", "in": round(s0 + 0.05, 3),
+                                    "out": round(s1 - 0.05, 3), "x": 1470, "y": 300,
+                                    "text": tag, "size": 64})
+            prop_i += 1
         # ---- acting: continuous keys per character, hitting the shot's first word and its middle
         pose = None
         for who in subjects:
@@ -339,13 +412,15 @@ def main(argv=None):
         if hide:
             brief["hide"] = hide
         # rule 3: every 45-60 s the film breaks out of the rooms into a full-frame data sequence
-        if s0 >= 20.0 and s0 - last_interrupt[0] >= 45.0:
-            kind = ("chart", "scale", "gauge", "receipt")[int(s0) % 4]
+        inums = NUM.parse(text or "")
+        if s0 >= 20.0 and s0 - last_interrupt[0] >= 45.0 and inums:
+            kind = ("counter", "counter", "gauge")[int(s0) % 3] if inums[0].unit == "%" else "counter"
             big = {"kind": kind, "id": f"int{int(s0)}", "in": round(s0 + 0.05, 3), "out": round(s1 - 0.05, 3),
-                   "x": 960, "y": 520, "w": 760, "h": 420, "size": 64,
-                   "series": [8, 12, 10, 18, 26, 24, 38, 52, 49, 71, 96],
-                   "from": 0.05, "to": 0.9, "r": 190, "tilt": 0.3, "left": "PAID", "right": "KEPT",
-                   "text": "THE NUMBER", "lines": ["ONE ORDER", "ONE BAD DAY", "TOTAL: ALL OF IT"]}
+                   "x": 960, "y": 520, "w": 760, "h": 420, "size": 96,
+                   "from": 0, "to": inums[0].value if kind == "counter" else min(1.0, inums[0].value / 100.0),
+                   "prefix": "$" if inums[0].unit == "$" else "",
+                   "suffix": "%" if inums[0].unit == "%" else "",
+                   "text": inums[0].text, "color": "#ffd34a"}
             brief["props2d"] = [big] + [p for p in props2d if p["kind"] == "lowerthird"]
             brief["hide"] = list(SETS[setname]["cast"].keys())
             brief["interrupt"] = kind

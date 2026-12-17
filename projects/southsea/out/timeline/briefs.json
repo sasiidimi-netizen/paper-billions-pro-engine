@@ -25,9 +25,7 @@
    "subjects": [
     "gus"
    ],
-   "props": [
-    "scale"
-   ],
+   "props": [],
    "overlays": [],
    "camera": "push_in"
   },
@@ -52,7 +50,6 @@
     "dot"
    ],
    "props": [
-    "chart",
     "lowerthird"
    ],
    "overlays": [
@@ -85,7 +82,7 @@
    "to": "city",
    "subjects": [],
    "props": [
-    "chart"
+    "tagcaption"
    ],
    "overlays": [],
    "camera": "static"
@@ -97,7 +94,7 @@
    "to": "city",
    "subjects": [],
    "props": [
-    "scale"
+    "tagcaption"
    ],
    "overlays": [],
    "camera": "push_in"
@@ -123,7 +120,7 @@
     "dot"
    ],
    "props": [
-    "gauge",
+    "counter",
     "lowerthird"
    ],
    "overlays": [
@@ -143,7 +140,7 @@
    "from": "Stage25D/office",
    "to": "boardroom",
    "subjects": [
-    "gus"
+    "dot"
    ],
    "props": [
     "counter"
@@ -159,13 +156,8 @@
    "subjects": [
     "dot"
    ],
-   "props": [
-    "chart",
-    "polaroid"
-   ],
-   "overlays": [
-    "PolaroidSnap"
-   ],
+   "props": [],
+   "overlays": [],
    "camera": "pan_ud"
   },
   {
@@ -176,9 +168,7 @@
    "subjects": [
     "dot"
    ],
-   "props": [
-    "counter"
-   ],
+   "props": [],
    "overlays": [],
    "camera": "static"
   },
@@ -191,7 +181,6 @@
     "dot"
    ],
    "props": [
-    "gauge",
     "lowerthird"
    ],
    "overlays": [
@@ -205,11 +194,9 @@
    "from": "Stage25D/office",
    "to": "boardroom",
    "subjects": [
-    "gus"
+    "dot"
    ],
-   "props": [
-    "counter"
-   ],
+   "props": [],
    "overlays": [],
    "camera": "push_in"
   },
@@ -227,9 +214,7 @@
    "subjects": [
     "tech"
    ],
-   "props": [
-    "chart"
-   ],
+   "props": [],
    "overlays": [],
    "camera": "orbit"
   },
@@ -241,9 +226,7 @@
    "subjects": [
     "tech"
    ],
-   "props": [
-    "gauge"
-   ],
+   "props": [],
    "overlays": [],
    "camera": "push_in"
   },
@@ -255,9 +238,7 @@
    "subjects": [
     "dot"
    ],
-   "props": [
-    "chart"
-   ],
+   "props": [],
    "overlays": [],
    "camera": "pan_lr"
   }

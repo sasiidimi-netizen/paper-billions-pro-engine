@@ -156,46 +156,24 @@ def short_label(text: str) -> str:
     words = text.split()
     return " ".join(words[:2]).strip(".,").upper()[:18]
 
-MONEY_PROPS = ("CounterBoard", "ChartTrack", "ReceiptMachine")
-KIND_POOL = {
-    "ScaleProp": ["WEIGH IT", "WORTH IT", "ON THE SCALES"],
-    "GaugeProp": ["RISK", "FEVER", "PRESSURE"],
-    "DestructibleBeam": ["CRACK", "IT BREAKS"],
-    "BalloonProp": ["PUMP IT", "MORE AIR"],
-    "CheckWriter": ["THE BET", "THE BILL"],
-    "CounterBoard": ["THE PRICE", "THE PEAK", "THE FALL"],
-    "ChartTrack": ["THE CURVE", "THE PEAK", "THE FALL"],
-    "ReceiptMachine": ["THE BET", "THE SALE"],
-}
-KIND_LABEL = {k: v[0] for k, v in KIND_POOL.items()}
+import beatnum as NUM
 
-def prop_label(kind, text, used):
-    """Prop captions read like the reference's labels: the number where the beat is
-    about money, a two-word tag otherwise. Dutch guilders keep the Dutch dot."""
-    import re
-    t = (text or "").replace("\u0192", "fl ").replace("\u00a0", " ")
-    t = " ".join(t.split())
-    if kind in MONEY_PROPS:
-        m = re.search(r"fl\s?\d[\d,.]*\s?(?:billion|million|trillion|thousand)?", t)
-        if m and used.get(m.group(0), 0) < 3:
-            used[m.group(0)] = used.get(m.group(0), 0) + 1
-            return m.group(0)[:18]
-        y = re.search(r"\b1[0-9]{3}\b", t)
-        if y and used.get(y.group(0), 0) < 2:
-            used[y.group(0)] = used.get(y.group(0), 0) + 1
-            return y.group(0)
-        pool = KIND_POOL.get(kind, ["THE PRICE"])
-        n = used.get("_rot_" + kind, 0); used["_rot_" + kind] = n + 1
-        return pool[n % len(pool)]
-    m = re.search(r"fl\s?\d[\d,.]*", t)
-    if m:
-        return KIND_LABEL.get(kind, "THE PRICE")
-    words = [w for w in re.sub(r"[^A-Za-z ]", " ", t).split() if len(w) > 3]
-    if words:
-        return " ".join(words[:2]).upper()[:18]
-    pool = KIND_POOL.get(kind, ["", ""])
-    n = used.get("_rot_" + kind, 0); used["_rot_" + kind] = n + 1
-    return pool[n % len(pool)]
+DATA_PROPS = ("CounterBoard", "ChartTrack", "GaugeProp", "ReceiptMachine", "CheckWriter",
+              "ScaleProp", "DestructibleBeam", "BalloonProp")
+
+
+def prop_data(kind, text):
+    """The numbers this beat actually says, bound to the prop.
+
+    There is no placeholder and no label pool any more: a data prop either carries the beat's own
+    number or it does not appear. That is the fix for "THE PRICE 73 -> 100" and for the canned
+    captions ("THE CURVE", "THE PEAK", "ONE BAD DAY") that leaked into every film."""
+    nums = NUM.parse(text)
+    if not nums:
+        return None
+    return {"value": nums[0].value, "unit": nums[0].unit, "label": nums[0].text,
+            "nums": [{"value": n.value, "unit": n.unit, "text": n.text} for n in nums]}
+
 
 def clip_words(text: str, limit: int) -> str:
     """Cut a caption at a word boundary. A hard character slice leaves the last
@@ -246,7 +224,6 @@ def main(argv=None):
     prev_prop = None
     prev_room = None
     cast_i = 0
-    used_labels = {}
     CAST = ["CHAR_AUTHORITY", "CHAR_INSIDER", "CHAR_ANALYST"]
     FALLBACK = ["GaugeProp", "ReceiptMachine", "ChartTrack", "ScaleProp"]
     for sp in spans:
@@ -265,9 +242,11 @@ def main(argv=None):
             idx += 1
             continue
         act = 1
+        chapter_title = script["acts"][0].get("title", "")
         for x in script["acts"]:
             if any(b["id"] == sp["id"] for b in x["beats"]):
                 act = x["act"]
+                chapter_title = x.get("title", "")
         hook = act == 1
         for (s0, s1) in split_span(sp, words, hook, BOUNDS):
             if s0 >= total:
@@ -289,17 +268,21 @@ def main(argv=None):
                         "BalloonProp", "CheckWriter")
             if room in ("street", "skyline"):
                 hints = [h for h in hints if h["kind"] not in PHYSICAL]
-                if not hints and any(w in (sp.get("text") or "").lower()
-                                     for w in ("price", "rose", "fell", "market", "worth")):
-                    hints = [{"kind": "ChartTrack", "position": "center",
-                              "series": [4, 6, 9, 14, 22, 35, 58, 91, 120, 96, 61, 33]}]
+                if not hints and prop_data("ChartTrack", sp.get("text", "")):
+                    hints = [{"kind": "ChartTrack", "position": "center"}]
             for p in hints:
+                beat_text = p.get("text") or sp.get("text", "")
+                data = prop_data(p["kind"], beat_text) if p["kind"] in DATA_PROPS else None
+                if p["kind"] in DATA_PROPS and not data:
+                    continue          # no number in this beat: the prop does not appear at all
                 pr = {"kind": p["kind"], "id": f"{sp['id']}_{p['kind']}_{idx}",
                       "in_ms": s0 + 60, "out_ms": s1 - 40,
                       "position": p.get("position", "center")}
-                lbl = prop_label(p["kind"], p.get("text") or sp.get("text", ""), used_labels)
-                if lbl:
-                    pr["text"] = lbl
+                if data:
+                    pr["text"] = data["label"]
+                    pr["value"] = data["value"]
+                    pr["unit"] = data["unit"]
+                    pr["nums"] = data["nums"]
                 if p.get("series"):
                     pr["series"] = p["series"]
                 pr["impact_ms"] = min(s1 - 200, s0 + max(300, (s1 - s0) // 2))
@@ -319,14 +302,11 @@ def main(argv=None):
             if cycle % 5 == 2:
                 overlays.append({"kind": "LowerThird", "id": f"lt{idx}",
                                  "in_ms": s0 + 120, "out_ms": min(s1, s0 + 2200),
-                                 "name": (clip_words(sp.get("text", ""), 26).upper() or "THE NUMBER"),
+                                 "name": chapter_title.upper()[:26] or "CHAPTER",
                                  "pose": "hold",
                                  "sub": script["topic"][:44].upper()})
-            if cycle % 7 == 3 and room in ("office", "dinner", "vault"):
-                # a white photo card floating in a dark exterior reads pasted on
-                overlays.append({"kind": "PolaroidSnap", "id": f"ps{idx}", "in_ms": s0 + 200,
-                                 "out_ms": min(s1, s0 + 2000), "caption": word_at(s0, words)[:18].upper()})
-                sfx.append({"t_ms": s0 + 200, "file": "shutter.wav", "db": -8.0, "event": "overlay"})
+            # (no PolaroidSnap: the engine has no photo content to put in one, and a blank grey card
+            #  reads as a rendering fault. Overlays now carry text only.)
             if cycle % 6 == 5:
                 overlays.append({"kind": "SpeedParticles", "id": f"sp{idx}", "in_ms": s0,
                                  "out_ms": s1, "mode": "speedlines"})

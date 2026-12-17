@@ -40,26 +40,15 @@
     "scale": 1.08
    },
    "subtitle": "In London, the south sea bubble is about to become the most expensive thing anyone has ever held.",
-   "props": [
-    {
-     "kind": "ScaleProp",
-     "id": "a1b0_ScaleProp_0",
-     "in_ms": 60,
-     "out_ms": 960,
-     "position": "center",
-     "text": "LONDON SOUTH",
-     "impact_ms": 500,
-     "accent": "#E7CB7E"
-    }
-   ],
+   "props": [],
    "overlays": [],
    "characters": [
     {
      "id": "CHAR_AUTHORITY",
      "name": "Authority",
      "voice": "CHAR_AUTHORITY",
-     "pose": "point",
-     "x_pct": 74,
+     "pose": "cross",
+     "x_pct": 70,
      "head": "heads/char_authority_closed.png",
      "glasses": false,
      "shades": false,
@@ -113,30 +102,32 @@
     "scale": 1.0
    },
    "subtitle": "In London, the south sea bubble is about to become the most expensive thing anyone has ever held.",
-   "props": [
-    {
-     "kind": "ChartTrack",
-     "id": "a1b0_ChartTrack_2",
-     "in_ms": 4660,
-     "out_ms": 6008,
-     "position": "center",
-     "text": "THE CURVE",
-     "impact_ms": 5324,
-     "accent": "#E7CB7E"
-    }
-   ],
+   "props": [],
    "overlays": [
     {
      "kind": "LowerThird",
      "id": "lt2",
      "in_ms": 4720,
      "out_ms": 6048,
-     "name": "IN LONDON, THE SOUTH SEA",
+     "name": "COLD OPEN",
      "pose": "hold",
      "sub": "HOW THE SOUTH SEA BUBBLE BURST"
     }
    ],
-   "characters": [],
+   "characters": [
+    {
+     "id": "CHAR_ANALYST",
+     "name": "Analyst",
+     "voice": "CHAR_ANALYST",
+     "pose": "point",
+     "x_pct": 70,
+     "head": "heads/char_analyst_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
    "splits": []
   },
   {
@@ -209,13 +200,13 @@
    "overlays": [],
    "characters": [
     {
-     "id": "CHAR_ANALYST",
-     "name": "Analyst",
-     "voice": "CHAR_ANALYST",
-     "pose": "point",
-     "x_pct": 70,
-     "head": "heads/char_analyst_closed.png",
-     "glasses": false,
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "cross",
+     "x_pct": 30,
+     "head": "heads/char_authority_closed.png",
+     "glasses": true,
      "shades": false,
      "lip_sync": false,
      "lines": []
@@ -236,18 +227,7 @@
     "scale": 1.08
    },
    "subtitle": "This is not a story about greed. It is a story about a number everyone agreed to believe.",
-   "props": [
-    {
-     "kind": "ScaleProp",
-     "id": "a1b3_ScaleProp_6",
-     "in_ms": 12800,
-     "out_ms": 15296,
-     "position": "center",
-     "text": "THIS STORY",
-     "impact_ms": 14038,
-     "accent": "#E7CB7E"
-    }
-   ],
+   "props": [],
    "overlays": [
     {
      "kind": "SpeedParticles",
@@ -259,12 +239,12 @@
    ],
    "characters": [
     {
-     "id": "CHAR_AUTHORITY",
-     "name": "Authority",
-     "voice": "CHAR_AUTHORITY",
-     "pose": "cross",
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "hold",
      "x_pct": 74,
-     "head": "heads/char_authority_closed.png",
+     "head": "heads/char_insider_closed.png",
      "glasses": true,
      "shades": false,
      "lip_sync": false,
@@ -290,12 +270,12 @@
    "overlays": [],
    "characters": [
     {
-     "id": "CHAR_INSIDER",
-     "name": "Insider",
-     "voice": "CHAR_INSIDER",
-     "pose": "hold",
-     "x_pct": 70,
-     "head": "heads/char_insider_closed.png",
+     "id": "CHAR_ANALYST",
+     "name": "Analyst",
+     "voice": "CHAR_ANALYST",
+     "pose": "point",
+     "x_pct": 30,
+     "head": "heads/char_analyst_closed.png",
      "glasses": false,
      "shades": false,
      "lip_sync": false,
@@ -324,7 +304,16 @@
      "in_ms": 16596,
      "out_ms": 18440,
      "position": "right",
-     "text": "THIRTY DAYS",
+     "text": "30",
+     "value": 30.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 30.0,
+       "unit": "",
+       "text": "30"
+      }
+     ],
      "impact_ms": 17508,
      "accent": "#E7CB7E"
     }
@@ -335,7 +324,7 @@
      "id": "lt8",
      "in_ms": 16656,
      "out_ms": 18480,
-     "name": "THIRTY DAYS.",
+     "name": "COLD OPEN",
      "pose": "hold",
      "sub": "HOW THE SOUTH SEA BUBBLE BURST"
     }
@@ -399,7 +388,16 @@
      "in_ms": 22320,
      "out_ms": 25580,
      "position": "top",
-     "text": "THE PRICE",
+     "text": "200,000",
+     "value": 200000.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 200000.0,
+       "unit": "",
+       "text": "200,000"
+      }
+     ],
      "impact_ms": 23940,
      "accent": "#E7CB7E"
     }
@@ -407,13 +405,13 @@
    "overlays": [],
    "characters": [
     {
-     "id": "CHAR_AUTHORITY",
-     "name": "Authority",
-     "voice": "CHAR_AUTHORITY",
-     "pose": "point",
-     "x_pct": 74,
-     "head": "heads/char_authority_closed.png",
-     "glasses": false,
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "cross",
+     "x_pct": 26,
+     "head": "heads/char_insider_closed.png",
+     "glasses": true,
      "shades": false,
      "lip_sync": false,
      "lines": []
@@ -441,20 +439,21 @@
      "in_ms": 25680,
      "out_ms": 29180,
      "position": "top",
-     "text": "THE PEAK",
+     "text": "200,000",
+     "value": 200000.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 200000.0,
+       "unit": "",
+       "text": "200,000"
+      }
+     ],
      "impact_ms": 27420,
      "accent": "#E7CB7E"
     }
    ],
-   "overlays": [
-    {
-     "kind": "PolaroidSnap",
-     "id": "ps11",
-     "in_ms": 25820,
-     "out_ms": 27620,
-     "caption": "GIVEN"
-    }
-   ],
+   "overlays": [],
    "characters": [],
    "splits": []
   },
@@ -478,7 +477,16 @@
      "in_ms": 29280,
      "out_ms": 32200,
      "position": "top",
-     "text": "THE PEAK",
+     "text": "200,000",
+     "value": 200000.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 200000.0,
+       "unit": "",
+       "text": "200,000"
+      }
+     ],
      "impact_ms": 30730,
      "accent": "#E7CB7E"
     }
@@ -494,12 +502,12 @@
    ],
    "characters": [
     {
-     "id": "CHAR_INSIDER",
-     "name": "Insider",
-     "voice": "CHAR_INSIDER",
-     "pose": "hold",
+     "id": "CHAR_ANALYST",
+     "name": "Analyst",
+     "voice": "CHAR_ANALYST",
+     "pose": "point",
      "x_pct": 74,
-     "head": "heads/char_insider_closed.png",
+     "head": "heads/char_analyst_closed.png",
      "glasses": false,
      "shades": false,
      "lip_sync": false,
@@ -528,7 +536,16 @@
      "in_ms": 32300,
      "out_ms": 34708,
      "position": "top",
-     "text": "RISK",
+     "text": "200,000",
+     "value": 200000.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 200000.0,
+       "unit": "",
+       "text": "200,000"
+      }
+     ],
      "impact_ms": 33494,
      "accent": "#E7CB7E"
     }
@@ -539,19 +556,19 @@
      "id": "lt13",
      "in_ms": 32360,
      "out_ms": 34440,
-     "name": "MARKETING WAS HANDLED",
+     "name": "PAYOFF",
      "pose": "hold",
      "sub": "HOW THE SOUTH SEA BUBBLE BURST"
     }
    ],
    "characters": [
     {
-     "id": "CHAR_ANALYST",
-     "name": "Analyst",
-     "voice": "CHAR_ANALYST",
-     "pose": "hold",
-     "x_pct": 74,
-     "head": "heads/char_analyst_closed.png",
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "point",
+     "x_pct": 26,
+     "head": "heads/char_authority_closed.png",
      "glasses": false,
      "shades": false,
      "lip_sync": false,
@@ -580,7 +597,16 @@
      "in_ms": 34808,
      "out_ms": 35708,
      "position": "top",
-     "text": "THE FALL",
+     "text": "200,000",
+     "value": 200000.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 200000.0,
+       "unit": "",
+       "text": "200,000"
+      }
+     ],
      "impact_ms": 35248,
      "accent": "#E7CB7E"
     }
@@ -588,12 +614,12 @@
    "overlays": [],
    "characters": [
     {
-     "id": "CHAR_AUTHORITY",
-     "name": "Authority",
-     "voice": "CHAR_AUTHORITY",
-     "pose": "point",
-     "x_pct": 26,
-     "head": "heads/char_authority_closed.png",
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "cross",
+     "x_pct": 74,
+     "head": "heads/char_insider_closed.png",
      "glasses": false,
      "shades": false,
      "lip_sync": false,
@@ -632,34 +658,22 @@
     "scale": 1.0
    },
    "subtitle": "the south sea bubble did not disappear. Only the price did.",
-   "props": [
+   "props": [],
+   "overlays": [],
+   "characters": [
     {
-     "kind": "ChartTrack",
-     "id": "a5b3_ChartTrack_16",
-     "in_ms": 37588,
-     "out_ms": 40680,
-     "position": "center",
-     "text": "THE FALL",
-     "series": [
-      4,
-      6,
-      9,
-      14,
-      22,
-      35,
-      58,
-      91,
-      120,
-      96,
-      61,
-      33
-     ],
-     "impact_ms": 39124,
-     "accent": "#E7CB7E"
+     "id": "CHAR_ANALYST",
+     "name": "Analyst",
+     "voice": "CHAR_ANALYST",
+     "pose": "point",
+     "x_pct": 30,
+     "head": "heads/char_analyst_closed.png",
+     "glasses": true,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
     }
    ],
-   "overlays": [],
-   "characters": [],
    "splits": []
   },
   {
@@ -675,41 +689,16 @@
     "scale": 1.08
    },
    "subtitle": "the south sea bubble did not disappear. Only the price did.",
-   "props": [
-    {
-     "kind": "GaugeProp",
-     "id": "a5b3_GaugeProp_17",
-     "in_ms": 40780,
-     "out_ms": 42264,
-     "position": "center",
-     "text": "SOUTH BUBBLE",
-     "series": [
-      4,
-      6,
-      9,
-      14,
-      22,
-      35,
-      58,
-      91,
-      120,
-      96,
-      61,
-      33
-     ],
-     "impact_ms": 41512,
-     "accent": "#E7CB7E"
-    }
-   ],
+   "props": [],
    "overlays": [],
    "characters": [
     {
-     "id": "CHAR_INSIDER",
-     "name": "Insider",
-     "voice": "CHAR_INSIDER",
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
      "pose": "cross",
-     "x_pct": 74,
-     "head": "heads/char_insider_closed.png",
+     "x_pct": 70,
+     "head": "heads/char_authority_closed.png",
      "glasses": false,
      "shades": false,
      "lip_sync": false,
@@ -733,12 +722,21 @@
    "subtitle": "Thirty days.",
    "props": [
     {
-     "kind": "ChartTrack",
-     "id": "a5b4_ChartTrack_18",
+     "kind": "GaugeProp",
+     "id": "a5b4_GaugeProp_18",
      "in_ms": 42664,
      "out_ms": 44508,
      "position": "right",
-     "text": "THE CURVE",
+     "text": "30",
+     "value": 30.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 30.0,
+       "unit": "",
+       "text": "30"
+      }
+     ],
      "impact_ms": 43576,
      "accent": "#E7CB7E"
     }
@@ -774,24 +772,6 @@
    "event": "beat_cut"
   },
   {
-   "t_ms": 60,
-   "file": "pop.wav",
-   "db": -10.0,
-   "event": "prop_enter"
-  },
-  {
-   "t_ms": 500,
-   "file": "thud_slam.wav",
-   "db": -7.0,
-   "event": "prop_impact"
-  },
-  {
-   "t_ms": 560,
-   "file": "dust_puff.wav",
-   "db": -14.0,
-   "event": "prop_impact"
-  },
-  {
    "t_ms": 1000,
    "file": "whoosh_whip.wav",
    "db": -7.0,
@@ -808,12 +788,6 @@
    "file": "tick.wav",
    "db": -17.0,
    "event": "beat_cut"
-  },
-  {
-   "t_ms": 4660,
-   "file": "pop.wav",
-   "db": -10.0,
-   "event": "prop_enter"
   },
   {
    "t_ms": 6188,
@@ -844,24 +818,6 @@
    "file": "tick.wav",
    "db": -17.0,
    "event": "beat_cut"
-  },
-  {
-   "t_ms": 12800,
-   "file": "pop.wav",
-   "db": -10.0,
-   "event": "prop_enter"
-  },
-  {
-   "t_ms": 14038,
-   "file": "thud_slam.wav",
-   "db": -7.0,
-   "event": "prop_impact"
-  },
-  {
-   "t_ms": 14098,
-   "file": "dust_puff.wav",
-   "db": -14.0,
-   "event": "prop_impact"
   },
   {
    "t_ms": 15336,
@@ -964,12 +920,6 @@
    "file": "pop.wav",
    "db": -10.0,
    "event": "prop_enter"
-  },
-  {
-   "t_ms": 25820,
-   "file": "shutter.wav",
-   "db": -8.0,
-   "event": "overlay"
   },
   {
    "t_ms": 29220,
@@ -1104,12 +1054,6 @@
    "event": "beat_cut"
   },
   {
-   "t_ms": 37588,
-   "file": "pop.wav",
-   "db": -10.0,
-   "event": "prop_enter"
-  },
-  {
    "t_ms": 40720,
    "file": "whoosh_whip.wav",
    "db": -7.0,
@@ -1120,12 +1064,6 @@
    "file": "tick.wav",
    "db": -17.0,
    "event": "beat_cut"
-  },
-  {
-   "t_ms": 40780,
-   "file": "pop.wav",
-   "db": -10.0,
-   "event": "prop_enter"
   },
   {
    "t_ms": 42604,

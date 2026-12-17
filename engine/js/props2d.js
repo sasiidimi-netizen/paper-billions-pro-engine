@@ -107,6 +107,8 @@ function scale(g, p, t, u) {
   g.restore();
 }
 function receipt(g, p, t, u) {
+  const lines = p.lines ?? [];
+  if (!lines.length) return;                 // a receipt with no real lines is not drawn at all
   const w = p.w ?? 300, x = p.x - w / 2, y = p.y;
   const out = clamp(u, 0, 1);
   g.save();
@@ -114,39 +116,78 @@ function receipt(g, p, t, u) {
   label(g, p.text ?? 'THE BILL', x + w / 2, y + 54, Math.min(p.size ?? 40, 36), INK, { edge: 0 });
   const hh = 60 + 300 * out;
   g.beginPath(); g.rect(x + 18, y + 86, w - 36, hh); g.fillStyle = PAL.paper; g.fill(); g.strokeStyle = INK; g.lineWidth = 5; g.stroke();
-  const lines = p.lines ?? ['ONE ORDER', 'ONE BAD DAY', 'TOTAL: ALL OF IT'];
   g.font = `${26}px ${HAND}`; g.fillStyle = '#2a2a30'; g.textAlign = 'left'; g.textBaseline = 'top';
   lines.forEach((l, i) => { const yy = y + 100 + i * 40; if (yy < y + 86 + hh - 10) g.fillText(l, x + 34, yy); });
   g.restore();
 }
+const IMG_CACHE = new Map();
 function polaroid(g, p, t, u) {
+  // no photo, no polaroid: a blank card reads as a rendering fault, not as a photograph
+  if (!p.img) return;
+  let im = IMG_CACHE.get(p.img);
+  if (!im) { im = new Image(); im.src = p.img; IMG_CACHE.set(p.img, im); }
+  if (!im.complete || !im.naturalWidth) return;
   const w = p.w ?? 300, h = w * 1.16, x = p.x - w / 2, y = p.y - h / 2;
   const s = u >= 1 ? 1 : easeOutBack(u), rot = (p.rot ?? -0.06) + Math.sin(t * 2) * 0.005;
   g.save(); g.translate(x + w / 2, y + h / 2); g.rotate(rot); g.scale(s, s); g.translate(-w / 2, -h / 2);
   panel(g, 0, 0, w, h, PAL.paper, 21, { alpha: 1, line: 6 });
-  g.fillStyle = p.fill ?? '#2a3a4a'; g.fillRect(18, 18, w - 36, h * 0.68);
-  g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(18, 18, w - 36, h * 0.68);
+  const pw = w - 36, ph = h * 0.68;
+  const sc = Math.max(pw / im.naturalWidth, ph / im.naturalHeight);
+  const dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
+  g.save(); g.beginPath(); g.rect(18, 18, pw, ph); g.clip();
+  g.drawImage(im, 18 + (pw - dw) / 2, 18 + (ph - dh) / 2, dw, dh);
+  g.restore();
+  g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(18, 18, pw, ph);
   if (p.caption) { g.font = `${Math.round(w * 0.11)}px ${HAND}`; g.fillStyle = '#20202a'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.caption, w / 2, h * 0.84); }
   g.restore();
 }
 function lowerThird(g, p, t, u) {
-  const w = p.w ?? 620, h = 108, x = p.x - w / 2, y = p.y;
+  // the box is measured from the text it holds: a fixed width clipped long names mid-word
+  const nameSize = p.size ?? 44, subSize = nameSize * 0.55;
+  g.save();
+  g.font = `${nameSize}px ${HAND}`;
+  const wName = p.name ? g.measureText(p.name).width : 0;
+  g.font = `${subSize}px ${HAND}`;
+  const wSub = p.sub ? g.measureText(p.sub).width : 0;
+  g.restore();
+  const w = Math.min(1180, Math.max(300, Math.ceil(Math.max(wName, wSub)) + 52));
+  const h = 108, x = p.x, y = p.y;
   const k = clamp(u, 0, 1), wipe = p.wipeIn ?? Math.min(1, k * 3);
   g.save(); g.beginPath(); g.rect(x, y, w * easeOut(wipe), h); g.clip();
   panel(g, x, y, w, h, '#1c1a20', 33, { alpha: 0.92, line: 6 });
-  if (p.name) label(g, p.name, x + 26, y + 40, p.size ?? 44, PAL.gold, { align: 'left' });
-  if (p.sub) label(g, p.sub, x + 26, y + 80, (p.size ?? 44) * 0.55, PAL.paper, { align: 'left', font: HAND });
+  if (p.name) label(g, p.name, x + 26, y + 40, nameSize, PAL.gold, { align: 'left', font: HAND });
+  if (p.sub) label(g, p.sub, x + 26, y + 80, subSize, PAL.paper, { align: 'left', font: HAND });
   g.restore();
   wob(g, x, y + h, x + w * easeOut(wipe), y + h, 5, 12);
 }
+
+function tagCaption(g, p, t, u) {
+  // a short caption in a box measured from its own text: the filler for a shot that carries no number
+  const size = p.size ?? 64, text = p.text || '';
+  if (!text) return;
+  g.save(); g.font = `${size}px ${HAND}`;
+  const w = Math.min(1240, Math.max(220, Math.ceil(g.measureText(text).width) + 56));
+  g.restore();
+  panel(g, p.x - w / 2, p.y - 52, w, 104, '#1c1a20', 41, { alpha: 0.92, line: 6 });
+  label(g, text, p.x, p.y, size, PAL.paper, { align: 'center', font: HAND });
+}
+function fmtCompact(v, prefix = '', suffix = '') {
+  // a rolling counter must never print raw billions across the frame: the same compact form the
+  // label uses, so the number grows into place instead of overflowing
+  const a = Math.abs(v);
+  if (a >= 1e9) return prefix + (v / 1e9).toFixed(1).replace(/\.0$/, '') + 'B' + suffix;
+  if (a >= 1e6) return prefix + (v / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' + suffix;
+  return prefix + fmtInt(Math.round(v)) + suffix;
+}
 function counterProp(g, p, t, u) {
   const v = (p.from ?? 0) + ((p.to ?? 1) - (p.from ?? 0)) * easeOut(clamp(u, 0, 1));
-  const txt = (p.prefix || '') + fmtInt(Math.round(v)) + (p.suffix || '');
+  const txt = fmtCompact(v, p.prefix || '', p.suffix || '');
   label(g, txt, p.x, p.y, p.size ?? 140, p.color || PAL.gold);
   if (p.text) label(g, p.text, p.x, p.y - (p.size ?? 140) * 0.72, (p.size ?? 140) * 0.3, PAL.paper);
 }
 
-const DRAW = { gauge, chart, scale, receipt, polaroid, lowerthird: lowerThird, counter: counterProp };
+const DRAW = { gauge, chart, scale, receipt, polaroid, lowerthird: lowerThird, counter: counterProp,
+               tagcaption: tagCaption };
 
 // list: [{kind, in, out, x, y, ...}]; T absolute seconds
 export function drawProps(g, list, T) {

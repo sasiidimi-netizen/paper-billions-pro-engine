@@ -41,9 +41,7 @@
    "subjects": [
     "gus"
    ],
-   "props": [
-    "receipt"
-   ],
+   "props": [],
    "overlays": [],
    "camera": "push_in"
   },
@@ -56,7 +54,6 @@
     "gus"
    ],
    "props": [
-    "counter",
     "lowerthird"
    ],
    "overlays": [
@@ -72,13 +69,8 @@
    "subjects": [
     "dot"
    ],
-   "props": [
-    "scale",
-    "polaroid"
-   ],
-   "overlays": [
-    "PolaroidSnap"
-   ],
+   "props": [],
+   "overlays": [],
    "camera": "pan_ud"
   },
   {
@@ -89,9 +81,7 @@
    "subjects": [
     "gus"
    ],
-   "props": [
-    "counter"
-   ],
+   "props": [],
    "overlays": [],
    "camera": "static"
   },
@@ -130,7 +120,6 @@
     "dot"
    ],
    "props": [
-    "counter",
     "lowerthird"
    ],
    "overlays": [
@@ -146,9 +135,7 @@
    "subjects": [
     "dot"
    ],
-   "props": [
-    "gauge"
-   ],
+   "props": [],
    "overlays": [],
    "camera": "push_in"
   },
@@ -160,9 +147,7 @@
    "subjects": [
     "dot"
    ],
-   "props": [
-    "counter"
-   ],
+   "props": [],
    "overlays": [],
    "camera": "pan_lr"
   },
@@ -173,7 +158,7 @@
    "to": "city",
    "subjects": [],
    "props": [
-    "chart"
+    "counter"
    ],
    "overlays": [],
    "camera": "pan_ud"
@@ -185,7 +170,7 @@
    "to": "city",
    "subjects": [],
    "props": [
-    "scale"
+    "tagcaption"
    ],
    "overlays": [],
    "camera": "static"
@@ -199,7 +184,6 @@
     "dot"
    ],
    "props": [
-    "chart",
     "lowerthird"
    ],
    "overlays": [
@@ -215,9 +199,7 @@
    "subjects": [
     "gus"
    ],
-   "props": [
-    "receipt"
-   ],
+   "props": [],
    "overlays": [],
    "camera": "push_in"
   },
@@ -229,9 +211,7 @@
    "subjects": [
     "dot"
    ],
-   "props": [
-    "chart"
-   ],
+   "props": [],
    "overlays": [],
    "camera": "orbit"
   },
@@ -264,13 +244,10 @@
     "gus"
    ],
    "props": [
-    "receipt",
-    "lowerthird",
-    "polaroid"
+    "lowerthird"
    ],
    "overlays": [
-    "LowerThird",
-    "PolaroidSnap"
+    "LowerThird"
    ],
    "camera": "pan_ud"
   },
@@ -282,9 +259,7 @@
    "subjects": [
     "dot"
    ],
-   "props": [
-    "counter"
-   ],
+   "props": [],
    "overlays": [],
    "camera": "static"
   },
@@ -296,9 +271,7 @@
    "subjects": [
     "dot"
    ],
-   "props": [
-    "scale"
-   ],
+   "props": [],
    "overlays": [],
    "camera": "pull_back"
   },
@@ -323,7 +296,7 @@
     "dot"
    ],
    "props": [
-    "gauge"
+    "counter"
    ],
    "overlays": [],
    "camera": "push_in"
@@ -352,9 +325,7 @@
    "subjects": [
     "gus"
    ],
-   "props": [
-    "scale"
-   ],
+   "props": [],
    "overlays": [],
    "camera": "pan_lr"
   },
@@ -383,7 +354,7 @@
    "to": "court",
    "subjects": [],
    "props": [
-    "gauge"
+    "counter"
    ],
    "overlays": [],
    "camera": "static"
@@ -395,7 +366,6 @@
    "to": "court",
    "subjects": [],
    "props": [
-    "receipt",
     "lowerthird"
    ],
    "overlays": [
@@ -411,9 +381,7 @@
    "subjects": [
     "dot"
    ],
-   "props": [
-    "gauge"
-   ],
+   "props": [],
    "overlays": [],
    "camera": "push_in"
   },
@@ -424,7 +392,7 @@
    "to": "court",
    "subjects": [],
    "props": [
-    "scale"
+    "tagcaption"
    ],
    "overlays": [],
    "camera": "push_in"
@@ -436,7 +404,7 @@
    "to": "court",
    "subjects": [],
    "props": [
-    "gauge"
+    "tagcaption"
    ],
    "overlays": [],
    "camera": "pull_back"

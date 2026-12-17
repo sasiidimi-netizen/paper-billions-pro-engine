@@ -3,28 +3,23 @@
  "shots_in": 18,
  "briefs_out": 18,
  "sets": [
-  "restaurant",
-  "den",
+  "orbit",
+  "satellite",
+  "rocket",
+  "earth",
   "desk",
-  "city",
-  "vault",
-  "server",
-  "boardroom"
+  "den"
  ],
  "cast": [
-  "dot",
-  "gus",
-  "tech"
+  "dot"
  ],
  "audit": [
   {
    "shot": "s000",
    "kind": "picture",
    "from": "Stage25D/dinner",
-   "to": "restaurant",
-   "subjects": [
-    "gus"
-   ],
+   "to": "orbit",
+   "subjects": [],
    "props": [
     "counter"
    ],
@@ -35,11 +30,11 @@
    "shot": "s001",
    "kind": "picture",
    "from": "Stage25D/street",
-   "to": "restaurant",
-   "subjects": [
-    "dot"
+   "to": "orbit",
+   "subjects": [],
+   "props": [
+    "tagcaption"
    ],
-   "props": [],
    "overlays": [],
    "camera": "push_in"
   },
@@ -47,12 +42,9 @@
    "shot": "s002",
    "kind": "picture",
    "from": "Stage3DTrack/dinner",
-   "to": "den",
-   "subjects": [
-    "dot"
-   ],
+   "to": "satellite",
+   "subjects": [],
    "props": [
-    "chart",
     "lowerthird"
    ],
    "overlays": [
@@ -64,12 +56,10 @@
    "shot": "s003",
    "kind": "picture",
    "from": "Stage25D/skyline",
-   "to": "den",
-   "subjects": [
-    "dot"
-   ],
+   "to": "satellite",
+   "subjects": [],
    "props": [
-    "counter"
+    "tagcaption"
    ],
    "overlays": [],
    "camera": "pan_ud"
@@ -84,12 +74,10 @@
    "shot": "s005",
    "kind": "picture",
    "from": "Stage25D/dinner",
-   "to": "restaurant",
-   "subjects": [
-    "gus"
-   ],
+   "to": "orbit",
+   "subjects": [],
    "props": [
-    "gauge"
+    "tagcaption"
    ],
    "overlays": [],
    "camera": "static"
@@ -98,10 +86,8 @@
    "shot": "s006",
    "kind": "picture",
    "from": "Stage25D/skyline",
-   "to": "desk",
-   "subjects": [
-    "dot"
-   ],
+   "to": "rocket",
+   "subjects": [],
    "props": [
     "counter"
    ],
@@ -112,12 +98,10 @@
    "shot": "s007",
    "kind": "picture",
    "from": "Stage3DVault/vault",
-   "to": "desk",
-   "subjects": [
-    "dot"
-   ],
+   "to": "rocket",
+   "subjects": [],
    "props": [
-    "chart"
+    "tagcaption"
    ],
    "overlays": [],
    "camera": "pull_back"
@@ -126,10 +110,9 @@
    "shot": "s008",
    "kind": "picture",
    "from": "Stage25D/skyline",
-   "to": "city",
+   "to": "earth",
    "subjects": [],
    "props": [
-    "counter",
     "lowerthird"
    ],
    "overlays": [
@@ -147,7 +130,7 @@
    "shot": "s010",
    "kind": "picture",
    "from": "Stage25D/street",
-   "to": "city",
+   "to": "earth",
    "subjects": [],
    "props": [
     "chart"
@@ -159,29 +142,22 @@
    "shot": "s011",
    "kind": "picture",
    "from": "Stage3DTrack/vault",
-   "to": "vault",
-   "subjects": [
-    "gus"
-   ],
+   "to": "satellite",
+   "subjects": [],
    "props": [
-    "receipt",
-    "polaroid"
+    "tagcaption"
    ],
-   "overlays": [
-    "PolaroidSnap"
-   ],
+   "overlays": [],
    "camera": "pan_ud"
   },
   {
    "shot": "s012",
    "kind": "picture",
    "from": "Stage25D/dinner",
-   "to": "vault",
-   "subjects": [
-    "dot"
-   ],
+   "to": "rocket",
+   "subjects": [],
    "props": [
-    "gauge"
+    "counter"
    ],
    "overlays": [],
    "camera": "static"
@@ -190,9 +166,9 @@
    "shot": "s013",
    "kind": "picture",
    "from": "Stage25D/skyline",
-   "to": "server",
+   "to": "desk",
    "subjects": [
-    "tech"
+    "dot"
    ],
    "props": [
     "lowerthird"
@@ -206,13 +182,11 @@
    "shot": "s014",
    "kind": "picture",
    "from": "Stage25D/dinner",
-   "to": "server",
+   "to": "desk",
    "subjects": [
-    "tech"
+    "dot"
    ],
-   "props": [
-    "chart"
-   ],
+   "props": [],
    "overlays": [],
    "camera": "push_in"
   },
@@ -220,12 +194,10 @@
    "shot": "s015",
    "kind": "picture",
    "from": "Stage3DVault/office",
-   "to": "boardroom",
-   "subjects": [
-    "dot"
-   ],
+   "to": "earth",
+   "subjects": [],
    "props": [
-    "gauge"
+    "tagcaption"
    ],
    "overlays": [],
    "camera": "orbit"
@@ -234,13 +206,11 @@
    "shot": "s016",
    "kind": "picture",
    "from": "Stage25D/dinner",
-   "to": "boardroom",
+   "to": "den",
    "subjects": [
     "dot"
    ],
-   "props": [
-    "counter"
-   ],
+   "props": [],
    "overlays": [],
    "camera": "push_in"
   },

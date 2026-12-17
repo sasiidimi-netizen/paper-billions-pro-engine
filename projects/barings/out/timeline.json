@@ -47,7 +47,21 @@
      "in_ms": 60,
      "out_ms": 1080,
      "position": "center",
-     "text": "THE PRICE",
+     "text": "79",
+     "value": 79.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 79.0,
+       "unit": "",
+       "text": "79"
+      },
+      {
+       "value": 8000.0,
+       "unit": "",
+       "text": "8,000"
+      }
+     ],
      "impact_ms": 560,
      "accent": "#E7CB7E"
     }
@@ -89,7 +103,21 @@
      "in_ms": 1180,
      "out_ms": 4680,
      "position": "center",
-     "text": "THE BET",
+     "text": "79",
+     "value": 79.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 79.0,
+       "unit": "",
+       "text": "79"
+      },
+      {
+       "value": 8000.0,
+       "unit": "",
+       "text": "8,000"
+      }
+     ],
      "impact_ms": 2920,
      "accent": "#E7CB7E"
     }
@@ -131,7 +159,21 @@
      "in_ms": 4780,
      "out_ms": 8220,
      "position": "center",
-     "text": "THE PEAK",
+     "text": "79",
+     "value": 79.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 79.0,
+       "unit": "",
+       "text": "79"
+      },
+      {
+       "value": 8000.0,
+       "unit": "",
+       "text": "8,000"
+      }
+     ],
      "impact_ms": 6490,
      "accent": "#E7CB7E"
     }
@@ -142,7 +184,7 @@
      "id": "lt2",
      "in_ms": 4840,
      "out_ms": 6920,
-     "name": "IN LONDON, A BANK FOUNDED",
+     "name": "COLD OPEN",
      "pose": "hold",
      "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDEST BA"
     }
@@ -170,20 +212,26 @@
      "in_ms": 8320,
      "out_ms": 8872,
      "position": "center",
-     "text": "LONDON BANK",
+     "text": "79",
+     "value": 79.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 79.0,
+       "unit": "",
+       "text": "79"
+      },
+      {
+       "value": 8000.0,
+       "unit": "",
+       "text": "8,000"
+      }
+     ],
      "impact_ms": 8586,
      "accent": "#E7CB7E"
     }
    ],
-   "overlays": [
-    {
-     "kind": "PolaroidSnap",
-     "id": "ps3",
-     "in_ms": 8460,
-     "out_ms": 8912,
-     "caption": "8"
-    }
-   ],
+   "overlays": [],
    "characters": [
     {
      "id": "CHAR_ANALYST",
@@ -220,7 +268,21 @@
      "in_ms": 8972,
      "out_ms": 9872,
      "position": "center",
-     "text": "THE FALL",
+     "text": "79",
+     "value": 79.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 79.0,
+       "unit": "",
+       "text": "79"
+      },
+      {
+       "value": 8000.0,
+       "unit": "",
+       "text": "8,000"
+      }
+     ],
      "impact_ms": 9412,
      "accent": "#E7CB7E"
     }
@@ -297,7 +359,21 @@
      "in_ms": 13784,
      "out_ms": 15740,
      "position": "center",
-     "text": "THE CURVE",
+     "text": "5",
+     "value": 5.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 5.0,
+       "unit": "",
+       "text": "5"
+      },
+      {
+       "value": 40.0,
+       "unit": "",
+       "text": "40"
+      }
+     ],
      "impact_ms": 14752,
      "accent": "#E7CB7E"
     }
@@ -326,7 +402,21 @@
      "in_ms": 15840,
      "out_ms": 18240,
      "position": "center",
-     "text": "THE PRICE",
+     "text": "5",
+     "value": 5.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 5.0,
+       "unit": "",
+       "text": "5"
+      },
+      {
+       "value": 40.0,
+       "unit": "",
+       "text": "40"
+      }
+     ],
      "impact_ms": 17030,
      "accent": "#E7CB7E"
     }
@@ -337,7 +427,7 @@
      "id": "lt8",
      "in_ms": 15900,
      "out_ms": 17980,
-     "name": "THE FIVE EIGHTS ACCOUNT",
+     "name": "COLD OPEN",
      "pose": "hold",
      "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDEST BA"
     }
@@ -378,7 +468,21 @@
      "in_ms": 18340,
      "out_ms": 19740,
      "position": "center",
-     "text": "FIVE EIGHTS",
+     "text": "5",
+     "value": 5.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 5.0,
+       "unit": "",
+       "text": "5"
+      },
+      {
+       "value": 40.0,
+       "unit": "",
+       "text": "40"
+      }
+     ],
      "impact_ms": 19030,
      "accent": "#E7CB7E"
     }
@@ -420,7 +524,21 @@
      "in_ms": 19840,
      "out_ms": 20812,
      "position": "center",
-     "text": "THE PEAK",
+     "text": "5",
+     "value": 5.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 5.0,
+       "unit": "",
+       "text": "5"
+      },
+      {
+       "value": 40.0,
+       "unit": "",
+       "text": "40"
+      }
+     ],
      "impact_ms": 20316,
      "accent": "#E7CB7E"
     }
@@ -462,7 +580,16 @@
      "in_ms": 21172,
      "out_ms": 24520,
      "position": "center",
-     "text": "THE PEAK",
+     "text": "25",
+     "value": 25.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 25.0,
+       "unit": "",
+       "text": "25"
+      }
+     ],
      "impact_ms": 22836,
      "accent": "#E7CB7E"
     }
@@ -491,7 +618,16 @@
      "in_ms": 24620,
      "out_ms": 26520,
      "position": "center",
-     "text": "NICK LEESON",
+     "text": "25",
+     "value": 25.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 25.0,
+       "unit": "",
+       "text": "25"
+      }
+     ],
      "impact_ms": 25560,
      "accent": "#E7CB7E"
     }
@@ -541,7 +677,16 @@
      "in_ms": 26620,
      "out_ms": 28040,
      "position": "center",
-     "text": "THE FALL",
+     "text": "25",
+     "value": 25.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 25.0,
+       "unit": "",
+       "text": "25"
+      }
+     ],
      "impact_ms": 27320,
      "accent": "#E7CB7E"
     }
@@ -552,7 +697,7 @@
      "id": "lt13",
      "in_ms": 26680,
      "out_ms": 28080,
-     "name": "NICK LEESON WAS SENT",
+     "name": "THE ERROR ACCOUNT",
      "pose": "hold",
      "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDEST BA"
     }
@@ -593,7 +738,16 @@
      "in_ms": 28140,
      "out_ms": 29400,
      "position": "center",
-     "text": "THE SALE",
+     "text": "25",
+     "value": 25.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 25.0,
+       "unit": "",
+       "text": "25"
+      }
+     ],
      "impact_ms": 28760,
      "accent": "#E7CB7E"
     }
@@ -635,7 +789,16 @@
      "in_ms": 29500,
      "out_ms": 31544,
      "position": "center",
-     "text": "THE CURVE",
+     "text": "25",
+     "value": 25.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 25.0,
+       "unit": "",
+       "text": "25"
+      }
+     ],
      "impact_ms": 30512,
      "accent": "#E7CB7E"
     }
@@ -682,7 +845,16 @@
      "in_ms": 32844,
      "out_ms": 33820,
      "position": "center",
-     "text": "THE FALL",
+     "text": "827M",
+     "value": 827000000.0,
+     "unit": "\u00a3",
+     "nums": [
+      {
+       "value": 827000000.0,
+       "unit": "\u00a3",
+       "text": "827M"
+      }
+     ],
      "impact_ms": 33322,
      "accent": "#E7CB7E"
     }
@@ -724,7 +896,16 @@
      "in_ms": 33920,
      "out_ms": 37300,
      "position": "center",
-     "text": "THE BET",
+     "text": "827M",
+     "value": 827000000.0,
+     "unit": "\u00a3",
+     "nums": [
+      {
+       "value": 827000000.0,
+       "unit": "\u00a3",
+       "text": "827M"
+      }
+     ],
      "impact_ms": 35600,
      "accent": "#E7CB7E"
     }
@@ -735,16 +916,9 @@
      "id": "lt18",
      "in_ms": 33980,
      "out_ms": 36060,
-     "name": "BY THE END, THE HOLE",
+     "name": "THE ERROR ACCOUNT",
      "pose": "hold",
      "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDEST BA"
-    },
-    {
-     "kind": "PolaroidSnap",
-     "id": "ps18",
-     "in_ms": 34060,
-     "out_ms": 35860,
-     "caption": "THE"
     },
     {
      "kind": "SpeedParticles",
@@ -790,7 +964,16 @@
      "in_ms": 37400,
      "out_ms": 39420,
      "position": "center",
-     "text": "THE PRICE",
+     "text": "827M",
+     "value": 827000000.0,
+     "unit": "\u00a3",
+     "nums": [
+      {
+       "value": 827000000.0,
+       "unit": "\u00a3",
+       "text": "827M"
+      }
+     ],
      "impact_ms": 38400,
      "accent": "#E7CB7E"
     }
@@ -819,7 +1002,16 @@
      "in_ms": 39520,
      "out_ms": 40496,
      "position": "center",
-     "text": "HOLE EIGHT",
+     "text": "827M",
+     "value": 827000000.0,
+     "unit": "\u00a3",
+     "nums": [
+      {
+       "value": 827000000.0,
+       "unit": "\u00a3",
+       "text": "827M"
+      }
+     ],
      "impact_ms": 39998,
      "accent": "#E7CB7E"
     }
@@ -897,7 +1089,26 @@
      "in_ms": 43000,
      "out_ms": 45660,
      "position": "center",
-     "text": "FEBRUARY NINETEEN",
+     "text": "114",
+     "value": 114.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 114.0,
+       "unit": "",
+       "text": "114"
+      },
+      {
+       "value": 233.0,
+       "unit": "",
+       "text": "233"
+      },
+      {
+       "value": 1.0,
+       "unit": "\u00a3",
+       "text": "1"
+      }
+     ],
      "impact_ms": 44320,
      "accent": "#E7CB7E"
     }
@@ -932,32 +1143,49 @@
     "scale": 1.0
    },
    "subtitle": "In February nineteen ninety five, the losses could not be hidden any more. Barings collapsed. A bank with two",
-   "props": [],
+   "props": [
+    {
+     "kind": "ChartTrack",
+     "id": "c3b0_ChartTrack_23",
+     "in_ms": 45760,
+     "out_ms": 48480,
+     "position": "center",
+     "text": "114",
+     "value": 114.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 114.0,
+       "unit": "",
+       "text": "114"
+      },
+      {
+       "value": 233.0,
+       "unit": "",
+       "text": "233"
+      },
+      {
+       "value": 1.0,
+       "unit": "\u00a3",
+       "text": "1"
+      }
+     ],
+     "impact_ms": 47110,
+     "accent": "#E7CB7E"
+    }
+   ],
    "overlays": [
     {
      "kind": "LowerThird",
      "id": "lt23",
      "in_ms": 45820,
      "out_ms": 47900,
-     "name": "IN FEBRUARY NINETEEN",
+     "name": "ONE POUND",
      "pose": "hold",
      "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDEST BA"
     }
    ],
-   "characters": [
-    {
-     "id": "CHAR_AUTHORITY",
-     "name": "Authority",
-     "voice": "CHAR_AUTHORITY",
-     "pose": "cross",
-     "x_pct": 30,
-     "head": "heads/char_authority_closed.png",
-     "glasses": true,
-     "shades": false,
-     "lip_sync": false,
-     "lines": []
-    }
-   ],
+   "characters": [],
    "splits": []
   },
   {
@@ -980,7 +1208,26 @@
      "in_ms": 48580,
      "out_ms": 49960,
      "position": "center",
-     "text": "FEBRUARY NINETEEN",
+     "text": "114",
+     "value": 114.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 114.0,
+       "unit": "",
+       "text": "114"
+      },
+      {
+       "value": 233.0,
+       "unit": "",
+       "text": "233"
+      },
+      {
+       "value": 1.0,
+       "unit": "\u00a3",
+       "text": "1"
+      }
+     ],
      "impact_ms": 49260,
      "accent": "#E7CB7E"
     }
@@ -996,12 +1243,12 @@
    ],
    "characters": [
     {
-     "id": "CHAR_INSIDER",
-     "name": "Insider",
-     "voice": "CHAR_INSIDER",
-     "pose": "hold",
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "cross",
      "x_pct": 74,
-     "head": "heads/char_insider_closed.png",
+     "head": "heads/char_authority_closed.png",
      "glasses": false,
      "shades": false,
      "lip_sync": false,
@@ -1023,16 +1270,46 @@
     "scale": 1.0
    },
    "subtitle": "In February nineteen ninety five, the losses could not be hidden any more. Barings collapsed. A bank with two",
-   "props": [],
+   "props": [
+    {
+     "kind": "ChartTrack",
+     "id": "c3b0_ChartTrack_25",
+     "in_ms": 50060,
+     "out_ms": 53520,
+     "position": "center",
+     "text": "114",
+     "value": 114.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 114.0,
+       "unit": "",
+       "text": "114"
+      },
+      {
+       "value": 233.0,
+       "unit": "",
+       "text": "233"
+      },
+      {
+       "value": 1.0,
+       "unit": "\u00a3",
+       "text": "1"
+      }
+     ],
+     "impact_ms": 51780,
+     "accent": "#E7CB7E"
+    }
+   ],
    "overlays": [],
    "characters": [
     {
-     "id": "CHAR_ANALYST",
-     "name": "Analyst",
-     "voice": "CHAR_ANALYST",
-     "pose": "point",
-     "x_pct": 30,
-     "head": "heads/char_analyst_closed.png",
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "cross",
+     "x_pct": 74,
+     "head": "heads/char_insider_closed.png",
      "glasses": false,
      "shades": false,
      "lip_sync": false,
@@ -1079,7 +1356,16 @@
      "in_ms": 55288,
      "out_ms": 58020,
      "position": "center",
-     "text": "LEESON CONVICTED",
+     "text": "4",
+     "value": 4.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 4.0,
+       "unit": "",
+       "text": "4"
+      }
+     ],
      "impact_ms": 56644,
      "accent": "#E7CB7E"
     }
@@ -1108,7 +1394,16 @@
      "in_ms": 58120,
      "out_ms": 61240,
      "position": "center",
-     "text": "THE BET",
+     "text": "4",
+     "value": 4.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 4.0,
+       "unit": "",
+       "text": "4"
+      }
+     ],
      "impact_ms": 59670,
      "accent": "#E7CB7E"
     }
@@ -1119,20 +1414,20 @@
      "id": "lt28",
      "in_ms": 58180,
      "out_ms": 60260,
-     "name": "LEESON WAS CONVICTED",
+     "name": "ONE POUND",
      "pose": "hold",
      "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDEST BA"
     }
    ],
    "characters": [
     {
-     "id": "CHAR_INSIDER",
-     "name": "Insider",
-     "voice": "CHAR_INSIDER",
-     "pose": "cross",
-     "x_pct": 26,
-     "head": "heads/char_insider_closed.png",
-     "glasses": true,
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "point",
+     "x_pct": 74,
+     "head": "heads/char_authority_closed.png",
+     "glasses": false,
      "shades": false,
      "lip_sync": false,
      "lines": []
@@ -1160,7 +1455,16 @@
      "in_ms": 61340,
      "out_ms": 63540,
      "position": "center",
-     "text": "LEESON CONVICTED",
+     "text": "4",
+     "value": 4.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 4.0,
+       "unit": "",
+       "text": "4"
+      }
+     ],
      "impact_ms": 62430,
      "accent": "#E7CB7E"
     }
@@ -1168,13 +1472,13 @@
    "overlays": [],
    "characters": [
     {
-     "id": "CHAR_ANALYST",
-     "name": "Analyst",
-     "voice": "CHAR_ANALYST",
-     "pose": "hold",
-     "x_pct": 74,
-     "head": "heads/char_analyst_closed.png",
-     "glasses": false,
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "cross",
+     "x_pct": 26,
+     "head": "heads/char_insider_closed.png",
+     "glasses": true,
      "shades": false,
      "lip_sync": false,
      "lines": []
@@ -1202,7 +1506,16 @@
      "in_ms": 63640,
      "out_ms": 65320,
      "position": "center",
-     "text": "LEESON CONVICTED",
+     "text": "4",
+     "value": 4.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 4.0,
+       "unit": "",
+       "text": "4"
+      }
+     ],
      "impact_ms": 64470,
      "accent": "#E7CB7E"
     }
@@ -1218,12 +1531,12 @@
    ],
    "characters": [
     {
-     "id": "CHAR_AUTHORITY",
-     "name": "Authority",
-     "voice": "CHAR_AUTHORITY",
-     "pose": "cross",
+     "id": "CHAR_ANALYST",
+     "name": "Analyst",
+     "voice": "CHAR_ANALYST",
+     "pose": "point",
      "x_pct": 74,
-     "head": "heads/char_authority_closed.png",
+     "head": "heads/char_analyst_closed.png",
      "glasses": false,
      "shades": false,
      "lip_sync": false,
@@ -1252,7 +1565,16 @@
      "in_ms": 65420,
      "out_ms": 66444,
      "position": "center",
-     "text": "LEESON CONVICTED",
+     "text": "4",
+     "value": 4.0,
+     "unit": "",
+     "nums": [
+      {
+       "value": 4.0,
+       "unit": "",
+       "text": "4"
+      }
+     ],
      "impact_ms": 65922,
      "accent": "#E7CB7E"
     }
@@ -1405,12 +1727,6 @@
    "file": "pop.wav",
    "db": -10.0,
    "event": "prop_enter"
-  },
-  {
-   "t_ms": 8460,
-   "file": "shutter.wav",
-   "db": -8.0,
-   "event": "overlay"
   },
   {
    "t_ms": 8586,
@@ -1791,12 +2107,6 @@
    "event": "prop_enter"
   },
   {
-   "t_ms": 34060,
-   "file": "shutter.wav",
-   "db": -8.0,
-   "event": "overlay"
-  },
-  {
    "t_ms": 37340,
    "file": "whoosh_whip.wav",
    "db": -7.0,
@@ -1911,6 +2221,12 @@
    "event": "beat_cut"
   },
   {
+   "t_ms": 45760,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
    "t_ms": 48520,
    "file": "tick.wav",
    "db": -17.0,
@@ -1947,6 +2263,12 @@
    "event": "beat_cut"
   },
   {
+   "t_ms": 50060,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
    "t_ms": 53560,
    "file": "whoosh_whip.wav",
    "db": -7.0,
@@ -1963,6 +2285,18 @@
    "file": "pop.wav",
    "db": -10.0,
    "event": "prop_enter"
+  },
+  {
+   "t_ms": 54274,
+   "file": "thud_slam.wav",
+   "db": -7.0,
+   "event": "prop_impact"
+  },
+  {
+   "t_ms": 54334,
+   "file": "dust_puff.wav",
+   "db": -14.0,
+   "event": "prop_impact"
   },
   {
    "t_ms": 55228,
