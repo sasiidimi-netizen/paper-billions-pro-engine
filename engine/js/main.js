@@ -218,7 +218,14 @@ async function main() {
       for (const dx of [0.6, -0.6, 1.2, -1.2, 0.9, -0.9, 1.8, -1.8, 2.4, -2.4]) cands.push(new THREE.Vector3(at.x + dx, at.y, at.z));
       for (const dz of [0.6, -0.6, 1.0, -1.0, 1.6, -1.6]) cands.push(new THREE.Vector3(at.x, at.y, at.z + dz));
       for (const other of ids) if (other !== cid) cands.push(pos(cards[other]));
-      const free = cands.find((c2) => !buried(card, c2));
+      // a candidate must not walk the figure toward a lens. The repair used to move a buried figure up to 1.6 m
+      // along z, and in the court that put him 1.6 m in front of the judge's own camera: the shot then rendered as
+      // a wall of torso with the head above the top edge, and the refit could not fix it inside its 15% ceiling.
+      // Escaping furniture is not licence to stand in the lens.
+      const cams = (TL.shots || []).filter((q) => q.set === name && q.cam).map((q) => q.cam.pos);
+      const nearest = (q) => Math.min(...cams.map((cp) => Math.hypot(q.x - cp[0], q.y - cp[1], q.z - cp[2])), 1e9);
+      const d0 = nearest(at);
+      const free = cands.find((c2) => !buried(card, c2) && nearest(c2) >= d0 * 0.9);
       if (free) {
         card.group.position.x = free.x; card.group.position.z = free.z;
         repaired.push(`${name}/${cid}`);
@@ -418,7 +425,13 @@ async function main() {
       const sample = () => {
         let worst = 1, best = null;
         for (const u of [0, 0.5, 1]) {
-          placeCamera(sh, (sh.end - sh.start) * u, Math.round(sh.f0 + (sh.f1 - sh.f0) * u));
+          const tt = (sh.end - sh.start) * u;
+          placeCamera(sh, tt, Math.round(sh.f0 + (sh.f1 - sh.f0) * u));
+          // the set has to be updated for this moment before anything is measured. Without it the fit reads
+          // cards the set has not placed for this shot's time yet - the same figure measured at x -1.08, -0.38
+          // and +0.33 through one camera - so the worst sample is a figure from another moment, and the lens
+          // was pulled 21% to satisfy a phantom that is nowhere in the frame.
+          if (S.update) S.update({ T: sh.start + tt, t: tt, shot: sh, cue: sh.cue || {}, camera });
           const r = measure();
           if (r.worst < worst) { worst = r.worst; best = r; }
         }
