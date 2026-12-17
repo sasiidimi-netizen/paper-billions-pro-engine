@@ -62,6 +62,18 @@ A film, from descriptions: a `project.json` declares each set as `{ "kind": "sce
 
 `projects/bridge` is the smallest complete example: three shots, three descriptions, seven seconds, encoded with sound.
 
+## The extra design is not a fallback
+
+A described figure cannot name a cast design. Every described figure starts from the generated extra (`bgPerson`) and a
+`design` descriptor can only adjust it. So the extra is not a fallback - it is the design every film gets unless it does
+something deliberate. Treating it as a fallback is exactly what produced a whole film of ovals with two dots at 200 px of
+head, where every feature would have been plainly visible: nobody looked at the default because it was called a default.
+
+It carries spectacles, a jaw that turns into a chin, a crop hairline with an open forehead, brows above the lens line and
+a rest mouth with a dark interior. `tools/facecheck.mjs` fails the build if any of those stops surviving at the sizes a
+film uses, and `--old` runs the same check against the design as it was, so the gate can be shown failing rather than
+merely passing.
+
 ## A container that places children must lift them
 
 A box, a cylinder and a cone are built CENTRED on their own origin. The top-level item loop lifts them by half their

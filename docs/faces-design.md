@@ -56,3 +56,11 @@ tongue and teeth, eye highlights, bounce light under the chin, brow hair strokes
 - Silent level-of-detail. Feature switching by size is what we already do and it is the bug: it should be a declared,
   per-shot choice, and a gate should fail when a face loses its identifying features, rather than a constant quietly
   deleting them at 89 px.
+
+## Two things the film's stills added, after this design was written
+
+- **The cranium is boxy at the sides.** At 200 px the cheeks run out into a near-square edge instead of holding width
+  and then turning in. The jaw was fixed; the cranium is the other half of that shape. Drawn path, cheap, next.
+- **There is no nose at all.** The reference has a small one, and at a close framing its absence is part of why the face
+  still reads a little like a mannequin. It is a missing stroke, not a missing system: two short strokes and a shadow
+  under them, drawn once into the card. Listed here so it is not lost, not built tonight.
