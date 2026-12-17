@@ -346,7 +346,7 @@ async function main() {
   // toward the body first, because a slide keeps the room's painted width, and only opens the lens when a slide
   // cannot do it: pulling back on a room whose backdrop is one window reveals its edge as a black wedge.
   {
-    const fixed = [];
+    const fixed = [], refitFail = [];
     for (const sh of TL.shots) {
       // a typing card draws its room behind the words, so it is refit like any other shot with a set
       if (!sh.cam || !sh.set) continue;
@@ -373,20 +373,20 @@ async function main() {
             xs.push(v.x); ys.push(v.y);
           }
           const L = Math.min(...xs), R = Math.max(...xs), B = Math.min(...ys), T = Math.max(...ys);
-          // A body cut at the bottom of the frame is normal cinema; a head cut at any edge is the fault. So the
-          // body is measured on the left, right and top only, and the head has to sit inside the frame with a
-          // margin on every side. Measuring the whole body on all four edges pulled the lens back until the
-          // figure was small in the middle of the room, which is a worse shot than the crop it fixed.
-          const headX = (L + R) / 2, headHalfW = (R - L) * 0.18;
-          const headTop = T, headBot = T - (T - B) * 0.22;
-          const mHead = Math.min(1 - Math.abs(headX) - headHalfW, 1 - Math.abs(headTop), headBot + 1);
-          const m = Math.min(L + 1, 1 - R, 1 - T, mHead);
-          size = Math.max(size, (T - B) / 2 * 100);      // this figure's height as a share of the frame
-          if (m < worst) {
-            worst = m; id = cid;
-            cx = (Math.min(...xs) + Math.max(...xs)) / 2; cy = (Math.min(...ys) + Math.max(...ys)) / 2;
-            const p = new THREE.Vector3(); c.group.getWorldPosition(p);
-            d = p.distanceTo(camera.position);
+          // The head is measured from the card's own head, not from the top of the card's plane. The canvas
+          // carries about a quarter of a head of empty space above the hair, and reading that empty space as the
+          // head is what pulled every lens back until the subject was a doll at the end of a hall: the fit was
+          // opening the frame for air. The body may leave the frame at the bottom (normal cinema) and at one
+          // side; the head has to be inside with room on every side.
+          const base = new THREE.Vector3(); c.group.getWorldPosition(base);
+          const hcy = base.y + (c.headY ?? 0);
+          const rN = (c.headPixels(camera, H) / (H / 2));
+          const hv = new THREE.Vector3(base.x, hcy, base.z).project(camera);
+          const mHead = Math.min(hv.x - rN + 1, 1 - (hv.x + rN), 1 - (hv.y + rN), hv.y - rN + 1);
+          size = Math.max(size, (T - B) / 2 * 100 * 0.74);   // the drawn figure is ~74% of the card's plane
+          if (mHead < worst) {
+            worst = mHead; id = cid; cx = hv.x; cy = hv.y;
+            d = base.distanceTo(camera.position);
           }
         }
         return { worst, cx, cy, d, id, size };
@@ -400,16 +400,26 @@ async function main() {
         }
         return { ...(best || {}), worst };
       };
+      const r0 = sample();
+      console.log(`[fit0] ${sh.id} worst=${r0.worst.toFixed(3)} size=${(r0.size||0).toFixed(0)} id=${r0.id} figs=${figs.map(f=>f[0]).join('|')}`);
       const right = new THREE.Vector3(), up = new THREE.Vector3(), fwd = new THREE.Vector3();
       let steps = 0, opened = 0;
       // phase one: give the lens room, a little back and a little wider each step, until every body is whole
       // a floor on the pull-back: past this the fit stops rather than turn the shot into a distant wide. A
       // subject at 34% of the frame height is still the subject of the shot; below that the room is.
       const MIN_SUBJECT_PCT = 34;
+      // and a hard ceiling on the pull-back: the briefs stage has already fitted this camera and guards it at
+      // 15% from the room's own preset. A refit that walks further than that is the failure the guard names,
+      // not a quiet adjustment made after the guard has looked.
+      const d0 = Math.hypot(sh.cam.pos[0] - sh.cam.look[0], sh.cam.pos[1] - sh.cam.look[1],
+                            sh.cam.pos[2] - sh.cam.look[2]) || 1;
+      const dist = () => Math.hypot(sh.cam.pos[0] - sh.cam.look[0], sh.cam.pos[1] - sh.cam.look[1],
+                                    sh.cam.pos[2] - sh.cam.look[2]);
       for (; steps < 18; steps++) {
         const r = sample();
         if (r.worst >= 0.055) break;
         if (r.size && r.size <= MIN_SUBJECT_PCT) break;
+        if (dist() / d0 > 1.15) { refitFail.push(`${sh.id} ${(dist() / d0 - 1) * 100 | 0}% past the fitted camera`); break; }
         const c = sh.cam, pull = 0.10;
         c.pos = [c.pos[0] + (c.pos[0] - c.look[0]) * pull, c.pos[1] + (c.pos[1] - c.look[1]) * pull,
                  c.pos[2] + (c.pos[2] - c.look[2]) * pull];
@@ -435,6 +445,8 @@ async function main() {
       if (steps) fixed.push(`${sh.id} ${steps} step(s)${opened ? `, fov +${opened * 2}` : ''}`);
     }
     if (fixed.length) console.log(`[framing] refit ${fixed.length} shot camera(s): ${fixed.join(', ')}`);
+    if (refitFail.length) console.log(`[framing] REFIT FAIL ${refitFail.length}: ${refitFail.join(', ')}`);
+    window.PB_REFIT_FAIL = refitFail;
   }
 
   function renderFrame(f) {
