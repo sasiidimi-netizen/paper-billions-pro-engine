@@ -4,7 +4,19 @@
 
     node tools/render_scene.mjs --scene examples/worked-example/scene.json --out examples/worked-example/frame.png --size 1280x720
 
-Measured on the frame: mean luma 0.286, p10 0.190, p50 0.251, p90 0.450, saturation 0.653. Inside the band.
+Measured on the shipped frame, both weightings, because a warm palette reads differently under each:
+
+    python3 -c "from PIL import Image;import numpy as np;a=np.asarray(Image.open('examples/worked-example/frame.png').convert('RGB'),dtype=float)/255.;print('bt601',(0.299*a[...,0]+0.587*a[...,1]+0.114*a[...,2]).mean(),'bt709',(0.2126*a[...,0]+0.7152*a[...,1]+0.0722*a[...,2]).mean())"
+
+    bt601 0.3163   bt709 0.3054   p10 0.208   p90 0.466   band 0.28-0.45
+
+    python3 tools/framegate.py --still examples/worked-example/frame.png --desc examples/worked-example/scene.json
+    -> PASS luma band
+
+The first version of this example was lit 30 percent lower: bt601 0.2861, bt709 0.2762, which is below the floor
+under BT.709 and inside the band under BT.601. The frame was one number away from breaking the law it demonstrates,
+which is why the gate now checks both weightings and the lower one decides. The ambient, key, fill, bounce and the
+three light intensities in `scene.json` are the corrected values.
 
 `worked-example.png` is the same thing as one sheet: the frame on the left, the description on the right with each
 block annotated, so you can see which line put what in the picture.

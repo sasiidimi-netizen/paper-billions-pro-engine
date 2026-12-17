@@ -96,4 +96,9 @@ cast designs, the shot breakdown, the timing, the narration text.
     python3 tools/visual_qa.py  projects/<name>   # frame-level checks
     python3 tools/framegate.py  projects/<name>   # the gate that fails a frame that breaks the law
 
+A single still is checked on its own, against the luma band under both BT.601 and BT.709 weightings, and it fails
+when either one is outside 0.28-0.45 unless the description itself declares `"dark": true` or `"mood": "night"`:
+
+    python3 tools/framegate.py --still examples/worked-example/frame.png --desc examples/worked-example/scene.json
+
 A check that cannot fail is not a check. If a gate reads nothing, it must fail, not pass.

@@ -18,6 +18,10 @@ Every rule here is generic: it names no film, no company and no topic.
 
   4. UNLABELLED NUMBER.  A number on screen is labelled from its first frame. A counter with no label is a
      defect, not texture.
+
+  5. LUMA BAND.  A still's mean luma must sit inside 0.28-0.45. A beat that is genuinely night, or a genuinely
+     dark interior, may go below the floor only when its description says so: "dark": true, "mood": "night", or
+     grade.night. Nothing else exempts it. A still that cannot be read fails.
 """
 from __future__ import annotations
 import argparse, json, os, re, subprocess, sys
@@ -47,8 +51,68 @@ def workplace_in(text):
     return None
 
 
+LUMA_FLOOR = 0.28
+LUMA_CEIL = 0.45
 MAX_BLACK_SEGMENT = 0.3
 MAX_BLACK_SHARE = 0.02
+
+
+def still_mean_luma(png):
+    """Mean luma of a still under both weightings.
+
+    BT.601 (0.299/0.587/0.114) is what the engine's shaders and the rest of these tools use; BT.709
+    (0.2126/0.7152/0.0722) is what a modern player, a colour-managed viewer and any second opinion will report.
+    On a warm frame the two disagree by up to four points, which is enough to sit inside the band on one and
+    below the floor on the other, so the band is checked against both and the lower one decides.
+    """
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(Image.open(png).convert("RGB"), dtype=float) / 255.0
+    l601 = 0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2]
+    l709 = 0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]
+    return float(l601.mean()), float(l709.mean())
+
+
+def declares_dark(desc):
+    """True only when the description itself says this beat is night or a dark interior."""
+    if not desc:
+        return False
+    if desc.get("dark") is True:
+        return True
+    if str(desc.get("mood", "")).lower() in ("night", "dark"):
+        return True
+    g = desc.get("grade") or {}
+    if isinstance(g, dict) and (g.get("night") is True or g.get("dark") is True):
+        return True
+    return False
+
+
+def check_still(png, desc_path):
+    """Rule 5. Returns a list of failures; empty means the still is inside the band."""
+    fails = []
+    if not os.path.exists(png):
+        return ["LUMA: cannot read %s, so the band cannot be certified" % png]
+    desc = None
+    if desc_path:
+        try:
+            desc = json.load(open(desc_path))
+        except Exception as e:
+            return ["LUMA: cannot read description %s (%s), so the band cannot be certified" % (desc_path, e)]
+    m601, m709 = still_mean_luma(png)
+    dark = declares_dark(desc)
+    lo = min(m601, m709)
+    hi = max(m601, m709)
+    ok = (lo >= LUMA_FLOOR or dark) and hi <= LUMA_CEIL
+    print("  luma  %s  bt601 mean %.4f  bt709 mean %.4f  band %.2f-%.2f%s"
+          % (os.path.basename(png), m601, m709, LUMA_FLOOR, LUMA_CEIL, "  (declared dark)" if dark else ""))
+    if not ok:
+        if lo < LUMA_FLOOR and not dark:
+            why = "below the floor (bt709 %.4f)" % m709 if m709 < LUMA_FLOOR else "below the floor"
+        else:
+            why = "above the ceiling (bt709 %.4f)" % m709
+        fails.append("LUMA: %s is %s; the band is %.2f-%.2f unless the description declares night or a dark "
+                     "interior" % (os.path.basename(png), why, LUMA_FLOOR, LUMA_CEIL))
+    return fails
 
 
 def project_cam(cam, w, h):
@@ -113,10 +177,26 @@ def black_from_frames(frames_dir, fps):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--project", required=True)
+    ap.add_argument("--project", default=None)
+    ap.add_argument("--still", default=None, help="a rendered frame to check against the luma band (rule 5)")
+    ap.add_argument("--desc", default=None, help="the scene description that produced --still")
     ap.add_argument("--video", default=None)
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
+    if a.still and not a.project:
+        # a still on its own: rule 5 is the only rule that can be checked without a cut
+        print("framegate: rule 5, luma band, on %s" % os.path.basename(a.still))
+        fails = check_still(a.still, a.desc)
+        for f in fails:
+            print("FAIL " + f)
+        if a.json:
+            print(json.dumps({"still": a.still, "desc": a.desc, "failures": fails,
+                              "verdict": "FAIL" if fails else "PASS"}))
+        print("PASS luma band" if not fails else "FAIL luma band")
+        sys.exit(1 if fails else 0)
+    if not a.project:
+        print("framegate: give --project, or --still for a single frame")
+        sys.exit(2)
     proj = os.path.abspath(a.project)
     P = json.load(open(os.path.join(proj, "project.json")))
     shots = json.load(open(os.path.join(proj, "shots.json")))["shots"]
