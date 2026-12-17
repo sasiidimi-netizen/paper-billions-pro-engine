@@ -4,12 +4,22 @@
   "how": "python tools/cutout_props.py assets/props/_src_bank.jpg bank --scale 1.9 --ink 9 (rembg u2net -> posterise -> brush ink outline)"
  },
  "props": {
-  "bank": {
-   "file": "bank_cutout.png",
+  "bank_shaded": {
+   "file": "bank_shaded_cutout.png",
    "title": "St Ethelburga",
    "creator": "Simon Knott",
    "license": "CC0",
    "source": "https://live.staticflickr.com/5751/23769149490_69020d9aa9_b.jpg",
+   "scale": 1.9,
+   "ink": 9,
+   "note": "St Ethelburga. rembg cannot segment this photo cleanly (mean mask 0.08, broken into 146 pieces), so it ships as the prop used in the earlier frame, not as the recommended one."
+  },
+  "bank": {
+   "file": "bank_cutout.png",
+   "title": "U.S. Bank building against sky",
+   "creator": "D Coetzee",
+   "license": "CC0",
+   "source": "https://www.flickr.com/photos/29507259@N02/3606636618",
    "scale": 1.9,
    "ink": 9
   }

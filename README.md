@@ -166,12 +166,31 @@ That is the only environment change the engine needs.
 
 ### Cutout props (real photographs, opt-in)
 
-`tools/cutout_props.py` turns a CC0 photograph into an engine prop: `rembg` (u2net) strips the background, the
-result is posterised toward the engine palette and wrapped in the same brush-ink outline the sets and cast use.
-Sources and licences are recorded per prop in `assets/props/manifest.json`. Cutout props render only when a
-project lists them in `project.json.cutouts` **and** the renderer is called with `--cutouts`; they are off by
-default on purpose. At 960x540 a photographic cutout reads as a grey mass next to flat ink, so the drawn
-brush-inked props in `engine/js/props2d.js` stay the default and cutouts are for shots that want a real object.
+`tools/cutout_props.py` turns a CC0 photograph into an engine prop:
+
+```bash
+pip install rembg pillow numpy scipy          # rembg downloads its u2net model on first use
+python tools/cutout_props.py assets/props/_src_bank.jpg bank --scale 1.9 --ink 9
+```
+
+It strips the background with `rembg` (u2net), cleans the mask (closing, small-island removal, hole fill),
+crops to the object, posterises the object's own luminance into the engine's measured grey palette from
+`config/style_tokens.json`, and wraps the silhouette in the same brush-ink outline the sets and cast use. The
+licence sidecar next to the source (`_src_<name>.json`) is copied into `assets/props/manifest.json`, so every
+prop carries its creator, licence and source page.
+
+Two props ship, both CC0:
+
+| prop | source | state |
+| --- | --- | --- |
+| `bank` | "U.S. Bank building against sky", D Coetzee, CC0 | recommended: clean silhouette, reads as a building |
+| `bank_shaded` | "St Ethelburga", Simon Knott, CC0 | kept for the record: rembg cannot segment this photo (mean mask 0.08, 146 pieces), it reads as a grey mass |
+
+Props are opt-in at render time: list them in `project.json.cutouts` **and** pass `--cutouts` to the renderer.
+They are off by default on purpose. At 960x540 a photographic cutout still sits oddly next to flat ink, so the
+drawn brush-inked props in `engine/js/props2d.js` stay the default and cutouts are for shots that want a real
+object. Segmentation quality decides whether a photo is usable: a building against sky segments cleanly, a
+shaded facade at an angle does not.
 
 ## 7. Checks
 
