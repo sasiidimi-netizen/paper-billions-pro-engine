@@ -27,97 +27,25 @@ import beatnum as NUM
 # cam: (pos, look, fov) for a medium two-shot; close-ups are derived from it.
 # The metaphor templates in engine/js/sets/metaphors.js. They carry no foreground group and no stock cast of their
 # own: a template is a shape the narration calls for, not a room with people in it.
-METAPHOR_META = {
-    "metaphor_tankflow":   {"cast": {}, "cam": ([0.0, 1.55, 3.55], [0, 1.15, 0.0], 46), "fg": None},
-    # hero framing: the idea is the biggest thing on screen, so the camera sits close and low on the stack
-    "metaphor_papertower": {"cast": {}, "cam": ([0.0, 1.30, 2.45], [0, 1.30, 0.0], 44), "fg": None},
-    "metaphor_clubdoor":   {"cast": {}, "cam": ([0.0, 1.6, 3.6], [0, 1.35, -0.6], 48), "fg": None},
-    "metaphor_tornsplit":  {"cast": {}, "cam": ([0.0, 1.5, 3.3], [0, 1.2, -0.3], 46), "fg": None},
-    "metaphor_cabletrace": {"cast": {}, "cam": ([0.0, 1.5, 3.4], [0, 1.1, -0.4], 46), "fg": None},
-}
+METAPHOR_META = {}   # deleted with the templates: no word maps to a room any more
 
 # A metaphor answers a narration pattern, and only that pattern. The words are what a beat says, not what a
 # company's story says: a film that matches nothing gets a plain room rather than a metaphor shoehorned in.
-METAPHOR_RULES = [
-    ("metaphor_tankflow", ("flow", "flows", "flowed", "drain", "drains", "drained", "fill", "fills", "filled",
-                           "empty", "empties", "emptied", "pour", "poured", "leak", "leaks", "leaked", "tank",
-                           "reservoir", "run dry", "runs dry", "supply")),
-    ("metaphor_papertower", ("pile", "piles", "piled", "stack", "stacks", "stacked", "debt", "debts", "owe",
-                             "owed", "owes", "scale", "scales", "scaled", "weigh", "weighs", "mountain of",
-                             "grows", "grew", "growth", "the number", "a number", "the figure", "the sum",
-                             "more of it", "more and more", "bigger", "adds up", "added up")),
-    ("metaphor_clubdoor", ("gate", "gated", "blacklist", "blacklisted", "ban", "bans", "banned", "door", "entry",
-                           "admit", "admitted", "refuse", "refused", "barred", "locked out", "members only")),
-    ("metaphor_tornsplit", ("split", "splits", "split in two", "compare", "compared", "versus", "before and after",
-                            "two halves", "divide", "divided", "half", "halves", "cut in two")),
-    ("metaphor_cabletrace", ("trace", "traces", "traced", "network", "route", "routes", "routed", "wire", "wires",
-                             "wiring", "follow the line", "follow the money", "trail", "chain", "thread",
-                             "led to", "leads to", "where it came from", "connected", "connection")),
-]
+METAPHOR_RULES = []   # deleted with the templates: no word maps to a room any more
 METAPHOR_CAP = 0.18          # a metaphor is punctuation, not a room the film lives in
 
-SETS = {
-    "desk": {"cast": {"dot": {"pos": [-0.2, 0, 0.3], "worldH": 1.52}}, "cam": ([0.15, 1.34, 2.35], [0, 1.12, 0.15], 44), "fg": "deskFgWide"},
-    "den": {"cast": {"dot": {"pos": [-0.55, 0, -0.55], "worldH": 1.62}, "gus": {"pos": [0.62, 0, -0.75], "worldH": 1.78}}, "cam": ([0.05, 1.52, 3.05], [0, 1.2, -0.35], 46), "fg": "denFgTwo"},
-    "server": {"cast": {"tech": {"pos": [0, 0, 0], "worldH": 1.7}}, "cam": ([0.45, 1.42, 2.6], [0, 1.12, -0.5], 46), "fg": "srvFgTech"},
-    "vault": {"cast": {"gus": {"pos": [0.55, 0, 0.85], "worldH": 1.78}, "dot": {"pos": [-0.85, 0, 0.6], "worldH": 1.62}}, "cam": ([0.1, 1.5, 3.35], [0, 1.14, 0.2], 46), "fg": "vaultFgTable"},
-    # one bench room that reads as a factory floor, a dial floor, a watch atelier or a paint bench: two benches,
-    # a row of dials, paint pots and brushes, tools on the wall, and people standing at the benches
-    # the two bench hands stand close enough that an over-the-shoulder preset can hold both whole; at a metre
-    # apart the camera had to retreat to fit them and the bench went small in a lot of empty floor
-    # the hands stand at the long bench, behind it, so the bench is the thing they work at rather than a plank
-    # in front of them; a person between the two benches is cut at the waist by the front one
-    # the hands stand in FRONT of the long bench, not behind it: behind it, at a low camera, only their heads
-    # clear the bench top and the top plane of the bench fills the frame as a blank band
-    "workshop": {"cast": {"worker": {"pos": [-1.00, 0, -0.42], "worldH": 1.72},
-                          "painter": {"pos": [1.10, 0, -0.48], "worldH": 1.66}},
-                 # the camera sits low and close so the bench and the hands at it fill the frame's height
-                 "cam": ([0.0, 1.15, 2.45], [0, 0.96, -0.90], 50), "fg": None,
-                 "camPresets": {"wide": {"pos": [0.0, 1.15, 2.45], "look": [0, 0.96, -0.90], "fov": 50},
-                                "over_shoulder": {"pos": [-0.05, 1.44, 0.32], "look": [-1.15, 1.06, -1.00], "fov": 42},
-                                "close": {"pos": [-0.35, 1.14, 0.30], "look": [-0.60, 1.06, -0.85], "fov": 38}}},
-    "boardroom": {"cast": {"dot": {"pos": [-0.9, 0, 1.15], "worldH": 1.62}, "gus": {"pos": [1.0, 0, 1.0], "worldH": 1.78}}, "cam": ([0.0, 1.54, 3.7], [0, 1.18, 0.6], 46), "fg": "boardFgWide"},
-    "restaurant": {"cast": {"dot": {"pos": [-0.62, 0, 0.42], "worldH": 1.62}, "gus": {"pos": [0.7, 0, 0.38], "worldH": 1.78}}, "cam": ([0.0, 1.5, 3.25], [0, 1.14, 0.2], 46), "fg": "restFgTwo"},
-    "stage": {"cast": {"dot": {"pos": [-0.75, 0, -0.4], "worldH": 1.62}, "gus": {"pos": [0.95, 0, -0.6], "worldH": 1.78}}, "cam": ([0.0, 1.56, 3.45], [0, 1.2, -0.3], 48), "fg": "stageFgWide"},
-    "map_room": {"cast": {"gus": {"pos": [-0.5, 0, 0.7], "worldH": 1.78}, "dot": {"pos": [1.5, 0, 0.5], "worldH": 1.62}}, "cam": ([0.35, 1.5, 3.35], [0.3, 1.14, 0.4], 46), "fg": "mapFgTable"},
-    "court": {"cast": {}, "cam": ([-0.7, 1.75, 0.9], [0, 1.6, -2.4], 50), "fg": "courtFgTable"},
-    "city": {"cast": {}, "cam": ([1.5, 0.6, 12.0], [0, 13.5, -16.0], 50), "fg": "cityFg"},
-    # the space family: a film about orbit does not sit in the boardroom
-    "orbit": {"cast": {}, "cam": ([0.0, 1.65, 4.8], [0, 0.95, -2.0], 46), "fg": "orbitFgLimb"},
-    "satellite": {"cast": {}, "cam": ([0.3, 1.5, 4.3], [0.1, 0.8, -1.2], 44), "fg": "satPanelFg"},
-    "rocket": {"cast": {}, "cam": ([0.2, 1.45, 6.8], [0, 0.55, -1.0], 46), "fg": "rocketFgPad"},
-    "earth": {"cast": {}, "cam": ([0.2, 1.55, 4.5], [0.3, 0.7, -2.0], 46), "fg": "earthFgArc"},
-    # the dairy / village family: milk, farmers, a cooperative, a port city. No cast in any of them.
-    # the dairy family shares one eye line (the painted backdrop is framed for it), so the six read as one world
-    "village_road": {"cast": {}, "cam": ([0.0, 1.60, 6.0], [0.0, 1.50, -10.0], 46), "fg": "villageFgRoad"},
-    "collection": {"cast": {}, "cam": ([0.0, 1.60, 6.0], [0.0, 1.50, -10.0], 46), "fg": "collFgScale"},
-    "dairy": {"cast": {}, "cam": ([0.0, 1.60, 6.0], [0.0, 1.50, -10.0], 46), "fg": "dairyFgPipe"},
-    "bombay": {"cast": {}, "cam": ([0.0, 1.60, 6.0], [0.0, 1.50, -10.0], 46), "fg": "bombayFgWater"},
-    "village_morning": {"cast": {}, "cam": ([0.0, 1.60, 6.0], [0.0, 1.50, -10.0], 46), "fg": "villageFgWell"},
-    "milk_train": {"cast": {}, "cam": ([0.0, 1.60, 6.0], [0.0, 1.50, -10.0], 46), "fg": "trainFgRail"},
-}
+SETS = {}   # deleted with the templates: no word maps to a room any more
 # a topic pulls its own visual family: the film's subject decides the set pool, not a fixed rotation
-TOPIC_FAMILIES = [
-    (("satellite", "starlink", "space", "rocket", "orbit", "spacex", "mars", "moon", "nasa", "asteroid",
-      "telescope", "launch", "cosmos", "planet"), ["orbit", "satellite", "rocket", "earth"]),
-    (("milk", "dairy", "amul", "anand", "cooperative", "co-op", "village", "farmer", "gujarat", "bombay",
-      "kurien", "cattle", "buffalo", "polson"),
-     ["village_road", "collection", "dairy", "bombay", "village_morning", "milk_train"]),
-    # trade, shipping, logistics, industry: the family that keeps a port or factory story out of a restaurant
-    (("container", "shipping", "port", "cargo", "freight", "dock", "logistics", "trade", "export",
-      "import", "factory", "steel", "railway", "canal", "warehouse", "supply chain", "ton", "shipyard"),
-     ["city", "desk", "boardroom", "map_room", "den", "stage"]),
-]
+TOPIC_FAMILIES = []   # deleted with the templates: no word maps to a room any more
 # Sets whose camera cannot hold a person standing on the ground: the city set looks up at skylines from
 # the pavement, so a figure at ground level is under the frame. A topic still gets its people, in the sets
 # that can show them; this list is what keeps a generated farmer from being parked out of shot.
 # a metaphor template is an idea, not a room with people in it: a generated figure standing beside a stack of
 # paper is a body in the way, and the sentence that pulls a metaphor never names a person
-NO_CAST_SETS = {"city", "metaphor_tankflow", "metaphor_papertower", "metaphor_clubdoor", "metaphor_tornsplit",
-                "metaphor_cabletrace"}
+NO_CAST_SETS = set()   # deleted with the templates: no word maps to a room any more
 # Rooms whose camera presets cannot hold a standing object in frame at this size. The set keeps its own cast;
 # a thing the lens cannot hold is not put in the room until that set's slots are re-solved for objects.
-NO_OBJECT_SETS = {"vault"}
+NO_OBJECT_SETS = set()   # deleted with the templates: no word maps to a room any more
 
 # what each set actually contains, in one table the coverage gate reads too: a beat that names a workplace may
 # only be shown in a room that has that workplace in it. A workplace no set contains is a missing set, not a
@@ -129,7 +57,7 @@ try:
 except Exception:
     SET_CONTENTS = {}
 WORKPLACE_WORDS = SET_CONTENTS.get("workplaces") or {}
-SET_PLACES = {k: set((v or {}).get("places") or []) for k, v in (SET_CONTENTS.get("sets") or {}).items()}
+SET_PLACES = {}   # deleted with the templates: no word maps to a room any more
 
 
 PEOPLE_WORDS = ("worker", "workers", "woman", "women", "girl", "girls", "employee", "employees", "people",
@@ -148,7 +76,7 @@ def named_workplace(text):
 
 
 # every set a topic family owns: reachable only while that family is the active one
-FAMILY_SETS = {st for _keys, _sets in TOPIC_FAMILIES for st in _sets}
+FAMILY_SETS = set()   # deleted with the templates: no word maps to a room any more
 
 # Where a generated person can stand in each set and still read: solved by tools/cast_slots.py, which projects a
 # head through every camera preset the set answers. Data beats a guess, so the briefs read it before falling back
@@ -161,35 +89,10 @@ except Exception:
     SET_SLOTS = {}
 
 # room names the director emits -> the set that carries that meaning, in preference order
-ROOM_SETS = {
-    "office": ["boardroom", "desk", "map_room"],
-    "screen": ["den", "desk", "server"],
-    "vault": ["vault", "map_room", "boardroom"],
-    # a street beat is about a place full of people and things; when the city set is barred by the
-    # anti-repeat rule the fallback is a room with something in it, never the empty stage
-    "street": ["city", "den"],
-    "dinner": ["restaurant", "den", "boardroom"],
-    "skyline": ["city", "map_room"],
-    "none": ["map_room"],
-}
+ROOM_SETS = {}   # deleted with the templates: no word maps to a room any more
 # a beat's own words can pull it to a set that shows what it is about
-KEYWORD_SETS = [
-    (("court", "trial", "judge", "verdict", "lawsuit", "legal"), "court"),
-    (("vault", "ledger", "secret", "hidden", "buried", "bank"), "vault"),
-    (("board", "committee", "minister", "chairman", "meeting", "shareholder"), "boardroom"),
-    (("stage", "speech", "announce", "audience", "conference", "present"), "stage"),
-    (("dinner", "restaurant", "party", "celebrat", "drank", "ate "), "restaurant"),
-    (("code", "server", "system", "machine", "software", "algorithm"), "server"),
-    (("map", "route", "country", "border", "world", "empire"), "map_room"),
-    # the dairy family pulls on what the beat is actually about
-    (("road", "poured", "spill", "lane", "dust"), "village_road"),
-    (("morning", "well", "buffalo", "dawn", "cattle"), "village_morning"),
-    (("collected", "collection", "weigh", "shed", "cans", "farmers own"), "collection"),
-    (("train", "rail", "station", "wagon", "platform"), "milk_train"),
-    (("processed", "plant", "powder", "stored", "union", "breakthrough", "engineer", "tank"), "dairy"),
-    (("bombay", "market", "price", "prices", "sold", "sell", "buyer", "company", "brand"), "bombay"),
-]
-DAIRY_FAMILY = {"village_road", "collection", "dairy", "bombay", "village_morning", "milk_train"}
+KEYWORD_SETS = []   # deleted with the templates: no word maps to a room any more
+DAIRY_FAMILY = set()   # deleted with the templates: no word maps to a room any more
 CAST_MAP = {"CHAR_AUTHORITY": "gus", "CHAR_INSIDER": "tech", "CHAR_ANALYST": "dot", "narrator": "dot"}
 # data props the director asks for -> the brush-inked overlay prop that draws them
 PROP_MAP = {"CounterBoard": "counter", "ChartTrack": "chart", "GaugeProp": "gauge", "ScaleProp": "scale",
@@ -222,6 +125,7 @@ BAND = {
 
 
 def topic_family(topic):
+    return None
     low = (topic or "").lower()
     for keys, sets_ in TOPIC_FAMILIES:
         if any(k in low for k in keys):
@@ -441,6 +345,7 @@ for _k, _v in METAPHOR_META.items():
 
 
 def pick_metaphor(text, used_names):
+    raise SystemExit("[4] no scene generator exists yet: a metaphor is a scene too, and the metaphor table is deleted.")
     """The metaphor a beat's own words call for, or None. Matching nothing is a valid, common answer."""
     low = " " + (text or "").lower() + " "
     best = None
@@ -454,100 +359,12 @@ def pick_metaphor(text, used_names):
 
 
 def pick_set(text, room, prev, used, family=None, ban=(), allow_metaphor=False):
-    """(set, forced): forced means the beat's own words pulled it there.
-
-    ban holds the sets used in the last two shots: a set that comes back after one shot between reads as a
-    loop, so it is skipped unless the family has nothing else left."""
-    low = (text or "").lower()
-    named = named_workplace(low)
-    people_named = any(re.search(r"\b" + w + r"\b", low) for w in PEOPLE_WORDS)
-    if named or people_named:
-        # a beat that names a workplace may only be shown in a room that has that workplace in it, and a beat
-        # that names people may only be shown in a room where people stand. If nothing in the library is that
-        # room the beat does not get the nearest room instead: it is reported, and the coverage gate fails on the
-        # picture until a set exists that contains it.
-        def fits(s2):
-            if named and named[0] not in SET_PLACES.get(s2, set()):
-                return False
-            if people_named and not (SET_CONTENTS.get("sets", {}).get(s2) or {}).get("people"):
-                return False
-            return True
-        pool = [s2 for s2 in SETS if fits(s2)]
-        if family:
-            pool = [s2 for s2 in pool if s2 in family] or pool
-        pool = [s2 for s2 in pool if s2 != prev] or pool
-        if pool:
-            free = [s2 for s2 in pool if s2 not in ban] or pool
-            return free[0], True
-        what = named[0] if named else "people"
-        print(f"[4] no set contains a {what!r} (the beat says {(named[1] if named else 'people')!r}); the shot "
-              f"keeps {prev or 'boardroom'} and the coverage gate will fail until a set exists that contains one")
-    if allow_metaphor:
-        # a metaphor is chosen before the room, because it replaces the room for that beat
-        m = pick_metaphor(text, used)
-        if m and m != prev:
-            return m, True
-    if family:
-        free = [s2 for s2 in family if s2 not in ban] or list(family)
-        for keys, s2 in KEYWORD_SETS:
-            if s2 in family and s2 in free and any(k in low for k in keys) and s2 != prev:
-                return s2, True
-        for s2 in free:
-            if s2 != prev:
-                return s2, False
-        return free[0], False
-    for keys, s in KEYWORD_SETS:
-        # a family's own sets belong to that family: a business beat that says "company" or "sold" must not
-        # land in the dairy market, and a space beat must not land in a kitchen
-        if s in FAMILY_SETS:
-            continue
-        if any(k in low for k in keys) and s != prev:
-            return s, True
-    for s in ROOM_SETS.get(room, ["boardroom"]):
-        if s != prev:
-            return s, False
-    # rotate through the ones with cast, never repeating
-    for s in ("boardroom", "map_room", "restaurant", "vault", "stage", "den"):
-        if s != prev:
-            return s, False
-    return "boardroom", False
-
-
-# Five camera presets every set answers, so the same room reads as a new room in the next chapter.
-PRESETS = ["wide", "over_shoulder", "close", "low", "top"]
-# Three lighting moods, applied as a grade on the set's own practicals (the engine grades per shot).
-# A mood is a whole look, not a nudge: warmth, saturation, lift, gamma, contrast and vignette all move together,
-# so two moods are told apart at a glance and one mood holds a whole beat together.
-MOODS = {"warm_amber": {"warm": 0.075, "sat": 1.34, "lift": 0.17, "gam": 0.78, "con": 1.09, "vig": 0.24,
-                         "flrMin": 0.105, "flrTint": [0.090, 0.078, 0.066]},
-         "cold_blue": {"warm": -0.035, "sat": 1.14, "lift": 0.15, "gam": 0.82, "con": 1.12, "vig": 0.30,
-                       "flrMin": 0.080, "flrTint": [0.060, 0.072, 0.092]},
-         "crisis_red": {"warm": 0.10, "sat": 1.42, "lift": 0.030, "gam": 1.10, "con": 1.09, "vig": 0.40,
-                        "flrMin": 0.105, "flrTint": [0.105, 0.082, 0.070]},
-         # a story that happened in the past is not lit like a story happening now: sepia is the archive look, and
-         # it is a grade like any other rather than a filter applied to one film
-         "historical_sepia": {"warm": 0.055, "sat": 0.72, "lift": 0.16, "gam": 0.84, "con": 1.10, "vig": 0.28,
-                              "flrMin": 0.085, "flrTint": [0.105, 0.088, 0.066]}}
-MOOD_ORDER = ["warm_amber", "cold_blue", "crisis_red", "historical_sepia"]
-# The director names a transition for every shot and the sound already carries the whoosh, but the names were
-# dropped on the way in, so every cut in the film landed hard against a whip sound. The engine enters a shot one
-# of three ways: a hard cut, a whip (camera swing plus horizontal blur over the first frames) or a flash.
-TRANSITIONS = {"WhipPan": "whip", "NestedZoomOut": "whip", "FlashCut": "flash", "cut": "cut"}
-# The grade follows the story, not the shot counter: the incumbent's scale is warm and lit, the small challenger
-# is cold and thin, the fall is red. A beat that says none of these words falls back to the rotation, so a topic
-# without this vocabulary still varies.
-# The words describe the beat, not a company: a film about a mine disaster and a film about a bank run both
-# reach for crisis_red on the same kind of sentence. Nothing here names a subject.
-MOOD_WORDS = [("crisis_red", ("bankrupt", "filed for", "collapse", "collapsed", "crisis", "shut down", "closed",
-                              "layoff", "debt", "crash", "died", "dead", "poison", "sick", "lawsuit", "sued",
-                              "refused", "refuse", "denied", "buried", "fire", "flood")),
-              ("warm_amber", ("thousands", "hundreds", "every town", "empire", "dominat", "biggest", "largest",
-                              "boom", "profitable", "record", "grew", "growth", "wealth", "sold")),
-              ("cold_blue", ("small", "a few", "tiny", "kept going", "survived", "quiet", "waiting", "alone",
-                             "hidden", "unknown", "paper", "ledger", "record", "number")),
-              ("historical_sepia", ("in 19", "in 18", "that year", "back then", "at the time", "a century",
-                                    "decades", "long before", "the old", "the first"))]
-
+    # No room table exists. A beat that asks for a room gets an error, never the nearest room.
+    raise SystemExit(
+        "[4] no scene generator exists yet, so this beat cannot be given a room:\n"
+        f"    {text!r}\n"
+        "    The templates are deleted and nothing maps a word to a room. Build the scene for this beat;\n"
+        "    until then the film does not render.")
 
 def mood_for(text, i, frac=0.0):
     """The mood of the sentence this shot is playing, not of the beat as a whole.

@@ -41,23 +41,17 @@ MOVE_SCHEDULE = _move_schedule()
 STAGE_CYCLE = ["Stage25D", "Stage25D", "Stage3DTrack", "Stage25D", "SplitScreen3Col",
                "Stage25D", "Stage3DVault", "Stage25D"]
 TRANS_CYCLE = ["cut", "WhipPan", "push_in", "NestedZoomOut", "WhipPan", "cut", "NestedZoomOut"]
-ROOMS = ["office", "street", "vault", "screen", "dinner", "skyline"]
+ROOMS = []   # deleted with the templates: nothing maps a beat to a room any more
 
 # What a beat is about decides the room. The old table sent any beat containing "he", "she" or "company" to
 # dinner, so a business story played out in a restaurant; "screen" covers the online half of a modern one.
-ROOM_BY_MEANING = [
-    (("secret", "nobody", "hidden", "buried", "bank", "vault", "ledger", "bankrupt", "debt", "loss"), "vault"),
-    (("crowd", "street", "queue", "everyone", "city", "people", "store", "stores", "shop", "shops",
-      "customers", "traffic"), "street"),
-    (("website", "online", "stream", "streaming", "app", "server", "servers", "data", "screen",
-      "subscription", "subscriptions", "subscribers", "digital", "internet"), "screen"),
-    (("price", "market", "number", "worth", "value", "record", "peak", "dollars", "million", "billion",
-      "offer", "offered", "sold", "sell", "buy", "bought", "deal", "company", "companies", "business"), "office"),
-    (("lord", "king", "duke", "minister", "dinner", "party", "married", "family", "supper"), "dinner"),
-    (("end", "gone", "never", "again", "last", "after"), "skyline"),
-]
+ROOM_BY_MEANING = []   # deleted: the scene is generated per beat, never looked up
 
 def pick_room(text: str, prev_room, i: int) -> str:
+    raise SystemExit(
+        "[3] no scene generator exists yet, so this beat cannot be given a room:\n"
+        f"    {text!r}\n"
+        "    The room tables are deleted and nothing maps a beat to a room any more.")
     """A set is chosen by what the beat is about, not by a fixed cycle. A cycle
     repeats every five shots and reads as a loop; the reference motivates the set."""
     low = (text or "").lower()
@@ -312,7 +306,7 @@ def main(argv=None):
                 hints = [dict(hints[0], kind=alt)]
             PHYSICAL = ("ScaleProp", "GaugeProp", "ReceiptMachine", "DestructibleBeam",
                         "BalloonProp", "CheckWriter")
-            if room in ("street", "skyline"):
+            if room in ():   # no room names exist any more
                 hints = [h for h in hints if h["kind"] not in PHYSICAL]
                 if not hints and prop_data("ChartTrack", sp.get("text", "")):
                     hints = [{"kind": "ChartTrack", "position": "center"}]
