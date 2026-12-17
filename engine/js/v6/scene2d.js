@@ -13,11 +13,11 @@
 
 export const PALETTE = {
   ink: '#191310',
-  paper: '#f2e8d8',
-  paperDeep: '#e6d7c2',
-  wall: '#e8dcc6',
+  paper: '#efe3cf',
+  paperDeep: '#d3c1a4',
+  wall: '#d9c8a9',
   wallCool: '#d9e2e6',
-  floor: '#c9a877',
+  floor: '#bb9159',
   floorCool: '#9fa9ad',
   sky: '#cfe3ef',
   skyDeep: '#a8c8dc',
@@ -32,7 +32,10 @@ export const PALETTE = {
 const rnd = (seed) => { let s = seed % 2147483647; if (s <= 0) s += 2147483646; return () => (s = s * 16807 % 2147483647) / 2147483647; };
 
 // ------------------------------------------------------------------ ink and fill
-function ink(ctx, w = 6) { ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.lineWidth = w; ctx.strokeStyle = PALETTE.ink; }
+// two weights, not one: the silhouette is drawn heavy and interior detail light, which is the difference between
+// an illustration and clipart where every stroke is the same thickness
+const OUTER = 9, INNER = 3.5;
+function ink(ctx, w = OUTER) { ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.lineWidth = w; ctx.strokeStyle = PALETTE.ink; }
 function fillInk(ctx, fill, w = 6) {
   ctx.fillStyle = fill; ctx.fill();
   if (w > 0) { ink(ctx, w); ctx.stroke(); }
@@ -68,6 +71,16 @@ export function figureDescriptor(d = {}) {
   };
 }
 
+export function contactShadow(ctx, x, groundY, h, spread = 1.0) {
+  // without this a figure is pasted onto the background; with it they stand in the room. Three ellipses of
+  // decreasing alpha read as a soft shadow without needing a blur filter.
+  const rx = h * 0.17 * spread, ry = h * 0.028 * spread;
+  for (const [k, a] of [[1.0, 0.10], [0.72, 0.12], [0.45, 0.14]]) {
+    ctx.beginPath(); ctx.ellipse(x, groundY, rx * k, ry * k, 0, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(24,16,10,${a})`; ctx.fill();
+  }
+}
+
 export function drawFigure(ctx, x, groundY, h, desc, pose = {}) {
   const d = figureDescriptor(desc);
   const headR = h * 0.115 * d.build;
@@ -83,13 +96,14 @@ export function drawFigure(ctx, x, groundY, h, desc, pose = {}) {
 
   // legs
   const legW = h * 0.055;
-  rect(ctx, -bodyW * 0.42, groundY - legH, legW, legH, PALETTE.ink === d.hair ? '#2a2320' : '#33302c', 4);
-  rect(ctx, bodyW * 0.42 - legW, groundY - legH, legW, legH, '#33302c', 4);
+  rect(ctx, -bodyW * 0.42, groundY - legH, legW, legH, '#33302c', OUTER);
+  rect(ctx, bodyW * 0.42 - legW, groundY - legH, legW, legH, '#33302c', OUTER);
   // shoes
   rect(ctx, -bodyW * 0.42 - 4, groundY - h * 0.022, legW + 12, h * 0.024, '#241d19', 4);
   rect(ctx, bodyW * 0.42 - legW - 8, groundY - h * 0.022, legW + 12, h * 0.024, '#241d19', 4);
 
   // body: a shirt with a collar and, for a suit, lapels
+  contactShadow(ctx, 0, groundY, h, 1.0);
   ctx.beginPath();
   ctx.moveTo(-bodyW / 2, bodyTop + bodyH);
   ctx.lineTo(-bodyW / 2, bodyTop + bodyH * 0.12);
@@ -97,14 +111,34 @@ export function drawFigure(ctx, x, groundY, h, desc, pose = {}) {
   ctx.quadraticCurveTo(bodyW / 2, bodyTop, bodyW / 2, bodyTop + bodyH * 0.12);
   ctx.lineTo(bodyW / 2, bodyTop + bodyH);
   ctx.closePath();
-  fillInk(ctx, d.shirt, 5);
-  // arms
-  const armW = h * 0.045;
-  const armY = bodyTop + bodyH * 0.16;
-  for (const s of [-1, 1]) {
-    const swing = (pose.arms ?? 0) * s;
-    ctx.save(); ctx.translate(s * (bodyW / 2 - armW * 0.2), armY); ctx.rotate(swing);
-    roundRect(ctx, -armW / 2, 0, armW, bodyH * 0.72, armW / 2, d.shirt, 4);
+  fillInk(ctx, d.shirt, OUTER);
+  // arms: a shoulder at the top of the body, an elbow, and a hand. A single tube from the hip to the floor is
+  // what made the first frame read as stiff.
+  const armW = h * 0.042;
+  const shoulderY = bodyTop + bodyH * 0.06;
+  const upper = bodyH * 0.40, fore = bodyH * 0.36;
+  for (const side of [-1, 1]) {
+    // arms hang at the sides: a positive swing opens the arm away from the body and the elbow bends it back in,
+    // which is why the hands sit beside the hips instead of meeting in the middle
+    const swing = (pose.arms ?? 0.10) * side * -1;
+    const elbowBend = (pose.elbow ?? 0.18) * side;
+    ctx.save();
+    ctx.translate(side * (bodyW / 2 - armW * 0.1), shoulderY);
+    ctx.rotate(swing);
+    roundRect(ctx, -armW / 2, 0, armW, upper, armW / 2, d.shirt, 4);
+    ctx.translate(0, upper);
+    ctx.rotate(elbowBend);
+    roundRect(ctx, -armW / 2, 0, armW, fore, armW / 2, d.shirt, 4);
+    ctx.translate(0, fore);
+    // a hand, not a cap: a mitten palm with a thumb, so the figure can point at a prop or hold a document
+    const hr = armW * 0.78;
+    ctx.beginPath();
+    ctx.moveTo(-hr, 0);
+    ctx.quadraticCurveTo(-hr * 1.1, hr * 1.7, 0, hr * 1.9);
+    ctx.quadraticCurveTo(hr * 1.1, hr * 1.7, hr, 0);
+    ctx.closePath(); fillInk(ctx, d.skin, INNER + 1);
+    ctx.beginPath(); ctx.ellipse(-hr * 1.05, hr * 0.55, hr * 0.42, hr * 0.62, -0.5, 0, Math.PI * 2);
+    fillInk(ctx, d.skin, INNER);
     ctx.restore();
   }
   // collar and tie
@@ -118,14 +152,14 @@ export function drawFigure(ctx, x, groundY, h, desc, pose = {}) {
 
   // head
   ctx.beginPath(); ctx.ellipse(0, headCy, headR, headR * 1.06, 0, 0, Math.PI * 2);
-  fillInk(ctx, d.skin, 5);
+  fillInk(ctx, d.skin, OUTER);
   // hair
   ctx.save();
   ctx.beginPath();
   if (d.hairStyle === 'bob') {
-    ctx.ellipse(0, headCy - headR * 0.18, headR * 1.12, headR * 1.05, 0, Math.PI, Math.PI * 2);
-    ctx.rect(-headR * 1.12, headCy - headR * 0.2, headR * 0.34, headR * 1.1);
-    ctx.rect(headR * 0.78, headCy - headR * 0.2, headR * 0.34, headR * 1.1);
+    ctx.ellipse(0, headCy - headR * 0.34, headR * 1.10, headR * 0.98, 0, Math.PI, Math.PI * 2);
+    ctx.rect(-headR * 1.10, headCy - headR * 0.34, headR * 0.30, headR * 1.16);
+    ctx.rect(headR * 0.80, headCy - headR * 0.34, headR * 0.30, headR * 1.16);
   } else if (d.hairStyle === 'bald') {
     ctx.ellipse(0, headCy - headR * 0.52, headR * 0.9, headR * 0.42, 0, Math.PI, Math.PI * 2);
   } else {
@@ -187,14 +221,32 @@ export function drawRoom(ctx, W, H, opts = {}) {
     ink(ctx, 6); ctx.beginPath();
     ctx.moveTo(wx + ww / 2, wy); ctx.lineTo(wx + ww / 2, wy + wh);
     ctx.moveTo(wx, wy + wh * 0.55); ctx.lineTo(wx + ww, wy + wh * 0.55); ctx.stroke();
+    // a sill with depth: a floating rectangle reads as a picture on the wall, not a window
+    rect(ctx, wx - ww * 0.05, wy + wh, ww * 1.1, H * 0.022, PALETTE.paperDeep, 6);
   }
+  // a second plane on the wall and a shadow gradient: one flat wall reads as a void behind the figures
+  const wg = ctx.createLinearGradient(0, 0, 0, horizon);
+  wg.addColorStop(0, 'rgba(255,255,255,0.10)');
+  wg.addColorStop(1, 'rgba(60,40,20,0.16)');
+  ctx.fillStyle = wg; ctx.fillRect(0, 0, W, horizon);
+  if (opts.picture !== false) {
+    const px = W * 0.66, py = H * 0.16, pw = W * 0.16, ph = H * 0.20;
+    rect(ctx, px, py, pw, ph, PALETTE.woodDark, 7);
+    rect(ctx, px + pw * 0.08, py + ph * 0.10, pw * 0.84, ph * 0.80, PALETTE.sky, 4);
+    ctx.save(); ctx.beginPath(); ctx.rect(px + pw * 0.08, py + ph * 0.10, pw * 0.84, ph * 0.80); ctx.clip();
+    ctx.fillStyle = PALETTE.accent[2];
+    ctx.beginPath(); ctx.ellipse(px + pw * 0.5, py + ph * 0.82, pw * 0.42, ph * 0.34, 0, Math.PI, 0); ctx.fill();
+    ctx.restore();
+  }
+  // skirting: the line where a wall meets a floor, and the cheapest thing that stops a room looking unfinished
+  rect(ctx, 0, horizon - H * 0.035, W, H * 0.035, PALETTE.paperDeep, 6);
   // floor
   ctx.fillStyle = floor; ctx.fillRect(0, horizon, W, H - horizon);
-  ink(ctx, 6); ctx.beginPath(); ctx.moveTo(0, horizon); ctx.lineTo(W, horizon); ctx.stroke();
+  ink(ctx, OUTER); ctx.beginPath(); ctx.moveTo(0, horizon); ctx.lineTo(W, horizon); ctx.stroke();
   // floorboards
   ink(ctx, 3); ctx.globalAlpha = 0.35;
-  for (let i = 1; i < 7; i++) {
-    const y = horizon + (H - horizon) * (i / 7) ** 1.6;
+  for (let i = 1; i < 11; i++) {
+    const y = horizon + (H - horizon) * (i / 11) ** 1.6;
     ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
   }
   ctx.globalAlpha = 1;
@@ -212,11 +264,11 @@ export function cameraTransform(ctx, W, H, cam = {}) {
 }
 
 // ------------------------------------------------------------------ grain and vignette: the paper feel
-export function grainAndVignette(ctx, W, H, amount = 0.05, seed = 7) {
+export function grainAndVignette(ctx, W, H, amount = 0.13, seed = 7) {
   const r = rnd(seed);
   ctx.save();
   ctx.globalAlpha = amount;
-  for (let i = 0; i < 5200; i++) {
+  for (let i = 0; i < 26000; i++) {
     const x = r() * W, y = r() * H, s = 1 + r() * 1.6;
     ctx.fillStyle = r() > 0.5 ? '#ffffff' : '#000000';
     ctx.fillRect(x, y, s, s);
@@ -224,7 +276,7 @@ export function grainAndVignette(ctx, W, H, amount = 0.05, seed = 7) {
   ctx.restore();
   const g = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.72);
   g.addColorStop(0, 'rgba(0,0,0,0)');
-  g.addColorStop(1, 'rgba(20,14,8,0.20)');
+  g.addColorStop(1, 'rgba(20,14,8,0.30)');
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 }
 
@@ -236,6 +288,6 @@ export function drawScene(ctx, W, H, scene) {
   for (const fig of (scene.figures || [])) {
     drawFigure(ctx, fig.x, fig.groundY ?? horizon + (H - horizon) * 0.55, fig.h ?? H * 0.5, fig.design, fig.pose || {});
   }
-  grainAndVignette(ctx, W, H, scene.grain ?? 0.05);
+  grainAndVignette(ctx, W, H, scene.grain ?? 0.13);
   ctx.restore();
 }

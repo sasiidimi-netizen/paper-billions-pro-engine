@@ -8,9 +8,9 @@
   },
   "figures": [
    {
-    "x": 640,
-    "groundY": 880,
-    "h": 700,
+    "x": 700,
+    "groundY": 960,
+    "h": 760,
     "design": {
      "skin": "#f0c9a4",
      "hair": "#241c16",
@@ -21,13 +21,14 @@
      "build": 1.0
     },
     "pose": {
-     "arms": 0.08
+     "arms": 0.14,
+     "elbow": 0.22
     }
    },
    {
-    "x": 1180,
-    "groundY": 900,
-    "h": 690,
+    "x": 1150,
+    "groundY": 880,
+    "h": 640,
     "design": {
      "skin": "#c88a58",
      "hair": "#4a3524",
@@ -38,10 +39,11 @@
      "build": 0.96
     },
     "pose": {
-     "arms": -0.05
+     "arms": 0.1,
+     "elbow": 0.18
     }
    }
   ],
-  "grain": 0.05
+  "grain": 0.13
  }
 }
