@@ -31,6 +31,7 @@ const flag = (n, d = null) => { const i = argv.indexOf(n); if (i < 0) return d; 
 const projDir = path.resolve(flag('--project') || '');
 const asJson = argv.includes('--json');
 const only = flag('--shot');
+const onlyFrame = flag('--frame');
 const CHROME = process.env.CHROME_PATH || '/usr/bin/google-chrome';
 if (!projDir || !fs.existsSync(path.join(projDir, 'project.json'))) {
   console.error('error: --project DIR with a project.json is required'); process.exit(1);
@@ -88,7 +89,8 @@ for (const s of pick) {
   // several frames per shot, and the WORST one is the verdict: a shot clean at its middle with a prop in the
   // subject's face three frames earlier is not clean. Same rule the framing gate now uses.
   const span = Math.max(1, s.f1 - s.f0);
-  const frames = [...new Set([0.1, 0.45, 0.9].map((u) => Math.floor(s.f0 + span * u)))];
+  const frames = onlyFrame ? [parseInt(onlyFrame, 10)]
+    : [...new Set([0.1, 0.45, 0.9].map((u) => Math.floor(s.f0 + span * u)))];
   let worstR = null, worstF = null, worstN = -1;
   for (const f of frames) {
     let r;
@@ -109,7 +111,9 @@ for (const s of pick) {
       // the legs are behind a table top: the figure should be seated at it, not standing in a hole
       faults.push({ kind: 'standing_behind_table', figure: fig.id, blockerTop: fig.hipBlockerTop });
     else if (fig.hidden.length) faults.push({ kind: 'occluded', figure: fig.id, parts: fig.hidden });
-    if (fig.overlap > 0.3) faults.push({ kind: 'inside_furniture', figure: fig.id, share: fig.overlap });
+    if (fig.overlap > 0.10) faults.push({ kind: 'inside_furniture', figure: fig.id, share: fig.overlap, detail: 'a set piece takes ' + Math.round(fig.overlap * 100) + '% of the body volume' });
+    if (fig.faceBlock) faults.push({ kind: 'prop_in_face', figure: fig.id, share: fig.faceBlock.share,
+                                     detail: `${fig.faceBlock.what} covers ${Math.round(fig.faceBlock.share * 100)}% of the head` });
     if (fig.cut) faults.push({ kind: 'cut_by_frame', figure: fig.id, edge: fig.cut });
   }
   for (const a of r.axisFaults || []) faults.push({ kind: 'set_piece_on_axis', detail: a });

@@ -702,7 +702,42 @@ async function main() {
         // whole in frame
         if (insideX < 0.92) cut = 'side';
         else if (maxY > 1.0) cut = 'head';
-        else if (below > 0.10) cut = 'feet';
+        // the feet below the bottom edge is normal cinema, not a crop: a figure standing at a bench or a desk has
+        // its feet outside the frame in most shots of a film, and flagging it made this check fire on good frames
+      }
+      // a prop does not have to cross the ray to the head centre to be in the subject's face. Project the head
+      // as a box and every piece between the lens and the figure as a box, and measure the overlap: that is what
+      // the eye sees. The ray test alone missed a tool standing squarely in front of a face.
+      let faceBlock = null;
+      {
+        const hp = new THREE.Vector3(); g.getWorldPosition(hp);
+        const hcy = hp.y + (card.headY ?? h * 0.55);
+        const rN = (card.headPixels(camera, H) / (H / 2));
+        const hv = new THREE.Vector3(hp.x, hcy, hp.z).project(camera);
+        const head = { l: hv.x - rN, r: hv.x + rN, t: hv.y + rN, b: hv.y - rN };
+        const headArea = Math.max(1e-6, (head.r - head.l) * (head.t - head.b));
+        for (const x of furniture) {
+          const c = x.b.getCenter(new THREE.Vector3());
+          const along = c.clone().sub(camera.position).dot(new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion));
+          if (along <= 0.2 || along >= hp.distanceTo(camera.position) - 0.1) continue;   // behind the lens, or behind the figure
+          const sz = x.b.getSize(new THREE.Vector3());
+          if (sz.x < 0.06 && sz.z < 0.06) continue;                                     // a rod seen end-on
+          // the room itself is not a prop: a floor or a wall plane projects over every head in the frame
+          if (Math.max(sz.x, sz.y, sz.z) > 6 || x.b.containsPoint(camera.position)) continue;
+          let l = 9, r = -9, t = -9, b = 9;
+          for (let i2 = 0; i2 < 8; i2++) {
+            const v = new THREE.Vector3(i2 & 1 ? x.b.max.x : x.b.min.x, i2 & 2 ? x.b.max.y : x.b.min.y,
+                                        i2 & 4 ? x.b.max.z : x.b.min.z).project(camera);
+            l = Math.min(l, v.x); r = Math.max(r, v.x); t = Math.max(t, v.y); b = Math.min(b, v.y);
+          }
+          const ow = Math.max(0, Math.min(r, head.r) - Math.max(l, head.l));
+          const oh = Math.max(0, Math.min(t, head.t) - Math.max(b, head.b));
+          const share = (ow * oh) / headArea;
+          if ((r - l) * (t - b) > 0.7 * 4) continue;   // a piece that fills most of the frame is the room, not a prop
+          if (share > 0.25 && (!faceBlock || share > faceBlock.share)) {
+            faceBlock = { share: +share.toFixed(2), what: describe(x.o) };
+          }
+        }
       }
       const bb = _b3(g).expandByScalar(-0.03);
       const figVol = Math.max(1e-6, (bb.max.x - bb.min.x) * (bb.max.y - bb.min.y) * (bb.max.z - bb.min.z));
@@ -725,7 +760,7 @@ async function main() {
         const hit = ray.intersectObjects(furniture.map((x) => x.o), false).find((q) => q.distance < dist - 0.02);
         if (hit) hipBlockerTop = +_b3(hit.object).max.y.toFixed(2);
       }
-      figures.push({ id: cid, worldH: +h.toFixed(2), visible: seen, blockers, cut,
+      figures.push({ id: cid, worldH: +h.toFixed(2), visible: seen, blockers, faceBlock, cut,
                      hidden: Object.entries(seen).filter(([, v]) => !v).map(([k]) => k),
                      centreInside, overlap: +worstOverlap.toFixed(2), hipBlockerTop });
     }
