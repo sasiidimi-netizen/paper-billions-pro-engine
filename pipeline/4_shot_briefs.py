@@ -368,7 +368,7 @@ def hook_words(text, lo=3, hi=6):
 FRAME_MARGIN = 0.09          # aim a little past the 8% floor so rounding cannot land on it
 
 
-def fix_framing(shots, sets_cfg, W=1920, H=1080, designs=None):
+def fix_framing(shots, sets_cfg, W=1920, H=1080, designs=None, realpos=None):
     """Open a shot until every figure in it has room. The preset is what moves, per shot, using the same
     projection the gate uses: pull the lens back, open it, or slide the look toward the person. A character
     the set was built around is never dropped to make a framing work."""
@@ -381,6 +381,12 @@ def fix_framing(shots, sets_cfg, W=1920, H=1080, designs=None):
         placed = (sets_cfg.get(sh["set"]) or {}).get("cast") or {}
         hidden = set(sh.get("hide") or [])
         people = [(cid, c) for cid, c in placed.items() if cid not in hidden]
+        # out/render_measure.json holds where the page actually built each figure. A set places its own cast, so
+        # fitting project.json's numbers can sign off a camera aimed at an actor who is not standing there.
+        real = (realpos or {}).get(sh.get("id"))
+        if real:
+            people = [(f["cid"], {"pos": f.get("pos") or [0, 0, 0], "worldH": f.get("worldH") or 1.7})
+                      for f in real if f.get("cid") not in hidden] or people
         if not people:
             continue
         # the body-height ceiling, measured against the picture: a room's own camera puts a 1.7 m figure at
@@ -457,6 +463,16 @@ def fix_framing(shots, sets_cfg, W=1920, H=1080, designs=None):
                     break
             if best:
                 break
+        if not best:
+            # no camera this room answers can put every head inside the frame. The old code quietly kept the best
+            # room it could buy and said nothing, which is the same silent pass the pull-back used to get: the
+            # figure stands too close to the lens or off its axis, and that is a placement fault, not a lens one.
+            w3, _f3 = measure(fallback or cam)
+            if w3 < FRAME_MARGIN:
+                sh.setdefault("framingFail", (
+                    f"{sh.get('id')}: no camera at this room's preset puts every head inside the frame "
+                    f"(best margin {w3 * 100:.1f}% of frame width); the figures stand too close to the lens or "
+                    f"off its axis, which is a placement fault"))
         if best or fallback:
             sh["cam"] = best or fallback
             moved += 1
@@ -1383,7 +1399,15 @@ def main(argv=None):
         if sh.get("cam"):
             sh["camTuned"] = {"pos": list(sh["cam"]["pos"]), "look": list(sh["cam"]["look"]),
                               "fov": sh["cam"].get("fov", 46)}
-    framed = fix_framing(shots, project["sets"], designs=cast_all)
+    realpos = {}
+    _rm = os.path.join(proj, "out", "render_measure.json")
+    if os.path.exists(_rm):
+        try:
+            realpos = json.load(open(_rm)).get("figs") or {}
+            print(f"[4] fitting against {len(realpos)} shot(s) of measured figure positions from the page")
+        except Exception as e:
+            print(f"[4] render_measure.json unreadable ({e}); fitting project.json's cast")
+    framed = fix_framing(shots, project["sets"], designs=cast_all, realpos=realpos)
     fails = [sh["framingFail"] for sh in shots if sh.get("framingFail")]
     if fails:
         print("[4] FRAMING FAIL: " + "; ".join(fails))

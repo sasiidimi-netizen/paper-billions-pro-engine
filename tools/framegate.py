@@ -231,6 +231,42 @@ def main():
         except Exception:
             errors.append("framing: out/framing_failures.json exists but could not be read")
 
+    # ---- 3c. the camera the picture is actually rendered with. The briefs fit measures project.json's cast; a
+    # set is free to place a figure where it likes, so a fit solved for an actor who is not standing there signs
+    # off a frame with the head cut off. out/render_measure.json is what the page built: real figure positions,
+    # the post-refit camera, and any refit that walked past its ceiling.
+    rm = os.path.join(proj, "out", "render_measure.json")
+    if os.path.exists(rm):
+        try:
+            M = json.load(open(rm))
+        except Exception:
+            M = None
+            errors.append("refit: out/render_measure.json exists but could not be read")
+        if M:
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "pipeline"))
+            import cast_builder
+            W, H = 1920, 1080
+            for line in (M.get("refitFail") or []):
+                errors.append(f"refit: {line}")
+            byid = {s["id"]: s for s in shots}
+            for sid, cam in (M.get("cam") or {}).items():
+                figs = (M.get("figs") or {}).get(sid) or []
+                if not figs:
+                    continue
+                for f in figs:
+                    hb = cast_builder.head_box(cam, f.get("pos") or [0, 0, 0], f.get("worldH") or 1.7, W=W, H=H)
+                    if not hb:
+                        errors.append(f"refit: {sid}: {f.get('cid')} does not project at the rendered camera")
+                        continue
+                    hl, ht, hr, hbot = hb
+                    if hl < 0 or hr > W or ht < 0 or hbot > H:
+                        errors.append(f"refit: {sid}: {f.get('cid')}'s head is cut by the frame at the camera "
+                                      f"the film renders with (head box {int(hl)},{int(ht)}-{int(hr)},{int(hbot)})")
+            notes.append(f"refit: {len(M.get('cam') or {})} shot camera(s) read from the page, "
+                         f"{len(M.get('refitFail') or [])} refit(s) past the ceiling")
+    else:
+        notes.append("refit: no out/render_measure.json; the framing numbers are the briefs' own, not the page's")
+
     # ---- 4. unlabelled numbers
     for s in shots:
         for p in (s.get("props2d") or []):

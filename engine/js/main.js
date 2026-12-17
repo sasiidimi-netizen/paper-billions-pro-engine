@@ -356,6 +356,16 @@ async function main() {
       // about, not for the whole room's extras, or one walk-on at the edge drags the lens back across the room
       const figs = Object.entries(S.cards).filter(([cid, c]) => !hide.has(cid) && c.mesh
         && c.role !== 'bg' && c.role !== 'set');
+      // the positions the set actually builds, and the camera the picture is actually rendered with: the briefs
+      // stage fits against project.json's cast, but a set is free to place a figure where it likes, and a fit
+      // solved for an actor who is not standing there signs off a frame with the head cut off. This is the
+      // measurement the gate reads, so the guard and the picture are the same camera.
+      window.PB_FIGS = window.PB_FIGS || {};
+      window.PB_FIGS[sh.id] = figs.map(([cid, c]) => {
+        const q = new THREE.Vector3(); c.group.getWorldPosition(q);
+        return { cid, pos: [+q.x.toFixed(3), +q.y.toFixed(3), +q.z.toFixed(3)],
+                 worldH: +(c.mesh.geometry.parameters.height).toFixed(3) };
+      });
       if (!figs.length) continue;
       const measure = () => {
         // worst room to the nearest edge, plus the NDC offset of the figure that has the least of it
@@ -440,6 +450,9 @@ async function main() {
         if (sample().worst < 0.055) { c.pos = keep[0]; c.look = keep[1]; break; }
         steps++;
       }
+      window.PB_CAM = window.PB_CAM || {};
+      window.PB_CAM[sh.id] = { pos: sh.cam.pos.map((v) => +v.toFixed(3)), look: sh.cam.look.map((v) => +v.toFixed(3)),
+                               fov: +sh.cam.fov.toFixed(2) };
       if (steps) fixed.push(`${sh.id} ${steps} step(s)${opened ? `, fov +${opened * 2}` : ''}`);
     }
     if (fixed.length) console.log(`[framing] refit ${fixed.length} shot camera(s): ${fixed.join(', ')}`);

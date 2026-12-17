@@ -95,6 +95,15 @@ async function session(frames, type) {
   const err = await page.evaluate(() => window.__error);
   if (err) { console.error('engine failed:\n' + err); await browser.close(); srv.close(); process.exit(1); }
   const total = await page.evaluate(() => window.__total);
+  // what the page actually built: where each shot's figures stand, the camera each shot is rendered with after
+  // the refit, and any refit that walked past its ceiling. The gates read this instead of trusting project.json.
+  try {
+    const m = await page.evaluate(() => ({ figs: window.PB_FIGS || {}, cam: window.PB_CAM || {},
+                                           refitFail: window.PB_REFIT_FAIL || [] }));
+    const outF = path.join(projDir, "out", "render_measure.json");
+    fs.mkdirSync(path.dirname(outF), { recursive: true });
+    fs.writeFileSync(outF, JSON.stringify(m, null, 1));
+  } catch (e) { console.error('could not write render_measure.json:', e.message); }
   const made = [];
   let died = null;
   try {
