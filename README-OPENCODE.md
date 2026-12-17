@@ -33,9 +33,10 @@ set library and no room to look up: every room, prop, light and person in a fram
     node tools/render_chunks.mjs --project projects/<name> --out projects/<name>/out/frames --size 1920x1080 --fmt jpg
     python3 tools/encode.py projects/<name> --fps 24
 
-`projects/bridge` in the parent repo is the smallest complete example of a film (three shots, one description per shot,
-7.2 s). `examples/worked-example/` here is the smallest complete example of a scene description: `scene.json`,
-`frame.png`, an annotated `worked-example.png` sheet, and a README explaining each block.
+`examples/worked-example/` is the smallest complete example of a scene description: `scene.json`, `frame.png`, an
+annotated `worked-example.png` sheet, and a README explaining each block. `projects/bridge/` is a complete three-shot
+proof film (7.2 s, one description per shot, a `shots.json` cut, a music bed) included so you can see the shape of a
+finished project. It is a proof, not a starting point: do not copy its rooms into your film.
 
 `project.json` declares its rooms as scene descriptions:
 
