@@ -312,7 +312,7 @@ MOOD_ORDER = ["warm_amber", "cold_blue", "crisis_red"]
 SPACE_SETS = ("orbit", "satellite", "rocket", "earth")
 
 
-def cam_for(setname, preset, look_shift=0.0):
+def _cam_for_base(setname, preset, look_shift=0.0):
     pos, look, fov = SETS[setname]["cam"]
     pos, look = list(pos), list(look)
     if setname in DAIRY_FAMILY:
@@ -350,6 +350,13 @@ def cam_for(setname, preset, look_shift=0.0):
 
 MOVE_WEIGHTS = [("push_in", 50), ("pan_lr", 14), ("pan_ud", 14), ("static", 14), ("pull_back", 8)]
 
+
+
+def cam_for(setname, preset, look_shift=0.0):
+    """The preset camera, unless tools/cast_slots.py had to move it to keep this set's own cast whole."""
+    cam = _cam_for_base(setname, preset, look_shift)
+    ov = ((SET_SLOTS.get(setname) or {}).get("cam") or {}).get(preset)
+    return ov if ov else cam
 
 def _move_plan(n=100):
     """The reference's camera mix as a sequence that stays in ratio over any prefix: 50 push-ins,

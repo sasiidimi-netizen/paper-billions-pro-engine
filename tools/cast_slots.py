@@ -21,6 +21,7 @@ B = import_module("4_shot_briefs")
 
 W, H = 1280, 720
 CH, FOOT = 1536, 1500          # the character canvas: head radius and eye line are in its pixels
+CAM_FIX = {}
 MARGIN = 0.06                  # safe margin, fraction of frame width/height
 MIN_FRAC, MAX_FRAC = 0.065, 0.38  # head height as a fraction of frame height: just inside the gate's own limits
 HEAD_R, HEAD_Y = 205, 560      # the generated cast's own design numbers
@@ -53,6 +54,37 @@ def head_box(cam, pos_xyz, worldH=1.72):
     return min(xs), min(ys), max(xs), max(ys)
 
 
+def body_box(cam, pos_xyz, world_h=1.72, body_w=420):
+    """The whole figure on screen: feet to head top, at the design's body width. A head can be inside the
+    frame while the body is sliced by the left edge, which is what a viewer sees and a head-only check misses."""
+    x, y, z = pos_xyz
+    cy = y + world_h * (FOOT - HEAD_Y) / CH
+    hr = world_h * HEAD_R / CH
+    hw = world_h * body_w / CH / 2.0
+    pts = [project(cam, [x - hw, cy + hr, z]), project(cam, [x + hw, cy + hr, z]),
+           project(cam, [x - hw, y, z]), project(cam, [x + hw, y, z])]
+    if any(p is None for p in pts):
+        return None
+    xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def figure_ok(cam, pos_xyz, world_h=1.72, body_w=420, max_frac=0.62):
+    """A figure fits when no part of it is off the left, right or top of frame, its head is inside the safe
+    margin, and the head is a readable size. Being cut by the bottom edge is how a medium shot frames a
+    person, so it is allowed; being sliced by a side edge is not."""
+    b = head_box(cam, pos_xyz, world_h)
+    f = body_box(cam, pos_xyz, world_h, body_w)
+    if not b or not f:
+        return None
+    if f[0] < 0 or f[2] > W or f[1] < 0:
+        return None
+    if b[0] < MARGIN * W or b[2] > W - MARGIN * W or b[1] < MARGIN * H:
+        return None
+    frac = (b[3] - b[1]) / H
+    return frac if MIN_FRAC <= frac <= max_frac else None
+
+
 def fits(cam, pos_xyz):
     b = head_box(cam, pos_xyz)
     if not b:
@@ -66,9 +98,42 @@ def fits(cam, pos_xyz):
     return frac
 
 
+def solve_cameras(name):
+    """Keep a set's own cast whole under every preset. The preset is what moves: a character the set was
+    built around is never dropped to make a framing work, so the camera pulls back or opens up instead."""
+    cast = B.SETS[name].get("cast") or {}
+    if not cast:
+        return {}
+    out = {}
+    for preset in B.PRESETS:
+        cam = B._cam_for_base(name, preset)
+        def ok(c):
+            for p in cast.values():
+                if not figure_ok(c, p["pos"], p.get("worldH") or 1.72):
+                    return False
+            return True
+        if ok(cam):
+            continue
+        best = None
+        for pull in [1.1, 1.2, 1.3, 1.45, 1.6]:
+            for extra in [0, 3, 6]:
+                c = {"pos": [round(cam["pos"][0] + (cam["pos"][0] - cam["look"][0]) * (pull - 1), 2),
+                             round(cam["pos"][1] + (cam["pos"][1] - cam["look"][1]) * (pull - 1), 2),
+                             round(cam["pos"][2] + (cam["pos"][2] - cam["look"][2]) * (pull - 1), 2)],
+                     "look": list(cam["look"]), "fov": cam["fov"] + extra}
+                if ok(c):
+                    best = c
+                    break
+            if best:
+                break
+        if best:
+            out[preset] = best
+    return out
+
+
 def solve(name):
     """Grid-search standable ground positions in front of this set's lens, scored by preset coverage."""
-    presets = [B.cam_for(name, p) for p in B.PRESETS]
+    presets = [CAM_FIX.get(name, {}).get(p) or B._cam_for_base(name, p) for p in B.PRESETS]
     pos0, look0, _ = B.SETS[name]["cam"]
     dx, dz = look0[0] - pos0[0], look0[2] - pos0[2]
     n = math.hypot(dx, dz) or 1
@@ -109,6 +174,10 @@ def main():
                     "answers. pos is world metres (y = the floor), rotY faces them at the set. Regenerate after "
                     "moving a set's camera or its own cast.", "sets": {}}
     rows = []
+    CAM_FIX.update({n: solve_cameras(n) for n in sorted(B.SETS)})
+    for n, fx in CAM_FIX.items():
+        if fx:
+            rows.append(f"{n:12s} camera moved for presets: {', '.join(sorted(fx))}")
     for name in sorted(B.SETS):
         if name in getattr(B, "NO_CAST_SETS", set()):
             continue
@@ -117,6 +186,8 @@ def main():
             rows.append(f"{name:12s} no position fits every preset")
             continue
         out["sets"][name] = {"presets_ok": r["presets_ok"], "slots": r["slots"]}
+        if CAM_FIX.get(name):
+            out["sets"][name]["cam"] = CAM_FIX[name]
         rows.append(f"{name:12s} {r['presets_ok']}/{r['presets_total']} presets, {len(r['slots'])} slots: " +
                     ", ".join(f"({s['pos'][0]:.2f},{s['pos'][2]:.2f})" for s in r["slots"]))
     if only:
