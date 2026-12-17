@@ -1,24 +1,24 @@
 {
  "duration_ms": 44808,
- "sfx_cues": 86,
+ "sfx_cues": 62,
  "music_duck_db": -22.0,
  "music_pause_db": -14.0,
  "silence_windows": 2,
  "lufs_before": {
-  "input_i": -20.64,
-  "input_tp": -3.08,
-  "input_lra": 5.0
+  "input_i": -20.96,
+  "input_tp": -1.15,
+  "input_lra": 4.6
  },
  "lufs_after": {
-  "input_i": -14.2,
-  "input_tp": -1.47,
-  "input_lra": 5.2
+  "input_i": -14.15,
+  "input_tp": -1.45,
+  "input_lra": 5.8
  },
  "speech_ratio": 0.704,
- "music_bed": "tension_riser.wav",
+ "music_bed": "7 CC0 beds, one per chapter",
  "music_from_dir": true,
- "sfx_from_dir": 26,
- "sfx_fallback": 60,
+ "sfx_from_dir": 62,
+ "sfx_fallback": 0,
  "sfx_dir": "/tmp/pbpro/assets/sfx",
  "music_dir": "/tmp/pbpro/assets/music"
 }

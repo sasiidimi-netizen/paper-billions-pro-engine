@@ -1,0 +1,47 @@
+{
+ "_meta": {
+  "note": "Real CC0 foley bundled for the pro engine's cue map. Every file is CC0, downloaded from Openverse's audio index (license=cc0), with title, creator and source page recorded. These replace the procedural WAVs wherever a cue can use them; the procedural WAVs stay as the fallback."
+ },
+ "tracks": {
+  "tick": {
+   "file": "tick.mp3",
+   "title": "Clock Tick (Tik Tak)",
+   "creator": "KaosMakinesi",
+   "license": "cc0",
+   "license_version": "1.0",
+   "source": "https://freesound.org/people/KaosMakinesi/sounds/403001",
+   "download_url": "https://cdn.freesound.org/previews/403/403001_4381068-hq.mp3",
+   "duration_s": 2.0
+  },
+  "whoosh_whip": {
+   "file": "whoosh_whip.mp3",
+   "title": "Swipe Whoosh",
+   "creator": "qubodup",
+   "license": "cc0",
+   "license_version": "1.0",
+   "source": "https://freesound.org/people/qubodup/sounds/60007",
+   "download_url": "https://cdn.freesound.org/previews/60/60007_71257-hq.mp3",
+   "duration_s": 0.45
+  },
+  "shutter": {
+   "file": "shutter.mp3",
+   "title": "Camera Shutter",
+   "creator": "roachpowder",
+   "license": "cc0",
+   "license_version": "1.0",
+   "source": "https://freesound.org/people/roachpowder/sounds/170229",
+   "download_url": "https://cdn.freesound.org/previews/170/170229_3133582-hq.mp3",
+   "duration_s": 0.3
+  },
+  "title_hit": {
+   "file": "title_hit.mp3",
+   "title": "ANI Big Pipe Hit",
+   "creator": "ani_music",
+   "license": "cc0",
+   "license_version": "1.0",
+   "source": "https://freesound.org/people/ani_music/sounds/244983",
+   "download_url": "https://cdn.freesound.org/previews/244/244983_3008343-hq.mp3",
+   "duration_s": 1.0
+  }
+ }
+}

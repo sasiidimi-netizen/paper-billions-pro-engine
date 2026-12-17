@@ -46,13 +46,19 @@ def main():
     ap.add_argument("--script", default=None,
                     help="an authored script.json (schemas/script.schema.json). This is the DEFAULT path: it skips "
                          "research entirely. Without it the Wikipedia compiler writes the script.")
-    ap.add_argument("--size", default="960x540")
+    ap.add_argument("--profile", default=None, choices=["laptop", "lowmem"],
+                    help="render size preset: laptop = 1920x1080, lowmem = 960x540 (the default)")
+    ap.add_argument("--size", default=None,
+                    help="explicit WxH, overrides --profile")
     ap.add_argument("--budget", type=float, default=90.0)
     ap.add_argument("--chunk", type=int, default=55, help="frames per browser session")
     ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("--voice-engine", default="edge", choices=["edge", "kokoro", "recorded"])
     ap.add_argument("--recorded", default=None)
     a = ap.parse_args()
+    PROFILES = {"laptop": "1920x1080", "lowmem": "960x540"}
+    size = a.size or PROFILES.get(a.profile or "", "960x540")
+    print(f"profile: {a.profile or 'default'} -> render size {size}")
     proj = os.path.abspath(a.project)
     out = os.path.join(proj, "out")
     os.makedirs(os.path.join(out, "timeline"), exist_ok=True)
@@ -87,7 +93,7 @@ def main():
                    "--out", os.path.join(out, "timeline.json"), "--res", "1080p"))
         elif st == "briefs":
             run(py(os.path.join(PIPE, "4_shot_briefs.py"), "--timeline", os.path.join(out, "timeline.json"),
-                   "--project", proj, "--size", a.size))
+                   "--project", proj, "--size", size))
         elif st == "voice":
             run(py(os.path.join(TOOLS, "make_voice_timeline.py"), proj))
         elif st == "mouths":
@@ -110,7 +116,7 @@ def main():
         elif st == "render":
             run(["node", os.path.join(TOOLS, "render_chunks.mjs"), "--project", proj,
                  "--out", os.path.join(out, "frames"), "--chunk", str(a.chunk), "--budget", str(a.budget),
-                 "--size", a.size])
+                 "--size", size])
         elif st == "encode":
             run(py(os.path.join(TOOLS, "encode.py"), proj, "--fps", str(a.fps)))
         elif st == "checks":

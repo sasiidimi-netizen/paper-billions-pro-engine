@@ -11,8 +11,32 @@ or CheckWriter, counter -> CounterBoard, inspection -> GaugeProp).
 from __future__ import annotations
 import argparse, json, math, sys
 
+import os as _os
 MAX_SHOT_MS = 4000
-HOOK_SHOT_MS = 1000
+HOOK_SHOT_MS = int(_os.environ.get("PB_HOOK_MS", 1400))      # the open stays snappy, but not one-second snappy
+TARGET_SHOT_MS = int(_os.environ.get("PB_TARGET_MS", 2200))  # ~27 cuts/min at this length
+MIN_SHOT_MS = 1000
+BOUND_FLOOR_MS = 950     # a boundary this soon after the last cut is still worth taking
+SOFT_SHOT_MS = int(_os.environ.get("PB_SOFT_MS", 2600))   # a shot may run this long before a cut is forced
+HOOK_SOFT_MS = int(_os.environ.get("PB_HOOK_SOFT_MS", 1600))
+NOCUT_MS = int(_os.environ.get("PB_NOCUT_MS", 3600))   # ceiling for a stretch with no clause boundary   # nothing shorter than a second: the first cut must land in 1.0-2.4 s
+
+
+def _move_schedule(n=100):
+    """The reference's camera mix as a sequence that stays in ratio over any prefix: 50 push-ins,
+    28 pans (14 lateral, 14 vertical drift), 14 static holds, 8 pull-backs. Each category is spread
+    evenly across its own stride and the four are merged by position, so shot 5 and shot 90 both see
+    the same mix. A lumpy schedule is what put two pull-backs in the first seventeen shots."""
+    items = []
+    for k, c in MOVE_WEIGHTS:
+        for j in range(c):
+            items.append(((j + 0.5) / c, k))
+    items.sort()
+    return [k for _, k in items]
+
+
+MOVE_WEIGHTS = [("push_in", 50), ("pan_lr", 14), ("pan_ud", 14), ("static", 14), ("pull_back", 8)]
+MOVE_SCHEDULE = _move_schedule()
 
 STAGE_CYCLE = ["Stage25D", "Stage25D", "Stage3DTrack", "Stage25D", "SplitScreen3Col",
                "Stage25D", "Stage3DVault", "Stage25D"]
@@ -48,20 +72,74 @@ def snap(ms, words, floor_ms):
             best, bestd = w["start_ms"], d
     return best
 
-def split_span(span, words, hook):
+
+CLAUSE_MARKS = ".?!,;:"
+
+
+def clause_bounds(words):
+    """Every word start a cut may land on: the first word of the film, then the first word
+    after a clause mark. editcheck measures cut-on-word against this same set, so the
+    director aims at the targets the check measures instead of at any word boundary."""
+    b = [words[0]["start_ms"]] if words else []
+    for a, w in zip(words, words[1:]):
+        if a["word"].rstrip()[-1:] in CLAUSE_MARKS:
+            b.append(w["start_ms"])
+    return sorted(set(b))
+
+
+def nearest(bounds, ms, lo, hi):
+    best = None
+    for b in bounds:
+        if b < lo or b > hi:
+            continue
+        if best is None or abs(b - ms) < abs(best - ms):
+            best = b
+    return best
+
+
+def split_span(span, words, hook, bounds, tol_ms=None):
+    """Cut a beat into shots that land on clause boundaries.
+
+    Positions come from the boundaries that exist, not from an even split of the beat: the
+    boundary nearest the target length wins, and when a stretch carries no boundary the shot
+    runs longer (up to the soft cap, then the 4 s ceiling) instead of cutting mid-phrase. The
+    hook is allowed a shorter cap so the open stays lively, but it still prefers a boundary,
+    which is why cuts land on clause and sentence starts instead of on arbitrary words."""
     start, end = span["start_ms"], span["end_ms"]
     dur = end - start
     if dur <= MAX_SHOT_MS:
         return [(start, end)]
-    target = HOOK_SHOT_MS if hook else 1600
-    n = max(2, math.ceil(dur / target))
-    n = min(n, max(2, math.ceil(dur / MAX_SHOT_MS) * 2))
+    target = HOOK_SHOT_MS if hook else TARGET_SHOT_MS
+    soft = min(HOOK_SOFT_MS if hook else SOFT_SHOT_MS, MAX_SHOT_MS)
     cuts = [start]
-    for i in range(1, n):
-        cuts.append(snap(int(start + dur * i / n), words, cuts[-1] + 400))
+    cur = start
+    while end - cur > soft:
+        hi = min(cur + soft, end - MIN_SHOT_MS)
+        cands = [b for b in bounds if cur + MIN_SHOT_MS <= b <= hi]
+        if not cands:
+            cands = [b for b in bounds if cur + MIN_SHOT_MS <= b <= hi]
+        if cands:
+            b = min(cands, key=lambda x: (abs(x - (cur + target)), -x))
+        else:
+            hi2 = min(cur + max(soft, min(NOCUT_MS, MAX_SHOT_MS)), end - MIN_SHOT_MS)
+            wide = [b for b in bounds if cur + BOUND_FLOOR_MS <= b <= hi2]
+            if wide:
+                b = max(wide)
+            else:
+                # no clause boundary within the 4 s ceiling: run the shot as long as the
+                # ceiling allows and cut on a word start there, instead of adding a second
+                # mid-phrase cut. Fewer arbitrary cuts is the point.
+                b = snap(hi2, words, cur + MIN_SHOT_MS)
+                if not (cur + MIN_SHOT_MS < b <= hi2):
+                    b = hi2
+        b = int(b)
+        if b <= cur + 400:
+            break
+        cuts.append(b)
+        cur = b
     cuts.append(end)
-    cuts = sorted(set(cuts))
-    return [(cuts[i], cuts[i + 1]) for i in range(len(cuts) - 1) if cuts[i + 1] - cuts[i] > 250]
+    return [(cuts[i], cuts[i + 1]) for i in range(len(cuts) - 1) if cuts[i + 1] - cuts[i] > 300]
+
 
 def short_label(text: str) -> str:
     """A prop caption is a label, not a sentence: keep the number or the first
@@ -156,6 +234,7 @@ def main(argv=None):
     if a.demo:
         total = min(total, 31500)
 
+    BOUNDS = clause_bounds(words)
     shots, sfx, cards = [], [], []
     idx = 0
     cycle = 0
@@ -185,7 +264,7 @@ def main(argv=None):
             if any(b["id"] == sp["id"] for b in x["beats"]):
                 act = x["act"]
         hook = act == 1
-        for (s0, s1) in split_span(sp, words, hook):
+        for (s0, s1) in split_span(sp, words, hook, BOUNDS):
             if s0 >= total:
                 break
             s1 = min(s1, total)
@@ -263,12 +342,12 @@ def main(argv=None):
                               "head": f"heads/{sp['voice'].lower()}_closed.png",
                               "glasses": False, "shades": False, "lip_sync": True,
                               "lines": [{"text": sp["text"], "start_ms": s0, "end_ms": s1}]})
-            cam = {"move": "push_in" if cycle % 3 == 0 else ("static" if cycle % 3 == 1 else "pull_back"),
-                   "scale": 1.08 if cycle % 3 == 0 else 1.0}
-            if stage == "Stage3DTrack":
+            mv = MOVE_SCHEDULE[cycle % len(MOVE_SCHEDULE)]
+            cam = {"move": mv, "scale": 1.08 if mv == "push_in" else 1.0}
+            if stage == "Stage3DTrack" and mv == "push_in":
                 cam = {"move": "spline", "scale": 1.0,
                        "spline": [[0, 1.2, 4.2], [0.6, 1.0, 3.0], [0.2, 0.8, 2.2]]}
-            if stage == "Stage3DVault":
+            if stage == "Stage3DVault" and mv == "push_in":
                 cam = {"move": "orbit", "scale": 1.0}
             shots.append({"id": f"s{idx:03d}", "start_ms": s0, "end_ms": s1, "act": act,
                           "stage": stage if stage != "SplitScreen3Col" else "Stage25D",

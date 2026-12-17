@@ -30,7 +30,7 @@
   {
    "id": "s000",
    "start_ms": 0,
-   "end_ms": 1820,
+   "end_ms": 1120,
    "act": 1,
    "stage": "Stage25D",
    "room": "vault",
@@ -45,10 +45,10 @@
      "kind": "CounterBoard",
      "id": "c1b0_CounterBoard_0",
      "in_ms": 60,
-     "out_ms": 1780,
+     "out_ms": 1080,
      "position": "center",
      "text": "THE PRICE",
-     "impact_ms": 910,
+     "impact_ms": 560,
      "accent": "#E7CB7E"
     }
    ],
@@ -71,26 +71,26 @@
   },
   {
    "id": "s001",
-   "start_ms": 1820,
-   "end_ms": 3280,
+   "start_ms": 1120,
+   "end_ms": 4720,
    "act": 1,
    "stage": "Stage25D",
    "room": "dinner",
    "transition": "WhipPan",
    "camera": {
-    "move": "static",
-    "scale": 1.0
+    "move": "push_in",
+    "scale": 1.08
    },
    "subtitle": "In London, a bank founded in seventeen sixty-two held money for kings. It was brought down by one man, in one",
    "props": [
     {
      "kind": "ReceiptMachine",
      "id": "c1b0_ReceiptMachine_1",
-     "in_ms": 1880,
-     "out_ms": 3240,
+     "in_ms": 1180,
+     "out_ms": 4680,
      "position": "center",
      "text": "THE BET",
-     "impact_ms": 2550,
+     "impact_ms": 2920,
      "accent": "#E7CB7E"
     }
    ],
@@ -113,43 +113,26 @@
   },
   {
    "id": "s002",
-   "start_ms": 3280,
-   "end_ms": 5020,
+   "start_ms": 4720,
+   "end_ms": 8260,
    "act": 1,
    "stage": "Stage3DTrack",
    "room": "vault",
    "transition": "cut",
    "camera": {
-    "move": "spline",
-    "scale": 1.0,
-    "spline": [
-     [
-      0,
-      1.2,
-      4.2
-     ],
-     [
-      0.6,
-      1.0,
-      3.0
-     ],
-     [
-      0.2,
-      0.8,
-      2.2
-     ]
-    ]
+    "move": "pan_lr",
+    "scale": 1.0
    },
    "subtitle": "In London, a bank founded in seventeen sixty-two held money for kings. It was brought down by one man, in one",
    "props": [
     {
      "kind": "CounterBoard",
      "id": "c1b0_CounterBoard_2",
-     "in_ms": 3340,
-     "out_ms": 4980,
+     "in_ms": 4780,
+     "out_ms": 8220,
      "position": "center",
      "text": "THE PEAK",
-     "impact_ms": 4150,
+     "impact_ms": 6490,
      "accent": "#E7CB7E"
     }
    ],
@@ -157,8 +140,8 @@
     {
      "kind": "LowerThird",
      "id": "lt2",
-     "in_ms": 3400,
-     "out_ms": 5020,
+     "in_ms": 4840,
+     "out_ms": 6920,
      "name": "IN LONDON, A BANK FOUNDED",
      "pose": "hold",
      "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDEST BA"
@@ -169,26 +152,26 @@
   },
   {
    "id": "s003",
-   "start_ms": 5020,
-   "end_ms": 6460,
+   "start_ms": 8260,
+   "end_ms": 8912,
    "act": 1,
    "stage": "Stage25D",
    "room": "dinner",
    "transition": "cut",
    "camera": {
-    "move": "push_in",
-    "scale": 1.08
+    "move": "pan_ud",
+    "scale": 1.0
    },
    "subtitle": "In London, a bank founded in seventeen sixty-two held money for kings. It was brought down by one man, in one",
    "props": [
     {
      "kind": "ScaleProp",
      "id": "c1b0_ScaleProp_3",
-     "in_ms": 5080,
-     "out_ms": 6420,
+     "in_ms": 8320,
+     "out_ms": 8872,
      "position": "center",
      "text": "LONDON BANK",
-     "impact_ms": 5740,
+     "impact_ms": 8586,
      "accent": "#E7CB7E"
     }
    ],
@@ -196,9 +179,9 @@
     {
      "kind": "PolaroidSnap",
      "id": "ps3",
-     "in_ms": 5220,
-     "out_ms": 6460,
-     "caption": "IT"
+     "in_ms": 8460,
+     "out_ms": 8912,
+     "caption": "8"
     }
    ],
    "characters": [
@@ -219,8 +202,8 @@
   },
   {
    "id": "s004",
-   "start_ms": 6460,
-   "end_ms": 8260,
+   "start_ms": 8912,
+   "end_ms": 10052,
    "act": 1,
    "stage": "Stage25D",
    "room": "vault",
@@ -234,11 +217,11 @@
     {
      "kind": "CounterBoard",
      "id": "c1b0_CounterBoard_4",
-     "in_ms": 6520,
-     "out_ms": 8220,
+     "in_ms": 8972,
+     "out_ms": 9872,
      "position": "center",
      "text": "THE FALL",
-     "impact_ms": 7360,
+     "impact_ms": 9412,
      "accent": "#E7CB7E"
     }
    ],
@@ -261,56 +244,6 @@
   },
   {
    "id": "s005",
-   "start_ms": 8260,
-   "end_ms": 10052,
-   "act": 1,
-   "stage": "Stage25D",
-   "room": "dinner",
-   "transition": "cut",
-   "camera": {
-    "move": "pull_back",
-    "scale": 1.0
-   },
-   "subtitle": "In London, a bank founded in seventeen sixty-two held money for kings. It was brought down by one man, in one",
-   "props": [
-    {
-     "kind": "ReceiptMachine",
-     "id": "c1b0_ReceiptMachine_5",
-     "in_ms": 8320,
-     "out_ms": 9872,
-     "position": "center",
-     "text": "THE SALE",
-     "impact_ms": 9086,
-     "accent": "#E7CB7E"
-    }
-   ],
-   "overlays": [
-    {
-     "kind": "SpeedParticles",
-     "id": "sp5",
-     "in_ms": 8260,
-     "out_ms": 9912,
-     "mode": "speedlines"
-    }
-   ],
-   "characters": [
-    {
-     "id": "CHAR_INSIDER",
-     "name": "Insider",
-     "voice": "CHAR_INSIDER",
-     "pose": "hold",
-     "x_pct": 74,
-     "head": "heads/char_insider_closed.png",
-     "glasses": true,
-     "shades": false,
-     "lip_sync": false,
-     "lines": []
-    }
-   ],
-   "splits": []
-  },
-  {
-   "id": "s006",
    "start_ms": 10052,
    "end_ms": 11652,
    "act": 1,
@@ -327,37 +260,34 @@
    "characters": []
   },
   {
-   "id": "s007",
+   "id": "s006",
    "start_ms": 11652,
    "end_ms": 13724,
    "act": 1,
-   "stage": "Stage3DVault",
-   "room": "vault",
+   "stage": "Stage25D",
+   "room": "street",
    "transition": "cut",
    "camera": {
-    "move": "orbit",
-    "scale": 1.0
+    "move": "push_in",
+    "scale": 1.08
    },
    "subtitle": "Which account?",
-   "props": [
+   "props": [],
+   "overlays": [
     {
-     "kind": "CounterBoard",
-     "id": "c1b2_CounterBoard_7",
-     "in_ms": 11712,
-     "out_ms": 13484,
-     "position": "center",
-     "text": "THE PRICE",
-     "impact_ms": 12588,
-     "accent": "#E7CB7E"
+     "kind": "SpeedParticles",
+     "id": "sp6",
+     "in_ms": 11652,
+     "out_ms": 13524,
+     "mode": "speedlines"
     }
    ],
-   "overlays": [],
    "characters": [
     {
      "id": "CHAR_EVERYMAN",
      "name": "Everyman",
      "voice": "CHAR_EVERYMAN",
-     "x_pct": 66,
+     "x_pct": 34,
      "head": "heads/char_everyman_closed.png",
      "glasses": false,
      "shades": false,
@@ -374,27 +304,56 @@
    "splits": []
   },
   {
-   "id": "s008",
+   "id": "s007",
    "start_ms": 13724,
    "end_ms": 15780,
    "act": 1,
-   "stage": "Stage25D",
+   "stage": "Stage3DVault",
    "room": "office",
-   "transition": "WhipPan",
+   "transition": "cut",
    "camera": {
-    "move": "static",
+    "move": "pull_back",
     "scale": 1.0
    },
    "subtitle": "The five eights account. Number eight eight eight eight eight. It was supposed to hold small errors.",
    "props": [
     {
-     "kind": "ScaleProp",
-     "id": "c1b3_ScaleProp_8",
+     "kind": "ChartTrack",
+     "id": "c1b3_ChartTrack_7",
      "in_ms": 13784,
      "out_ms": 15740,
      "position": "center",
-     "text": "FIVE EIGHTS",
+     "text": "THE CURVE",
      "impact_ms": 14752,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [],
+   "splits": []
+  },
+  {
+   "id": "s008",
+   "start_ms": 15780,
+   "end_ms": 18280,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "dinner",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "The five eights account. Number eight eight eight eight eight. It was supposed to hold small errors.",
+   "props": [
+    {
+     "kind": "CounterBoard",
+     "id": "c1b3_CounterBoard_8",
+     "in_ms": 15840,
+     "out_ms": 18240,
+     "position": "center",
+     "text": "THE PRICE",
+     "impact_ms": 17030,
      "accent": "#E7CB7E"
     }
    ],
@@ -402,8 +361,8 @@
     {
      "kind": "LowerThird",
      "id": "lt8",
-     "in_ms": 13844,
-     "out_ms": 15780,
+     "in_ms": 15900,
+     "out_ms": 17980,
      "name": "THE FIVE EIGHTS ACCOUNT",
      "pose": "hold",
      "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDEST BA"
@@ -411,12 +370,12 @@
    ],
    "characters": [
     {
-     "id": "CHAR_ANALYST",
-     "name": "Analyst",
-     "voice": "CHAR_ANALYST",
-     "pose": "hold",
-     "x_pct": 26,
-     "head": "heads/char_analyst_closed.png",
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "cross",
+     "x_pct": 74,
+     "head": "heads/char_insider_closed.png",
      "glasses": false,
      "shades": false,
      "lip_sync": false,
@@ -427,50 +386,8 @@
   },
   {
    "id": "s009",
-   "start_ms": 15780,
-   "end_ms": 18280,
-   "act": 1,
-   "stage": "Stage25D",
-   "room": "dinner",
-   "transition": "cut",
-   "camera": {
-    "move": "pull_back",
-    "scale": 1.0
-   },
-   "subtitle": "The five eights account. Number eight eight eight eight eight. It was supposed to hold small errors.",
-   "props": [
-    {
-     "kind": "CounterBoard",
-     "id": "c1b3_CounterBoard_9",
-     "in_ms": 15840,
-     "out_ms": 18240,
-     "position": "center",
-     "text": "THE PEAK",
-     "impact_ms": 17030,
-     "accent": "#E7CB7E"
-    }
-   ],
-   "overlays": [],
-   "characters": [
-    {
-     "id": "CHAR_AUTHORITY",
-     "name": "Authority",
-     "voice": "CHAR_AUTHORITY",
-     "pose": "cross",
-     "x_pct": 26,
-     "head": "heads/char_authority_closed.png",
-     "glasses": false,
-     "shades": false,
-     "lip_sync": false,
-     "lines": []
-    }
-   ],
-   "splits": []
-  },
-  {
-   "id": "s010",
    "start_ms": 18280,
-   "end_ms": 19180,
+   "end_ms": 19780,
    "act": 1,
    "stage": "Stage25D",
    "room": "office",
@@ -482,26 +399,68 @@
    "subtitle": "The five eights account. Number eight eight eight eight eight. It was supposed to hold small errors.",
    "props": [
     {
-     "kind": "ReceiptMachine",
-     "id": "c1b3_ReceiptMachine_10",
+     "kind": "GaugeProp",
+     "id": "c1b3_GaugeProp_9",
      "in_ms": 18340,
-     "out_ms": 19140,
+     "out_ms": 19740,
      "position": "center",
-     "text": "THE BET",
-     "impact_ms": 18730,
+     "text": "FIVE EIGHTS",
+     "impact_ms": 19030,
      "accent": "#E7CB7E"
     }
    ],
    "overlays": [],
    "characters": [
     {
-     "id": "CHAR_INSIDER",
-     "name": "Insider",
-     "voice": "CHAR_INSIDER",
-     "pose": "cross",
+     "id": "CHAR_ANALYST",
+     "name": "Analyst",
+     "voice": "CHAR_ANALYST",
+     "pose": "point",
      "x_pct": 26,
-     "head": "heads/char_insider_closed.png",
-     "glasses": true,
+     "head": "heads/char_analyst_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s010",
+   "start_ms": 19780,
+   "end_ms": 21112,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "dinner",
+   "transition": "cut",
+   "camera": {
+    "move": "pan_lr",
+    "scale": 1.0
+   },
+   "subtitle": "The five eights account. Number eight eight eight eight eight. It was supposed to hold small errors.",
+   "props": [
+    {
+     "kind": "CounterBoard",
+     "id": "c1b3_CounterBoard_10",
+     "in_ms": 19840,
+     "out_ms": 20812,
+     "position": "center",
+     "text": "THE PEAK",
+     "impact_ms": 20316,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "point",
+     "x_pct": 74,
+     "head": "heads/char_authority_closed.png",
+     "glasses": false,
      "shades": false,
      "lip_sync": false,
      "lines": []
@@ -511,80 +470,55 @@
   },
   {
    "id": "s011",
-   "start_ms": 19180,
-   "end_ms": 21112,
-   "act": 1,
-   "stage": "Stage3DTrack",
-   "room": "dinner",
-   "transition": "WhipPan",
-   "camera": {
-    "move": "spline",
-    "scale": 1.0,
-    "spline": [
-     [
-      0,
-      1.2,
-      4.2
-     ],
-     [
-      0.6,
-      1.0,
-      3.0
-     ],
-     [
-      0.2,
-      0.8,
-      2.2
-     ]
-    ]
-   },
-   "subtitle": "The five eights account. Number eight eight eight eight eight. It was supposed to hold small errors.",
-   "props": [
-    {
-     "kind": "CounterBoard",
-     "id": "c1b3_CounterBoard_11",
-     "in_ms": 19240,
-     "out_ms": 20812,
-     "position": "center",
-     "text": "THE FALL",
-     "impact_ms": 20016,
-     "accent": "#E7CB7E"
-    }
-   ],
-   "overlays": [
-    {
-     "kind": "PolaroidSnap",
-     "id": "ps11",
-     "in_ms": 19380,
-     "out_ms": 20852,
-     "caption": "HOLD"
-    }
-   ],
-   "characters": [],
-   "splits": []
-  },
-  {
-   "id": "s012",
    "start_ms": 21112,
-   "end_ms": 23160,
+   "end_ms": 24560,
    "act": 2,
-   "stage": "Stage25D",
-   "room": "vault",
-   "transition": "WhipPan",
+   "stage": "Stage3DTrack",
+   "room": "street",
+   "transition": "NestedZoomOut",
    "camera": {
-    "move": "pull_back",
+    "move": "pan_ud",
     "scale": 1.0
    },
    "subtitle": "Nick Leeson was sent to Singapore to trade futures. He was twenty five years old. When a trade lost money, he",
    "props": [
     {
      "kind": "ChartTrack",
-     "id": "c2b0_ChartTrack_12",
+     "id": "c2b0_ChartTrack_11",
      "in_ms": 21172,
-     "out_ms": 23120,
+     "out_ms": 24520,
      "position": "center",
-     "text": "THE CURVE",
-     "impact_ms": 22136,
+     "text": "THE PEAK",
+     "impact_ms": 22836,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [],
+   "splits": []
+  },
+  {
+   "id": "s012",
+   "start_ms": 24560,
+   "end_ms": 26560,
+   "act": 2,
+   "stage": "Stage25D",
+   "room": "dinner",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "Nick Leeson was sent to Singapore to trade futures. He was twenty five years old. When a trade lost money, he",
+   "props": [
+    {
+     "kind": "ScaleProp",
+     "id": "c2b0_ScaleProp_12",
+     "in_ms": 24620,
+     "out_ms": 26520,
+     "position": "center",
+     "text": "NICK LEESON",
+     "impact_ms": 25560,
      "accent": "#E7CB7E"
     }
    ],
@@ -592,19 +526,19 @@
     {
      "kind": "SpeedParticles",
      "id": "sp12",
-     "in_ms": 21112,
-     "out_ms": 23160,
+     "in_ms": 24560,
+     "out_ms": 26560,
      "mode": "speedlines"
     }
    ],
    "characters": [
     {
-     "id": "CHAR_ANALYST",
-     "name": "Analyst",
-     "voice": "CHAR_ANALYST",
-     "pose": "point",
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "hold",
      "x_pct": 74,
-     "head": "heads/char_analyst_closed.png",
+     "head": "heads/char_insider_closed.png",
      "glasses": false,
      "shades": false,
      "lip_sync": false,
@@ -615,11 +549,11 @@
   },
   {
    "id": "s013",
-   "start_ms": 23160,
-   "end_ms": 24920,
+   "start_ms": 26560,
+   "end_ms": 28080,
    "act": 2,
    "stage": "Stage25D",
-   "room": "dinner",
+   "room": "skyline",
    "transition": "cut",
    "camera": {
     "move": "push_in",
@@ -628,13 +562,13 @@
    "subtitle": "Nick Leeson was sent to Singapore to trade futures. He was twenty five years old. When a trade lost money, he",
    "props": [
     {
-     "kind": "GaugeProp",
-     "id": "c2b0_GaugeProp_13",
-     "in_ms": 23220,
-     "out_ms": 24880,
+     "kind": "ChartTrack",
+     "id": "c2b0_ChartTrack_13",
+     "in_ms": 26620,
+     "out_ms": 28040,
      "position": "center",
-     "text": "NICK LEESON",
-     "impact_ms": 24040,
+     "text": "THE FALL",
+     "impact_ms": 27320,
      "accent": "#E7CB7E"
     }
    ],
@@ -642,13 +576,55 @@
     {
      "kind": "LowerThird",
      "id": "lt13",
-     "in_ms": 23280,
-     "out_ms": 24920,
+     "in_ms": 26680,
+     "out_ms": 28080,
      "name": "NICK LEESON WAS SENT",
      "pose": "hold",
      "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDEST BA"
     }
    ],
+   "characters": [
+    {
+     "id": "CHAR_ANALYST",
+     "name": "Analyst",
+     "voice": "CHAR_ANALYST",
+     "pose": "hold",
+     "x_pct": 74,
+     "head": "heads/char_analyst_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s014",
+   "start_ms": 28080,
+   "end_ms": 29440,
+   "act": 2,
+   "stage": "Stage25D",
+   "room": "dinner",
+   "transition": "NestedZoomOut",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "Nick Leeson was sent to Singapore to trade futures. He was twenty five years old. When a trade lost money, he",
+   "props": [
+    {
+     "kind": "ReceiptMachine",
+     "id": "c2b0_ReceiptMachine_14",
+     "in_ms": 28140,
+     "out_ms": 29400,
+     "position": "center",
+     "text": "THE SALE",
+     "impact_ms": 28760,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
    "characters": [
     {
      "id": "CHAR_AUTHORITY",
@@ -666,27 +642,56 @@
    "splits": []
   },
   {
-   "id": "s014",
-   "start_ms": 24920,
-   "end_ms": 26880,
+   "id": "s015",
+   "start_ms": 29440,
+   "end_ms": 31584,
    "act": 2,
-   "stage": "Stage25D",
-   "room": "skyline",
-   "transition": "NestedZoomOut",
+   "stage": "Stage3DVault",
+   "room": "office",
+   "transition": "cut",
    "camera": {
-    "move": "static",
+    "move": "orbit",
     "scale": 1.0
    },
    "subtitle": "Nick Leeson was sent to Singapore to trade futures. He was twenty five years old. When a trade lost money, he",
    "props": [
     {
      "kind": "ChartTrack",
-     "id": "c2b0_ChartTrack_14",
-     "in_ms": 24980,
-     "out_ms": 26840,
+     "id": "c2b0_ChartTrack_15",
+     "in_ms": 29500,
+     "out_ms": 31544,
      "position": "center",
-     "text": "THE PEAK",
-     "impact_ms": 25900,
+     "text": "THE CURVE",
+     "impact_ms": 30512,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [],
+   "splits": []
+  },
+  {
+   "id": "s016",
+   "start_ms": 31584,
+   "end_ms": 32784,
+   "act": 2,
+   "stage": "Stage25D",
+   "room": "dinner",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "Nick Leeson was sent to Singapore to trade futures. He was twenty five years old. When a trade lost money, he",
+   "props": [
+    {
+     "kind": "GaugeProp",
+     "id": "c2b0_GaugeProp_16",
+     "in_ms": 31644,
+     "out_ms": 32544,
+     "position": "center",
+     "text": "NICK LEESON",
+     "impact_ms": 32084,
      "accent": "#E7CB7E"
     }
    ],
@@ -708,56 +713,27 @@
    "splits": []
   },
   {
-   "id": "s015",
-   "start_ms": 26880,
-   "end_ms": 28900,
-   "act": 2,
-   "stage": "Stage3DVault",
-   "room": "dinner",
-   "transition": "cut",
-   "camera": {
-    "move": "orbit",
-    "scale": 1.0
-   },
-   "subtitle": "Nick Leeson was sent to Singapore to trade futures. He was twenty five years old. When a trade lost money, he",
-   "props": [
-    {
-     "kind": "ScaleProp",
-     "id": "c2b0_ScaleProp_15",
-     "in_ms": 26940,
-     "out_ms": 28860,
-     "position": "center",
-     "text": "NICK LEESON",
-     "impact_ms": 27890,
-     "accent": "#E7CB7E"
-    }
-   ],
-   "overlays": [],
-   "characters": [],
-   "splits": []
-  },
-  {
-   "id": "s016",
-   "start_ms": 28900,
-   "end_ms": 30520,
+   "id": "s017",
+   "start_ms": 32784,
+   "end_ms": 33860,
    "act": 2,
    "stage": "Stage25D",
-   "room": "street",
-   "transition": "WhipPan",
+   "room": "vault",
+   "transition": "push_in",
    "camera": {
-    "move": "push_in",
-    "scale": 1.08
+    "move": "pan_lr",
+    "scale": 1.0
    },
-   "subtitle": "Nick Leeson was sent to Singapore to trade futures. He was twenty five years old. When a trade lost money, he",
+   "subtitle": "By the end, the hole was eight hundred and twenty seven million pounds. In London, nobody asked what",
    "props": [
     {
-     "kind": "ChartTrack",
-     "id": "c2b0_ChartTrack_16",
-     "in_ms": 28960,
-     "out_ms": 30480,
+     "kind": "CounterBoard",
+     "id": "c2b1_CounterBoard_17",
+     "in_ms": 32844,
+     "out_ms": 33820,
      "position": "center",
      "text": "THE FALL",
-     "impact_ms": 29710,
+     "impact_ms": 33322,
      "accent": "#E7CB7E"
     }
    ],
@@ -779,69 +755,27 @@
    "splits": []
   },
   {
-   "id": "s017",
-   "start_ms": 30520,
-   "end_ms": 32784,
+   "id": "s018",
+   "start_ms": 33860,
+   "end_ms": 37340,
    "act": 2,
    "stage": "Stage25D",
    "room": "dinner",
-   "transition": "push_in",
-   "camera": {
-    "move": "static",
-    "scale": 1.0
-   },
-   "subtitle": "Nick Leeson was sent to Singapore to trade futures. He was twenty five years old. When a trade lost money, he",
-   "props": [
-    {
-     "kind": "ReceiptMachine",
-     "id": "c2b0_ReceiptMachine_17",
-     "in_ms": 30580,
-     "out_ms": 32544,
-     "position": "center",
-     "text": "THE SALE",
-     "impact_ms": 31552,
-     "accent": "#E7CB7E"
-    }
-   ],
-   "overlays": [],
-   "characters": [
-    {
-     "id": "CHAR_AUTHORITY",
-     "name": "Authority",
-     "voice": "CHAR_AUTHORITY",
-     "pose": "point",
-     "x_pct": 74,
-     "head": "heads/char_authority_closed.png",
-     "glasses": false,
-     "shades": false,
-     "lip_sync": false,
-     "lines": []
-    }
-   ],
-   "splits": []
-  },
-  {
-   "id": "s018",
-   "start_ms": 32784,
-   "end_ms": 34400,
-   "act": 2,
-   "stage": "Stage25D",
-   "room": "vault",
    "transition": "NestedZoomOut",
    "camera": {
-    "move": "pull_back",
+    "move": "pan_ud",
     "scale": 1.0
    },
    "subtitle": "By the end, the hole was eight hundred and twenty seven million pounds. In London, nobody asked what",
    "props": [
     {
-     "kind": "CounterBoard",
-     "id": "c2b1_CounterBoard_18",
-     "in_ms": 32844,
-     "out_ms": 34360,
+     "kind": "ReceiptMachine",
+     "id": "c2b1_ReceiptMachine_18",
+     "in_ms": 33920,
+     "out_ms": 37300,
      "position": "center",
-     "text": "THE PRICE",
-     "impact_ms": 33592,
+     "text": "THE BET",
+     "impact_ms": 35600,
      "accent": "#E7CB7E"
     }
    ],
@@ -849,8 +783,8 @@
     {
      "kind": "LowerThird",
      "id": "lt18",
-     "in_ms": 32904,
-     "out_ms": 34400,
+     "in_ms": 33980,
+     "out_ms": 36060,
      "name": "BY THE END, THE HOLE",
      "pose": "hold",
      "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDEST BA"
@@ -858,26 +792,26 @@
     {
      "kind": "PolaroidSnap",
      "id": "ps18",
-     "in_ms": 32984,
-     "out_ms": 34400,
+     "in_ms": 34060,
+     "out_ms": 35860,
      "caption": "THE"
     },
     {
      "kind": "SpeedParticles",
      "id": "sp18",
-     "in_ms": 32784,
-     "out_ms": 34400,
+     "in_ms": 33860,
+     "out_ms": 37340,
      "mode": "speedlines"
     }
    ],
    "characters": [
     {
-     "id": "CHAR_INSIDER",
-     "name": "Insider",
-     "voice": "CHAR_INSIDER",
-     "pose": "hold",
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "cross",
      "x_pct": 74,
-     "head": "heads/char_insider_closed.png",
+     "head": "heads/char_authority_closed.png",
      "glasses": false,
      "shades": false,
      "lip_sync": false,
@@ -888,43 +822,26 @@
   },
   {
    "id": "s019",
-   "start_ms": 34400,
-   "end_ms": 36140,
+   "start_ms": 37340,
+   "end_ms": 39460,
    "act": 2,
    "stage": "Stage3DTrack",
-   "room": "dinner",
+   "room": "vault",
    "transition": "WhipPan",
    "camera": {
-    "move": "spline",
-    "scale": 1.0,
-    "spline": [
-     [
-      0,
-      1.2,
-      4.2
-     ],
-     [
-      0.6,
-      1.0,
-      3.0
-     ],
-     [
-      0.2,
-      0.8,
-      2.2
-     ]
-    ]
+    "move": "static",
+    "scale": 1.0
    },
    "subtitle": "By the end, the hole was eight hundred and twenty seven million pounds. In London, nobody asked what",
    "props": [
     {
-     "kind": "ChartTrack",
-     "id": "c2b1_ChartTrack_19",
-     "in_ms": 34460,
-     "out_ms": 36100,
+     "kind": "CounterBoard",
+     "id": "c2b1_CounterBoard_19",
+     "in_ms": 37400,
+     "out_ms": 39420,
      "position": "center",
-     "text": "THE CURVE",
-     "impact_ms": 35270,
+     "text": "THE PRICE",
+     "impact_ms": 38400,
      "accent": "#E7CB7E"
     }
    ],
@@ -934,38 +851,38 @@
   },
   {
    "id": "s020",
-   "start_ms": 36140,
-   "end_ms": 38780,
+   "start_ms": 39460,
+   "end_ms": 40756,
    "act": 2,
    "stage": "Stage25D",
-   "room": "vault",
+   "room": "dinner",
    "transition": "cut",
    "camera": {
-    "move": "static",
+    "move": "pull_back",
     "scale": 1.0
    },
    "subtitle": "By the end, the hole was eight hundred and twenty seven million pounds. In London, nobody asked what",
    "props": [
     {
-     "kind": "CounterBoard",
-     "id": "c2b1_CounterBoard_20",
-     "in_ms": 36200,
-     "out_ms": 38740,
+     "kind": "ScaleProp",
+     "id": "c2b1_ScaleProp_20",
+     "in_ms": 39520,
+     "out_ms": 40496,
      "position": "center",
-     "text": "THE PEAK",
-     "impact_ms": 37460,
+     "text": "HOLE EIGHT",
+     "impact_ms": 39998,
      "accent": "#E7CB7E"
     }
    ],
    "overlays": [],
    "characters": [
     {
-     "id": "CHAR_ANALYST",
-     "name": "Analyst",
-     "voice": "CHAR_ANALYST",
-     "pose": "hold",
-     "x_pct": 74,
-     "head": "heads/char_analyst_closed.png",
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "cross",
+     "x_pct": 26,
+     "head": "heads/char_insider_closed.png",
      "glasses": false,
      "shades": false,
      "lip_sync": false,
@@ -976,78 +893,25 @@
   },
   {
    "id": "s021",
-   "start_ms": 38780,
-   "end_ms": 40756,
-   "act": 2,
-   "stage": "Stage25D",
-   "room": "dinner",
-   "transition": "NestedZoomOut",
-   "camera": {
-    "move": "pull_back",
-    "scale": 1.0
-   },
-   "subtitle": "By the end, the hole was eight hundred and twenty seven million pounds. In London, nobody asked what",
-   "props": [
-    {
-     "kind": "GaugeProp",
-     "id": "c2b1_GaugeProp_21",
-     "in_ms": 38840,
-     "out_ms": 40496,
-     "position": "center",
-     "text": "HOLE EIGHT",
-     "impact_ms": 39658,
-     "accent": "#E7CB7E"
-    }
-   ],
-   "overlays": [],
-   "characters": [
-    {
-     "id": "CHAR_AUTHORITY",
-     "name": "Authority",
-     "voice": "CHAR_AUTHORITY",
-     "pose": "point",
-     "x_pct": 26,
-     "head": "heads/char_authority_closed.png",
-     "glasses": true,
-     "shades": false,
-     "lip_sync": false,
-     "lines": []
-    }
-   ],
-   "splits": []
-  },
-  {
-   "id": "s022",
    "start_ms": 40756,
    "end_ms": 42940,
    "act": 2,
    "stage": "Stage25D",
-   "room": "vault",
-   "transition": "cut",
+   "room": "street",
+   "transition": "NestedZoomOut",
    "camera": {
     "move": "push_in",
     "scale": 1.08
    },
    "subtitle": "Who was watching?",
-   "props": [
-    {
-     "kind": "ReceiptMachine",
-     "id": "c2b2_ReceiptMachine_22",
-     "in_ms": 40816,
-     "out_ms": 42660,
-     "position": "center",
-     "text": "THE BET",
-     "impact_ms": 41728,
-     "accent": "#E7CB7E"
-    }
-   ],
+   "props": [],
    "overlays": [],
    "characters": [
     {
      "id": "CHAR_INSIDER",
      "name": "Insider",
      "voice": "CHAR_INSIDER",
-     "x_pct": 34,
+     "x_pct": 66,
      "head": "heads/char_insider_closed.png",
      "glasses": false,
      "shades": false,
@@ -1064,9 +928,51 @@
    "splits": []
   },
   {
-   "id": "s023",
+   "id": "s022",
    "start_ms": 42940,
-   "end_ms": 43740,
+   "end_ms": 45700,
+   "act": 3,
+   "stage": "Stage25D",
+   "room": "vault",
+   "transition": "cut",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "In February nineteen ninety five, the losses could not be hidden any more. Barings collapsed. A bank with two",
+   "props": [
+    {
+     "kind": "GaugeProp",
+     "id": "c3b0_GaugeProp_22",
+     "in_ms": 43000,
+     "out_ms": 45660,
+     "position": "center",
+     "text": "FEBRUARY NINETEEN",
+     "impact_ms": 44320,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_ANALYST",
+     "name": "Analyst",
+     "voice": "CHAR_ANALYST",
+     "pose": "hold",
+     "x_pct": 74,
+     "head": "heads/char_analyst_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s023",
+   "start_ms": 45700,
+   "end_ms": 48520,
    "act": 3,
    "stage": "Stage3DVault",
    "room": "street",
@@ -1081,8 +987,8 @@
     {
      "kind": "LowerThird",
      "id": "lt23",
-     "in_ms": 43060,
-     "out_ms": 43740,
+     "in_ms": 45820,
+     "out_ms": 47900,
      "name": "IN FEBRUARY NINETEEN",
      "pose": "hold",
      "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDEST BA"
@@ -1090,13 +996,13 @@
    ],
    "characters": [
     {
-     "id": "CHAR_INSIDER",
-     "name": "Insider",
-     "voice": "CHAR_INSIDER",
-     "pose": "hold",
-     "x_pct": 70,
-     "head": "heads/char_insider_closed.png",
-     "glasses": false,
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "cross",
+     "x_pct": 30,
+     "head": "heads/char_authority_closed.png",
+     "glasses": true,
      "shades": false,
      "lip_sync": false,
      "lines": []
@@ -1106,14 +1012,14 @@
   },
   {
    "id": "s024",
-   "start_ms": 43740,
-   "end_ms": 45780,
+   "start_ms": 48520,
+   "end_ms": 50000,
    "act": 3,
    "stage": "Stage25D",
    "room": "vault",
    "transition": "push_in",
    "camera": {
-    "move": "pull_back",
+    "move": "pan_lr",
     "scale": 1.0
    },
    "subtitle": "In February nineteen ninety five, the losses could not be hidden any more. Barings collapsed. A bank with two",
@@ -1121,11 +1027,11 @@
     {
      "kind": "ScaleProp",
      "id": "c3b0_ScaleProp_24",
-     "in_ms": 43800,
-     "out_ms": 45740,
+     "in_ms": 48580,
+     "out_ms": 49960,
      "position": "center",
      "text": "FEBRUARY NINETEEN",
-     "impact_ms": 44760,
+     "impact_ms": 49260,
      "accent": "#E7CB7E"
     }
    ],
@@ -1133,19 +1039,19 @@
     {
      "kind": "SpeedParticles",
      "id": "sp24",
-     "in_ms": 43740,
-     "out_ms": 45780,
+     "in_ms": 48520,
+     "out_ms": 50000,
      "mode": "speedlines"
     }
    ],
    "characters": [
     {
-     "id": "CHAR_ANALYST",
-     "name": "Analyst",
-     "voice": "CHAR_ANALYST",
-     "pose": "point",
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "hold",
      "x_pct": 74,
-     "head": "heads/char_analyst_closed.png",
+     "head": "heads/char_insider_closed.png",
      "glasses": false,
      "shades": false,
      "lip_sync": false,
@@ -1156,27 +1062,27 @@
   },
   {
    "id": "s025",
-   "start_ms": 45780,
-   "end_ms": 47240,
+   "start_ms": 50000,
+   "end_ms": 53560,
    "act": 3,
    "stage": "Stage25D",
    "room": "street",
    "transition": "NestedZoomOut",
    "camera": {
-    "move": "push_in",
-    "scale": 1.08
+    "move": "pan_ud",
+    "scale": 1.0
    },
    "subtitle": "In February nineteen ninety five, the losses could not be hidden any more. Barings collapsed. A bank with two",
    "props": [],
    "overlays": [],
    "characters": [
     {
-     "id": "CHAR_AUTHORITY",
-     "name": "Authority",
-     "voice": "CHAR_AUTHORITY",
-     "pose": "cross",
-     "x_pct": 70,
-     "head": "heads/char_authority_closed.png",
+     "id": "CHAR_ANALYST",
+     "name": "Analyst",
+     "voice": "CHAR_ANALYST",
+     "pose": "point",
+     "x_pct": 30,
+     "head": "heads/char_analyst_closed.png",
      "glasses": false,
      "shades": false,
      "lip_sync": false,
@@ -1187,39 +1093,39 @@
   },
   {
    "id": "s026",
-   "start_ms": 47240,
-   "end_ms": 48860,
+   "start_ms": 53560,
+   "end_ms": 55228,
    "act": 3,
    "stage": "Stage25D",
    "room": "vault",
    "transition": "WhipPan",
    "camera": {
-    "move": "static",
-    "scale": 1.0
+    "move": "push_in",
+    "scale": 1.08
    },
    "subtitle": "In February nineteen ninety five, the losses could not be hidden any more. Barings collapsed. A bank with two",
    "props": [
     {
      "kind": "ReceiptMachine",
      "id": "c3b0_ReceiptMachine_26",
-     "in_ms": 47300,
-     "out_ms": 48820,
+     "in_ms": 53620,
+     "out_ms": 54948,
      "position": "center",
      "text": "THE SALE",
-     "impact_ms": 48050,
+     "impact_ms": 54274,
      "accent": "#E7CB7E"
     }
    ],
    "overlays": [],
    "characters": [
     {
-     "id": "CHAR_INSIDER",
-     "name": "Insider",
-     "voice": "CHAR_INSIDER",
-     "pose": "cross",
-     "x_pct": 26,
-     "head": "heads/char_insider_closed.png",
-     "glasses": true,
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "point",
+     "x_pct": 74,
+     "head": "heads/char_authority_closed.png",
+     "glasses": false,
      "shades": false,
      "lip_sync": false,
      "lines": []
@@ -1229,207 +1135,26 @@
   },
   {
    "id": "s027",
-   "start_ms": 48860,
-   "end_ms": 50360,
+   "start_ms": 55228,
+   "end_ms": 58060,
    "act": 3,
    "stage": "Stage3DTrack",
-   "room": "street",
-   "transition": "cut",
-   "camera": {
-    "move": "spline",
-    "scale": 1.0,
-    "spline": [
-     [
-      0,
-      1.2,
-      4.2
-     ],
-     [
-      0.6,
-      1.0,
-      3.0
-     ],
-     [
-      0.2,
-      0.8,
-      2.2
-     ]
-    ]
-   },
-   "subtitle": "In February nineteen ninety five, the losses could not be hidden any more. Barings collapsed. A bank with two",
-   "props": [],
-   "overlays": [],
-   "characters": [
-    {
-     "id": "CHAR_ANALYST",
-     "name": "Analyst",
-     "voice": "CHAR_ANALYST",
-     "pose": "point",
-     "x_pct": 70,
-     "head": "heads/char_analyst_closed.png",
-     "glasses": false,
-     "shades": false,
-     "lip_sync": false,
-     "lines": []
-    }
-   ],
-   "splits": []
-  },
-  {
-   "id": "s028",
-   "start_ms": 50360,
-   "end_ms": 52040,
-   "act": 3,
-   "stage": "Stage25D",
-   "room": "vault",
-   "transition": "NestedZoomOut",
-   "camera": {
-    "move": "push_in",
-    "scale": 1.08
-   },
-   "subtitle": "In February nineteen ninety five, the losses could not be hidden any more. Barings collapsed. A bank with two",
-   "props": [
-    {
-     "kind": "ScaleProp",
-     "id": "c3b0_ScaleProp_28",
-     "in_ms": 50420,
-     "out_ms": 52000,
-     "position": "center",
-     "text": "FEBRUARY NINETEEN",
-     "impact_ms": 51200,
-     "accent": "#E7CB7E"
-    }
-   ],
-   "overlays": [
-    {
-     "kind": "LowerThird",
-     "id": "lt28",
-     "in_ms": 50480,
-     "out_ms": 52040,
-     "name": "IN FEBRUARY NINETEEN",
-     "pose": "hold",
-     "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDEST BA"
-    }
-   ],
-   "characters": [
-    {
-     "id": "CHAR_AUTHORITY",
-     "name": "Authority",
-     "voice": "CHAR_AUTHORITY",
-     "pose": "point",
-     "x_pct": 26,
-     "head": "heads/char_authority_closed.png",
-     "glasses": false,
-     "shades": false,
-     "lip_sync": false,
-     "lines": []
-    }
-   ],
-   "splits": []
-  },
-  {
-   "id": "s029",
-   "start_ms": 52040,
-   "end_ms": 53560,
-   "act": 3,
-   "stage": "Stage25D",
-   "room": "street",
+   "room": "office",
    "transition": "cut",
    "camera": {
     "move": "static",
-    "scale": 1.0
-   },
-   "subtitle": "In February nineteen ninety five, the losses could not be hidden any more. Barings collapsed. A bank with two",
-   "props": [],
-   "overlays": [],
-   "characters": [
-    {
-     "id": "CHAR_INSIDER",
-     "name": "Insider",
-     "voice": "CHAR_INSIDER",
-     "pose": "hold",
-     "x_pct": 70,
-     "head": "heads/char_insider_closed.png",
-     "glasses": false,
-     "shades": false,
-     "lip_sync": false,
-     "lines": []
-    }
-   ],
-   "splits": []
-  },
-  {
-   "id": "s030",
-   "start_ms": 53560,
-   "end_ms": 55228,
-   "act": 3,
-   "stage": "Stage25D",
-   "room": "vault",
-   "transition": "WhipPan",
-   "camera": {
-    "move": "pull_back",
-    "scale": 1.0
-   },
-   "subtitle": "In February nineteen ninety five, the losses could not be hidden any more. Barings collapsed. A bank with two",
-   "props": [
-    {
-     "kind": "ChartTrack",
-     "id": "c3b0_ChartTrack_30",
-     "in_ms": 53620,
-     "out_ms": 54948,
-     "position": "center",
-     "text": "THE PEAK",
-     "impact_ms": 54274,
-     "accent": "#E7CB7E"
-    }
-   ],
-   "overlays": [
-    {
-     "kind": "SpeedParticles",
-     "id": "sp30",
-     "in_ms": 53560,
-     "out_ms": 54988,
-     "mode": "speedlines"
-    }
-   ],
-   "characters": [
-    {
-     "id": "CHAR_ANALYST",
-     "name": "Analyst",
-     "voice": "CHAR_ANALYST",
-     "pose": "point",
-     "x_pct": 74,
-     "head": "heads/char_analyst_closed.png",
-     "glasses": false,
-     "shades": false,
-     "lip_sync": false,
-     "lines": []
-    }
-   ],
-   "splits": []
-  },
-  {
-   "id": "s031",
-   "start_ms": 55228,
-   "end_ms": 57160,
-   "act": 3,
-   "stage": "Stage3DVault",
-   "room": "office",
-   "transition": "push_in",
-   "camera": {
-    "move": "orbit",
     "scale": 1.0
    },
    "subtitle": "Leeson was convicted in a Singapore court. He served more than four years in Changi prison. The account",
    "props": [
     {
      "kind": "GaugeProp",
-     "id": "c3b1_GaugeProp_31",
+     "id": "c3b1_GaugeProp_27",
      "in_ms": 55288,
-     "out_ms": 57120,
+     "out_ms": 58020,
      "position": "center",
      "text": "LEESON CONVICTED",
-     "impact_ms": 56194,
+     "impact_ms": 56644,
      "accent": "#E7CB7E"
     }
    ],
@@ -1438,86 +1163,36 @@
    "splits": []
   },
   {
-   "id": "s032",
-   "start_ms": 57160,
-   "end_ms": 58920,
+   "id": "s028",
+   "start_ms": 58060,
+   "end_ms": 61280,
    "act": 3,
    "stage": "Stage25D",
    "room": "vault",
    "transition": "NestedZoomOut",
    "camera": {
-    "move": "static",
-    "scale": 1.0
+    "move": "push_in",
+    "scale": 1.08
    },
    "subtitle": "Leeson was convicted in a Singapore court. He served more than four years in Changi prison. The account",
    "props": [
     {
-     "kind": "ChartTrack",
-     "id": "c3b1_ChartTrack_32",
-     "in_ms": 57220,
-     "out_ms": 58880,
-     "position": "center",
-     "text": "THE FALL",
-     "impact_ms": 58040,
-     "accent": "#E7CB7E"
-    }
-   ],
-   "overlays": [
-    {
-     "kind": "PolaroidSnap",
-     "id": "ps32",
-     "in_ms": 57360,
-     "out_ms": 58920,
-     "caption": "COURT."
-    }
-   ],
-   "characters": [
-    {
-     "id": "CHAR_AUTHORITY",
-     "name": "Authority",
-     "voice": "CHAR_AUTHORITY",
-     "pose": "point",
-     "x_pct": 74,
-     "head": "heads/char_authority_closed.png",
-     "glasses": false,
-     "shades": false,
-     "lip_sync": false,
-     "lines": []
-    }
-   ],
-   "splits": []
-  },
-  {
-   "id": "s033",
-   "start_ms": 58920,
-   "end_ms": 61280,
-   "act": 3,
-   "stage": "Stage25D",
-   "room": "office",
-   "transition": "WhipPan",
-   "camera": {
-    "move": "pull_back",
-    "scale": 1.0
-   },
-   "subtitle": "Leeson was convicted in a Singapore court. He served more than four years in Changi prison. The account",
-   "props": [
-    {
-     "kind": "GaugeProp",
-     "id": "c3b1_GaugeProp_33",
-     "in_ms": 58980,
+     "kind": "ReceiptMachine",
+     "id": "c3b1_ReceiptMachine_28",
+     "in_ms": 58120,
      "out_ms": 61240,
      "position": "center",
-     "text": "LEESON CONVICTED",
-     "impact_ms": 60100,
+     "text": "THE BET",
+     "impact_ms": 59670,
      "accent": "#E7CB7E"
     }
    ],
    "overlays": [
     {
      "kind": "LowerThird",
-     "id": "lt33",
-     "in_ms": 59040,
-     "out_ms": 61120,
+     "id": "lt28",
+     "in_ms": 58180,
+     "out_ms": 60260,
      "name": "LEESON WAS CONVICTED",
      "pose": "hold",
      "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDEST BA"
@@ -1528,10 +1203,10 @@
      "id": "CHAR_INSIDER",
      "name": "Insider",
      "voice": "CHAR_INSIDER",
-     "pose": "hold",
+     "pose": "cross",
      "x_pct": 26,
      "head": "heads/char_insider_closed.png",
-     "glasses": false,
+     "glasses": true,
      "shades": false,
      "lip_sync": false,
      "lines": []
@@ -1540,12 +1215,12 @@
    "splits": []
   },
   {
-   "id": "s034",
+   "id": "s029",
    "start_ms": 61280,
-   "end_ms": 62700,
+   "end_ms": 63580,
    "act": 3,
    "stage": "Stage25D",
-   "room": "vault",
+   "room": "office",
    "transition": "cut",
    "camera": {
     "move": "push_in",
@@ -1554,13 +1229,13 @@
    "subtitle": "Leeson was convicted in a Singapore court. He served more than four years in Changi prison. The account",
    "props": [
     {
-     "kind": "ReceiptMachine",
-     "id": "c3b1_ReceiptMachine_34",
+     "kind": "GaugeProp",
+     "id": "c3b1_GaugeProp_29",
      "in_ms": 61340,
-     "out_ms": 62660,
+     "out_ms": 63540,
      "position": "center",
-     "text": "THE BET",
-     "impact_ms": 61990,
+     "text": "LEESON CONVICTED",
+     "impact_ms": 62430,
      "accent": "#E7CB7E"
     }
    ],
@@ -1582,82 +1257,36 @@
    "splits": []
   },
   {
-   "id": "s035",
-   "start_ms": 62700,
-   "end_ms": 64520,
-   "act": 3,
-   "stage": "Stage3DTrack",
-   "room": "office",
-   "transition": "NestedZoomOut",
-   "camera": {
-    "move": "spline",
-    "scale": 1.0,
-    "spline": [
-     [
-      0,
-      1.2,
-      4.2
-     ],
-     [
-      0.6,
-      1.0,
-      3.0
-     ],
-     [
-      0.2,
-      0.8,
-      2.2
-     ]
-    ]
-   },
-   "subtitle": "Leeson was convicted in a Singapore court. He served more than four years in Changi prison. The account",
-   "props": [
-    {
-     "kind": "GaugeProp",
-     "id": "c3b1_GaugeProp_35",
-     "in_ms": 62760,
-     "out_ms": 64480,
-     "position": "center",
-     "text": "LEESON CONVICTED",
-     "impact_ms": 63610,
-     "accent": "#E7CB7E"
-    }
-   ],
-   "overlays": [],
-   "characters": [],
-   "splits": []
-  },
-  {
-   "id": "s036",
-   "start_ms": 64520,
-   "end_ms": 66784,
+   "id": "s030",
+   "start_ms": 63580,
+   "end_ms": 65360,
    "act": 3,
    "stage": "Stage25D",
    "room": "vault",
-   "transition": "cut",
+   "transition": "WhipPan",
    "camera": {
-    "move": "pull_back",
-    "scale": 1.0
+    "move": "push_in",
+    "scale": 1.08
    },
    "subtitle": "Leeson was convicted in a Singapore court. He served more than four years in Changi prison. The account",
    "props": [
     {
      "kind": "ScaleProp",
-     "id": "c3b1_ScaleProp_36",
-     "in_ms": 64580,
-     "out_ms": 66444,
+     "id": "c3b1_ScaleProp_30",
+     "in_ms": 63640,
+     "out_ms": 65320,
      "position": "center",
      "text": "LEESON CONVICTED",
-     "impact_ms": 65502,
+     "impact_ms": 64470,
      "accent": "#E7CB7E"
     }
    ],
    "overlays": [
     {
      "kind": "SpeedParticles",
-     "id": "sp36",
-     "in_ms": 64520,
-     "out_ms": 66484,
+     "id": "sp30",
+     "in_ms": 63580,
+     "out_ms": 65360,
      "mode": "speedlines"
     }
    ],
@@ -1669,7 +1298,7 @@
      "pose": "cross",
      "x_pct": 74,
      "head": "heads/char_authority_closed.png",
-     "glasses": true,
+     "glasses": false,
      "shades": false,
      "lip_sync": false,
      "lines": []
@@ -1678,7 +1307,36 @@
    "splits": []
   },
   {
-   "id": "s037",
+   "id": "s031",
+   "start_ms": 65360,
+   "end_ms": 66784,
+   "act": 3,
+   "stage": "Stage3DVault",
+   "room": "office",
+   "transition": "push_in",
+   "camera": {
+    "move": "pull_back",
+    "scale": 1.0
+   },
+   "subtitle": "Leeson was convicted in a Singapore court. He served more than four years in Changi prison. The account",
+   "props": [
+    {
+     "kind": "GaugeProp",
+     "id": "c3b1_GaugeProp_31",
+     "in_ms": 65420,
+     "out_ms": 66444,
+     "position": "center",
+     "text": "LEESON CONVICTED",
+     "impact_ms": 65922,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [],
+   "splits": []
+  },
+  {
+   "id": "s032",
    "start_ms": 66784,
    "end_ms": 67684,
    "act": 1,
@@ -1745,151 +1403,67 @@
    "event": "counter_roll"
   },
   {
-   "t_ms": 1820,
+   "t_ms": 1120,
    "file": "whoosh_whip.wav",
    "db": -7.0,
    "event": "transition"
   },
   {
-   "t_ms": 1820,
+   "t_ms": 1120,
    "file": "tick.wav",
    "db": -17.0,
    "event": "beat_cut"
   },
   {
-   "t_ms": 1880,
+   "t_ms": 1180,
    "file": "pop.wav",
    "db": -10.0,
    "event": "prop_enter"
   },
   {
-   "t_ms": 3280,
+   "t_ms": 4720,
    "file": "tick.wav",
    "db": -17.0,
    "event": "beat_cut"
   },
   {
-   "t_ms": 3340,
+   "t_ms": 4780,
    "file": "pop.wav",
    "db": -10.0,
    "event": "prop_enter"
   },
   {
-   "t_ms": 3340,
+   "t_ms": 4780,
    "file": "tick.wav",
    "db": -13.0,
    "event": "counter_roll"
   },
   {
-   "t_ms": 3430,
+   "t_ms": 4870,
    "file": "tick.wav",
    "db": -13.0,
    "event": "counter_roll"
   },
   {
-   "t_ms": 3520,
+   "t_ms": 4960,
    "file": "tick.wav",
    "db": -13.0,
    "event": "counter_roll"
   },
   {
-   "t_ms": 3610,
+   "t_ms": 5050,
    "file": "tick.wav",
    "db": -13.0,
    "event": "counter_roll"
   },
   {
-   "t_ms": 3700,
+   "t_ms": 5140,
    "file": "tick.wav",
    "db": -13.0,
    "event": "counter_roll"
   },
   {
-   "t_ms": 3790,
-   "file": "tick.wav",
-   "db": -13.0,
-   "event": "counter_roll"
-  },
-  {
-   "t_ms": 5020,
-   "file": "tick.wav",
-   "db": -17.0,
-   "event": "beat_cut"
-  },
-  {
-   "t_ms": 5080,
-   "file": "pop.wav",
-   "db": -10.0,
-   "event": "prop_enter"
-  },
-  {
-   "t_ms": 5220,
-   "file": "shutter.wav",
-   "db": -8.0,
-   "event": "overlay"
-  },
-  {
-   "t_ms": 5740,
-   "file": "thud_slam.wav",
-   "db": -7.0,
-   "event": "prop_impact"
-  },
-  {
-   "t_ms": 5800,
-   "file": "dust_puff.wav",
-   "db": -14.0,
-   "event": "prop_impact"
-  },
-  {
-   "t_ms": 6460,
-   "file": "whoosh_whip.wav",
-   "db": -7.0,
-   "event": "transition"
-  },
-  {
-   "t_ms": 6460,
-   "file": "tick.wav",
-   "db": -17.0,
-   "event": "beat_cut"
-  },
-  {
-   "t_ms": 6520,
-   "file": "pop.wav",
-   "db": -10.0,
-   "event": "prop_enter"
-  },
-  {
-   "t_ms": 6520,
-   "file": "tick.wav",
-   "db": -13.0,
-   "event": "counter_roll"
-  },
-  {
-   "t_ms": 6610,
-   "file": "tick.wav",
-   "db": -13.0,
-   "event": "counter_roll"
-  },
-  {
-   "t_ms": 6700,
-   "file": "tick.wav",
-   "db": -13.0,
-   "event": "counter_roll"
-  },
-  {
-   "t_ms": 6790,
-   "file": "tick.wav",
-   "db": -13.0,
-   "event": "counter_roll"
-  },
-  {
-   "t_ms": 6880,
-   "file": "tick.wav",
-   "db": -13.0,
-   "event": "counter_roll"
-  },
-  {
-   "t_ms": 6970,
+   "t_ms": 5230,
    "file": "tick.wav",
    "db": -13.0,
    "event": "counter_roll"
@@ -1907,6 +1481,78 @@
    "event": "prop_enter"
   },
   {
+   "t_ms": 8460,
+   "file": "shutter.wav",
+   "db": -8.0,
+   "event": "overlay"
+  },
+  {
+   "t_ms": 8586,
+   "file": "thud_slam.wav",
+   "db": -7.0,
+   "event": "prop_impact"
+  },
+  {
+   "t_ms": 8646,
+   "file": "dust_puff.wav",
+   "db": -14.0,
+   "event": "prop_impact"
+  },
+  {
+   "t_ms": 8912,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 8912,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 8972,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 8972,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 9062,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 9152,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 9242,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 9332,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 9422,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
    "t_ms": 10052,
    "file": "thud_slam.wav",
    "db": -8.0,
@@ -1917,54 +1563,6 @@
    "file": "tick.wav",
    "db": -17.0,
    "event": "beat_cut"
-  },
-  {
-   "t_ms": 11712,
-   "file": "pop.wav",
-   "db": -10.0,
-   "event": "prop_enter"
-  },
-  {
-   "t_ms": 11712,
-   "file": "tick.wav",
-   "db": -13.0,
-   "event": "counter_roll"
-  },
-  {
-   "t_ms": 11802,
-   "file": "tick.wav",
-   "db": -13.0,
-   "event": "counter_roll"
-  },
-  {
-   "t_ms": 11892,
-   "file": "tick.wav",
-   "db": -13.0,
-   "event": "counter_roll"
-  },
-  {
-   "t_ms": 11982,
-   "file": "tick.wav",
-   "db": -13.0,
-   "event": "counter_roll"
-  },
-  {
-   "t_ms": 12072,
-   "file": "tick.wav",
-   "db": -13.0,
-   "event": "counter_roll"
-  },
-  {
-   "t_ms": 12162,
-   "file": "tick.wav",
-   "db": -13.0,
-   "event": "counter_roll"
-  },
-  {
-   "t_ms": 13724,
-   "file": "whoosh_whip.wav",
-   "db": -7.0,
-   "event": "transition"
   },
   {
    "t_ms": 13724,
@@ -1979,16 +1577,10 @@
    "event": "prop_enter"
   },
   {
-   "t_ms": 14752,
-   "file": "thud_slam.wav",
+   "t_ms": 15780,
+   "file": "whoosh_whip.wav",
    "db": -7.0,
-   "event": "prop_impact"
-  },
-  {
-   "t_ms": 14812,
-   "file": "dust_puff.wav",
-   "db": -14.0,
-   "event": "prop_impact"
+   "event": "transition"
   },
   {
    "t_ms": 15780,
@@ -2051,61 +1643,49 @@
    "event": "prop_enter"
   },
   {
-   "t_ms": 19180,
-   "file": "whoosh_whip.wav",
-   "db": -7.0,
-   "event": "transition"
-  },
-  {
-   "t_ms": 19180,
+   "t_ms": 19780,
    "file": "tick.wav",
    "db": -17.0,
    "event": "beat_cut"
   },
   {
-   "t_ms": 19240,
+   "t_ms": 19840,
    "file": "pop.wav",
    "db": -10.0,
    "event": "prop_enter"
   },
   {
-   "t_ms": 19240,
+   "t_ms": 19840,
    "file": "tick.wav",
    "db": -13.0,
    "event": "counter_roll"
   },
   {
-   "t_ms": 19330,
+   "t_ms": 19930,
    "file": "tick.wav",
    "db": -13.0,
    "event": "counter_roll"
   },
   {
-   "t_ms": 19380,
-   "file": "shutter.wav",
-   "db": -8.0,
-   "event": "overlay"
-  },
-  {
-   "t_ms": 19420,
+   "t_ms": 20020,
    "file": "tick.wav",
    "db": -13.0,
    "event": "counter_roll"
   },
   {
-   "t_ms": 19510,
+   "t_ms": 20110,
    "file": "tick.wav",
    "db": -13.0,
    "event": "counter_roll"
   },
   {
-   "t_ms": 19600,
+   "t_ms": 20200,
    "file": "tick.wav",
    "db": -13.0,
    "event": "counter_roll"
   },
   {
-   "t_ms": 19690,
+   "t_ms": 20290,
    "file": "tick.wav",
    "db": -13.0,
    "event": "counter_roll"
@@ -2113,7 +1693,7 @@
   {
    "t_ms": 21112,
    "file": "whoosh_whip.wav",
-   "db": -7.0,
+   "db": -11.0,
    "event": "transition"
   },
   {
@@ -2129,94 +1709,94 @@
    "event": "prop_enter"
   },
   {
-   "t_ms": 23160,
-   "file": "tick.wav",
-   "db": -17.0,
-   "event": "beat_cut"
-  },
-  {
-   "t_ms": 23220,
-   "file": "pop.wav",
-   "db": -10.0,
-   "event": "prop_enter"
-  },
-  {
-   "t_ms": 24920,
+   "t_ms": 24560,
    "file": "whoosh_whip.wav",
-   "db": -11.0,
+   "db": -7.0,
    "event": "transition"
   },
   {
-   "t_ms": 24920,
+   "t_ms": 24560,
    "file": "tick.wav",
    "db": -17.0,
    "event": "beat_cut"
   },
   {
-   "t_ms": 24980,
+   "t_ms": 24620,
    "file": "pop.wav",
    "db": -10.0,
    "event": "prop_enter"
   },
   {
-   "t_ms": 26880,
-   "file": "tick.wav",
-   "db": -17.0,
-   "event": "beat_cut"
-  },
-  {
-   "t_ms": 26940,
-   "file": "pop.wav",
-   "db": -10.0,
-   "event": "prop_enter"
-  },
-  {
-   "t_ms": 27890,
+   "t_ms": 25560,
    "file": "thud_slam.wav",
    "db": -7.0,
    "event": "prop_impact"
   },
   {
-   "t_ms": 27950,
+   "t_ms": 25620,
    "file": "dust_puff.wav",
    "db": -14.0,
    "event": "prop_impact"
   },
   {
-   "t_ms": 28900,
+   "t_ms": 26560,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 26620,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 28080,
+   "file": "whoosh_whip.wav",
+   "db": -11.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 28080,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 28140,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 29440,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 29500,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 31584,
    "file": "whoosh_whip.wav",
    "db": -7.0,
    "event": "transition"
   },
   {
-   "t_ms": 28900,
+   "t_ms": 31584,
    "file": "tick.wav",
    "db": -17.0,
    "event": "beat_cut"
   },
   {
-   "t_ms": 28960,
+   "t_ms": 31644,
    "file": "pop.wav",
    "db": -10.0,
    "event": "prop_enter"
-  },
-  {
-   "t_ms": 30520,
-   "file": "tick.wav",
-   "db": -17.0,
-   "event": "beat_cut"
-  },
-  {
-   "t_ms": 30580,
-   "file": "pop.wav",
-   "db": -10.0,
-   "event": "prop_enter"
-  },
-  {
-   "t_ms": 32784,
-   "file": "whoosh_whip.wav",
-   "db": -11.0,
-   "event": "transition"
   },
   {
    "t_ms": 32784,
@@ -2243,12 +1823,6 @@
    "event": "counter_roll"
   },
   {
-   "t_ms": 32984,
-   "file": "shutter.wav",
-   "db": -8.0,
-   "event": "overlay"
-  },
-  {
    "t_ms": 33024,
    "file": "tick.wav",
    "db": -13.0,
@@ -2273,88 +1847,112 @@
    "event": "counter_roll"
   },
   {
-   "t_ms": 34400,
-   "file": "whoosh_whip.wav",
-   "db": -7.0,
-   "event": "transition"
-  },
-  {
-   "t_ms": 34400,
-   "file": "tick.wav",
-   "db": -17.0,
-   "event": "beat_cut"
-  },
-  {
-   "t_ms": 34460,
-   "file": "pop.wav",
-   "db": -10.0,
-   "event": "prop_enter"
-  },
-  {
-   "t_ms": 36140,
-   "file": "tick.wav",
-   "db": -17.0,
-   "event": "beat_cut"
-  },
-  {
-   "t_ms": 36200,
-   "file": "pop.wav",
-   "db": -10.0,
-   "event": "prop_enter"
-  },
-  {
-   "t_ms": 36200,
-   "file": "tick.wav",
-   "db": -13.0,
-   "event": "counter_roll"
-  },
-  {
-   "t_ms": 36290,
-   "file": "tick.wav",
-   "db": -13.0,
-   "event": "counter_roll"
-  },
-  {
-   "t_ms": 36380,
-   "file": "tick.wav",
-   "db": -13.0,
-   "event": "counter_roll"
-  },
-  {
-   "t_ms": 36470,
-   "file": "tick.wav",
-   "db": -13.0,
-   "event": "counter_roll"
-  },
-  {
-   "t_ms": 36560,
-   "file": "tick.wav",
-   "db": -13.0,
-   "event": "counter_roll"
-  },
-  {
-   "t_ms": 36650,
-   "file": "tick.wav",
-   "db": -13.0,
-   "event": "counter_roll"
-  },
-  {
-   "t_ms": 38780,
+   "t_ms": 33860,
    "file": "whoosh_whip.wav",
    "db": -11.0,
    "event": "transition"
   },
   {
-   "t_ms": 38780,
+   "t_ms": 33860,
    "file": "tick.wav",
    "db": -17.0,
    "event": "beat_cut"
   },
   {
-   "t_ms": 38840,
+   "t_ms": 33920,
    "file": "pop.wav",
    "db": -10.0,
    "event": "prop_enter"
+  },
+  {
+   "t_ms": 34060,
+   "file": "shutter.wav",
+   "db": -8.0,
+   "event": "overlay"
+  },
+  {
+   "t_ms": 37340,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 37340,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 37400,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 37400,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 37490,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 37580,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 37670,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 37760,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 37850,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 39460,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 39520,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 39998,
+   "file": "thud_slam.wav",
+   "db": -7.0,
+   "event": "prop_impact"
+  },
+  {
+   "t_ms": 40058,
+   "file": "dust_puff.wav",
+   "db": -14.0,
+   "event": "prop_impact"
+  },
+  {
+   "t_ms": 40756,
+   "file": "whoosh_whip.wav",
+   "db": -11.0,
+   "event": "transition"
   },
   {
    "t_ms": 40756,
@@ -2363,115 +1961,61 @@
    "event": "beat_cut"
   },
   {
-   "t_ms": 40816,
-   "file": "pop.wav",
-   "db": -10.0,
-   "event": "prop_enter"
-  },
-  {
-   "t_ms": 42940,
-   "file": "whoosh_whip.wav",
-   "db": -7.0,
-   "event": "transition"
-  },
-  {
    "t_ms": 42940,
    "file": "tick.wav",
    "db": -17.0,
    "event": "beat_cut"
   },
   {
-   "t_ms": 43740,
-   "file": "tick.wav",
-   "db": -17.0,
-   "event": "beat_cut"
-  },
-  {
-   "t_ms": 43800,
+   "t_ms": 43000,
    "file": "pop.wav",
    "db": -10.0,
    "event": "prop_enter"
   },
   {
-   "t_ms": 44760,
+   "t_ms": 45700,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 45700,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 48520,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 48580,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 49260,
    "file": "thud_slam.wav",
    "db": -7.0,
    "event": "prop_impact"
   },
   {
-   "t_ms": 44820,
+   "t_ms": 49320,
    "file": "dust_puff.wav",
    "db": -14.0,
    "event": "prop_impact"
   },
   {
-   "t_ms": 45780,
+   "t_ms": 50000,
    "file": "whoosh_whip.wav",
    "db": -11.0,
    "event": "transition"
   },
   {
-   "t_ms": 45780,
-   "file": "tick.wav",
-   "db": -17.0,
-   "event": "beat_cut"
-  },
-  {
-   "t_ms": 47240,
-   "file": "whoosh_whip.wav",
-   "db": -7.0,
-   "event": "transition"
-  },
-  {
-   "t_ms": 47240,
-   "file": "tick.wav",
-   "db": -17.0,
-   "event": "beat_cut"
-  },
-  {
-   "t_ms": 47300,
-   "file": "pop.wav",
-   "db": -10.0,
-   "event": "prop_enter"
-  },
-  {
-   "t_ms": 48860,
-   "file": "tick.wav",
-   "db": -17.0,
-   "event": "beat_cut"
-  },
-  {
-   "t_ms": 50360,
-   "file": "whoosh_whip.wav",
-   "db": -11.0,
-   "event": "transition"
-  },
-  {
-   "t_ms": 50360,
-   "file": "tick.wav",
-   "db": -17.0,
-   "event": "beat_cut"
-  },
-  {
-   "t_ms": 50420,
-   "file": "pop.wav",
-   "db": -10.0,
-   "event": "prop_enter"
-  },
-  {
-   "t_ms": 51200,
-   "file": "thud_slam.wav",
-   "db": -7.0,
-   "event": "prop_impact"
-  },
-  {
-   "t_ms": 51260,
-   "file": "dust_puff.wav",
-   "db": -14.0,
-   "event": "prop_impact"
-  },
-  {
-   "t_ms": 52040,
+   "t_ms": 50000,
    "file": "tick.wav",
    "db": -17.0,
    "event": "beat_cut"
@@ -2507,43 +2051,19 @@
    "event": "prop_enter"
   },
   {
-   "t_ms": 57160,
+   "t_ms": 58060,
    "file": "whoosh_whip.wav",
    "db": -11.0,
    "event": "transition"
   },
   {
-   "t_ms": 57160,
+   "t_ms": 58060,
    "file": "tick.wav",
    "db": -17.0,
    "event": "beat_cut"
   },
   {
-   "t_ms": 57220,
-   "file": "pop.wav",
-   "db": -10.0,
-   "event": "prop_enter"
-  },
-  {
-   "t_ms": 57360,
-   "file": "shutter.wav",
-   "db": -8.0,
-   "event": "overlay"
-  },
-  {
-   "t_ms": 58920,
-   "file": "whoosh_whip.wav",
-   "db": -7.0,
-   "event": "transition"
-  },
-  {
-   "t_ms": 58920,
-   "file": "tick.wav",
-   "db": -17.0,
-   "event": "beat_cut"
-  },
-  {
-   "t_ms": 58980,
+   "t_ms": 58120,
    "file": "pop.wav",
    "db": -10.0,
    "event": "prop_enter"
@@ -2561,46 +2081,46 @@
    "event": "prop_enter"
   },
   {
-   "t_ms": 62700,
+   "t_ms": 63580,
    "file": "whoosh_whip.wav",
-   "db": -11.0,
+   "db": -7.0,
    "event": "transition"
   },
   {
-   "t_ms": 62700,
+   "t_ms": 63580,
    "file": "tick.wav",
    "db": -17.0,
    "event": "beat_cut"
   },
   {
-   "t_ms": 62760,
+   "t_ms": 63640,
    "file": "pop.wav",
    "db": -10.0,
    "event": "prop_enter"
   },
   {
-   "t_ms": 64520,
-   "file": "tick.wav",
-   "db": -17.0,
-   "event": "beat_cut"
-  },
-  {
-   "t_ms": 64580,
-   "file": "pop.wav",
-   "db": -10.0,
-   "event": "prop_enter"
-  },
-  {
-   "t_ms": 65502,
+   "t_ms": 64470,
    "file": "thud_slam.wav",
    "db": -7.0,
    "event": "prop_impact"
   },
   {
-   "t_ms": 65562,
+   "t_ms": 64530,
    "file": "dust_puff.wav",
    "db": -14.0,
    "event": "prop_impact"
+  },
+  {
+   "t_ms": 65360,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 65420,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
   },
   {
    "t_ms": 66784,
@@ -2611,14 +2131,14 @@
  ],
  "title_cards": [
   {
-   "id": "card6",
+   "id": "card5",
    "text": "one account, one man",
    "in_ms": 10052,
    "out_ms": 10952,
    "style": "brush"
   },
   {
-   "id": "card37",
+   "id": "card32",
    "text": "the error was never small",
    "in_ms": 66784,
    "out_ms": 67684,

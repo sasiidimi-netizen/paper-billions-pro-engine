@@ -132,7 +132,31 @@ def cam_for(setname, preset, look_shift=0.0):
     return {"pos": [round(v, 2) for v in pos], "look": [round(v, 2) for v in look], "fov": fov}
 
 
+MOVE_WEIGHTS = [("push_in", 50), ("pan_lr", 14), ("pan_ud", 14), ("static", 14), ("pull_back", 8)]
+
+
+def _move_plan(n=100):
+    """The reference's camera mix as a sequence that stays in ratio over any prefix: 50 push-ins,
+    28 pans (14 lateral, 14 vertical drift), 14 static holds, 8 pull-backs. Each category is spread
+    evenly across its own stride and the four are merged by position, so shot 5 and shot 90 both see
+    the same mix. A lumpy schedule is what put two pull-backs in the first seventeen shots."""
+    items = []
+    for k, c in MOVE_WEIGHTS:
+        for j in range(c):
+            items.append(((j + 0.5) / c, k))
+    items.sort()
+    return [k for _, k in items]
+
+
+MOVE_PLAN = _move_plan()
+
+
 def move_for(cam, cycle):
+    """The director's camera move -> the engine's camera offset.
+
+    A static shot has to stay static. The old fall-through pushed every move it did not
+    recognise, which is why every film measured 100% push-ins: "static" never reached the
+    engine as a hold."""
     m = cam.get("move") if isinstance(cam, dict) else None
     if m in ("push_in", "spline", "orbit"):
         return {"push": 0.05 if m == "push_in" else 0.04}
@@ -140,7 +164,18 @@ def move_for(cam, cycle):
         return {"push": -0.035}
     if m == "pan_lr":
         return {"pan": [0.35, 0, 0]}
-    return {} if cycle % 4 == 3 else {"push": 0.045}
+    if m == "pan_ud":
+        return {"pan": [0, 0.28, 0]}
+    return {}
+
+
+def _planned(cam, pic_i):
+    """The scheduled move, unless the director asked for a 3D camera path on a push."""
+    mv = MOVE_PLAN[pic_i % len(MOVE_PLAN)]
+    m = cam.get("move")
+    if m in ("spline", "orbit") and mv == "push_in":
+        return {"move": m, "scale": cam.get("scale", 1.0), **({"spline": cam["spline"]} if cam.get("spline") else {})}
+    return {"move": mv, "scale": 1.08 if mv == "push_in" else 1.0}
 
 
 def main(argv=None):
@@ -164,6 +199,7 @@ def main(argv=None):
     ri = {k: 0 for k in REACT}
     last_pose = {}
     prev_set, prev_prop, run_len, prop_i = None, None, 0, 0
+    pic_i = 0
     last_interrupt = [-45.0]
     share = {}
     chapters = TL.get("chapters") or []
@@ -292,7 +328,7 @@ def main(argv=None):
                 tag = {"text": title.upper()[:26], "t0": round(s0 + 0.05, 2), "t1": round(s0 + 0.45, 2),
                        "x": 110, "y": 165, "size": 62}
         brief = {"id": sh["id"], "set": setname, "start": round(s0, 3), "beat": f"act{sh.get('act', 1)}",
-                 "cam": cam, "move": move_for(sh.get("camera") or {}, i),
+                 "cam": cam, "move": move_for(_planned(sh.get("camera") or {}, pic_i), i),
                  "fg": [SETS[setname]["fg"]], "armW": {w: (1.9 if framing == "close" else 2.7) for w in subjects},
                  "preset": preset, "mood": mood,
                  "grade": dict(MOODS[mood])}
@@ -319,6 +355,7 @@ def main(argv=None):
         if tag:
             brief["tag"] = tag
         shots.append(brief)
+        pic_i += 1
         cast_used.update(subjects)
         acting_presets_used.append(pose if subjects else None)
         audit.append({"shot": sh["id"], "kind": "picture", "from": f"{sh['stage']}/{sh.get('room')}",

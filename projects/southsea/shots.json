@@ -1,8 +1,221 @@
 {
  "acting": {
-  "dotKeys": [],
-  "gusKeys": [],
-  "techKeys": []
+  "dotKeys": [
+   [
+    0.98,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    1.53,
+    "lookLeft",
+    0.22,
+    "back"
+   ],
+   [
+    4.46,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    5.13,
+    "browUp",
+    0.22,
+    "back"
+   ],
+   [
+    6.068,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    7.988,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    8.538,
+    "sweatDrop",
+    0.22,
+    "back"
+   ],
+   [
+    10.096,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    15.336,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    15.756,
+    "facepalm",
+    0.22,
+    "back"
+   ],
+   [
+    16.416,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    17.086,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    18.62,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    22.26,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    22.81,
+    "doubleTake",
+    0.22,
+    "back"
+   ],
+   [
+    25.5,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    26.17,
+    "frozen",
+    0.22,
+    "back"
+   ],
+   [
+    29.1,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    29.77,
+    "shakeNo",
+    0.22,
+    "back"
+   ],
+   [
+    32.12,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    32.79,
+    "sparkle",
+    0.22,
+    "back"
+   ],
+   [
+    34.628,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    35.161,
+    "lookLeft",
+    0.22,
+    "back"
+   ],
+   [
+    35.808,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    42.604,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    43.154,
+    "browUp",
+    0.22,
+    "back"
+   ],
+   [
+    44.428,
+    "readScreen",
+    0.25,
+    "io"
+   ]
+  ],
+  "gusKeys": [
+   [
+    0.0,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    0.343,
+    "lookLeft",
+    0.22,
+    "back"
+   ],
+   [
+    0.86,
+    "mugIdle",
+    0.25,
+    "io"
+   ]
+  ],
+  "techKeys": [
+   [
+    37.528,
+    "idle",
+    0.18,
+    "io"
+   ],
+   [
+    38.078,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    40.6,
+    "idle",
+    0.25,
+    "io"
+   ],
+   [
+    41.27,
+    "browUp",
+    0.22,
+    "back"
+   ],
+   [
+    42.484,
+    "idle",
+    0.25,
+    "io"
+   ]
+  ]
  },
  "shots": [
   {
@@ -39,7 +252,9 @@
     "sat": 1.34,
     "lift": 0.0
    },
-   "act": {},
+   "act": {
+    "gus": "gusKeys"
+   },
    "hide": [
     "dot"
    ],
@@ -48,7 +263,7 @@
      "kind": "scale",
      "id": "a1b0_ScaleProp_0",
      "in": 0.06,
-     "out": 1.34,
+     "out": 0.94,
      "x": 430,
      "y": 560,
      "text": "LONDON SOUTH",
@@ -69,7 +284,7 @@
   {
    "id": "s001",
    "set": "restaurant",
-   "start": 1.38,
+   "start": 0.98,
    "beat": "act1",
    "cam": {
     "pos": [
@@ -85,7 +300,7 @@
     "fov": 40
    },
    "move": {
-    "push": 0.045
+    "push": 0.05
    },
    "fg": [
     "restFgTwo"
@@ -100,7 +315,9 @@
     "sat": 1.34,
     "lift": 0.0
    },
-   "act": {},
+   "act": {
+    "dot": "dotKeys"
+   },
    "hide": [
     "gus"
    ]
@@ -108,7 +325,7 @@
   {
    "id": "s002",
    "set": "den",
-   "start": 3.08,
+   "start": 4.58,
    "beat": "act1",
    "cam": {
     "pos": [
@@ -124,7 +341,11 @@
     "fov": 53
    },
    "move": {
-    "push": 0.04
+    "pan": [
+     0.35,
+     0,
+     0
+    ]
    },
    "fg": [
     "denFgTwo"
@@ -139,7 +360,9 @@
     "sat": 1.34,
     "lift": 0.0
    },
-   "act": {},
+   "act": {
+    "dot": "dotKeys"
+   },
    "hide": [
     "gus"
    ],
@@ -147,8 +370,8 @@
     {
      "kind": "chart",
      "id": "a1b0_ChartTrack_2",
-     "in": 3.14,
-     "out": 4.26,
+     "in": 4.64,
+     "out": 6.008,
      "x": 1490,
      "y": 560,
      "text": "THE CURVE",
@@ -171,8 +394,8 @@
     {
      "kind": "lowerthird",
      "id": "lt2",
-     "in": 3.2,
-     "out": 4.3,
+     "in": 4.7,
+     "out": 6.048,
      "x": 372,
      "y": 858,
      "w": 620,
@@ -183,24 +406,42 @@
   },
   {
    "id": "s003",
+   "type": "card",
+   "start": 6.188,
+   "beat": "card",
+   "segs": [
+    [
+     "and then nobody wanted it",
+     6.288,
+     7.838
+    ]
+   ],
+   "size": 108
+  },
+  {
+   "id": "s004",
    "set": "den",
-   "start": 4.3,
+   "start": 7.988,
    "beat": "act1",
    "cam": {
     "pos": [
-     1.13,
+     0.45,
      1.74,
      1.76
     ],
     "look": [
-     0.28,
+     -0.13,
      1.2,
      -0.35
     ],
-    "fov": 39
+    "fov": 40
    },
    "move": {
-    "push": 0.05
+    "pan": [
+     0,
+     0.28,
+     0
+    ]
    },
    "fg": [
     "denFgTwo"
@@ -215,52 +456,36 @@
     "sat": 1.22,
     "lift": 0.005
    },
-   "act": {},
+   "act": {
+    "dot": "dotKeys"
+   },
    "hide": [
     "gus"
    ]
   },
   {
-   "id": "s004",
-   "type": "card",
-   "start": 6.188,
-   "beat": "card",
-   "segs": [
-    [
-     "and then nobody wanted it",
-     6.288,
-     7.838
-    ]
-   ],
-   "size": 108
-  },
-  {
    "id": "s005",
-   "set": "boardroom",
-   "start": 7.988,
+   "set": "city",
+   "start": 10.216,
    "beat": "act1",
    "cam": {
     "pos": [
-     0.16,
-     1.72,
-     4.38
+     1.99,
+     0.78,
+     18.16
     ],
     "look": [
      0.1,
-     1.18,
-     0.6
+     13.5,
+     -16.0
     ],
     "fov": 53
    },
-   "move": {
-    "push": 0.045
-   },
+   "move": {},
    "fg": [
-    "boardFgWide"
+    "cityFg"
    ],
-   "armW": {
-    "dot": 2.7
-   },
+   "armW": {},
    "preset": "wide",
    "mood": "cold_blue",
    "grade": {
@@ -268,54 +493,55 @@
     "sat": 1.22,
     "lift": 0.005
    },
-   "act": {},
-   "hide": [
-    "gus"
-   ],
    "props2d": [
     {
-     "kind": "receipt",
-     "id": "a1b2_ReceiptMachine_5",
-     "in": 8.048,
-     "out": 9.916,
+     "kind": "chart",
+     "id": "fall5",
+     "in": 10.266,
+     "out": 12.69,
      "x": 1490,
      "y": 560,
-     "text": "THE BET",
-     "lines": [
-      "ONE ORDER",
-      "ONE BAD DAY",
-      "TOTAL: ALL OF IT"
+     "w": 470,
+     "h": 250,
+     "series": [
+      10,
+      18,
+      26,
+      22,
+      40,
+      62,
+      90,
+      78,
+      120
      ]
     }
    ]
   },
   {
    "id": "s006",
-   "set": "boardroom",
-   "start": 10.216,
+   "set": "city",
+   "start": 12.74,
    "beat": "act1",
    "cam": {
     "pos": [
-     0.14,
-     1.76,
-     2.52
+     1.64,
+     0.82,
+     1.36
     ],
     "look": [
      -0.29,
-     1.18,
-     0.6
+     13.5,
+     -16.0
     ],
     "fov": 39
    },
    "move": {
-    "push": -0.035
+    "push": 0.05
    },
    "fg": [
-    "boardFgWide"
+    "cityFg"
    ],
-   "armW": {
-    "gus": 2.7
-   },
+   "armW": {},
    "preset": "over_shoulder",
    "mood": "crisis_red",
    "grade": {
@@ -323,52 +549,12 @@
     "sat": 1.46,
     "lift": 0.012
    },
-   "act": {},
-   "hide": [
-    "dot"
-   ]
-  },
-  {
-   "id": "s007",
-   "set": "desk",
-   "start": 11.76,
-   "beat": "act1",
-   "cam": {
-    "pos": [
-     0.52,
-     1.52,
-     2.83
-    ],
-    "look": [
-     0.2,
-     1.12,
-     0.15
-    ],
-    "fov": 52
-   },
-   "move": {
-    "push": 0.04
-   },
-   "fg": [
-    "deskFgWide"
-   ],
-   "armW": {
-    "dot": 2.7
-   },
-   "preset": "wide",
-   "mood": "crisis_red",
-   "grade": {
-    "warm": 0.11,
-    "sat": 1.46,
-    "lift": 0.012
-   },
-   "act": {},
    "props2d": [
     {
      "kind": "scale",
-     "id": "a1b3_ScaleProp_7",
-     "in": 11.82,
-     "out": 13.12,
+     "id": "a1b3_ScaleProp_6",
+     "in": 12.8,
+     "out": 15.296,
      "x": 1490,
      "y": 560,
      "text": "THIS STORY",
@@ -379,28 +565,69 @@
    ]
   },
   {
-   "id": "s008",
-   "set": "desk",
-   "start": 13.16,
+   "id": "s007",
+   "set": "stage",
+   "start": 15.336,
    "beat": "act1",
    "cam": {
     "pos": [
-     0.77,
-     1.56,
-     1.51
+     0.34,
+     1.74,
+     4.28
+    ],
+    "look": [
+     0.2,
+     1.2,
+     -0.3
+    ],
+    "fov": 52
+   },
+   "move": {
+    "push": -0.035
+   },
+   "fg": [
+    "stageFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "gus"
+   ]
+  },
+  {
+   "id": "s008",
+   "set": "stage",
+   "start": 16.536,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.62,
+     1.78,
+     2.03
     ],
     "look": [
      0.0,
-     1.12,
-     0.15
+     1.2,
+     -0.3
     ],
     "fov": 41
    },
    "move": {
-    "push": 0.045
+    "push": 0.05
    },
    "fg": [
-    "deskFgWide"
+    "stageFgWide"
    ],
    "armW": {
     "dot": 2.7
@@ -412,186 +639,81 @@
     "sat": 1.46,
     "lift": 0.012
    },
-   "act": {},
-   "props2d": [
-    {
-     "kind": "lowerthird",
-     "id": "lt8",
-     "in": 13.28,
-     "out": 14.84,
-     "x": 372,
-     "y": 858,
-     "w": 620,
-     "name": "THIS IS NOT A STORY ABOUT",
-     "sub": "HOW THE SOUTH SEA BUBBLE BURST"
-    }
-   ]
-  },
-  {
-   "id": "s009",
-   "set": "boardroom",
-   "start": 14.84,
-   "beat": "act1",
-   "cam": {
-    "pos": [
-     -0.38,
-     1.72,
-     4.38
-    ],
-    "look": [
-     -0.23,
-     1.18,
-     0.6
-    ],
-    "fov": 51
+   "act": {
+    "dot": "dotKeys"
    },
-   "move": {
-    "push": -0.035
-   },
-   "fg": [
-    "boardFgWide"
-   ],
-   "armW": {
-    "dot": 2.7
-   },
-   "preset": "wide",
-   "mood": "warm_amber",
-   "grade": {
-    "warm": 0.075,
-    "sat": 1.34,
-    "lift": 0.0
-   },
-   "act": {},
-   "hide": [
-    "gus"
-   ],
-   "props2d": [
-    {
-     "kind": "chart",
-     "id": "a1b3_ChartTrack_9",
-     "in": 14.9,
-     "out": 16.296,
-     "x": 1490,
-     "y": 560,
-     "text": "THE PEAK",
-     "series": [
-      8,
-      14,
-      11,
-      22,
-      30,
-      26,
-      44,
-      60,
-      52,
-      78,
-      96
-     ],
-     "w": 470,
-     "h": 250
-    }
-   ]
-  },
-  {
-   "id": "s010",
-   "set": "boardroom",
-   "start": 16.536,
-   "beat": "act1",
-   "cam": {
-    "pos": [
-     0.92,
-     1.76,
-     2.52
-    ],
-    "look": [
-     0.18,
-     1.18,
-     0.6
-    ],
-    "fov": 40
-   },
-   "move": {
-    "push": 0.05
-   },
-   "fg": [
-    "boardFgWide"
-   ],
-   "armW": {
-    "dot": 2.7
-   },
-   "preset": "over_shoulder",
-   "mood": "warm_amber",
-   "grade": {
-    "warm": 0.075,
-    "sat": 1.34,
-    "lift": 0.0
-   },
-   "act": {},
-   "hide": [
-    "gus"
-   ]
-  },
-  {
-   "id": "s011",
-   "set": "restaurant",
-   "start": 18.74,
-   "beat": "act5",
-   "cam": {
-    "pos": [
-     0.46,
-     1.68,
-     3.92
-    ],
-    "look": [
-     0.28,
-     1.14,
-     0.2
-    ],
-    "fov": 53
-   },
-   "move": {
-    "push": 0.04
-   },
-   "fg": [
-    "restFgTwo"
-   ],
-   "armW": {
-    "dot": 2.7
-   },
-   "preset": "wide",
-   "mood": "warm_amber",
-   "grade": {
-    "warm": 0.075,
-    "sat": 1.34,
-    "lift": 0.0
-   },
-   "act": {},
    "hide": [
     "gus"
    ],
    "props2d": [
     {
      "kind": "gauge",
-     "id": "a5b0_DestructibleBeam_11",
-     "in": 18.8,
-     "out": 22.06,
+     "id": "a1b4_GaugeProp_8",
+     "in": 16.596,
+     "out": 18.44,
      "x": 1490,
      "y": 560,
-     "text": "WHEN BROKE",
+     "text": "THIRTY DAYS",
      "from": 0.1,
      "to": 0.86,
      "r": 130
     },
     {
-     "kind": "polaroid",
-     "id": "ps11",
-     "in": 18.94,
-     "out": 20.74,
-     "x": 1520,
-     "y": 620,
-     "w": 280,
-     "caption": "WHEN",
-     "rot": -0.07
+     "kind": "lowerthird",
+     "id": "lt8",
+     "in": 16.656,
+     "out": 18.48,
+     "x": 372,
+     "y": 858,
+     "w": 620,
+     "name": "THIRTY DAYS.",
+     "sub": "HOW THE SOUTH SEA BUBBLE BURST"
+    }
+   ]
+  },
+  {
+   "id": "s009",
+   "set": "city",
+   "start": 18.74,
+   "beat": "act5",
+   "cam": {
+    "pos": [
+     1.45,
+     0.78,
+     18.16
+    ],
+    "look": [
+     -0.23,
+     13.5,
+     -16.0
+    ],
+    "fov": 51
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "cityFg"
+   ],
+   "armW": {},
+   "preset": "wide",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "props2d": [
+    {
+     "kind": "counter",
+     "id": "fall9",
+     "in": 18.79,
+     "out": 22.21,
+     "x": 1470,
+     "y": 300,
+     "from": 0,
+     "to": 1000000,
+     "size": 120
     }
    ],
    "tag": {
@@ -604,50 +726,52 @@
    }
   },
   {
-   "id": "s012",
-   "set": "restaurant",
+   "id": "s010",
+   "set": "desk",
    "start": 22.26,
    "beat": "act5",
    "cam": {
     "pos": [
-     0.4,
-     1.72,
-     2.09
+     0.48,
+     1.52,
+     2.83
     ],
     "look": [
-     -0.13,
-     1.14,
-     0.2
+     0.18,
+     1.12,
+     0.15
     ],
-    "fov": 39
+    "fov": 52
    },
    "move": {
-    "push": -0.035
+    "pan": [
+     0.35,
+     0,
+     0
+    ]
    },
    "fg": [
-    "restFgTwo"
+    "deskFgWide"
    ],
    "armW": {
-    "gus": 2.7
+    "dot": 2.7
    },
-   "preset": "over_shoulder",
-   "mood": "cold_blue",
+   "preset": "wide",
+   "mood": "warm_amber",
    "grade": {
-    "warm": -0.025,
-    "sat": 1.22,
-    "lift": 0.005
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
    },
-   "act": {},
-   "hide": [
-    "dot",
-    "gus"
-   ],
+   "act": {
+    "dot": "dotKeys"
+   },
    "props2d": [
     {
      "kind": "gauge",
      "id": "int22",
      "in": 22.31,
-     "out": 24.01,
+     "out": 25.57,
      "x": 960,
      "y": 520,
      "w": 760,
@@ -680,31 +804,111 @@
      ]
     }
    ],
+   "hide": [
+    "dot"
+   ],
    "interrupt": "gauge"
   },
   {
-   "id": "s013",
-   "set": "den",
-   "start": 24.06,
+   "id": "s011",
+   "set": "desk",
+   "start": 25.62,
    "beat": "act5",
    "cam": {
     "pos": [
-     0.22,
-     1.7,
-     3.8
+     1.23,
+     1.56,
+     1.51
     ],
     "look": [
-     0.1,
-     1.2,
-     -0.35
+     0.28,
+     1.12,
+     0.15
     ],
-    "fov": 52
+    "fov": 41
    },
    "move": {
-    "push": 0.05
+    "pan": [
+     0,
+     0.28,
+     0
+    ]
    },
    "fg": [
-    "denFgTwo"
+    "deskFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
+   "props2d": [
+    {
+     "kind": "chart",
+     "id": "a5b1_ChartTrack_11",
+     "in": 25.68,
+     "out": 29.18,
+     "x": 1490,
+     "y": 560,
+     "text": "THE PEAK",
+     "series": [
+      8,
+      14,
+      11,
+      22,
+      30,
+      26,
+      44,
+      60,
+      52,
+      78,
+      96
+     ],
+     "w": 470,
+     "h": 250
+    },
+    {
+     "kind": "polaroid",
+     "id": "ps11",
+     "in": 25.82,
+     "out": 27.62,
+     "x": 1520,
+     "y": 620,
+     "w": 280,
+     "caption": "GIVEN",
+     "rot": -0.07
+    }
+   ]
+  },
+  {
+   "id": "s012",
+   "set": "boardroom",
+   "start": 29.22,
+   "beat": "act5",
+   "cam": {
+    "pos": [
+     -0.22,
+     1.72,
+     4.38
+    ],
+    "look": [
+     -0.13,
+     1.18,
+     0.6
+    ],
+    "fov": 51
+   },
+   "move": {},
+   "fg": [
+    "boardFgWide"
    ],
    "armW": {
     "dot": 2.7
@@ -716,80 +920,18 @@
     "sat": 1.22,
     "lift": 0.005
    },
-   "act": {},
-   "hide": [
-    "gus"
-   ],
-   "props2d": [
-    {
-     "kind": "gauge",
-     "id": "a5b1_GaugeProp_13",
-     "in": 24.12,
-     "out": 25.58,
-     "x": 1490,
-     "y": 560,
-     "text": "RISK",
-     "from": 0.1,
-     "to": 0.86,
-     "r": 130
-    },
-    {
-     "kind": "lowerthird",
-     "id": "lt13",
-     "in": 24.18,
-     "out": 25.62,
-     "x": 372,
-     "y": 858,
-     "w": 620,
-     "name": "MARKETING WAS HANDLED",
-     "sub": "HOW THE SOUTH SEA BUBBLE BURST"
-    }
-   ]
-  },
-  {
-   "id": "s014",
-   "set": "den",
-   "start": 25.62,
-   "beat": "act5",
-   "cam": {
-    "pos": [
-     0.19,
-     1.74,
-     1.76
-    ],
-    "look": [
-     -0.29,
-     1.2,
-     -0.35
-    ],
-    "fov": 41
+   "act": {
+    "dot": "dotKeys"
    },
-   "move": {
-    "push": 0.045
-   },
-   "fg": [
-    "denFgTwo"
-   ],
-   "armW": {
-    "dot": 2.7
-   },
-   "preset": "over_shoulder",
-   "mood": "cold_blue",
-   "grade": {
-    "warm": -0.025,
-    "sat": 1.22,
-    "lift": 0.005
-   },
-   "act": {},
    "hide": [
     "gus"
    ],
    "props2d": [
     {
      "kind": "counter",
-     "id": "a5b1_CounterBoard_14",
-     "in": 25.68,
-     "out": 27.26,
+     "id": "a5b1_CounterBoard_12",
+     "in": 29.28,
+     "out": 32.2,
      "x": 960,
      "y": 235,
      "text": "THE PEAK",
@@ -802,82 +944,20 @@
    ]
   },
   {
-   "id": "s015",
-   "set": "server",
-   "start": 27.3,
+   "id": "s013",
+   "set": "boardroom",
+   "start": 32.24,
    "beat": "act5",
    "cam": {
     "pos": [
-     0.89,
-     1.6,
-     3.28
+     0.78,
+     1.76,
+     2.52
     ],
     "look": [
-     0.2,
-     1.12,
-     -0.5
-    ],
-    "fov": 51
-   },
-   "move": {
-    "push": 0.04
-   },
-   "fg": [
-    "srvFgTech"
-   ],
-   "armW": {
-    "tech": 2.7
-   },
-   "preset": "wide",
-   "mood": "crisis_red",
-   "grade": {
-    "warm": 0.11,
-    "sat": 1.46,
-    "lift": 0.012
-   },
-   "act": {},
-   "props2d": [
-    {
-     "kind": "chart",
-     "id": "a5b1_ChartTrack_15",
-     "in": 27.36,
-     "out": 29.0,
-     "x": 1490,
-     "y": 560,
-     "text": "THE FALL",
-     "series": [
-      8,
-      14,
-      11,
-      22,
-      30,
-      26,
-      44,
-      60,
-      52,
-      78,
-      96
-     ],
-     "w": 470,
-     "h": 250
-    }
-   ]
-  },
-  {
-   "id": "s016",
-   "set": "server",
-   "start": 29.04,
-   "beat": "act5",
-   "cam": {
-    "pos": [
-     1.07,
-     1.64,
-     1.42
-    ],
-    "look": [
-     0.0,
-     1.12,
-     -0.5
+     0.1,
+     1.18,
+     0.6
     ],
     "fov": 40
    },
@@ -885,25 +965,93 @@
     "push": 0.05
    },
    "fg": [
-    "srvFgTech"
+    "boardFgWide"
    ],
    "armW": {
-    "tech": 2.7
+    "dot": 2.7
    },
    "preset": "over_shoulder",
-   "mood": "crisis_red",
+   "mood": "cold_blue",
    "grade": {
-    "warm": 0.11,
-    "sat": 1.46,
-    "lift": 0.012
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
    },
-   "act": {},
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "gus"
+   ],
+   "props2d": [
+    {
+     "kind": "gauge",
+     "id": "a5b1_GaugeProp_13",
+     "in": 32.3,
+     "out": 34.708,
+     "x": 1490,
+     "y": 560,
+     "text": "RISK",
+     "from": 0.1,
+     "to": 0.86,
+     "r": 130
+    },
+    {
+     "kind": "lowerthird",
+     "id": "lt13",
+     "in": 32.36,
+     "out": 34.44,
+     "x": 372,
+     "y": 858,
+     "w": 620,
+     "name": "MARKETING WAS HANDLED",
+     "sub": "HOW THE SOUTH SEA BUBBLE BURST"
+    }
+   ]
+  },
+  {
+   "id": "s014",
+   "set": "desk",
+   "start": 34.748,
+   "beat": "act5",
+   "cam": {
+    "pos": [
+     -0.3,
+     1.52,
+     2.83
+    ],
+    "look": [
+     -0.29,
+     1.12,
+     0.15
+    ],
+    "fov": 53
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "deskFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
    "props2d": [
     {
      "kind": "counter",
-     "id": "a5b1_CounterBoard_16",
-     "in": 29.1,
-     "out": 30.84,
+     "id": "a5b1_CounterBoard_14",
+     "in": 34.808,
+     "out": 35.708,
      "x": 960,
      "y": 235,
      "text": "THE FALL",
@@ -916,202 +1064,7 @@
    ]
   },
   {
-   "id": "s017",
-   "set": "vault",
-   "start": 30.88,
-   "beat": "act5",
-   "cam": {
-    "pos": [
-     -0.26,
-     1.68,
-     4.04
-    ],
-    "look": [
-     -0.23,
-     1.14,
-     0.2
-    ],
-    "fov": 53
-   },
-   "move": {
-    "push": 0.045
-   },
-   "fg": [
-    "vaultFgTable"
-   ],
-   "armW": {
-    "gus": 2.7
-   },
-   "preset": "wide",
-   "mood": "crisis_red",
-   "grade": {
-    "warm": 0.11,
-    "sat": 1.46,
-    "lift": 0.012
-   },
-   "act": {},
-   "hide": [
-    "dot"
-   ],
-   "props2d": [
-    {
-     "kind": "gauge",
-     "id": "a5b1_GaugeProp_17",
-     "in": 30.94,
-     "out": 32.32,
-     "x": 430,
-     "y": 560,
-     "text": "FEVER",
-     "from": 0.1,
-     "to": 0.86,
-     "r": 130
-    }
-   ]
-  },
-  {
-   "id": "s018",
-   "set": "vault",
-   "start": 32.36,
-   "beat": "act5",
-   "cam": {
-    "pos": [
-     1.02,
-     1.72,
-     2.15
-    ],
-    "look": [
-     0.18,
-     1.14,
-     0.2
-    ],
-    "fov": 39
-   },
-   "move": {
-    "push": -0.035
-   },
-   "fg": [
-    "vaultFgTable"
-   ],
-   "armW": {
-    "dot": 2.7
-   },
-   "preset": "over_shoulder",
-   "mood": "warm_amber",
-   "grade": {
-    "warm": 0.075,
-    "sat": 1.34,
-    "lift": 0.0
-   },
-   "act": {},
-   "hide": [
-    "gus"
-   ],
-   "props2d": [
-    {
-     "kind": "counter",
-     "id": "a5b1_CounterBoard_18",
-     "in": 32.42,
-     "out": 34.18,
-     "x": 960,
-     "y": 235,
-     "text": "THE PRICE",
-     "from": 0,
-     "to": 100,
-     "prefix": "",
-     "size": 130,
-     "color": "#ffd34a"
-    },
-    {
-     "kind": "lowerthird",
-     "id": "lt18",
-     "in": 32.48,
-     "out": 34.22,
-     "x": 372,
-     "y": 858,
-     "w": 620,
-     "name": "MARKETING WAS HANDLED",
-     "sub": "HOW THE SOUTH SEA BUBBLE BURST"
-    },
-    {
-     "kind": "polaroid",
-     "id": "ps18",
-     "in": 32.56,
-     "out": 34.22,
-     "x": 1520,
-     "y": 620,
-     "w": 280,
-     "caption": "BLUNT",
-     "rot": -0.07
-    }
-   ]
-  },
-  {
-   "id": "s019",
-   "set": "stage",
-   "start": 34.22,
-   "beat": "act5",
-   "cam": {
-    "pos": [
-     0.46,
-     1.74,
-     4.28
-    ],
-    "look": [
-     0.28,
-     1.2,
-     -0.3
-    ],
-    "fov": 52
-   },
-   "move": {
-    "push": 0.04
-   },
-   "fg": [
-    "stageFgWide"
-   ],
-   "armW": {
-    "dot": 2.7
-   },
-   "preset": "wide",
-   "mood": "warm_amber",
-   "grade": {
-    "warm": 0.075,
-    "sat": 1.34,
-    "lift": 0.0
-   },
-   "act": {},
-   "hide": [
-    "gus"
-   ],
-   "props2d": [
-    {
-     "kind": "chart",
-     "id": "a5b1_ChartTrack_19",
-     "in": 34.28,
-     "out": 35.708,
-     "x": 1490,
-     "y": 560,
-     "text": "THE CURVE",
-     "series": [
-      8,
-      14,
-      11,
-      22,
-      30,
-      26,
-      44,
-      60,
-      52,
-      78,
-      96
-     ],
-     "w": 470,
-     "h": 250
-    }
-   ]
-  },
-  {
-   "id": "s020",
+   "id": "s015",
    "type": "card",
    "start": 35.928,
    "beat": "card",
@@ -1125,107 +1078,51 @@
    "size": 108
   },
   {
-   "id": "s021",
-   "set": "stage",
+   "id": "s016",
+   "set": "server",
    "start": 37.528,
    "beat": "act5",
    "cam": {
     "pos": [
-     0.78,
-     1.78,
-     2.03
+     0.55,
+     1.6,
+     3.28
     ],
     "look": [
-     0.1,
-     1.2,
-     -0.3
-    ],
-    "fov": 39
-   },
-   "move": {
-    "push": 0.045
-   },
-   "fg": [
-    "stageFgWide"
-   ],
-   "armW": {
-    "gus": 2.7
-   },
-   "preset": "over_shoulder",
-   "mood": "cold_blue",
-   "grade": {
-    "warm": -0.025,
-    "sat": 1.22,
-    "lift": 0.005
-   },
-   "act": {},
-   "hide": [
-    "dot"
-   ],
-   "props2d": [
-    {
-     "kind": "receipt",
-     "id": "a5b3_ReceiptMachine_21",
-     "in": 37.588,
-     "out": 39.04,
-     "x": 430,
-     "y": 560,
-     "text": "THE SALE",
-     "lines": [
-      "ONE ORDER",
-      "ONE BAD DAY",
-      "TOTAL: ALL OF IT"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "s022",
-   "set": "map_room",
-   "start": 39.08,
-   "beat": "act5",
-   "cam": {
-    "pos": [
-     -0.12,
-     1.68,
-     4.0
-    ],
-    "look": [
-     0.01,
-     1.14,
-     0.4
+     0.0,
+     1.12,
+     -0.5
     ],
     "fov": 52
    },
    "move": {
-    "push": -0.035
+    "push": 0.04
    },
    "fg": [
-    "mapFgTable"
+    "srvFgTech"
    ],
    "armW": {
-    "gus": 2.7
+    "tech": 2.7
    },
    "preset": "wide",
-   "mood": "cold_blue",
+   "mood": "crisis_red",
    "grade": {
-    "warm": -0.025,
-    "sat": 1.22,
-    "lift": 0.005
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
    },
-   "act": {},
-   "hide": [
-    "dot"
-   ],
+   "act": {
+    "tech": "techKeys"
+   },
    "props2d": [
     {
      "kind": "chart",
-     "id": "a5b3_ChartTrack_22",
-     "in": 39.14,
+     "id": "a5b3_ChartTrack_16",
+     "in": 37.588,
      "out": 40.68,
      "x": 1490,
      "y": 560,
-     "text": "THE PEAK",
+     "text": "THE FALL",
      "series": [
       4,
       6,
@@ -1246,20 +1143,20 @@
    ]
   },
   {
-   "id": "s023",
-   "set": "map_room",
+   "id": "s017",
+   "set": "server",
    "start": 40.72,
    "beat": "act5",
    "cam": {
     "pos": [
-     1.31,
-     1.72,
-     2.23
+     0.69,
+     1.64,
+     1.42
     ],
     "look": [
-     0.5,
-     1.14,
-     0.4
+     -0.23,
+     1.12,
+     -0.5
     ],
     "fov": 41
    },
@@ -1267,26 +1164,25 @@
     "push": 0.05
    },
    "fg": [
-    "mapFgTable"
+    "srvFgTech"
    ],
    "armW": {
-    "dot": 2.7
+    "tech": 2.7
    },
    "preset": "over_shoulder",
-   "mood": "cold_blue",
+   "mood": "crisis_red",
    "grade": {
-    "warm": -0.025,
-    "sat": 1.22,
-    "lift": 0.005
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
    },
-   "act": {},
-   "hide": [
-    "gus"
-   ],
+   "act": {
+    "tech": "techKeys"
+   },
    "props2d": [
     {
      "kind": "gauge",
-     "id": "a5b3_GaugeProp_23",
+     "id": "a5b3_GaugeProp_17",
      "in": 40.78,
      "out": 42.264,
      "x": 430,
@@ -1299,46 +1195,58 @@
    ]
   },
   {
-   "id": "s024",
-   "set": "city",
+   "id": "s018",
+   "set": "restaurant",
    "start": 42.604,
    "beat": "act5",
    "cam": {
     "pos": [
-     1.83,
-     0.78,
-     18.16
+     0.3,
+     1.68,
+     3.92
     ],
     "look": [
-     0.0,
-     13.5,
-     -16.0
+     0.18,
+     1.14,
+     0.2
     ],
     "fov": 51
    },
    "move": {
-    "push": 0.04
+    "pan": [
+     0.35,
+     0,
+     0
+    ]
    },
    "fg": [
-    "cityFg"
+    "restFgTwo"
    ],
-   "armW": {},
-   "preset": "wide",
-   "mood": "crisis_red",
-   "grade": {
-    "warm": 0.11,
-    "sat": 1.46,
-    "lift": 0.012
+   "armW": {
+    "dot": 2.7
    },
+   "preset": "wide",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "gus"
+   ],
    "props2d": [
     {
      "kind": "chart",
-     "id": "a5b4_ChartTrack_24",
+     "id": "a5b4_ChartTrack_18",
      "in": 42.664,
      "out": 44.508,
      "x": 1490,
      "y": 560,
-     "text": "THE FALL",
+     "text": "THE CURVE",
      "series": [
       8,
       14,
@@ -1354,17 +1262,6 @@
      ],
      "w": 470,
      "h": 250
-    },
-    {
-     "kind": "lowerthird",
-     "id": "lt24",
-     "in": 42.724,
-     "out": 44.548,
-     "x": 372,
-     "y": 858,
-     "w": 620,
-     "name": "THIRTY DAYS.",
-     "sub": "HOW THE SOUTH SEA BUBBLE BURST"
     }
    ]
   }

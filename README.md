@@ -192,6 +192,35 @@ drawn brush-inked props in `engine/js/props2d.js` stay the default and cutouts a
 object. Segmentation quality decides whether a photo is usable: a building against sky segments cleanly, a
 shaded facade at an angle does not.
 
+### Camera grammar and cut targets (measured on every build)
+
+- The director schedules the reference's camera mix as a rotation that stays in ratio over any prefix:
+  **50 push-ins, 28 pans (14 lateral, 14 vertical drift), 14 static holds, 8 pull-backs**, keyed by picture-shot
+  index so the mix that renders is the mix `editcheck` measures. `move_for()` maps each one to an engine offset,
+  and a static shot stays static (it used to fall through to a push, which is why every earlier film measured
+  100% push-ins).
+- Cuts come from the clause boundaries that exist: the boundary nearest the target shot length wins, and a stretch
+  with no boundary runs longer (soft cap 2.6 s, 3.6 s ceiling, hard ceiling 4 s) instead of cutting mid-phrase.
+  `editcheck` reports push-ins, pull-backs, pans and static separately, because a pull-back is not a push-in.
+
+### Profiles and long-form checks
+
+```bash
+python run.py --project projects/x --profile laptop    # 1920x1080
+python run.py --project projects/x --profile lowmem    # 960x540 (default; --size WxH still overrides)
+python tools/editcheck.py projects/x --longform        # multi-chapter: skips only the cold-open checks
+```
+
+`--longform` drops the cold-open-only lines (first text card, skit timing and hand-off, title question, hook line)
+and says so; cut rate, cut-on-word, camera mix, median shot and the anti-repeat gate still run and still fail.
+
+### Sound effects
+
+Cue stems resolve through `config/sfx_events.json` to a real CC0 file in `assets/sfx/` first, then the event name,
+then the procedural WAV. Four CC0 foley files were added for the frequent cues (`tick`, `whoosh_whip`, `shutter`,
+`title_hit`), with title, creator, licence and source page in `assets/sfx/LICENSES.json`. Both example projects now
+resolve **every** cue to a real file.
+
 ## 7. Checks
 
 ```bash

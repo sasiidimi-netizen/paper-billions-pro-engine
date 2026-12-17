@@ -1,15 +1,27 @@
 {
-  "_meta": {"note": "paper-billions cue stem -> the animated-money-docs real foley stem that replaces it. The mixer prefers a real recorded/generated sound here and keeps the procedural WAV as the fallback, so the pack's 18 SFX are the film's sound design and nothing has to be bought."},
-  "map": {
-    "pop.wav": "paper_flutter",
-    "thud_slam.wav": "title_hit",
-    "tick.wav": "tick",
-    "whoosh_whip.wav": "whoosh_whip",
-    "dust_puff.wav": "paper_flutter",
-    "pen_write.wav": "pen_write",
-    "shutter.wav": "shutter",
-    "cash_ding.wav": "cash_ding",
-    "glass_clink.wav": "glass_clink",
-    "rain_loop.wav": "rain_loop"
-  }
+ "_meta": {
+  "note": "paper-billions cue stem -> the real recorded/CC0 foley stem that replaces it. The mixer prefers the real sound here and keeps the procedural WAV as the fallback. Every mapped stem exists in assets/sfx (licences in assets/sfx/LICENSES.json)."
+ },
+ "map": {
+  "pop.wav": "paper_flutter",
+  "thud_slam.wav": "title_hit",
+  "tick.wav": "tick",
+  "whoosh_whip.wav": "whoosh_whip",
+  "dust_puff.wav": "paper_flutter",
+  "pen_write.wav": "pen_write",
+  "shutter.wav": "shutter",
+  "cash_ding.wav": "cash_ding",
+  "glass_clink.wav": "glass_clink",
+  "rain_loop.wav": "rain_loop"
+ },
+ "events": {
+  "beat_cut": "tick",
+  "counter_roll": "tick",
+  "prop_enter": "paper_flutter",
+  "transition": "whoosh_whip",
+  "prop_impact": "title_hit",
+  "overlay": "shutter",
+  "black_card": "title_hit",
+  "check_writer": "pen_write"
+ }
 }

@@ -138,7 +138,8 @@ def main(argv=None):
     real_map = {}
     rm_path = os.path.join(os.path.dirname(os.path.abspath(a.sfx_map)), "sfx_events.json")
     if os.path.exists(rm_path):
-        real_map = json.load(open(rm_path)).get("map", {})
+        _cfg = json.load(open(rm_path))
+        real_map = {**_cfg.get("events", {}), **_cfg.get("map", {})}   # cue stem first, then the event name
     total_ms = tl["meta"]["duration_ms"]
     n = int(total_ms * SR / 1000) + SR // 10
 
