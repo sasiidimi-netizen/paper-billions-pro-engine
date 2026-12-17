@@ -133,6 +133,11 @@ A page is a sheet seen on, and everything on it is placed in fractions of its ow
 last row short like set type, and `text` is hand lettered in the brush alphabet - `y` is the top of the lettering, not
 a baseline, and `align` is `left` (default), `center` or `right`. `px` is the texture's width, 1024 by default.
 
+A page hung on a wall sits at the wall's line plus half its thickness: a wall is a box `thick` deep (0.2 m by default)
+centred on the line, so its face is 0.1 m into the room and a sheet at the line itself is inside the wall and does not
+render. `examples/page/` is a worked pair of sheets - a newspaper and a form on the same wall - and its README records
+the measured frame.
+
 ## Surfaces: a large flat face with grain and a wash
 
 A wall or a floor that is one flat tone reads as paper. `surface` gives it the smallest honest break that keeps the

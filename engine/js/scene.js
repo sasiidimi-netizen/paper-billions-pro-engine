@@ -351,7 +351,10 @@ function buildPage(it, C, ctx = {}) {
   const g = new THREE.Group();
   const tone = C(it.tone || 'paper:0', 'page');
   const t = it.t ?? 0.004;
-  g.add(box(it.w, it.h, t, mat(tone), [0, 0, 0], { center: true, outline: 0.006 }));
+  // The sheet and its print have to sit in the same place. The printed face is a plane at h/2, so the sheet's box is
+  // lifted by h/2 as well; centred at zero it hung half a page below its own print, which read as a blank lower half
+  // and a wood-coloured lip under the sheet.
+  g.add(box(it.w, it.h, t, mat(tone), [0, it.h / 2, 0], { center: true, outline: 0.006 }));
   const px = it.px ?? 1024;
   const ph = Math.max(64, Math.round(px * it.h / it.w));
   const paperHex = '#' + tone.toString(16).padStart(6, '0');
