@@ -12,7 +12,6 @@
 // foregrounds (shot "fg"): none (the benches are in the room, not in front of the lens)
 import * as THREE from 'three';
 import { mat, basic, box, cyl, plane, canvasTex, glow, pointLight } from '../toon.js';
-import { Card, drawPerson, bgPerson } from '../chars.js';
 import { rng, clamp } from '../util.js';
 import { INKC, FONT, paint, placeCast } from './common.js';
 
@@ -59,7 +58,21 @@ export function makeWorkshop(cfg = {}, ctx) {
       g.fillStyle = 'rgba(0,0,0,0.35)'; g.beginPath(); g.arc(x + 1.5, y + 2, 3, 0, Math.PI * 2); g.fill();
     }
   }, { repeat: [4, 2] });
-  scene.add(plane(16, 5.2, mat(0xffffff, { map: wallT.tex }), [0, 2.6, -3.4]));
+  // the room is sealed: the back wall is far wider and taller than any camera preset can see, and two side
+  // walls and a ceiling close the box. A wall that stops short of the frame edge leaves the render's own
+  // background showing through the gap as a dark blue patch, which reads as a hole in the building.
+  scene.add(plane(26, 9.0, mat(0xffffff, { map: wallT.tex }), [0, 4.4, -3.4]));
+  const sideT = canvasTex(512, 512, (g, w, h) => {
+    paint(g, w, h, '#4e565e', { top: '#575f68', bottom: '#414850', seed: 21, strokes: 0 });
+    for (let y = 0; y < h; y += 128) { g.fillStyle = 'rgba(0,0,0,0.26)'; g.fillRect(0, y, w, 5); }
+    for (let x = 0; x < w; x += 128) { g.fillStyle = 'rgba(0,0,0,0.20)'; g.fillRect(x, 0, 4, h); }
+  }, { repeat: [3, 2] });
+  for (const sx of [-1, 1]) {
+    const wl = plane(14, 9.0, mat(0xffffff, { map: sideT.tex }), [sx * 5.0, 4.4, -2.0]);
+    wl.rotation.y = sx * -Math.PI / 2; scene.add(wl);
+  }
+  const ceil = plane(26, 14, mat(0x2f353b), [0, 5.1, -2.0]);
+  ceil.rotation.x = Math.PI / 2; scene.add(ceil);
   const win = canvasTex(1024, 128, (g, w, h) => {
     const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#7fa6c8'); gr.addColorStop(1, '#d8c49a');
     g.fillStyle = gr; g.fillRect(0, 0, w, h);
@@ -157,23 +170,18 @@ export function makeWorkshop(cfg = {}, ctx) {
   // a soft fill from the lens side: a room lit only by practicals reads as a black void below the benches
   scene.add(pointLight(0xa8bcd6, 1.5, 9, [0, 2.2, 2.6]));
   // ---- the crew behind the benches: three background figures, so the room is worked in, not empty
-  const bg = [], bgCards = {};
-  for (let i = 0; i < 3; i++) {
-    const c = new Card(drawPerson, bgPerson(2 + i * 3, false), { worldH: 1.60 + (i % 2) * 0.08 });
-    c.group.position.set(-2.0 + i * 2.0, 0, -1.72 - (i % 2) * 0.16);
-    scene.add(c.group); c.role = 'bg'; c.phase = i * 1.7; bg.push(c); bgCards['bg' + i] = c;
-  }
-  // the crew behind the benches are cards like any other: a card that is not in the set's registry is never
-  // drawn, which is how three people became an empty room with their canvases blank
+  // no scenery crew in this room. Three background cards were tried and dropped: behind the bench they cleared
+  // only the top of the head above the bench line and read as pale half-heads sitting on the bench, and in
+  // front of it they read as heads at the lens. The room is worked in by the benches, the pots and the lamps,
+  // and the film's own cast stands in it when the beat names someone. A person the sentence names is placed by
+  // the briefs stage, not by the set.
   const cards = placeCast(scene, ctx, cfg.cast ?? {});
-  Object.assign(cards, bgCards);
   return {
     scene, cards,
     update(st) {
       const T = st.T;
       // a dial needle that never moves is a prop; these creep on their own clock, slowly and out of step
       for (let i = 0; i < dials.length; i++) dials[i].rotation.z = Math.sin(T * 0.5 + i * 1.3) * 0.05;
-      for (let i = 0; i < bg.length; i++) bg[i].group.position.y = Math.sin(T * 1.1 + i) * 0.006;
     },
   };
 }

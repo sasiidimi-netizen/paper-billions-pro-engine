@@ -14,3 +14,6 @@ projects/*/out/tts/
 *.log
 node_modules
 projects/*/out/sections/*/*.png
+
+# build output: frames, chunks, audio and rendered films are never tracked
+projects/*/out/
