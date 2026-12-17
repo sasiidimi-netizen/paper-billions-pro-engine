@@ -110,7 +110,10 @@ for (const s of pick) {
     else if (fig.hidden.includes('hips'))
       // the legs are behind a table top: the figure should be seated at it, not standing in a hole
       faults.push({ kind: 'standing_behind_table', figure: fig.id, blockerTop: fig.hipBlockerTop });
-    else if (fig.hidden.length) faults.push({ kind: 'occluded', figure: fig.id, parts: fig.hidden });
+    // knees behind a table is normal cinema - a person at a restaurant table has their knees hidden in every
+    // film ever shot - so only a hidden head or chest is a fault here
+    else if (fig.hidden.filter((x) => x === 'head' || x === 'chest').length)
+      faults.push({ kind: 'occluded', figure: fig.id, parts: fig.hidden });
     if (fig.overlap > 0.10) faults.push({ kind: 'inside_furniture', figure: fig.id, share: fig.overlap, detail: 'a set piece takes ' + Math.round(fig.overlap * 100) + '% of the body volume' });
     if (fig.torsoHits) faults.push({ kind: 'prop_through_torso', figure: fig.id, share: fig.torsoHits.share,
                                      detail: `${fig.torsoHits.what} takes ${Math.round(fig.torsoHits.share * 100)}% of the torso` });
@@ -121,15 +124,25 @@ for (const s of pick) {
       const [hl, ht, hr, hb] = fig.headBox;
       const cy = (ht + hb) / 2 / H;
       const preset = (spec.shots.find((q) => q.id === r.shot) || {}).preset || 'wide';
+      // THRESHOLDS AND THEIR LIMITS. These rules judge every film this engine makes, so each one names the
+      // legitimate shot it would reject and the exemption that keeps that shot alive:
+      //   head placement (50%)  - a man at a desk seen from above is legitimately low in frame. Exempt: the
+      //                           'top' and 'low' presets, and every wide.
+      //   empty band (25%)      - a deliberate low-angle hero has sky or ceiling above the head. Exempt: 'low'.
+      //   face crossing (25%)   - a foreground doorframe crossing a face is a real style, but nothing in this
+      //                           engine authors one on purpose; recorded as a limit, not exempted.
+      //   NO_SUBJECT            - no exemption: a shot with nobody visible is wrong however it was framed.
+      //   set piece on axis     - a foreground piece is legitimate when it is OFF the axis, which the rule allows
+      //                           (0.6 m); a piece on the axis is a room photographed through furniture.
       // a wide is allowed to sit a figure low in the frame - it is showing the room - so the band applies to the
       // presets that are about the person. (f00025, an accepted frame, has its head centre at 56% and is a wide.)
       // 50%, calibrated on frames: f00253's head centre sits at 47% and reads as a good medium shot, the court's
       // over-shoulder at 57% is a camera aimed over the man's head
-      if (preset !== 'wide' && cy > 0.50)
+      if (!['wide', 'top', 'low'].includes(preset) && cy > 0.50)
         faults.push({ kind: 'head_too_low', figure: fig.id, detail: `head centre at ${Math.round(cy * 100)}% of frame height` });
       // 25%: the court's bad frames measured 31-38% empty above the head, the court's own tightest good frame 24%,
       // so the line sits between them. Main's brief was 'under about 20%'; this is the calibrated version.
-      if (preset !== 'wide' && ht / H > 0.25)
+      if (!['wide', 'low'].includes(preset) && ht / H > 0.25)
         faults.push({ kind: 'empty_band_above_head', figure: fig.id, detail: `${Math.round(ht / H * 100)}% of the frame is empty above the head` });
     }
     if (fig.faceCross) faults.push({ kind: 'face_crossed', figure: fig.id, share: fig.faceCross.share,

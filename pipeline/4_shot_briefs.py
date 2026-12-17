@@ -74,17 +74,25 @@ SETS = {
                  # the camera sits low and close so the bench and the hands at it fill the frame's height
                  "cam": ([0.0, 1.15, 2.45], [0, 0.96, -0.90], 50), "fg": None,
                  "camPresets": {"wide": {"pos": [0.0, 1.18, 2.45], "look": [0, 1.14, -0.90], "fov": 50},
-                                "over_shoulder": {"pos": [-0.05, 1.44, 0.32], "look": [-1.15, 1.06, -1.00], "fov": 42},
+                                # the over-shoulder aims a little above the bench line: aimed at 1.06 it left a
+                                # quarter of the frame empty above the head, which the composition gate measures
+                                # aimed at 1.06 the head sat at 47% of frame height with a quarter of the frame empty
+                                # above it; aiming LOWER lifts the head in the frame, which is the fix
+                                # aimed at the room's own cast, which stood at x=-2.0 behind bench B; the crew now
+                                # stands in the open floor at x=-0.55, so the over-shoulder looks there instead
+                                "over_shoulder": {"pos": [1.00, 1.45, 1.30], "look": [-0.55, 0.92, -0.30], "fov": 42},
                                 "close": {"pos": [-0.35, 1.14, 0.30], "look": [-0.60, 1.06, -0.85], "fov": 38}}},
     "boardroom": {"cast": {"dot": {"pos": [-0.9, 0, 1.15], "worldH": 1.62}, "gus": {"pos": [1.0, 0, 1.0], "worldH": 1.78}}, "cam": ([0.0, 1.54, 3.7], [0, 1.18, 0.6], 46), "fg": "boardFgWide"},
-    "restaurant": {"cast": {"dot": {"pos": [-0.62, 0, 0.42], "worldH": 1.62}, "gus": {"pos": [0.7, 0, 0.38], "worldH": 1.78}}, "cam": ([0.0, 1.5, 3.25], [0, 1.14, 0.2], 46), "fg": "restFgTwo"},
+    "restaurant": {"cast": {"dot": {"pos": [-0.62, 0, 0.42], "worldH": 1.62}, "gus": {"pos": [0.7, 0, 0.38], "worldH": 1.78}}, "cam": ([0.0, 1.5, 3.25], [0, 1.14, 0.2], 46), "fg": "restFgTwo",
+                   # the over-shoulder aims below the head so the head sits in the upper part of the frame
+                   "camPresets": {"over_shoulder": {"pos": [0.62, 1.62, 2.09], "look": [-0.10, 0.98, 0.20], "fov": 40}}},
     "stage": {"cast": {"dot": {"pos": [-0.75, 0, -0.4], "worldH": 1.62}, "gus": {"pos": [0.95, 0, -0.6], "worldH": 1.78}}, "cam": ([0.0, 1.56, 3.45], [0, 1.2, -0.3], 48), "fg": "stageFgWide"},
     "map_room": {"cast": {"gus": {"pos": [-0.5, 0, 0.7], "worldH": 1.78}, "dot": {"pos": [1.5, 0, 0.5], "worldH": 1.62}}, "cam": ([0.35, 1.5, 3.35], [0.3, 1.14, 0.4], 46), "fg": "mapFgTable"},
     # the court carries its own over-shoulder: the generic preset walks the lens to z=-0.35, which is one metre in
     # front of a witness standing at the bar, and the figure fills the frame with his head through the top edge.
     # This room is deep, so its over-shoulder sits back at the bench and looks down the room.
     "court": {"cast": {}, "cam": ([-0.7, 1.75, 0.9], [0, 1.6, -2.4], 50), "fg": "courtFgTable",
-              "camPresets": {"over_shoulder": {"pos": [0.62, 1.44, 1.05], "look": [-0.35, 0.94, -1.35], "fov": 42}}},
+              "camPresets": {"over_shoulder": {"pos": [0.62, 1.44, 1.05], "look": [-0.35, 0.90, -1.35], "fov": 42}}},
     "city": {"cast": {}, "cam": ([1.5, 0.6, 12.0], [0, 13.5, -16.0], 50), "fg": "cityFg"},
     # the space family: a film about orbit does not sit in the boardroom
     "orbit": {"cast": {}, "cam": ([0.0, 1.65, 4.8], [0, 0.95, -2.0], 46), "fg": "orbitFgLimb"},
@@ -744,7 +752,10 @@ def _scaled_move(mv, preset):
     slides a wide along a room throws a head clean out of the top of a tight frame, which is what happened to the
     court's over-shoulder. Scale the swing by how tight the framing is."""
     if preset in ("close", "over_shoulder") and mv.get("pan"):
-        return {**mv, "pan": [round(v * 0.4, 3) for v in mv["pan"]]}
+        # no pan at all in a tight framing. A 0.28 m swing written for a wide walks a tight camera past a bench and
+        # the bench crosses the subject's face for the first third of the shot; the framing that was checked and
+        # accepted is the one at the shot's own camera, so that is the framing the shot holds.
+        return {k: v for k, v in mv.items() if k != "pan"}
     return mv
 
 

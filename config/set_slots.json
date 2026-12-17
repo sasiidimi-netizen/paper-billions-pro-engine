@@ -1247,6 +1247,42 @@
      ]
     }
    ]
+  },
+  "workshop": {
+   "presets_ok": 5,
+   "_note": "hand-placed: the room's own cast stood at x=-2.0 behind bench B (a 1.9 m tool bench at x=-1.75) whose top projected across the figure's face. These slots stand the crew in the open floor in front of the long bench, clear of bench B.",
+   "slots": [
+    {
+     "pos": [
+      -0.55,
+      0.0,
+      -0.3
+     ],
+     "rotY": 0.1,
+     "frac": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "pos": [
+      0.65,
+      0.0,
+      -0.3
+     ],
+     "rotY": -0.1,
+     "frac": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    }
+   ]
   }
  }
 }
