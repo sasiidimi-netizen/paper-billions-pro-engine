@@ -1,0 +1,564 @@
+{
+ "audio": "narration.wav",
+ "duration_ms": 44808,
+ "words": [
+  {
+   "word": "In",
+   "start_ms": 0,
+   "end_ms": 360,
+   "prob": 0.053
+  },
+  {
+   "word": "London,",
+   "start_ms": 360,
+   "end_ms": 680,
+   "prob": 0.988
+  },
+  {
+   "word": "the",
+   "start_ms": 980,
+   "end_ms": 1060,
+   "prob": 0.983
+  },
+  {
+   "word": "South",
+   "start_ms": 1060,
+   "end_ms": 1380,
+   "prob": 0.832
+  },
+  {
+   "word": "Sea",
+   "start_ms": 1380,
+   "end_ms": 1660,
+   "prob": 0.853
+  },
+  {
+   "word": "bubble",
+   "start_ms": 1660,
+   "end_ms": 1940,
+   "prob": 0.61
+  },
+  {
+   "word": "is",
+   "start_ms": 1940,
+   "end_ms": 2200,
+   "prob": 0.993
+  },
+  {
+   "word": "about",
+   "start_ms": 2200,
+   "end_ms": 2420,
+   "prob": 0.999
+  },
+  {
+   "word": "to",
+   "start_ms": 2420,
+   "end_ms": 2600,
+   "prob": 0.992
+  },
+  {
+   "word": "become",
+   "start_ms": 2600,
+   "end_ms": 2860,
+   "prob": 0.995
+  },
+  {
+   "word": "the",
+   "start_ms": 2860,
+   "end_ms": 3080,
+   "prob": 0.997
+  },
+  {
+   "word": "most",
+   "start_ms": 3080,
+   "end_ms": 3360,
+   "prob": 0.994
+  },
+  {
+   "word": "expensive",
+   "start_ms": 3360,
+   "end_ms": 4020,
+   "prob": 0.996
+  },
+  {
+   "word": "thing",
+   "start_ms": 4020,
+   "end_ms": 4300,
+   "prob": 0.995
+  },
+  {
+   "word": "anyone",
+   "start_ms": 4300,
+   "end_ms": 4840,
+   "prob": 0.986
+  },
+  {
+   "word": "has",
+   "start_ms": 4840,
+   "end_ms": 5140,
+   "prob": 0.995
+  },
+  {
+   "word": "ever",
+   "start_ms": 5140,
+   "end_ms": 5340,
+   "prob": 0.996
+  },
+  {
+   "word": "held.",
+   "start_ms": 5340,
+   "end_ms": 5680,
+   "prob": 0.995
+  },
+  {
+   "word": "Wait,",
+   "start_ms": 7780,
+   "end_ms": 8380,
+   "prob": 0.417
+  },
+  {
+   "word": "say",
+   "start_ms": 8860,
+   "end_ms": 9100,
+   "prob": 0.932
+  },
+  {
+   "word": "that",
+   "start_ms": 9100,
+   "end_ms": 9260,
+   "prob": 0.998
+  },
+  {
+   "word": "again.",
+   "start_ms": 9260,
+   "end_ms": 9500,
+   "prob": 0.999
+  },
+  {
+   "word": "This",
+   "start_ms": 10440,
+   "end_ms": 10620,
+   "prob": 0.804
+  },
+  {
+   "word": "is",
+   "start_ms": 10620,
+   "end_ms": 10740,
+   "prob": 0.995
+  },
+  {
+   "word": "not",
+   "start_ms": 10740,
+   "end_ms": 10980,
+   "prob": 0.992
+  },
+  {
+   "word": "a",
+   "start_ms": 10980,
+   "end_ms": 11100,
+   "prob": 0.999
+  },
+  {
+   "word": "story",
+   "start_ms": 11100,
+   "end_ms": 11420,
+   "prob": 0.999
+  },
+  {
+   "word": "about",
+   "start_ms": 11420,
+   "end_ms": 11760,
+   "prob": 0.998
+  },
+  {
+   "word": "greed.",
+   "start_ms": 11760,
+   "end_ms": 12100,
+   "prob": 0.934
+  },
+  {
+   "word": "It",
+   "start_ms": 12740,
+   "end_ms": 12940,
+   "prob": 0.99
+  },
+  {
+   "word": "is",
+   "start_ms": 12940,
+   "end_ms": 13060,
+   "prob": 0.996
+  },
+  {
+   "word": "a",
+   "start_ms": 13060,
+   "end_ms": 13160,
+   "prob": 0.998
+  },
+  {
+   "word": "story",
+   "start_ms": 13160,
+   "end_ms": 13520,
+   "prob": 0.998
+  },
+  {
+   "word": "about",
+   "start_ms": 13520,
+   "end_ms": 13860,
+   "prob": 0.998
+  },
+  {
+   "word": "a",
+   "start_ms": 13860,
+   "end_ms": 13980,
+   "prob": 0.996
+  },
+  {
+   "word": "number",
+   "start_ms": 13980,
+   "end_ms": 14320,
+   "prob": 0.995
+  },
+  {
+   "word": "everyone",
+   "start_ms": 14320,
+   "end_ms": 14840,
+   "prob": 0.989
+  },
+  {
+   "word": "agreed",
+   "start_ms": 14840,
+   "end_ms": 15200,
+   "prob": 0.992
+  },
+  {
+   "word": "to",
+   "start_ms": 15200,
+   "end_ms": 15420,
+   "prob": 0.999
+  },
+  {
+   "word": "believe.",
+   "start_ms": 15420,
+   "end_ms": 15740,
+   "prob": 0.971
+  },
+  {
+   "word": "30",
+   "start_ms": 16740,
+   "end_ms": 17000,
+   "prob": 0.772
+  },
+  {
+   "word": "days.",
+   "start_ms": 17000,
+   "end_ms": 17500,
+   "prob": 0.883
+  },
+  {
+   "word": "And",
+   "start_ms": 18600,
+   "end_ms": 19120,
+   "prob": 0.884
+  },
+  {
+   "word": "when",
+   "start_ms": 19120,
+   "end_ms": 19280,
+   "prob": 0.983
+  },
+  {
+   "word": "it",
+   "start_ms": 19280,
+   "end_ms": 19400,
+   "prob": 0.999
+  },
+  {
+   "word": "broke,",
+   "start_ms": 19400,
+   "end_ms": 19720,
+   "prob": 1.0
+  },
+  {
+   "word": "it",
+   "start_ms": 20180,
+   "end_ms": 20320,
+   "prob": 0.995
+  },
+  {
+   "word": "did",
+   "start_ms": 20320,
+   "end_ms": 20460,
+   "prob": 0.992
+  },
+  {
+   "word": "not",
+   "start_ms": 20460,
+   "end_ms": 20720,
+   "prob": 0.999
+  },
+  {
+   "word": "break",
+   "start_ms": 20720,
+   "end_ms": 21040,
+   "prob": 0.988
+  },
+  {
+   "word": "slowly.",
+   "start_ms": 21040,
+   "end_ms": 21600,
+   "prob": 0.995
+  },
+  {
+   "word": "Marketing",
+   "start_ms": 22560,
+   "end_ms": 22820,
+   "prob": 0.978
+  },
+  {
+   "word": "was",
+   "start_ms": 22820,
+   "end_ms": 23140,
+   "prob": 0.998
+  },
+  {
+   "word": "handled",
+   "start_ms": 23140,
+   "end_ms": 23500,
+   "prob": 0.991
+  },
+  {
+   "word": "by",
+   "start_ms": 23500,
+   "end_ms": 23740,
+   "prob": 0.999
+  },
+  {
+   "word": "members",
+   "start_ms": 23740,
+   "end_ms": 24060,
+   "prob": 0.968
+  },
+  {
+   "word": "of",
+   "start_ms": 24060,
+   "end_ms": 24300,
+   "prob": 0.999
+  },
+  {
+   "word": "the",
+   "start_ms": 24300,
+   "end_ms": 24420,
+   "prob": 0.992
+  },
+  {
+   "word": "Sword",
+   "start_ms": 24420,
+   "end_ms": 24680,
+   "prob": 0.334
+  },
+  {
+   "word": "Blade",
+   "start_ms": 24680,
+   "end_ms": 25000,
+   "prob": 0.4
+  },
+  {
+   "word": "Syndicate,",
+   "start_ms": 25000,
+   "end_ms": 25620,
+   "prob": 0.852
+  },
+  {
+   "word": "given",
+   "start_ms": 25620,
+   "end_ms": 26240,
+   "prob": 0.1
+  },
+  {
+   "word": "selling",
+   "start_ms": 26240,
+   "end_ms": 26600,
+   "prob": 0.994
+  },
+  {
+   "word": "200",
+   "start_ms": 26600,
+   "end_ms": 27300,
+   "prob": 0.774
+  },
+  {
+   "word": ",000",
+   "start_ms": 27300,
+   "end_ms": 27800,
+   "prob": 0.878
+  },
+  {
+   "word": "pounds",
+   "start_ms": 27800,
+   "end_ms": 28060,
+   "prob": 0.963
+  },
+  {
+   "word": "of",
+   "start_ms": 28060,
+   "end_ms": 28360,
+   "prob": 0.996
+  },
+  {
+   "word": "tickets",
+   "start_ms": 28360,
+   "end_ms": 28680,
+   "prob": 0.983
+  },
+  {
+   "word": "and",
+   "start_ms": 28680,
+   "end_ms": 29040,
+   "prob": 0.958
+  },
+  {
+   "word": "earning",
+   "start_ms": 29040,
+   "end_ms": 29280,
+   "prob": 0.995
+  },
+  {
+   "word": "4",
+   "start_ms": 29280,
+   "end_ms": 29840,
+   "prob": 0.552
+  },
+  {
+   "word": ",500",
+   "start_ms": 29840,
+   "end_ms": 30880,
+   "prob": 0.98
+  },
+  {
+   "word": "pound",
+   "start_ms": 30880,
+   "end_ms": 31260,
+   "prob": 0.714
+  },
+  {
+   "word": "commission,",
+   "start_ms": 31260,
+   "end_ms": 31740,
+   "prob": 0.974
+  },
+  {
+   "word": "and",
+   "start_ms": 32240,
+   "end_ms": 32360,
+   "prob": 0.99
+  },
+  {
+   "word": "blunt",
+   "start_ms": 32360,
+   "end_ms": 32600,
+   "prob": 0.731
+  },
+  {
+   "word": "selling",
+   "start_ms": 32600,
+   "end_ms": 33000,
+   "prob": 0.955
+  },
+  {
+   "word": "993",
+   "start_ms": 33000,
+   "end_ms": 34220,
+   "prob": 0.817
+  },
+  {
+   "word": ",000",
+   "start_ms": 34220,
+   "end_ms": 34780,
+   "prob": 0.982
+  },
+  {
+   "word": "pounds.",
+   "start_ms": 34780,
+   "end_ms": 35320,
+   "prob": 0.977
+  },
+  {
+   "word": "The",
+   "start_ms": 37140,
+   "end_ms": 37900,
+   "prob": 0.891
+  },
+  {
+   "word": "South",
+   "start_ms": 37900,
+   "end_ms": 38240,
+   "prob": 0.873
+  },
+  {
+   "word": "Sea",
+   "start_ms": 38240,
+   "end_ms": 38540,
+   "prob": 0.844
+  },
+  {
+   "word": "bubble",
+   "start_ms": 38540,
+   "end_ms": 38820,
+   "prob": 0.669
+  },
+  {
+   "word": "did",
+   "start_ms": 38820,
+   "end_ms": 39080,
+   "prob": 0.994
+  },
+  {
+   "word": "not",
+   "start_ms": 39080,
+   "end_ms": 39360,
+   "prob": 0.994
+  },
+  {
+   "word": "disappear.",
+   "start_ms": 39360,
+   "end_ms": 40020,
+   "prob": 0.994
+  },
+  {
+   "word": "Only",
+   "start_ms": 40720,
+   "end_ms": 41020,
+   "prob": 0.961
+  },
+  {
+   "word": "the",
+   "start_ms": 41020,
+   "end_ms": 41180,
+   "prob": 0.997
+  },
+  {
+   "word": "price",
+   "start_ms": 41180,
+   "end_ms": 41480,
+   "prob": 0.885
+  },
+  {
+   "word": "did.",
+   "start_ms": 41480,
+   "end_ms": 41800,
+   "prob": 0.989
+  },
+  {
+   "word": "30",
+   "start_ms": 42600,
+   "end_ms": 43060,
+   "prob": 0.802
+  },
+  {
+   "word": "days.",
+   "start_ms": 43060,
+   "end_ms": 43400,
+   "prob": 0.939
+  }
+ ]
+}

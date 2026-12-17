@@ -1,0 +1,213 @@
+[
+ {
+  "id": "a1b0",
+  "kind": "narration",
+  "voice": "narrator",
+  "start_ms": 0,
+  "end_ms": 6048,
+  "text": "In London, the south sea bubble is about to become the most expensive thing anyone has ever held.",
+  "prosody": "cold_open",
+  "on_screen": {
+   "stage": "Stage25D",
+   "props": [
+    {
+     "kind": "ScaleProp",
+     "position": "center"
+    }
+   ],
+   "overlay": null,
+   "camera": "push_in",
+   "transition": "cut"
+  }
+ },
+ {
+  "id": "a1b1",
+  "kind": "black_card",
+  "start_ms": 6188,
+  "end_ms": 7088,
+  "text": "and then nobody wanted it"
+ },
+ {
+  "id": "a1b2",
+  "kind": "dialogue",
+  "voice": "CHAR_EVERYMAN",
+  "start_ms": 7988,
+  "end_ms": 9956,
+  "text": "Wait. Say that again.",
+  "prosody": "standard",
+  "on_screen": {
+   "stage": "Stage25D",
+   "props": [
+    {
+     "kind": "ChartTrack",
+     "position": "center",
+     "series": [
+      3,
+      5,
+      8,
+      12,
+      19,
+      28,
+      41,
+      63,
+      88,
+      71,
+      44,
+      22
+     ]
+    }
+   ],
+   "overlay": null,
+   "camera": "pull_back",
+   "transition": "cut"
+  }
+ },
+ {
+  "id": "a1b3",
+  "kind": "narration",
+  "voice": "narrator",
+  "start_ms": 10216,
+  "end_ms": 16336,
+  "text": "This is not a story about greed. It is a story about a number everyone agreed to believe.",
+  "prosody": "cold_open",
+  "on_screen": {
+   "stage": "Stage25D",
+   "props": [
+    {
+     "kind": "ScaleProp",
+     "position": "center"
+    }
+   ],
+   "overlay": null,
+   "camera": "push_in",
+   "transition": "cut"
+  }
+ },
+ {
+  "id": "a1b4",
+  "kind": "dialogue",
+  "voice": "CHAR_INSIDER",
+  "start_ms": 16536,
+  "end_ms": 18480,
+  "text": "Thirty days.",
+  "prosody": "standard",
+  "on_screen": {
+   "stage": "Stage25D",
+   "props": [
+    {
+     "kind": "GaugeProp",
+     "position": "right"
+    }
+   ],
+   "overlay": null,
+   "camera": "static",
+   "transition": "cut"
+  }
+ },
+ {
+  "id": "a5b0",
+  "kind": "narration",
+  "voice": "narrator",
+  "start_ms": 18740,
+  "end_ms": 22100,
+  "text": "And when it broke, it did not break slowly.",
+  "prosody": "payoff",
+  "on_screen": {
+   "stage": "Stage25D",
+   "props": [
+    {
+     "kind": "DestructibleBeam",
+     "position": "center"
+    }
+   ],
+   "overlay": null,
+   "camera": "push_in",
+   "transition": "cut"
+  }
+ },
+ {
+  "id": "a5b1",
+  "kind": "narration",
+  "voice": "narrator",
+  "start_ms": 22260,
+  "end_ms": 35748,
+  "text": "Marketing was handled by members of the Sword Blade syndicate, Gibbon selling \u00a3200,000 of tickets and earning \u00a34,500 commission, and Blunt selling \u00a3993,000.",
+  "prosody": "standard",
+  "on_screen": {
+   "stage": "Stage25D",
+   "props": [
+    {
+     "kind": "CounterBoard",
+     "text": "\u00a3200,000 ",
+     "position": "top"
+    }
+   ],
+   "overlay": null,
+   "camera": "static",
+   "transition": "cut"
+  }
+ },
+ {
+  "id": "a5b2",
+  "kind": "black_card",
+  "start_ms": 35928,
+  "end_ms": 36828,
+  "text": "the number was never real"
+ },
+ {
+  "id": "a5b3",
+  "kind": "narration",
+  "voice": "narrator",
+  "start_ms": 37528,
+  "end_ms": 42304,
+  "text": "the south sea bubble did not disappear. Only the price did.",
+  "prosody": "payoff",
+  "on_screen": {
+   "stage": "Stage25D",
+   "props": [
+    {
+     "kind": "ChartTrack",
+     "position": "center",
+     "series": [
+      4,
+      6,
+      9,
+      14,
+      22,
+      35,
+      58,
+      91,
+      120,
+      96,
+      61,
+      33
+     ]
+    }
+   ],
+   "overlay": null,
+   "camera": "push_in",
+   "transition": "cut"
+  }
+ },
+ {
+  "id": "a5b4",
+  "kind": "dialogue",
+  "voice": "CHAR_INSIDER",
+  "start_ms": 42604,
+  "end_ms": 44548,
+  "text": "Thirty days.",
+  "prosody": "standard",
+  "on_screen": {
+   "stage": "Stage3DTrack",
+   "props": [
+    {
+     "kind": "GaugeProp",
+     "position": "right"
+    }
+   ],
+   "overlay": null,
+   "camera": "static",
+   "transition": "cut"
+  }
+ }
+]

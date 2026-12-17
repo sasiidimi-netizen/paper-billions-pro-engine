@@ -1,0 +1,92 @@
+[
+ {
+  "id": "c1b0",
+  "kind": "narration",
+  "voice": "narrator",
+  "start_ms": 0,
+  "end_ms": 7375,
+  "text": "1946, Gujarat. Farmers poured their milk onto the road instead of selling it to one company.",
+  "prosody": "standard",
+  "on_screen": {
+   "props": [
+    {
+     "kind": "CounterBoard",
+     "position": "center",
+     "text": "1946, Gujarat. Farmers poured their milk onto the road instead of selling it to one company."
+    }
+   ]
+  }
+ },
+ {
+  "id": "c1b1",
+  "kind": "narration",
+  "voice": "narrator",
+  "start_ms": 7595,
+  "end_ms": 16545,
+  "text": "One dairy, Polson, bought their milk at low prices and sold it to Bombay. The farmers owned the cows. Someone else owned the market.",
+  "prosody": "standard",
+  "on_screen": {
+   "props": [
+    {
+     "kind": "ChartTrack",
+     "position": "center",
+     "text": "One dairy, Polson, bought their milk at low prices and sold it to Bombay. The farmers owned the cows. Someone else owned the market."
+    }
+   ]
+  }
+ },
+ {
+  "id": "c1b2",
+  "kind": "narration",
+  "voice": "narrator",
+  "start_ms": 16765,
+  "end_ms": 20765,
+  "text": "So they stopped selling. Then they formed their own cooperative.",
+  "prosody": "standard",
+  "on_screen": {
+   "props": [
+    {
+     "kind": "CounterBoard",
+     "position": "center",
+     "text": "So they stopped selling. Then they formed their own cooperative."
+    }
+   ]
+  }
+ },
+ {
+  "id": "c1b3",
+  "kind": "narration",
+  "voice": "narrator",
+  "start_ms": 20985,
+  "end_ms": 33210,
+  "text": "A young engineer from Kerala, Verghese Kurien, joined them in 1949. With H.M. Dalaya's milk powder breakthrough, buffalo milk could be stored and sold anywhere.",
+  "prosody": "standard",
+  "on_screen": {
+   "props": [
+    {
+     "kind": "ReceiptMachine",
+     "position": "center",
+     "text": "A young engineer from Kerala, Verghese Kurien, joined them in 1949. With H.M. Dalaya's milk powder breakthrough, buffalo milk could be stored and sold anywhere."
+    }
+   ]
+  }
+ },
+ {
+  "id": "c1b4",
+  "kind": "narration",
+  "voice": "narrator",
+  "start_ms": 33430,
+  "end_ms": 40405,
+  "text": "Today, millions of farmers own that company. The brand people pay for it is the one the farmers built.",
+  "prosody": "standard",
+  "on_screen": {
+   "props": [
+    {
+     "kind": "CounterBoard",
+     "position": "center",
+     "text": "Today, millions of farmers own that company. The brand people pay for it is the one the farmers built."
+    }
+   ]
+  }
+ }
+]

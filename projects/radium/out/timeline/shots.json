@@ -1,0 +1,767 @@
+{
+ "total": 3682,
+ "shots": [
+  {
+   "id": "s000",
+   "start": 0,
+   "end": 1.4,
+   "f0": 0,
+   "f1": 42,
+   "type": "pic",
+   "set": "city",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "wide",
+   "mood": "warm_amber"
+  },
+  {
+   "id": "s001",
+   "start": 1.4,
+   "end": 5,
+   "f0": 42,
+   "f1": 150,
+   "type": "pic",
+   "set": "city",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "over_shoulder",
+   "mood": "warm_amber"
+  },
+  {
+   "id": "s002",
+   "start": 5,
+   "end": 6.466666666666667,
+   "f0": 150,
+   "f1": 194,
+   "type": "pic",
+   "set": "desk",
+   "move": {
+    "pan": [
+     0.35,
+     0,
+     0
+    ]
+   },
+   "preset": "wide",
+   "mood": "warm_amber"
+  },
+  {
+   "id": "s003",
+   "start": 6.466666666666667,
+   "end": 8.266666666666667,
+   "f0": 194,
+   "f1": 248,
+   "type": "card",
+   "set": null,
+   "move": {},
+   "preset": null,
+   "mood": null
+  },
+  {
+   "id": "s004",
+   "start": 8.266666666666667,
+   "end": 10.4,
+   "f0": 248,
+   "f1": 312,
+   "type": "pic",
+   "set": "desk",
+   "move": {
+    "pan": [
+     0,
+     0.28,
+     0
+    ]
+   },
+   "preset": "over_shoulder",
+   "mood": "cold_blue"
+  },
+  {
+   "id": "s005",
+   "start": 10.4,
+   "end": 13,
+   "f0": 312,
+   "f1": 390,
+   "type": "pic",
+   "set": "city",
+   "move": {},
+   "preset": "wide",
+   "mood": "cold_blue"
+  },
+  {
+   "id": "s006",
+   "start": 13,
+   "end": 15.533333333333333,
+   "f0": 390,
+   "f1": 466,
+   "type": "card",
+   "set": null,
+   "move": {},
+   "preset": null,
+   "mood": null
+  },
+  {
+   "id": "s007",
+   "start": 15.533333333333333,
+   "end": 16.733333333333334,
+   "f0": 466,
+   "f1": 502,
+   "type": "pic",
+   "set": "city",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "over_shoulder",
+   "mood": "crisis_red"
+  },
+  {
+   "id": "s008",
+   "start": 16.733333333333334,
+   "end": 18.966666666666665,
+   "f0": 502,
+   "f1": 569,
+   "type": "pic",
+   "set": "desk",
+   "move": {
+    "push": -0.035
+   },
+   "preset": "wide",
+   "mood": "crisis_red"
+  },
+  {
+   "id": "s009",
+   "start": 18.966666666666665,
+   "end": 22.233333333333334,
+   "f0": 569,
+   "f1": 667,
+   "type": "pic",
+   "set": "desk",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "over_shoulder",
+   "mood": "warm_amber"
+  },
+  {
+   "id": "s010",
+   "start": 22.233333333333334,
+   "end": 25.833333333333332,
+   "f0": 667,
+   "f1": 775,
+   "type": "pic",
+   "set": "boardroom",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "wide",
+   "mood": "warm_amber"
+  },
+  {
+   "id": "s011",
+   "start": 25.833333333333332,
+   "end": 29.433333333333334,
+   "f0": 775,
+   "f1": 883,
+   "type": "pic",
+   "set": "boardroom",
+   "move": {
+    "pan": [
+     0.35,
+     0,
+     0
+    ]
+   },
+   "preset": "over_shoulder",
+   "mood": "warm_amber"
+  },
+  {
+   "id": "s012",
+   "start": 29.433333333333334,
+   "end": 32.166666666666664,
+   "f0": 883,
+   "f1": 965,
+   "type": "pic",
+   "set": "city",
+   "move": {
+    "pan": [
+     0,
+     0.28,
+     0
+    ]
+   },
+   "preset": "wide",
+   "mood": "cold_blue"
+  },
+  {
+   "id": "s013",
+   "start": 32.166666666666664,
+   "end": 33.333333333333336,
+   "f0": 965,
+   "f1": 1000,
+   "type": "pic",
+   "set": "city",
+   "move": {},
+   "preset": "over_shoulder",
+   "mood": "cold_blue"
+  },
+  {
+   "id": "s014",
+   "start": 33.333333333333336,
+   "end": 35.6,
+   "f0": 1000,
+   "f1": 1068,
+   "type": "pic",
+   "set": "desk",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "wide",
+   "mood": "cold_blue"
+  },
+  {
+   "id": "s015",
+   "start": 35.6,
+   "end": 39.2,
+   "f0": 1068,
+   "f1": 1176,
+   "type": "pic",
+   "set": "desk",
+   "move": {
+    "push": 0.04
+   },
+   "preset": "over_shoulder",
+   "mood": "crisis_red"
+  },
+  {
+   "id": "s016",
+   "start": 39.2,
+   "end": 41.266666666666666,
+   "f0": 1176,
+   "f1": 1238,
+   "type": "card",
+   "set": null,
+   "move": {},
+   "preset": null,
+   "mood": null
+  },
+  {
+   "id": "s017",
+   "start": 41.266666666666666,
+   "end": 43.36666666666667,
+   "f0": 1238,
+   "f1": 1301,
+   "type": "pic",
+   "set": "city",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "wide",
+   "mood": "crisis_red"
+  },
+  {
+   "id": "s018",
+   "start": 43.36666666666667,
+   "end": 44.666666666666664,
+   "f0": 1301,
+   "f1": 1340,
+   "type": "pic",
+   "set": "city",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "over_shoulder",
+   "mood": "warm_amber"
+  },
+  {
+   "id": "s019",
+   "start": 44.666666666666664,
+   "end": 46.233333333333334,
+   "f0": 1340,
+   "f1": 1387,
+   "type": "card",
+   "set": null,
+   "move": {},
+   "preset": null,
+   "mood": null
+  },
+  {
+   "id": "s020",
+   "start": 46.233333333333334,
+   "end": 48.46666666666667,
+   "f0": 1387,
+   "f1": 1454,
+   "type": "pic",
+   "set": "desk",
+   "move": {
+    "pan": [
+     0.35,
+     0,
+     0
+    ]
+   },
+   "preset": "wide",
+   "mood": "warm_amber"
+  },
+  {
+   "id": "s021",
+   "start": 48.46666666666667,
+   "end": 50.86666666666667,
+   "f0": 1454,
+   "f1": 1526,
+   "type": "pic",
+   "set": "desk",
+   "move": {
+    "pan": [
+     0,
+     0.28,
+     0
+    ]
+   },
+   "preset": "over_shoulder",
+   "mood": "cold_blue"
+  },
+  {
+   "id": "s022",
+   "start": 50.86666666666667,
+   "end": 53.43333333333333,
+   "f0": 1526,
+   "f1": 1603,
+   "type": "pic",
+   "set": "city",
+   "move": {},
+   "preset": "wide",
+   "mood": "cold_blue"
+  },
+  {
+   "id": "s023",
+   "start": 53.43333333333333,
+   "end": 54.733333333333334,
+   "f0": 1603,
+   "f1": 1642,
+   "type": "pic",
+   "set": "city",
+   "move": {
+    "push": -0.035
+   },
+   "preset": "over_shoulder",
+   "mood": "cold_blue"
+  },
+  {
+   "id": "s024",
+   "start": 54.733333333333334,
+   "end": 56.8,
+   "f0": 1642,
+   "f1": 1704,
+   "type": "pic",
+   "set": "boardroom",
+   "move": {
+    "push": 0.04
+   },
+   "preset": "wide",
+   "mood": "crisis_red"
+  },
+  {
+   "id": "s025",
+   "start": 56.8,
+   "end": 59.8,
+   "f0": 1704,
+   "f1": 1794,
+   "type": "pic",
+   "set": "boardroom",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "over_shoulder",
+   "mood": "crisis_red"
+  },
+  {
+   "id": "s026",
+   "start": 59.8,
+   "end": 62.53333333333333,
+   "f0": 1794,
+   "f1": 1876,
+   "type": "pic",
+   "set": "desk",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "wide",
+   "mood": "crisis_red"
+  },
+  {
+   "id": "s027",
+   "start": 62.53333333333333,
+   "end": 64.26666666666667,
+   "f0": 1876,
+   "f1": 1928,
+   "type": "card",
+   "set": null,
+   "move": {},
+   "preset": null,
+   "mood": null
+  },
+  {
+   "id": "s028",
+   "start": 64.26666666666667,
+   "end": 65.43333333333334,
+   "f0": 1928,
+   "f1": 1963,
+   "type": "pic",
+   "set": "desk",
+   "move": {
+    "pan": [
+     0.35,
+     0,
+     0
+    ]
+   },
+   "preset": "over_shoulder",
+   "mood": "warm_amber"
+  },
+  {
+   "id": "s029",
+   "start": 65.43333333333334,
+   "end": 67.66666666666667,
+   "f0": 1963,
+   "f1": 2030,
+   "type": "pic",
+   "set": "city",
+   "move": {
+    "pan": [
+     0,
+     0.28,
+     0
+    ]
+   },
+   "preset": "wide",
+   "mood": "warm_amber"
+  },
+  {
+   "id": "s030",
+   "start": 67.66666666666667,
+   "end": 70.53333333333333,
+   "f0": 2030,
+   "f1": 2116,
+   "type": "pic",
+   "set": "map_room",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "wide",
+   "mood": "cold_blue"
+  },
+  {
+   "id": "s031",
+   "start": 70.53333333333333,
+   "end": 72.76666666666667,
+   "f0": 2116,
+   "f1": 2183,
+   "type": "pic",
+   "set": "map_room",
+   "move": {},
+   "preset": "over_shoulder",
+   "mood": "cold_blue"
+  },
+  {
+   "id": "s032",
+   "start": 72.76666666666667,
+   "end": 75.63333333333334,
+   "f0": 2183,
+   "f1": 2269,
+   "type": "pic",
+   "set": "den",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "wide",
+   "mood": "cold_blue"
+  },
+  {
+   "id": "s033",
+   "start": 75.63333333333334,
+   "end": 76.66666666666667,
+   "f0": 2269,
+   "f1": 2300,
+   "type": "pic",
+   "set": "den",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "over_shoulder",
+   "mood": "crisis_red"
+  },
+  {
+   "id": "s034",
+   "start": 76.66666666666667,
+   "end": 80.23333333333333,
+   "f0": 2300,
+   "f1": 2407,
+   "type": "pic",
+   "set": "stage",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "wide",
+   "mood": "crisis_red"
+  },
+  {
+   "id": "s035",
+   "start": 80.23333333333333,
+   "end": 81.63333333333334,
+   "f0": 2407,
+   "f1": 2449,
+   "type": "pic",
+   "set": "stage",
+   "move": {
+    "push": -0.035
+   },
+   "preset": "over_shoulder",
+   "mood": "crisis_red"
+  },
+  {
+   "id": "s036",
+   "start": 81.63333333333334,
+   "end": 85.23333333333333,
+   "f0": 2449,
+   "f1": 2557,
+   "type": "pic",
+   "set": "den",
+   "move": {
+    "pan": [
+     0.35,
+     0,
+     0
+    ]
+   },
+   "preset": "close",
+   "mood": "warm_amber"
+  },
+  {
+   "id": "s037",
+   "start": 85.23333333333333,
+   "end": 88.6,
+   "f0": 2557,
+   "f1": 2658,
+   "type": "card",
+   "set": null,
+   "move": {},
+   "preset": null,
+   "mood": null
+  },
+  {
+   "id": "s038",
+   "start": 88.6,
+   "end": 91.1,
+   "f0": 2658,
+   "f1": 2733,
+   "type": "pic",
+   "set": "den",
+   "move": {
+    "pan": [
+     0,
+     0.28,
+     0
+    ]
+   },
+   "preset": "wide",
+   "mood": "warm_amber"
+  },
+  {
+   "id": "s039",
+   "start": 91.1,
+   "end": 93.53333333333333,
+   "f0": 2733,
+   "f1": 2806,
+   "type": "pic",
+   "set": "stage",
+   "move": {},
+   "preset": "wide",
+   "mood": "cold_blue"
+  },
+  {
+   "id": "s040",
+   "start": 93.53333333333333,
+   "end": 95.8,
+   "f0": 2806,
+   "f1": 2874,
+   "type": "pic",
+   "set": "stage",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "over_shoulder",
+   "mood": "cold_blue"
+  },
+  {
+   "id": "s041",
+   "start": 95.8,
+   "end": 97.1,
+   "f0": 2874,
+   "f1": 2913,
+   "type": "pic",
+   "set": "city",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "wide",
+   "mood": "cold_blue"
+  },
+  {
+   "id": "s042",
+   "start": 97.1,
+   "end": 98.93333333333334,
+   "f0": 2913,
+   "f1": 2968,
+   "type": "pic",
+   "set": "map_room",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "wide",
+   "mood": "crisis_red"
+  },
+  {
+   "id": "s043",
+   "start": 98.93333333333334,
+   "end": 100.83333333333333,
+   "f0": 2968,
+   "f1": 3025,
+   "type": "pic",
+   "set": "map_room",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "over_shoulder",
+   "mood": "crisis_red"
+  },
+  {
+   "id": "s044",
+   "start": 100.83333333333333,
+   "end": 102.06666666666666,
+   "f0": 3025,
+   "f1": 3062,
+   "type": "pic",
+   "set": "stage",
+   "move": {
+    "pan": [
+     0.35,
+     0,
+     0
+    ]
+   },
+   "preset": "wide",
+   "mood": "crisis_red"
+  },
+  {
+   "id": "s045",
+   "start": 102.06666666666666,
+   "end": 105.6,
+   "f0": 3062,
+   "f1": 3168,
+   "type": "pic",
+   "set": "stage",
+   "move": {
+    "pan": [
+     0,
+     0.28,
+     0
+    ]
+   },
+   "preset": "over_shoulder",
+   "mood": "warm_amber"
+  },
+  {
+   "id": "s046",
+   "start": 105.6,
+   "end": 107.53333333333333,
+   "f0": 3168,
+   "f1": 3226,
+   "type": "pic",
+   "set": "map_room",
+   "move": {},
+   "preset": "close",
+   "mood": "warm_amber"
+  },
+  {
+   "id": "s047",
+   "start": 107.53333333333333,
+   "end": 111.13333333333334,
+   "f0": 3226,
+   "f1": 3334,
+   "type": "card",
+   "set": null,
+   "move": {},
+   "preset": null,
+   "mood": null
+  },
+  {
+   "id": "s048",
+   "start": 111.13333333333334,
+   "end": 113.83333333333333,
+   "f0": 3334,
+   "f1": 3415,
+   "type": "pic",
+   "set": "map_room",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "wide",
+   "mood": "cold_blue"
+  },
+  {
+   "id": "s049",
+   "start": 113.83333333333333,
+   "end": 115.43333333333334,
+   "f0": 3415,
+   "f1": 3463,
+   "type": "card",
+   "set": null,
+   "move": {},
+   "preset": null,
+   "mood": null
+  },
+  {
+   "id": "s050",
+   "start": 115.43333333333334,
+   "end": 118.63333333333334,
+   "f0": 3463,
+   "f1": 3559,
+   "type": "pic",
+   "set": "den",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "wide",
+   "mood": "cold_blue"
+  },
+  {
+   "id": "s051",
+   "start": 118.63333333333334,
+   "end": 120.5,
+   "f0": 3559,
+   "f1": 3615,
+   "type": "pic",
+   "set": "den",
+   "move": {
+    "push": -0.035
+   },
+   "preset": "over_shoulder",
+   "mood": "crisis_red"
+  },
+  {
+   "id": "s052",
+   "start": 120.5,
+   "end": 122.73333333333333,
+   "f0": 3615,
+   "f1": 3682,
+   "type": "pic",
+   "set": "boardroom",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "wide",
+   "mood": "crisis_red"
+  }
+ ]
+}

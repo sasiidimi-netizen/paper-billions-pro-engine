@@ -1,0 +1,177 @@
+{
+ "topic": "Duration probe probe80",
+ "concept_class": "authored",
+ "place": "",
+ "thing": "Duration probe probe80",
+ "wpm": 160,
+ "acts": [
+  {
+   "act": 1,
+   "title": "Cold open",
+   "beats": [
+    {
+     "id": "c1b0",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "text": "The company put the satellites in the sky and it.",
+     "act": 1,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "CounterBoard",
+        "position": "center",
+        "text": "The company put the satellites in the sky and it."
+       }
+      ]
+     },
+     "gap_after_ms": 120
+    },
+    {
+     "id": "c1b1",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "text": "A single order went through that morning and it is.",
+     "act": 1,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "CounterBoard",
+        "position": "center",
+        "text": "A single order went through that morning and it is."
+       }
+      ]
+     },
+     "gap_after_ms": 120
+    }
+   ]
+  },
+  {
+   "act": 2,
+   "title": "The fact",
+   "beats": [
+    {
+     "id": "c2b0",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "text": "The price moved before anyone could react and it is.",
+     "act": 2,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "ChartTrack",
+        "position": "center",
+        "text": "The price moved before anyone could react and it is."
+       }
+      ]
+     },
+     "gap_after_ms": 120
+    },
+    {
+     "id": "c2b1",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "text": "One desk held all of it at the close and.",
+     "act": 2,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "CounterBoard",
+        "position": "center",
+        "text": "One desk held all of it at the close and."
+       }
+      ]
+     },
+     "gap_after_ms": 120
+    },
+    {
+     "id": "c2b2",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "text": "The report landed on a Friday afternoon and it is.",
+     "act": 2,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "CounterBoard",
+        "position": "center",
+        "text": "The report landed on a Friday afternoon and it is."
+       }
+      ]
+     },
+     "gap_after_ms": 120
+    }
+   ]
+  },
+  {
+   "act": 3,
+   "title": "The turn",
+   "beats": [
+    {
+     "id": "c3b0",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "text": "Nobody asked the obvious question then and it is still.",
+     "act": 3,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "CounterBoard",
+        "position": "center",
+        "text": "Nobody asked the obvious question then and it is still."
+       }
+      ]
+     },
+     "gap_after_ms": 120
+    },
+    {
+     "id": "c3b1",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "text": "The tape kept running through the night and it is.",
+     "act": 3,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "CounterBoard",
+        "position": "center",
+        "text": "The tape kept running through the night and it is."
+       }
+      ]
+     },
+     "gap_after_ms": 120
+    },
+    {
+     "id": "c3b2",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "text": "And that was the whole of the story and it.",
+     "act": 3,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "CounterBoard",
+        "position": "center",
+        "text": "And that was the whole of the story and it."
+       }
+      ]
+     },
+     "gap_after_ms": 120
+    }
+   ]
+  }
+ ],
+ "word_count": 80,
+ "est_narration_s": 30.0,
+ "sources": [],
+ "facts_used": [],
+ "authored": true,
+ "source_file": "/tmp/pbpro/examples/script.probe80.json"
+}

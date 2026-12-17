@@ -17,89 +17,87 @@
   "city": {},
   "workshop": {
    "cast": {
-    "dialpainter1": {
+    "obj_four": {
      "pos": [
-      -2.0,
-      0.0,
-      -0.3
+      -1.85,
+      0,
+      -0.42
      ],
      "rotY": -0.18,
-     "worldH": 1.68
+     "worldH": 1.72
     },
-    "dialpainter2": {
+    "worker1": {
      "pos": [
+      -0.75,
       0.0,
-      0.0,
-      -0.3
+      -0.36
      ],
-     "rotY": 0.18,
-     "worldH": 1.64
+     "rotY": -0.18,
+     "worldH": 1.76
     }
    }
   },
   "desk": {
    "cast": {
-    "dialpainter1": {
+    "worker1": {
      "pos": [
       -1.2,
       0.0,
       0.42
      ],
      "rotY": -0.18,
-     "worldH": 1.68
+     "worldH": 1.76
     },
-    "dialpainter2": {
+    "worker2": {
      "pos": [
       0.8,
       0.0,
       0.42
      ],
      "rotY": 0.18,
-     "worldH": 1.64
+     "worldH": 1.72
     }
    }
   },
   "den": {
    "cast": {
-    "dialpainter1": {
+    "obj_four": {
      "pos": [
-      0.5,
-      0.0,
-      -0.46
+      -1.4,
+      0,
+      -0.55
      ],
      "rotY": 0.14,
-     "worldH": 1.68
+     "worldH": 1.62
     },
-    "dialpainter2": {
+    "gus": {
      "pos": [
-      -0.5,
-      0.0,
-      -0.44
+      0.62,
+      0,
+      -0.75
      ],
-     "rotY": -0.14,
-     "worldH": 1.64
+     "worldH": 1.78
     }
    }
   },
   "boardroom": {
    "cast": {
-    "dialpainter1": {
+    "obj_four": {
      "pos": [
-      0.5,
-      0.0,
-      1.2
+      -1.75,
+      0,
+      1.15
      ],
      "rotY": 0.14,
-     "worldH": 1.68
+     "worldH": 1.62
     },
-    "dialpainter2": {
+    "gus": {
      "pos": [
-      -0.5,
-      0.0,
-      1.2
+      1.0,
+      0,
+      1.0
      ],
-     "rotY": -0.14,
-     "worldH": 1.64
+     "worldH": 1.78
     }
    }
   },

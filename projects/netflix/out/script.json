@@ -1,0 +1,136 @@
+{
+ "topic": "Netflix",
+ "concept_class": "authored",
+ "place": "",
+ "thing": "Netflix",
+ "wpm": 160,
+ "acts": [
+  {
+   "act": 1,
+   "title": "Netflix",
+   "beats": [
+    {
+     "id": "c1b0",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "card": "",
+     "text": "In 2000, a small DVD-by-mail company offered to sell itself to Blockbuster for fifty million dollars. Blockbuster said no.",
+     "act": 1,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "CounterBoard",
+        "position": "center",
+        "text": "In 2000, a small DVD-by-mail company offered to sell itself to Blockbuster for fifty million dollars. Blockbuster said no."
+       }
+      ]
+     },
+     "gap_after_ms": 220
+    },
+    {
+     "id": "c1b1",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "card": "",
+     "text": "Blockbuster had thousands of stores. Netflix had a website and a few red envelopes.",
+     "act": 1,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "CounterBoard",
+        "position": "center",
+        "text": "Blockbuster had thousands of stores. Netflix had a website and a few red envelopes."
+       }
+      ]
+     },
+     "gap_after_ms": 220
+    },
+    {
+     "id": "c1b2",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "card": "",
+     "text": "But Netflix kept going. It moved to monthly subscriptions, then to streaming.",
+     "act": 1,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "CounterBoard",
+        "position": "center",
+        "text": "But Netflix kept going. It moved to monthly subscriptions, then to streaming."
+       }
+      ]
+     },
+     "gap_after_ms": 220
+    },
+    {
+     "id": "c1b3",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "card": "",
+     "text": "In 2010, Blockbuster filed for bankruptcy.",
+     "act": 1,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "CounterBoard",
+        "position": "center",
+        "text": "In 2010, Blockbuster filed for bankruptcy."
+       }
+      ]
+     },
+     "gap_after_ms": 220
+    },
+    {
+     "id": "c1b4",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "card": "",
+     "text": "Today, Netflix is one of the biggest entertainment companies in the world.",
+     "act": 1,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "CounterBoard",
+        "position": "center",
+        "text": "Today, Netflix is one of the biggest entertainment companies in the world."
+       }
+      ]
+     },
+     "gap_after_ms": 220
+    },
+    {
+     "id": "c1b5",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "card": "Too small to matter",
+     "text": "The biggest threat is rarely a rival that looks like you. It's the one that looks too small to matter.",
+     "act": 1,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "CounterBoard",
+        "position": "center",
+        "text": "The biggest threat is rarely a rival that looks like you. It's the one that looks too small to matter."
+       }
+      ]
+     },
+     "gap_after_ms": 220
+    }
+   ]
+  }
+ ],
+ "word_count": 83,
+ "est_narration_s": 31.1,
+ "sources": [],
+ "facts_used": [],
+ "voice_speed": 0.98,
+ "authored": true,
+ "source_file": "/tmp/pbpro/examples/script.netflix.json"
+}

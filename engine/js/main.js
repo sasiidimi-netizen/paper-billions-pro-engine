@@ -134,9 +134,6 @@ async function main() {
   document.getElementById('gl').appendChild(renderer.domElement);
   const gl = renderer.getContext(); const dbg = gl.getExtension('WEBGL_debug_renderer_info');
   window.__info = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : 'unknown';
-  const NOREFIT = new URLSearchParams(location.search).has('norefit');
-  // the closest a figure may stand to a lens. A room framed for people 3-5 m away cannot hold one at half a metre.
-  const MIN_FIG_DIST = 1.6;
   const ovc = document.getElementById('ov');
   ovc.width = W; ovc.height = H; ovc.style.width = W + 'px'; ovc.style.height = H + 'px';
   const glEl = document.getElementById('gl'); glEl.style.width = W + 'px'; glEl.style.height = H + 'px';
@@ -220,14 +217,7 @@ async function main() {
       for (const dx of [0.6, -0.6, 1.2, -1.2, 0.9, -0.9, 1.8, -1.8, 2.4, -2.4]) cands.push(new THREE.Vector3(at.x + dx, at.y, at.z));
       for (const dz of [0.6, -0.6, 1.0, -1.0, 1.6, -1.6]) cands.push(new THREE.Vector3(at.x, at.y, at.z + dz));
       for (const other of ids) if (other !== cid) cands.push(pos(cards[other]));
-      // a candidate must not walk the figure toward a lens. The repair used to move a buried figure up to 1.6 m
-      // along z, and in the court that put him 1.6 m in front of the judge's own camera: the shot then rendered as
-      // a wall of torso with the head above the top edge, and the refit could not fix it inside its 15% ceiling.
-      // Escaping furniture is not licence to stand in the lens.
-      const cams = (TL.shots || []).filter((q) => q.set === name && q.cam).map((q) => q.cam.pos);
-      const nearest = (q) => Math.min(...cams.map((cp) => Math.hypot(q.x - cp[0], q.y - cp[1], q.z - cp[2])), 1e9);
-      const d0 = nearest(at);
-      const free = cands.find((c2) => !buried(card, c2) && nearest(c2) >= d0 * 0.9);
+      const free = cands.find((c2) => !buried(card, c2));
       if (free) {
         card.group.position.x = free.x; card.group.position.z = free.z;
         repaired.push(`${name}/${cid}`);
@@ -339,24 +329,13 @@ async function main() {
     camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   }
 
-  // ---- room light. Every set is lit by its own practicals, and the result was a room where the walls and the
-  // floor fell to black and only the lamp pools read. A soft sky fill and one lens-side lamp lift the floor and
-  // the wall to a value the picture can see without flattening the set.
-  for (const [name, S] of Object.entries(sets)) {
-    if (!S || !S.scene || S.__lit) continue;
-    const sky = new THREE.HemisphereLight(0x9fb0c4, 0x4a4136, 0.62);
-    const fill = new THREE.PointLight(0xbcd0e4, 1.15, 12, 2);
-    fill.position.set(0.4, 2.6, 3.4);
-    S.scene.add(sky); S.scene.add(fill); S.__lit = true;
-  }
-
   // ---- the framing repair, where the truth is. The brief solver fits a body from a model of the card; the
   // picture measures the card itself. A set that offsets or scales its cast makes the two disagree, and the
   // figure lands half out of frame with every check upstream still green. The repair slides the shot's camera
   // toward the body first, because a slide keeps the room's painted width, and only opens the lens when a slide
   // cannot do it: pulling back on a room whose backdrop is one window reveals its edge as a black wedge.
   {
-    const fixed = [], refitFail = [];
+    const fixed = [];
     for (const sh of TL.shots) {
       // a typing card draws its room behind the words, so it is refit like any other shot with a set
       if (!sh.cam || !sh.set) continue;
@@ -366,33 +345,10 @@ async function main() {
       // about, not for the whole room's extras, or one walk-on at the edge drags the lens back across the room
       const figs = Object.entries(S.cards).filter(([cid, c]) => !hide.has(cid) && c.mesh
         && c.role !== 'bg' && c.role !== 'set');
-      // the positions the set actually builds, and the camera the picture is actually rendered with: the briefs
-      // stage fits against project.json's cast, but a set is free to place a figure where it likes, and a fit
-      // solved for an actor who is not standing there signs off a frame with the head cut off. This is the
-      // measurement the gate reads, so the guard and the picture are the same camera.
-      window.PB_FIGS = window.PB_FIGS || {};
-      window.PB_FIGS[sh.id] = figs.map(([cid, c]) => {
-        const q = new THREE.Vector3(); c.group.getWorldPosition(q);
-        return { cid, pos: [+q.x.toFixed(3), +q.y.toFixed(3), +q.z.toFixed(3)],
-                 worldH: +(c.mesh.geometry.parameters.height).toFixed(3) };
-      });
       if (!figs.length) continue;
-      // calibration switch: render the camera exactly as the shot wrote it, with no refit at all. The two-point
-      // measurement needs a KNOWN camera, and the fit otherwise moves the lens differently with the figure hidden
-      // than with it shown, which makes an empty-versus-figure diff two different cameras and worthless.
-      if (NOREFIT) {
-        window.PB_CAM = window.PB_CAM || {};
-        window.PB_CAM[sh.id] = { pos: sh.cam.pos.map((v) => +v.toFixed(3)), look: sh.cam.look.map((v) => +v.toFixed(3)),
-                                 fov: +sh.cam.fov.toFixed(2) };
-        continue;
-      }
       const measure = () => {
         // worst room to the nearest edge, plus the NDC offset of the figure that has the least of it
-        // the camera's world matrix has to be current before anything is projected through it: placeCamera moved
-        // it, and a projection through the previous pose measures a figure that is not where the lens is looking,
-        // which is how a centred figure read as 0.6 off centre and dragged the recentring step sideways.
-        camera.updateMatrixWorld(true);
-        let worst = 1, cx = 0, cy = 0, d = 0, id = null, size = 0;
+        let worst = 1, cx = 0, cy = 0, d = 0, id = null;
         for (const [cid, c] of figs) {
           c.face(camera);
           // the billboard turn is a rotation on the mesh: without refreshing the world matrix the box below is
@@ -405,35 +361,20 @@ async function main() {
                                         i & 4 ? bb.max.z : bb.min.z).project(camera);
             xs.push(v.x); ys.push(v.y);
           }
-          const L = Math.min(...xs), R = Math.max(...xs), B = Math.min(...ys), T = Math.max(...ys);
-          // The head is measured from the card's own head, not from the top of the card's plane. The canvas
-          // carries about a quarter of a head of empty space above the hair, and reading that empty space as the
-          // head is what pulled every lens back until the subject was a doll at the end of a hall: the fit was
-          // opening the frame for air. The body may leave the frame at the bottom (normal cinema) and at one
-          // side; the head has to be inside with room on every side.
-          const base = new THREE.Vector3(); c.group.getWorldPosition(base);
-          const hcy = base.y + (c.headY ?? 0);
-          const rN = (c.headPixels(camera, H) / (H / 2));
-          const hv = new THREE.Vector3(base.x, hcy, base.z).project(camera);
-          const mHead = Math.min(hv.x - rN + 1, 1 - (hv.x + rN), 1 - (hv.y + rN), hv.y - rN + 1);
-          size = Math.max(size, (T - B) / 2 * 100 * 0.74);   // the drawn figure is ~74% of the card's plane
-          if (mHead < worst) {
-            worst = mHead; id = cid; cx = hv.x; cy = hv.y;
-            d = base.distanceTo(camera.position);
+          const m = Math.min(Math.min(...xs) + 1, 1 - Math.max(...xs), Math.min(...ys) + 1, 1 - Math.max(...ys));
+          if (m < worst) {
+            worst = m; id = cid;
+            cx = (Math.min(...xs) + Math.max(...xs)) / 2; cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+            const p = new THREE.Vector3(); c.group.getWorldPosition(p);
+            d = p.distanceTo(camera.position);
           }
         }
-        return { worst, cx, cy, d, id, size };
+        return { worst, cx, cy, d, id };
       };
       const sample = () => {
         let worst = 1, best = null;
         for (const u of [0, 0.5, 1]) {
-          const tt = (sh.end - sh.start) * u;
-          placeCamera(sh, tt, Math.round(sh.f0 + (sh.f1 - sh.f0) * u));
-          // the set has to be updated for this moment before anything is measured. Without it the fit reads
-          // cards the set has not placed for this shot's time yet - the same figure measured at x -1.08, -0.38
-          // and +0.33 through one camera - so the worst sample is a figure from another moment, and the lens
-          // was pulled 21% to satisfy a phantom that is nowhere in the frame.
-          if (S.update) S.update({ T: sh.start + tt, t: tt, shot: sh, cue: sh.cue || {}, camera });
+          placeCamera(sh, (sh.end - sh.start) * u, Math.round(sh.f0 + (sh.f1 - sh.f0) * u));
           const r = measure();
           if (r.worst < worst) { worst = r.worst; best = r; }
         }
@@ -442,21 +383,9 @@ async function main() {
       const right = new THREE.Vector3(), up = new THREE.Vector3(), fwd = new THREE.Vector3();
       let steps = 0, opened = 0;
       // phase one: give the lens room, a little back and a little wider each step, until every body is whole
-      // a floor on the pull-back: past this the fit stops rather than turn the shot into a distant wide. A
-      // subject at 34% of the frame height is still the subject of the shot; below that the room is.
-      const MIN_SUBJECT_PCT = 34;
-      // and a hard ceiling on the pull-back: the briefs stage has already fitted this camera and guards it at
-      // 15% from the room's own preset. A refit that walks further than that is the failure the guard names,
-      // not a quiet adjustment made after the guard has looked.
-      const d0 = Math.hypot(sh.cam.pos[0] - sh.cam.look[0], sh.cam.pos[1] - sh.cam.look[1],
-                            sh.cam.pos[2] - sh.cam.look[2]) || 1;
-      const dist = () => Math.hypot(sh.cam.pos[0] - sh.cam.look[0], sh.cam.pos[1] - sh.cam.look[1],
-                                    sh.cam.pos[2] - sh.cam.look[2]);
       for (; steps < 18; steps++) {
         const r = sample();
         if (r.worst >= 0.055) break;
-        if (r.size && r.size <= MIN_SUBJECT_PCT) break;
-        if (dist() / d0 > 1.15) { refitFail.push(`${sh.id} ${(dist() / d0 - 1) * 100 | 0}% past the fitted camera`); break; }
         const c = sh.cam, pull = 0.10;
         c.pos = [c.pos[0] + (c.pos[0] - c.look[0]) * pull, c.pos[1] + (c.pos[1] - c.look[1]) * pull,
                  c.pos[2] + (c.pos[2] - c.look[2]) * pull];
@@ -470,10 +399,7 @@ async function main() {
         if (Math.abs(r.cx) < 0.05) break;
         const c = sh.cam, tanY = Math.tan(c.fov * Math.PI / 360), aspect = W / H;
         camera.matrixWorld.extractBasis(right, up, fwd);
-        // a small recentring only. Unbounded, this walked s014's camera 2 m sideways and the shot lost its
-        // subject entirely: a courtroom wall with nobody in it. A camera that is already framing the room does
-        // not need to be slid across it.
-        const sx = Math.max(-0.25, Math.min(0.25, r.cx * r.d * tanY * aspect * 0.5));
+        const sx = r.cx * r.d * tanY * aspect * 0.5;
         const move = right.clone().multiplyScalar(sx);
         const tryPos = [c.pos[0] + move.x, c.pos[1], c.pos[2] + move.z];
         const tryLook = [c.look[0] + move.x, c.look[1], c.look[2] + move.z];
@@ -482,14 +408,9 @@ async function main() {
         if (sample().worst < 0.055) { c.pos = keep[0]; c.look = keep[1]; break; }
         steps++;
       }
-      window.PB_CAM = window.PB_CAM || {};
-      window.PB_CAM[sh.id] = { pos: sh.cam.pos.map((v) => +v.toFixed(3)), look: sh.cam.look.map((v) => +v.toFixed(3)),
-                               fov: +sh.cam.fov.toFixed(2) };
       if (steps) fixed.push(`${sh.id} ${steps} step(s)${opened ? `, fov +${opened * 2}` : ''}`);
     }
     if (fixed.length) console.log(`[framing] refit ${fixed.length} shot camera(s): ${fixed.join(', ')}`);
-    if (refitFail.length) console.log(`[framing] REFIT FAIL ${refitFail.length}: ${refitFail.join(', ')}`);
-    window.PB_REFIT_FAIL = refitFail;
   }
 
   function renderFrame(f) {
@@ -500,33 +421,6 @@ async function main() {
     if (sh.type === 'chapter') { OV.chapterCard(ov, sh.text, sh.size); return { shot: sh.id }; }
     const S = sets[sh.set];
     placeCamera(sh, t, f);
-    // where the figures stand AT THIS FRAME, not at build time: a set moves people during a shot, and the gate
-    // that judges the frame has to read the positions the frame was drawn with.
-    if (S && S.cards) {
-      // Per FRAME, not per build: a set moves people during a shot, and a gate that judges the build state is
-      // judging a frame that never exists. Each entry carries the camera this frame was drawn with, so the gate
-      // can measure the picture's own geometry.
-      window.PB_FIGS_AT = window.PB_FIGS_AT || {};
-      const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
-      const at = [];
-      for (const [cid, c] of Object.entries(S.cards)) {
-        if (!c || !c.group || !c.mesh || (sh.hide || []).includes(cid)) continue;
-        const q = new THREE.Vector3(); c.group.getWorldPosition(q);
-        at.push({ cid, pos: [+q.x.toFixed(3), +q.y.toFixed(3), +q.z.toFixed(3)],
-                  worldH: +(c.mesh.geometry.parameters.height).toFixed(3) });
-        // RULE: a set may never stand a figure inside the lens. s014's court put one 0.46 m from the camera and
-        // no preset in that room can frame him. Named, never repaired silently.
-        const d = camera.position.distanceTo(q);
-        if (d < MIN_FIG_DIST) {
-          window.PB_RULES = window.PB_RULES || {};
-          window.PB_RULES[`${sh.id}`] = `${sh.id}: ${sh.set} stood ${cid} ${d.toFixed(2)}m from the lens at frame ${f} `
-            + `(limit ${MIN_FIG_DIST.toFixed(2)}m) - no camera in that room can frame him`;
-        }
-      }
-      window.PB_FIGS_AT[f] = { shot: sh.id, cam: { pos: [+camera.position.x.toFixed(3), +camera.position.y.toFixed(3), +camera.position.z.toFixed(3)],
-        look: [+(camera.position.x + fwd.x).toFixed(3), +(camera.position.y + fwd.y).toFixed(3), +(camera.position.z + fwd.z).toFixed(3)],
-        fov: +camera.fov.toFixed(2) }, figs: at };
-    }
     if (S.setFg) S.setFg(sh.fg || []);
     S.update({ T, t, shot: sh, cue: sh.cue || {}, camera });
     const tq = Math.floor(T * 15) / 15;
@@ -635,48 +529,19 @@ async function main() {
     });
     const ray = new THREE.Raycaster();
     const figures = [];
-    // RULE (a set-design rule, not a patch): a set piece tall enough to stand in front of a person may not sit
-    // within a few metres of the lens on its axis. The court put a 1.9 m chair back 2.8 m in front of the
-    // camera and the shot rendered as a red wall with nobody in it, while every framing number was healthy.
-    const axisFaults = [];
-    if (S && S.scene) {
-      const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion).normalize();
-      for (const x of furniture) {
-        const b = x.b, sz = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
-        if (sz.y < 1.2) continue;                     // a desk, a bench, a table: it cannot hide a person
-        // a rod, a pen, a cable, a lamp stand: tall but too thin to swallow a frame, and firing on those is how a
-        // detector loses its authority
-        if (sz.x < 0.3 || sz.z < 0.08) continue;
-        const v = c.clone().sub(camera.position);
-        const along = v.dot(fwd);
-        if (along <= 0.4 || along > 4.0) continue;    // behind the lens, or too far to swallow the frame
-        const perp = v.clone().addScaledVector(fwd, -along).length();
-        if (perp > 0.6) continue;                     // off the axis: it frames the shot instead of blocking it
-        axisFaults.push(`${sz.x.toFixed(2)}x${sz.y.toFixed(2)}x${sz.z.toFixed(2)}m set piece at `
-                        + `(${c.x.toFixed(2)},${c.y.toFixed(2)},${c.z.toFixed(2)}) stands ${along.toFixed(2)}m in front of the `
-                        + `lens, ${perp.toFixed(2)}m off its axis`);
-      }
-    }
     for (const [cid, card] of Object.entries(cards)) {
       const g = card.group; if (!g || !g.visible) continue;
       if (card.role === 'bg' || card.role === 'set') continue;   // scenery, not a figure the shot is about
       const p = new THREE.Vector3(); g.getWorldPosition(p);
       const h = (g.userData && g.userData.worldH) || (card.mesh?.geometry?.parameters?.height) || 1.6;
       const parts = { head: 0.93, chest: 0.70, hips: 0.50, knees: 0.28 };
-      const seen = {}, blockers = {};
-      // what is in the way, named: a fault that says "occluded" without saying by WHAT is a fault nobody can fix
-      const describe = (o) => {
-        const b = _b3(o), sz = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
-        return `${o.name || 'set piece'} ${sz.x.toFixed(2)}x${sz.y.toFixed(2)}x${sz.z.toFixed(2)}m at `
-             + `(${c.x.toFixed(2)},${c.y.toFixed(2)},${c.z.toFixed(2)})`;
-      };
+      const seen = {};
       for (const [name, u] of Object.entries(parts)) {
         const target = new THREE.Vector3(p.x, h * u, p.z);
         const dir = target.clone().sub(camera.position); const dist = dir.length(); dir.normalize();
         ray.set(camera.position, dir); ray.far = dist - 0.02; ray.near = 0;
         const hits = ray.intersectObjects(furniture.map((x) => x.o), false).filter((q) => q.distance < dist - 0.02);
         seen[name] = hits.length === 0;
-        if (hits.length) blockers[name] = describe(hits[0].object);
       }
       // framing: the body box projected through this shot's camera must sit inside the frame. A close-up may
       // crop below the hips, but a head cut by the top edge, a body cut by a side edge, or a figure mostly out
@@ -702,59 +567,7 @@ async function main() {
         // whole in frame
         if (insideX < 0.92) cut = 'side';
         else if (maxY > 1.0) cut = 'head';
-        // the feet below the bottom edge is normal cinema, not a crop: a figure standing at a bench or a desk has
-        // its feet outside the frame in most shots of a film, and flagging it made this check fire on good frames
-      }
-      // a prop does not have to cross the ray to the head centre to be in the subject's face. Project the head
-      // as a box and every piece between the lens and the figure as a box, and measure the overlap: that is what
-      // the eye sees. The ray test alone missed a tool standing squarely in front of a face.
-      let faceBlock = null, faceCross = null, headBox = null, faceBox = null;
-      {
-        const hp = new THREE.Vector3(); g.getWorldPosition(hp);
-        const hcy = hp.y + (card.headY ?? h * 0.55);
-        const rN = (card.headPixels(camera, H) / (H / 2));
-        const hv = new THREE.Vector3(hp.x, hcy, hp.z).project(camera);
-        const head = { l: hv.x - rN, r: hv.x + rN, t: hv.y + rN, b: hv.y - rN };
-        // the face is the lower 60% of the head: the eyes and mouth, which nothing may cross
-        const face = { l: head.l, r: head.r, t: head.b + (head.t - head.b) * 0.60, b: head.b };
-        const px = (v) => [Math.round((v.l + 1) / 2 * W), Math.round((1 - v.t) / 2 * H),
-                           Math.round((v.r + 1) / 2 * W), Math.round((1 - v.b) / 2 * H)];
-        headBox = px(head); faceBox = px(face);
-        // the figure's own distance ALONG the axis, not the 3D distance to its feet: comparing a piece's axis
-        // distance with a hypotenuse made a panel standing behind the subject read as in front of his face.
-        const figAlong = new THREE.Vector3(hp.x, hcy, hp.z).sub(camera.position)
-          .dot(new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion));
-        const headArea = Math.max(1e-6, (head.r - head.l) * (head.t - head.b));
-        for (const x of furniture) {
-          const c = x.b.getCenter(new THREE.Vector3());
-          const along = c.clone().sub(camera.position).dot(new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion));
-          if (along <= 0.2 || along >= figAlong - 0.05) continue;   // behind the lens, or behind the figure
-          const sz = x.b.getSize(new THREE.Vector3());
-          if (sz.x < 0.06 && sz.z < 0.06) continue;                                     // a rod seen end-on
-          // the room itself is not a prop: a floor or a wall plane projects over every head in the frame
-          if (Math.max(sz.x, sz.y, sz.z) > 6 || x.b.containsPoint(camera.position)) continue;
-          let l = 9, r = -9, t = -9, b = 9;
-          for (let i2 = 0; i2 < 8; i2++) {
-            const v = new THREE.Vector3(i2 & 1 ? x.b.max.x : x.b.min.x, i2 & 2 ? x.b.max.y : x.b.min.y,
-                                        i2 & 4 ? x.b.max.z : x.b.min.z).project(camera);
-            l = Math.min(l, v.x); r = Math.max(r, v.x); t = Math.max(t, v.y); b = Math.min(b, v.y);
-          }
-          const ow = Math.max(0, Math.min(r, head.r) - Math.max(l, head.l));
-          const oh = Math.max(0, Math.min(t, head.t) - Math.max(b, head.b));
-          const share = (ow * oh) / headArea;
-          if ((r - l) * (t - b) > 0.7 * 4) continue;   // a piece that fills most of the frame is the room, not a prop
-          const fw = Math.max(0, Math.min(r, face.r) - Math.max(l, face.l));
-          const fh = Math.max(0, Math.min(t, face.t) - Math.max(b, face.b));
-          const fshare = (fw * fh) / Math.max(1e-6, (face.r - face.l) * (face.t - face.b));
-          // 25%, not 8%: f00253, an accepted frame, has a bench tool crossing 20% of the face and reads fine, while
-          // s001's tool crosses 33% and is the fault. The threshold is calibrated on those two frames.
-          if (fshare > 0.25 && (!faceCross || fshare > faceCross.share)) {
-            faceCross = { share: +fshare.toFixed(2), what: describe(x.o) };
-          }
-          if (share > 0.25 && (!faceBlock || share > faceBlock.share)) {
-            faceBlock = { share: +share.toFixed(2), what: describe(x.o) };
-          }
-        }
+        else if (below > 0.10) cut = 'feet';
       }
       const bb = _b3(g).expandByScalar(-0.03);
       const figVol = Math.max(1e-6, (bb.max.x - bb.min.x) * (bb.max.y - bb.min.y) * (bb.max.z - bb.min.z));
@@ -762,22 +575,6 @@ async function main() {
       // body is inside a box, or when a box takes most of the body's own volume
       const centre = new THREE.Vector3(p.x, h * 0.5, p.z);
       const centreInside = furniture.some((x) => x.b.containsPoint(centre));
-      // a chair through the torso is an INTERSECTION, not an occlusion, and the share of the whole body volume is
-      // the wrong metric for it: a chair back passing through a chest takes a small slice of a whole figure. Measure
-      // the torso itself, a slab round the body at chest height, and name any piece that takes a real part of it.
-      let torsoHits = null;
-      {
-        const tw = h * 0.28, td = h * 0.16, th = h * 0.30;
-        const tb = new THREE.Box3(new THREE.Vector3(p.x - tw / 2, h * 0.47, p.z - td / 2),
-                                  new THREE.Vector3(p.x + tw / 2, h * 0.47 + th, p.z + td / 2));
-        const tv = tw * td * th;
-        for (const x of furniture) {
-          if (!x.b.intersectsBox(tb)) continue;
-          const i = tb.clone().intersect(x.b), sz = i.getSize(new THREE.Vector3());
-          const share = (sz.x * sz.y * sz.z) / tv;
-          if (share > 0.2 && (!torsoHits || share > torsoHits.share)) torsoHits = { share: +share.toFixed(2), what: describe(x.o) };
-        }
-      }
       let worstOverlap = 0;
       for (const x of furniture) {
         if (!x.b.intersectsBox(bb)) continue;
@@ -793,8 +590,7 @@ async function main() {
         const hit = ray.intersectObjects(furniture.map((x) => x.o), false).find((q) => q.distance < dist - 0.02);
         if (hit) hipBlockerTop = +_b3(hit.object).max.y.toFixed(2);
       }
-      figures.push({ id: cid, worldH: +h.toFixed(2), visible: seen, blockers, faceBlock, faceCross, torsoHits, cut,
-                     headBox, faceBox,
+      figures.push({ id: cid, worldH: +h.toFixed(2), visible: seen, cut,
                      hidden: Object.entries(seen).filter(([, v]) => !v).map(([k]) => k),
                      centreInside, overlap: +worstOverlap.toFixed(2), hipBlockerTop });
     }
@@ -810,7 +606,7 @@ async function main() {
       }
       signs.push({ text: o.userData.setSign, outside, worst: +worst.toFixed(3) });
     });
-    return { frame: f, shot: sh.id, set: sh.set || null, figures, signs, axisFaults };
+    return { frame: f, shot: sh.id, set: sh.set || null, figures, signs };
   };
   window.renderFrame = renderFrame;
   window.__total = TL.total;

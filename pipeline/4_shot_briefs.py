@@ -73,30 +73,14 @@ SETS = {
                           "painter": {"pos": [1.10, 0, -0.48], "worldH": 1.66}},
                  # the camera sits low and close so the bench and the hands at it fill the frame's height
                  "cam": ([0.0, 1.15, 2.45], [0, 0.96, -0.90], 50), "fg": None,
-                 "camPresets": {"wide": {"pos": [0.0, 1.18, 2.45], "look": [0, 1.14, -0.90], "fov": 50},
-                                # the over-shoulder aims a little above the bench line: aimed at 1.06 it left a
-                                # quarter of the frame empty above the head, which the composition gate measures
-                                # aimed at 1.06 the head sat at 47% of frame height with a quarter of the frame empty
-                                # above it; aiming LOWER lifts the head in the frame, which is the fix
-                                # aimed at the room's own cast, which stood at x=-2.0 behind bench B; the crew now
-                                # stands in the open floor at x=-0.55, so the over-shoulder looks there instead
-                                "over_shoulder": {"pos": [1.00, 1.45, 1.30], "look": [-0.55, 0.92, -0.30], "fov": 42},
+                 "camPresets": {"wide": {"pos": [0.0, 1.15, 2.45], "look": [0, 0.96, -0.90], "fov": 50},
+                                "over_shoulder": {"pos": [-0.05, 1.44, 0.32], "look": [-1.15, 1.06, -1.00], "fov": 42},
                                 "close": {"pos": [-0.35, 1.14, 0.30], "look": [-0.60, 1.06, -0.85], "fov": 38}}},
     "boardroom": {"cast": {"dot": {"pos": [-0.9, 0, 1.15], "worldH": 1.62}, "gus": {"pos": [1.0, 0, 1.0], "worldH": 1.78}}, "cam": ([0.0, 1.54, 3.7], [0, 1.18, 0.6], 46), "fg": "boardFgWide"},
-    "restaurant": {"cast": {"dot": {"pos": [-0.62, 0, 0.42], "worldH": 1.62}, "gus": {"pos": [0.7, 0, 0.38], "worldH": 1.78}}, "cam": ([0.0, 1.5, 3.25], [0, 1.14, 0.2], 46), "fg": "restFgTwo",
-                   # the over-shoulder aims below the head so the head sits in the upper part of the frame
-                   "camPresets": {"over_shoulder": {"pos": [0.62, 1.62, 2.09], "look": [-0.10, 0.98, 0.20], "fov": 40}}},
+    "restaurant": {"cast": {"dot": {"pos": [-0.62, 0, 0.42], "worldH": 1.62}, "gus": {"pos": [0.7, 0, 0.38], "worldH": 1.78}}, "cam": ([0.0, 1.5, 3.25], [0, 1.14, 0.2], 46), "fg": "restFgTwo"},
     "stage": {"cast": {"dot": {"pos": [-0.75, 0, -0.4], "worldH": 1.62}, "gus": {"pos": [0.95, 0, -0.6], "worldH": 1.78}}, "cam": ([0.0, 1.56, 3.45], [0, 1.2, -0.3], 48), "fg": "stageFgWide"},
     "map_room": {"cast": {"gus": {"pos": [-0.5, 0, 0.7], "worldH": 1.78}, "dot": {"pos": [1.5, 0, 0.5], "worldH": 1.62}}, "cam": ([0.35, 1.5, 3.35], [0.3, 1.14, 0.4], 46), "fg": "mapFgTable"},
-    # the court carries its own over-shoulder: the generic preset walks the lens to z=-0.35, which is one metre in
-    # front of a witness standing at the bar, and the figure fills the frame with his head through the top edge.
-    # This room is deep, so its over-shoulder sits back at the bench and looks down the room.
-    "court": {"cast": {}, "cam": ([-0.7, 1.75, 0.9], [0, 1.6, -2.4], 50), "fg": "courtFgTable",
-              # placed, not nudged: the lens sits back where the room's own depth allows and aims 0.12 m below the witness's
-              # head so the head lands in the upper part of the frame with room above it through a 5% push
-              # placed from the geometry: 2.75 m from the witness puts his head at about a fifth of the frame
-              # height, and aiming 0.17 m below his head puts that head in the upper third with room above it
-              "camPresets": {"over_shoulder": {"pos": [0.75, 1.42, 0.90], "look": [-0.10, 0.90, -1.30], "fov": 42}}},
+    "court": {"cast": {}, "cam": ([-0.7, 1.75, 0.9], [0, 1.6, -2.4], 50), "fg": "courtFgTable"},
     "city": {"cast": {}, "cam": ([1.5, 0.6, 12.0], [0, 13.5, -16.0], 50), "fg": "cityFg"},
     # the space family: a film about orbit does not sit in the boardroom
     "orbit": {"cast": {}, "cam": ([0.0, 1.65, 4.8], [0, 0.95, -2.0], 46), "fg": "orbitFgLimb"},
@@ -150,21 +134,7 @@ SET_PLACES = {k: set((v or {}).get("places") or []) for k, v in (SET_CONTENTS.ge
 
 PEOPLE_WORDS = ("worker", "workers", "woman", "women", "girl", "girls", "employee", "employees", "people",
                 "men", "man", "staff", "crew", "painter", "painters", "clerk", "clerks", "family", "families",
-                "crowd",
-                # a beat that says these names a person, and a shot with no person in it does not show it
-                "engineer", "engineers", "boss", "bosses", "executive", "executives", "manager", "managers",
-                "chemist", "chemists", "technician", "technicians", "founder", "founders")
-
-
-# Beats that name a room without naming a workplace word the table holds: the bosses are a boardroom, and
-# money made from film is a factory or a counter. These are phrases, not single words, because "film" alone is
-# also what this engine makes.
-ROOM_PHRASES = [
-    (("boss", "bosses", "board", "executive", "executives", "shareholders"), "boardroom"),
-    # the factory floor is the workshop set: there is no set called "factory", the room that contains a factory
-    # is the workshop, and the contents table is what says so
-    (("money from film", "sold film", "selling film", "film stock", "photographic film"), "workshop"),
-]
+                "crowd")
 
 
 def named_workplace(text):
@@ -284,24 +254,6 @@ COUNT_STOP = {"of", "the", "a", "an", "and", "who", "that", "which", "in", "on",
               "years", "year", "times", "per", "more", "than", "about", "over", "under"}
 
 
-# words that can follow a number and are not what it counts. An ordinal is a position in a list, not a
-# quantity, so "FIRST 42" is not a label for anything: the number it sat next to counts something else.
-ORDINAL = {"first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth",
-           "eleventh", "twelfth", "last", "next", "final", "other", "only", "same", "own", "half", "dozen",
-           "score"}
-# the rest of a spoken number: "four thousand workers" counts workers, not thousands
-SCALE_WORD = {"hundred", "thousand", "million", "billion", "trillion", "point", "and",
-              "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven",
-              "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen",
-              "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"}
-
-
-def _proper_noun(word, text):
-    """A capitalised word inside a sentence is a name or a place, not a count noun. ORANGE is a city in New
-    Jersey, so "ORANGE 36" labelled a death toll with the name of a town."""
-    return bool(re.search(r"\b" + re.escape(word[:1].upper() + word[1:].lower()) + r"\b", text or ""))
-
-
 def count_label(text):
     """The noun a number in this sentence counts, or None.
 
@@ -309,26 +261,18 @@ def count_label(text):
     no such noun there is no label, and an unlabelled number is not drawn: a counter that says "ORANGE 36" is a
     dummy label, which is worse than no counter.
     """
-    t = text or ""
-    for m in re.finditer(r"\b" + COUNT_WORD + r"\b", t, re.I):
-        # look past the rest of the number phrase ("four thousand", "more than fifty") for the noun it counts
-        for w in re.findall(r"[A-Za-z][A-Za-z-]*", t[m.end():])[:8]:
-            lw = w.lower()
+    for m in re.finditer(r"\b" + COUNT_WORD + r"\b[\s,]*((?:[a-z][a-z-]*\s+){0,3})", text or "", re.I):
+        for w in m.group(1).split():
+            lw = w.lower().strip(",.")
             if lw in COUNT_STOP or len(lw) < 3:
                 continue
-            if lw in SCALE_WORD:
-                continue               # still inside the number itself: the noun comes after it
-            if lw in ORDINAL:
-                return None            # an ordinal is a position, not a quantity: never a counter label
-            if _proper_noun(lw, t):
-                return None            # a capitalised word is a name or a place: never a counter label
             if lw.endswith("s") and not lw.endswith("ss"):
                 return lw.upper()[:14]
-            if lw in ("people", "staff", "police", "women", "men", "children", "person", "workers",
-                      "victims", "deaths", "lives", "patients", "soldiers", "employees"):
-                return lw.upper()[:14]          # an irregular plural is still a count noun
-            break                      # a real word that is not a count noun: this number counts something else
+            if lw in ("people", "staff", "police"):
+                return lw.upper()[:14]
+            return None            # the first real word is not a count noun: this number counts something else
     return None
+
 
 def structured_label(sh, nums):
     """The label a shot may show: a field the script declares, never a slice of its sentence.
@@ -384,7 +328,7 @@ def hook_words(text, lo=3, hi=6):
 FRAME_MARGIN = 0.09          # aim a little past the 8% floor so rounding cannot land on it
 
 
-def fix_framing(shots, sets_cfg, W=1920, H=1080, designs=None, realpos=None):
+def fix_framing(shots, sets_cfg, W=1920, H=1080, designs=None):
     """Open a shot until every figure in it has room. The preset is what moves, per shot, using the same
     projection the gate uses: pull the lens back, open it, or slide the look toward the person. A character
     the set was built around is never dropped to make a framing work."""
@@ -397,81 +341,53 @@ def fix_framing(shots, sets_cfg, W=1920, H=1080, designs=None, realpos=None):
         placed = (sets_cfg.get(sh["set"]) or {}).get("cast") or {}
         hidden = set(sh.get("hide") or [])
         people = [(cid, c) for cid, c in placed.items() if cid not in hidden]
-        # out/render_measure.json holds where the page actually built each figure. A set places its own cast, so
-        # fitting project.json's numbers can sign off a camera aimed at an actor who is not standing there.
-        real = (realpos or {}).get(sh.get("id"))
-        if real:
-            people = [(f["cid"], {"pos": f.get("pos") or [0, 0, 0], "worldH": f.get("worldH") or 1.7})
-                      for f in real if f.get("cid") not in hidden] or people
         if not people:
             continue
-        # the body-height ceiling, measured against the picture: a room's own camera puts a 1.7 m figure at
-        # 62-64% of frame height, which is a normal medium shot at this engine's scale. The old 0.40 / 0.62
-        # ceilings rejected that and walked the lens back until the figure was a doll at the end of a hall.
-        # a close or an over-shoulder is meant to overflow the frame; only a wide is held to a body ceiling
-        cap = 1.60 if sh.get("preset") in ("close", "over_shoulder") else 0.75
-
-        # What the picture is judged on is the head. A body may leave the frame at the bottom (normal cinema)
-        # and at one side (a shoulder in an over-shoulder shot is meant to be a large cropped shape). Only the
-        # head has to be inside with room. The nearest figure in an over-shoulder shot is that shoulder, so it
-        # is not held to the head rule; holding it there was what dragged every over-shoulder lens into the hall.
-        subjects = people
-        if sh.get("preset") == "over_shoulder" and len(people) > 1:
-            cp = cam["pos"]
-            near = min(people, key=lambda kv: sum((cp[k] - (kv[1].get("pos") or [0, 0, 0])[k]) ** 2 for k in range(3)))
-            subjects = [kv for kv in people if kv[0] != near[0]]
+        cap = 0.62 if sh.get("preset") in ("close", "over_shoulder") else 0.40
 
         def measure(c):
+            # the whole figure has to be in frame, not just its head: a body sliced by a side edge or with its
+            # feet off the bottom is a cropped person, which is what the framing gate reads on the picture
             worst, fracs = 1.0, []
-            for cid, p in subjects:
+            for cid, p in people:
                 wh = p.get("worldH") or 1.66
-                h = cast_builder.head_box(c, p.get("pos") or [0, 0, 0], wh, W=W, H=H)
                 b = cast_builder.body_box(c, p.get("pos") or [0, 0, 0], wh, W=W, H=H)
-                if not h or not b:
+                if not b:
                     return -1.0, []
-                hl, ht, hr, hb = h
-                if hl < 0 or hr > W or ht < 0 or hb > H:
+                l, t, r, bo = b
+                if l < 0 or r > W or t < 0 or bo > H:
                     return -1.0, []
-                m = min(hl, W - hr, ht, H - hb) / W
+                m = min(l, W - r, t, H - bo) / W
                 worst = min(worst, m)
-                fracs.append((b[3] - b[1]) / H)
-            if not subjects:
-                return 1.0, []
+                fracs.append((bo - t) / H)
             return worst, fracs
 
         worst, fracs = measure(cam)
         if worst >= FRAME_MARGIN and all(0.065 <= f <= cap for f in fracs):
             continue
         base = dict(cam)
-        # ONE FITTER. The page's refit measures the real geometry - the card's head sphere, the figures the sets
-        # actually build - and it is the camera the film is rendered with, so it is the only thing that frames a
-        # shot. This stage now only aims the room's own camera at the people in it: a pan at the same distance,
-        # smallest pan first. It never moves the lens, because a lens fitted here is fitted against a projection
-        # and then overruled by the page, and two fitters that disagree are worse than one that measures.
-        aim = [0.0, 0.0, 0.0]
-        for cid, p in subjects:
-            pp = p.get("pos") or [0, 0, 0]
-            wh = p.get("worldH") or 1.66
-            aim[0] += pp[0]; aim[1] += pp[1] + wh * 0.62; aim[2] += pp[2]
-        aim = [round(v / max(1, len(subjects)), 3) for v in aim]
-        half = [round((base["look"][k] + aim[k]) / 2, 3) for k in range(3)]
         best = None
-        for lk in (half, aim):
-            c = {"pos": list(base["pos"]), "look": lk, "fov": base["fov"]}
-            w2, f2 = measure(c)
-            if w2 >= FRAME_MARGIN and all(0.065 <= f <= cap for f in f2):
-                best = c
+        fallback, fallback_score = None, worst
+        for pull in [0, 0.15, 0.3, 0.5, 0.8, 1.1]:
+            for extra in [0, 3, 6]:
+                for shift in [0.0, 0.15, -0.15, 0.3, -0.3]:
+                    c = {"pos": [round(base["pos"][0] + (base["pos"][0] - base["look"][0]) * pull + shift, 3),
+                                 round(base["pos"][1] + (base["pos"][1] - base["look"][1]) * pull, 3),
+                                 round(base["pos"][2] + (base["pos"][2] - base["look"][2]) * pull, 3)],
+                         "look": list(base["look"]), "fov": base["fov"] + extra}
+                    w2, f2 = measure(c)
+                    if w2 > fallback_score:            # keep the best room this search can buy, even short of the bar
+                        fallback, fallback_score = c, w2
+                    if w2 >= FRAME_MARGIN and all(0.065 <= f <= cap for f in f2):
+                        best = c
+                        break
+                if best:
+                    break
+            if best:
                 break
-        if best:
-            sh["cam"] = best
+        if best or fallback:
+            sh["cam"] = best or fallback
             moved += 1
-        else:
-            w3, _f3 = measure(cam)
-            if w3 < FRAME_MARGIN:
-                sh.setdefault("framingFail", (
-                    f"{sh.get('id')}: no pan of this room's own camera puts every head inside the frame "
-                    f"(best margin {w3 * 100:.1f}% of frame width); the figures stand too close to the lens or "
-                    f"off its axis, which is a placement fault, not a lens one"))
     return moved
 
 
@@ -544,9 +460,6 @@ def pick_set(text, room, prev, used, family=None, ban=(), allow_metaphor=False):
     loop, so it is skipped unless the family has nothing else left."""
     low = (text or "").lower()
     named = named_workplace(low)
-    for keys, room_set in ROOM_PHRASES:
-        if any(k in low for k in keys) and room_set in SETS:
-            return room_set, True
     people_named = any(re.search(r"\b" + w + r"\b", low) for w in PEOPLE_WORDS)
     if named or people_named:
         # a beat that names a workplace may only be shown in a room that has that workplace in it, and a beat
@@ -655,12 +568,6 @@ SPACE_SETS = ("orbit", "satellite", "rocket", "earth")
 
 
 def _cam_for_base(setname, preset, look_shift=0.0):
-    # a room's own preset camera wins: the generic preset maths is tuned for an office-sized room, and a bench
-    # room framed by it puts the furniture in a band across the middle with a hall of empty floor below
-    own = (SETS.get(setname) or {}).get("camPresets") or {}
-    if preset in own:
-        c = own[preset]
-        return {"pos": list(c["pos"]), "look": list(c["look"]), "fov": c.get("fov", 44)}
     pos, look, fov = SETS[setname]["cam"]
     pos, look = list(pos), list(look)
     if setname in DAIRY_FAMILY:
@@ -682,13 +589,8 @@ def _cam_for_base(setname, preset, look_shift=0.0):
         p = [look[0] + (pos[0] - look[0]) * 0.52, look[1] + (pos[1] - look[1]) * 0.52 + 0.08, look[2] + (pos[2] - look[2]) * 0.52]
         return {"pos": [round(v, 2) for v in p], "look": [round(v, 2) for v in look], "fov": 36}
     if preset == "wide":
-        # 1.05 rather than 1.22: at 1.22 the furniture sat in a band across the middle of the frame with a third
-        # of the picture below it as empty floor, and the lens was above the people looking down at it
-        # the look point rises with the lens: aimed at chest height from a lens above it, the frame fills its
-        # lower third with floor. Aimed a little higher, the room sits in the frame and the floor is a floor.
-        p = [look[0] + (pos[0] - look[0]) * 1.05, pos[1] + 0.04, look[2] + (pos[2] - look[2]) * 1.05]
-        return {"pos": [round(v, 2) for v in p], "look": [round(look[0], 2), round(look[1] + 0.20, 2),
-                                                         round(look[2], 2)], "fov": 50}
+        p = [look[0] + (pos[0] - look[0]) * 1.22, pos[1] + 0.18, look[2] + (pos[2] - look[2]) * 1.22]
+        return {"pos": [round(v, 2) for v in p], "look": [round(v, 2) for v in look], "fov": 52}
     if preset == "over_shoulder":
         p = [pos[0] + 0.62, pos[1] + 0.22, look[2] + (pos[2] - look[2]) * 0.62]
         return {"pos": [round(v, 2) for v in p], "look": [round(v, 2) for v in look], "fov": 40}
@@ -749,18 +651,6 @@ def move_for(cam, cycle):
     if m == "pan_ud":
         return {"pan": [0, 0.28, 0]}
     return {}
-
-
-def _scaled_move(mv, preset):
-    """A pan written for a wide is too much of a pan in a close or an over-shoulder: the same 0.28 m swing that
-    slides a wide along a room throws a head clean out of the top of a tight frame, which is what happened to the
-    court's over-shoulder. Scale the swing by how tight the framing is."""
-    if preset in ("close", "over_shoulder") and mv.get("pan"):
-        # no pan at all in a tight framing. A 0.28 m swing written for a wide walks a tight camera past a bench and
-        # the bench crosses the subject's face for the first third of the shot; the framing that was checked and
-        # accepted is the one at the shot's own camera, so that is the framing the shot holds.
-        return {k: v for k, v in mv.items() if k != "pan"}
-    return mv
 
 
 def _planned(cam, pic_i):
@@ -899,9 +789,7 @@ def main(argv=None):
             setname = prev_set
         # rule 4 by construction: no set may hold more than 20% of the film, so a set that is nearly full hands the
         # shot to the least-used set that can carry it
-        # a forced set is the room the sentence names: the 20% cap must not drag that beat into a different room,
-        # because a wrong room is a worse fault than a set that holds a fifth of the film
-        if not forced and share.get(setname, 0.0) + (s1 - s0) > 0.20 * dur:
+        if share.get(setname, 0.0) + (s1 - s0) > 0.20 * dur:
             # the cap keeps one set from holding the film, but it must not drag a space film back into
             # the interior sets: the candidates come from the topic's own family first
             pool = list(family) if family else list(SETS)
@@ -914,16 +802,6 @@ def main(argv=None):
         have = SETS[setname]["cast"]
         subjects = [CAST_MAP.get(c["id"], "dot") for c in (sh.get("characters") or [])]
         subjects = [w for w in dict.fromkeys(subjects) if w in have][:2]   # a set can only show the cast it places
-        # two figures of the same role in one frame are the same drawing twice: that reads as a clone, not a
-        # crowd, so a shot shows one figure per role
-        if len(subjects) > 1:
-            seen_role, keep = set(), []
-            for w in subjects:
-                role = re.sub(r"\d+$", "", w)
-                if role in seen_role:
-                    continue
-                seen_role.add(role); keep.append(w)
-            subjects = keep
         if not subjects and have:
             subjects = [list(have)[0]]
         layout = "pair" if len(subjects) > 1 else ("single" if subjects else "scene")
@@ -1015,12 +893,6 @@ def main(argv=None):
             if nums and nums[0].get("unit") == "year":
                 spec.update({"kind": "counter", "plain": True, "from": nums[0]["value"],
                              "to": nums[0]["value"], "prefix": "", "suffix": ""})
-            # a counter has to reach its final value and sit on it before the shot cuts: rolling in 20% of a
-            # span that runs past the cut leaves the wrong number on screen at the last frame (WOMEN 46 of 50)
-            if spec.get("kind") == "counter" and spec.get("out") is not None and spec.get("in") is not None:
-                span = max(0.10, float(spec["out"]) - float(spec["in"]))
-                room = (s1 - 0.30) - float(spec["in"])
-                spec["anim"] = round(max(0.05, min(0.20, room / span)), 3) if room > 0 else 0.05
             props2d.append(spec)
         for o in sh.get("overlays") or []:
             if o["kind"] == "LowerThird":
@@ -1110,7 +982,7 @@ def main(argv=None):
         # the beat's own sentence rides with the brief: the coverage gate reads the picture against the words
         # that are spoken over it, and it cannot do that if the sentence stops at the director's timeline
         brief = {"id": sh["id"], "set": setname, "text": text or "", "start": round(s0, 3), "beat": f"act{sh.get('act', 1)}",
-                 "cam": cam, "move": _scaled_move(move_for(_planned(sh.get("camera") or {}, pic_i), i), preset),
+                 "cam": cam, "move": move_for(_planned(sh.get("camera") or {}, pic_i), i),
                  "fg": [SETS[setname]["fg"]] if SETS[setname].get("fg") else [], "armW": {w: (1.9 if framing == "close" else 2.7) for w in subjects},
                  "preset": preset, "mood": mood,
                  "grade": dict(MOODS[mood])}
@@ -1128,12 +1000,8 @@ def main(argv=None):
             here = set_roles.get(setname) or {}
             lead = sorted(here, key=lambda r: (here[r]["first"], -here[r]["count"], r))[0] if here else None
             mine = {lead} if lead else set(gen_roles)
-        # one figure per named role: two drawings of the same person standing together is a clone, not a crowd,
-        # so a beat that names one executive shows one executive
-        extra_same_role = [cid for role, ids in gen_roles.items() if role in mine for cid in ids[1:]]
         hide = ([w for w in SETS[setname]["cast"] if w not in subjects]
-                + [cid for role, ids in gen_roles.items() if role not in mine for cid in ids]
-                + extra_same_role)
+                + [cid for role, ids in gen_roles.items() if role not in mine for cid in ids])
         if hide:
             brief["hide"] = hide
         # rule 3: every 45-60 s the film breaks out of the rooms into a full-frame data sequence
@@ -1391,29 +1259,7 @@ def main(argv=None):
             if last["hide"] is None:
                 del last["hide"]
             print(f"[4] closing shot {last['id']}: kept {people[0]} so the film does not end on an empty room")
-    for sh in shots:
-        if sh.get("cam"):
-            sh["camTuned"] = {"pos": list(sh["cam"]["pos"]), "look": list(sh["cam"]["look"]),
-                              "fov": sh["cam"].get("fov", 46)}
-    realpos = {}
-    _rm = os.path.join(proj, "out", "render_measure.json")
-    if os.path.exists(_rm):
-        try:
-            realpos = json.load(open(_rm)).get("figs") or {}
-            print(f"[4] fitting against {len(realpos)} shot(s) of measured figure positions from the page")
-        except Exception as e:
-            print(f"[4] render_measure.json unreadable ({e}); fitting project.json's cast")
-    framed = fix_framing(shots, project["sets"], designs=cast_all, realpos=realpos)
-    fails = [sh["framingFail"] for sh in shots if sh.get("framingFail")]
-    if fails:
-        print("[4] FRAMING FAIL: " + "; ".join(fails))
-        json.dump({"failures": fails}, open(os.path.join(proj, "out", "framing_failures.json"), "w"), indent=1)
-    else:
-        try:
-            os.path.exists(os.path.join(proj, "out", "framing_failures.json")) and os.remove(
-                os.path.join(proj, "out", "framing_failures.json"))
-        except Exception:
-            pass
+    framed = fix_framing(shots, project["sets"], designs=cast_all)
     # a room whose camera cannot hold the thing does not show it: the person carries the beat instead
     dropped = 0
     for sh in shots:

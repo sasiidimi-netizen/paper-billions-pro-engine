@@ -1,0 +1,165 @@
+{
+ "topic": "Elon Musk's Starlink Is Eating the Sky",
+ "concept_class": "authored",
+ "place": "",
+ "thing": "Elon Musk's Starlink Is Eating the Sky",
+ "wpm": 160,
+ "acts": [
+  {
+   "act": 1,
+   "title": "Cold open",
+   "beats": [
+    {
+     "id": "c1b0",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "cold_open",
+     "text": "Eleven thousand one hundred and fifty three satellites. Circling the Earth right now. That is more than half of everything in orbit.",
+     "act": 1,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "CounterBoard",
+        "position": "center",
+        "text": "Eleven thousand one hundred and fifty three satellites. Circling the Earth right now. That is more than half of everything in orbit."
+       }
+      ]
+     },
+     "gap_after_ms": 120
+    },
+    {
+     "id": "c1b1",
+     "kind": "black_card",
+     "voice": "narrator",
+     "prosody": "standard",
+     "text": "eleven thousand one hundred and fifty three",
+     "act": 1,
+     "on_screen": {},
+     "gap_after_ms": 500
+    },
+    {
+     "id": "c1b2",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "reveal",
+     "text": "One company put them there. Starlink.",
+     "act": 1,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "CounterBoard",
+        "position": "center",
+        "text": "One company put them there. Starlink."
+       }
+      ]
+     },
+     "gap_after_ms": 150
+    }
+   ]
+  },
+  {
+   "act": 2,
+   "title": "The business",
+   "beats": [
+    {
+     "id": "c2b0",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "text": "Starlink brought in five point two billion dollars last quarter. It kept two point four billion as operating profit.",
+     "act": 2,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "CounterBoard",
+        "position": "center",
+        "text": "Starlink brought in five point two billion dollars last quarter. It kept two point four billion as operating profit."
+       }
+      ]
+     },
+     "gap_after_ms": 150
+    },
+    {
+     "id": "c2b1",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "text": "Thirteen point six million people pay for it. One hundred and seventy four countries.",
+     "act": 2,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "ChartTrack",
+        "position": "center",
+        "text": "Thirteen point six million people pay for it. One hundred and seventy four countries."
+       }
+      ]
+     },
+     "gap_after_ms": 150
+    }
+   ]
+  },
+  {
+   "act": 3,
+   "title": "The cost",
+   "beats": [
+    {
+     "id": "c3b0",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "text": "SpaceX launched thirteen thousand one hundred and eighty two of these satellites. Two thousand and twenty nine have already come down.",
+     "act": 3,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "GaugeProp",
+        "position": "center",
+        "text": "SpaceX launched thirteen thousand one hundred and eighty two of these satellites. Two thousand and twenty nine have already come down."
+       }
+      ]
+     },
+     "gap_after_ms": 150
+    },
+    {
+     "id": "c3b1",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "reveal",
+     "text": "The sky is a business now. And it is still being built.",
+     "act": 3,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "CounterBoard",
+        "position": "center",
+        "text": "The sky is a business now. And it is still being built."
+       }
+      ]
+     },
+     "gap_after_ms": 200
+    },
+    {
+     "id": "c3b2",
+     "kind": "black_card",
+     "voice": "narrator",
+     "prosody": "standard",
+     "text": "five point two billion a quarter",
+     "act": 3,
+     "on_screen": {},
+     "gap_after_ms": 350
+    }
+   ]
+  }
+ ],
+ "word_count": 94,
+ "est_narration_s": 35.2,
+ "sources": [
+  "https://uptherestats.com/orbit/constellations/starlink",
+  "https://s21.q4cdn.com/184289198/files/content_files/SpaceX-Reports-Third-Quarter-2026-Results.pdf",
+  "https://www.fierce-network.com/broadband/starlink-broadband-marches-onward-16m-new-global-subs-q3"
+ ],
+ "facts_used": [],
+ "authored": true,
+ "source_file": "/tmp/pbpro/examples/script.starlink.json"
+}

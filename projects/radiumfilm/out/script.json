@@ -1,0 +1,208 @@
+{
+ "topic": "The Radium Girls",
+ "concept_class": "authored",
+ "place": "",
+ "thing": "The Radium Girls",
+ "wpm": 160,
+ "acts": [
+  {
+   "act": 1,
+   "title": "The dial",
+   "beats": [
+    {
+     "id": "c1b0",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "cold_open",
+     "card": "",
+     "text": "Orange, New Jersey, nineteen seventeen.",
+     "act": 1,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "CounterBoard",
+        "position": "center",
+        "text": "Orange, New Jersey, nineteen seventeen."
+       }
+      ]
+     },
+     "gap_after_ms": 120
+    },
+    {
+     "id": "c1b1",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "card": "",
+     "text": "A factory paints watch dials with a paint that glows in the dark.",
+     "act": 1,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "GaugeProp",
+        "position": "center",
+        "text": "A factory paints watch dials with a paint that glows in the dark."
+       }
+      ]
+     },
+     "gap_after_ms": 120
+    },
+    {
+     "id": "c1b2",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "card": "",
+     "text": "The women are taught to point the brush with their lips, and told the paint is safe.",
+     "act": 1,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "CounterBoard",
+        "position": "center",
+        "text": "The women are taught to point the brush with their lips, and told the paint is safe."
+       }
+      ]
+     },
+     "gap_after_ms": 120
+    }
+   ]
+  },
+  {
+   "act": 2,
+   "title": "The turn",
+   "beats": [
+    {
+     "id": "c2b0",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "card": "",
+     "text": "By nineteen twenty three, the first of them is dead.",
+     "act": 2,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "CounterBoard",
+        "position": "center",
+        "text": "By nineteen twenty three, the first of them is dead."
+       }
+      ]
+     },
+     "gap_after_ms": 120
+    },
+    {
+     "id": "c2b1",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "reveal",
+     "card": "",
+     "text": "By nineteen twenty seven, more than fifty of the women who painted those dials are dead, and their jaws came apart first.",
+     "act": 2,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "CounterBoard",
+        "position": "center",
+        "text": "By nineteen twenty seven, more than fifty of the women who painted those dials are dead, and their jaws came apart first."
+       }
+      ]
+     },
+     "gap_after_ms": 120
+    },
+    {
+     "id": "c2b2",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "card": "",
+     "text": "The company's own chemists had known for years what radium does.",
+     "act": 2,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "CounterBoard",
+        "position": "center",
+        "text": "The company's own chemists had known for years what radium does."
+       }
+      ]
+     },
+     "gap_after_ms": 120
+    }
+   ]
+  },
+  {
+   "act": 3,
+   "title": "The payoff",
+   "beats": [
+    {
+     "id": "c3b0",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "card": "",
+     "text": "The women sued, and they won.",
+     "act": 3,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "CounterBoard",
+        "position": "center",
+        "text": "The women sued, and they won."
+       }
+      ]
+     },
+     "gap_after_ms": 120
+    },
+    {
+     "id": "c3b1",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "card": "",
+     "text": "What the hearings changed is what a factory owes the people inside it.",
+     "act": 3,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "CounterBoard",
+        "position": "center",
+        "text": "What the hearings changed is what a factory owes the people inside it."
+       }
+      ]
+     },
+     "gap_after_ms": 120
+    },
+    {
+     "id": "c3b2",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "reveal",
+     "card": "",
+     "text": "Four thousand workers had been hired to paint with radium. The paint was sold until the nineteen sixties.",
+     "act": 3,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "CounterBoard",
+        "position": "center",
+        "text": "Four thousand workers had been hired to paint with radium. The paint was sold until the nineteen sixties."
+       }
+      ]
+     },
+     "gap_after_ms": 120
+    }
+   ]
+  }
+ ],
+ "word_count": 115,
+ "est_narration_s": 43.1,
+ "sources": [
+  "https://en.wikipedia.org/wiki/Radium_Girls",
+  "https://en.wikipedia.org/wiki/United_States_Radium_Corporation"
+ ],
+ "facts_used": [],
+ "voice_speed": 1.0,
+ "authored": true,
+ "source_file": "/tmp/pbpro/projects/radiumfilm/script.json"
+}

@@ -1,0 +1,1375 @@
+{
+ "acting": {
+  "dotKeys": [],
+  "gusKeys": [],
+  "techKeys": []
+ },
+ "shots": [
+  {
+   "id": "s000",
+   "set": "restaurant",
+   "start": 0.0,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.0,
+     1.68,
+     3.92
+    ],
+    "look": [
+     0.0,
+     1.14,
+     0.2
+    ],
+    "fov": 51
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "restFgTwo"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "wide",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "act": {},
+   "hide": [
+    "dot",
+    "gus"
+   ],
+   "props2d": [
+    {
+     "kind": "chart",
+     "id": "int0",
+     "in": 0.05,
+     "out": 1.33,
+     "x": 960,
+     "y": 520,
+     "w": 760,
+     "h": 420,
+     "size": 64,
+     "series": [
+      8,
+      12,
+      10,
+      18,
+      26,
+      24,
+      38,
+      52,
+      49,
+      71,
+      96
+     ],
+     "from": 0.05,
+     "to": 0.9,
+     "r": 190,
+     "tilt": 0.3,
+     "left": "PAID",
+     "right": "KEPT",
+     "text": "THE NUMBER",
+     "lines": [
+      "ONE ORDER",
+      "ONE BAD DAY",
+      "TOTAL: ALL OF IT"
+     ]
+    }
+   ],
+   "interrupt": "chart",
+   "tag": {
+    "text": "COLD OPEN",
+    "t0": 0.15,
+    "t1": 1.38,
+    "x": 110,
+    "y": 165,
+    "size": 62
+   }
+  },
+  {
+   "id": "s001",
+   "set": "restaurant",
+   "start": 1.38,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.24,
+     1.72,
+     2.09
+    ],
+    "look": [
+     -0.23,
+     1.14,
+     0.2
+    ],
+    "fov": 40
+   },
+   "move": {
+    "push": 0.045
+   },
+   "fg": [
+    "restFgTwo"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "act": {},
+   "hide": [
+    "gus"
+   ]
+  },
+  {
+   "id": "s002",
+   "set": "den",
+   "start": 3.08,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.36,
+     1.7,
+     3.8
+    ],
+    "look": [
+     0.18,
+     1.2,
+     -0.35
+    ],
+    "fov": 53
+   },
+   "move": {
+    "push": 0.04
+   },
+   "fg": [
+    "denFgTwo"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "act": {},
+   "hide": [
+    "gus"
+   ],
+   "props2d": [
+    {
+     "kind": "chart",
+     "id": "a1b0_ChartTrack_2",
+     "in": 3.14,
+     "out": 4.26,
+     "x": 1490,
+     "y": 560,
+     "text": "THE CURVE",
+     "series": [
+      8,
+      14,
+      11,
+      22,
+      30,
+      26,
+      44,
+      60,
+      52,
+      78,
+      96
+     ],
+     "w": 470,
+     "h": 250
+    },
+    {
+     "kind": "lowerthird",
+     "id": "lt2",
+     "in": 3.2,
+     "out": 4.3,
+     "x": 372,
+     "y": 858,
+     "w": 620,
+     "name": "IN LONDON, THE SOUTH SEA",
+     "sub": "HOW THE SOUTH SEA BUBBLE BURST"
+    }
+   ]
+  },
+  {
+   "id": "s003",
+   "set": "den",
+   "start": 4.3,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     1.13,
+     1.74,
+     1.76
+    ],
+    "look": [
+     0.28,
+     1.2,
+     -0.35
+    ],
+    "fov": 39
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "denFgTwo"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "act": {},
+   "hide": [
+    "gus"
+   ]
+  },
+  {
+   "id": "s004",
+   "type": "card",
+   "start": 6.188,
+   "beat": "card",
+   "segs": [
+    [
+     "and then nobody wanted it",
+     6.288,
+     7.838
+    ]
+   ],
+   "size": 108
+  },
+  {
+   "id": "s005",
+   "set": "boardroom",
+   "start": 7.988,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.16,
+     1.72,
+     4.38
+    ],
+    "look": [
+     0.1,
+     1.18,
+     0.6
+    ],
+    "fov": 53
+   },
+   "move": {
+    "push": 0.045
+   },
+   "fg": [
+    "boardFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "act": {},
+   "hide": [
+    "gus"
+   ],
+   "props2d": [
+    {
+     "kind": "receipt",
+     "id": "a1b2_ReceiptMachine_5",
+     "in": 8.048,
+     "out": 9.916,
+     "x": 1490,
+     "y": 560,
+     "text": "THE BET",
+     "lines": [
+      "ONE ORDER",
+      "ONE BAD DAY",
+      "TOTAL: ALL OF IT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s006",
+   "set": "boardroom",
+   "start": 10.216,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.14,
+     1.76,
+     2.52
+    ],
+    "look": [
+     -0.29,
+     1.18,
+     0.6
+    ],
+    "fov": 39
+   },
+   "move": {
+    "push": -0.035
+   },
+   "fg": [
+    "boardFgWide"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   },
+   "act": {},
+   "hide": [
+    "dot"
+   ]
+  },
+  {
+   "id": "s007",
+   "set": "desk",
+   "start": 11.76,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.52,
+     1.52,
+     2.83
+    ],
+    "look": [
+     0.2,
+     1.12,
+     0.15
+    ],
+    "fov": 52
+   },
+   "move": {
+    "push": 0.04
+   },
+   "fg": [
+    "deskFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   },
+   "act": {},
+   "props2d": [
+    {
+     "kind": "scale",
+     "id": "a1b3_ScaleProp_7",
+     "in": 11.82,
+     "out": 13.12,
+     "x": 1490,
+     "y": 560,
+     "text": "THIS STORY",
+     "tilt": 0.26,
+     "left": "PAID",
+     "right": "KEPT"
+    }
+   ]
+  },
+  {
+   "id": "s008",
+   "set": "desk",
+   "start": 13.16,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.77,
+     1.56,
+     1.51
+    ],
+    "look": [
+     0.0,
+     1.12,
+     0.15
+    ],
+    "fov": 41
+   },
+   "move": {
+    "push": 0.045
+   },
+   "fg": [
+    "deskFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   },
+   "act": {},
+   "props2d": [
+    {
+     "kind": "lowerthird",
+     "id": "lt8",
+     "in": 13.28,
+     "out": 14.84,
+     "x": 372,
+     "y": 858,
+     "w": 620,
+     "name": "THIS IS NOT A STORY ABOUT",
+     "sub": "HOW THE SOUTH SEA BUBBLE BURST"
+    }
+   ]
+  },
+  {
+   "id": "s009",
+   "set": "boardroom",
+   "start": 14.84,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     -0.38,
+     1.72,
+     4.38
+    ],
+    "look": [
+     -0.23,
+     1.18,
+     0.6
+    ],
+    "fov": 51
+   },
+   "move": {
+    "push": -0.035
+   },
+   "fg": [
+    "boardFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "act": {},
+   "hide": [
+    "gus"
+   ],
+   "props2d": [
+    {
+     "kind": "chart",
+     "id": "a1b3_ChartTrack_9",
+     "in": 14.9,
+     "out": 16.296,
+     "x": 1490,
+     "y": 560,
+     "text": "THE PEAK",
+     "series": [
+      8,
+      14,
+      11,
+      22,
+      30,
+      26,
+      44,
+      60,
+      52,
+      78,
+      96
+     ],
+     "w": 470,
+     "h": 250
+    }
+   ]
+  },
+  {
+   "id": "s010",
+   "set": "boardroom",
+   "start": 16.536,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.92,
+     1.76,
+     2.52
+    ],
+    "look": [
+     0.18,
+     1.18,
+     0.6
+    ],
+    "fov": 40
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "boardFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "act": {},
+   "hide": [
+    "gus"
+   ]
+  },
+  {
+   "id": "s011",
+   "set": "restaurant",
+   "start": 18.74,
+   "beat": "act5",
+   "cam": {
+    "pos": [
+     0.46,
+     1.68,
+     3.92
+    ],
+    "look": [
+     0.28,
+     1.14,
+     0.2
+    ],
+    "fov": 53
+   },
+   "move": {
+    "push": 0.04
+   },
+   "fg": [
+    "restFgTwo"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "act": {},
+   "hide": [
+    "gus"
+   ],
+   "props2d": [
+    {
+     "kind": "gauge",
+     "id": "a5b0_DestructibleBeam_11",
+     "in": 18.8,
+     "out": 22.06,
+     "x": 1490,
+     "y": 560,
+     "text": "WHEN BROKE",
+     "from": 0.1,
+     "to": 0.86,
+     "r": 130
+    },
+    {
+     "kind": "polaroid",
+     "id": "ps11",
+     "in": 18.94,
+     "out": 20.74,
+     "x": 1520,
+     "y": 620,
+     "w": 280,
+     "caption": "WHEN",
+     "rot": -0.07
+    }
+   ],
+   "tag": {
+    "text": "PAYOFF",
+    "t0": 18.89,
+    "t1": 20.34,
+    "x": 110,
+    "y": 165,
+    "size": 62
+   }
+  },
+  {
+   "id": "s012",
+   "set": "restaurant",
+   "start": 22.26,
+   "beat": "act5",
+   "cam": {
+    "pos": [
+     0.4,
+     1.72,
+     2.09
+    ],
+    "look": [
+     -0.13,
+     1.14,
+     0.2
+    ],
+    "fov": 39
+   },
+   "move": {
+    "push": -0.035
+   },
+   "fg": [
+    "restFgTwo"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "act": {},
+   "hide": [
+    "dot"
+   ],
+   "props2d": [
+    {
+     "kind": "counter",
+     "id": "a5b1_CounterBoard_12",
+     "in": 22.32,
+     "out": 24.02,
+     "x": 960,
+     "y": 235,
+     "text": "THE PRICE",
+     "from": 0,
+     "to": 100,
+     "prefix": "",
+     "size": 130,
+     "color": "#ffd34a"
+    }
+   ]
+  },
+  {
+   "id": "s013",
+   "set": "den",
+   "start": 24.06,
+   "beat": "act5",
+   "cam": {
+    "pos": [
+     0.22,
+     1.7,
+     3.8
+    ],
+    "look": [
+     0.1,
+     1.2,
+     -0.35
+    ],
+    "fov": 52
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "denFgTwo"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "act": {},
+   "hide": [
+    "gus"
+   ],
+   "props2d": [
+    {
+     "kind": "gauge",
+     "id": "a5b1_GaugeProp_13",
+     "in": 24.12,
+     "out": 25.58,
+     "x": 1490,
+     "y": 560,
+     "text": "RISK",
+     "from": 0.1,
+     "to": 0.86,
+     "r": 130
+    },
+    {
+     "kind": "lowerthird",
+     "id": "lt13",
+     "in": 24.18,
+     "out": 25.62,
+     "x": 372,
+     "y": 858,
+     "w": 620,
+     "name": "MARKETING WAS HANDLED",
+     "sub": "HOW THE SOUTH SEA BUBBLE BURST"
+    }
+   ]
+  },
+  {
+   "id": "s014",
+   "set": "den",
+   "start": 25.62,
+   "beat": "act5",
+   "cam": {
+    "pos": [
+     0.19,
+     1.74,
+     1.76
+    ],
+    "look": [
+     -0.29,
+     1.2,
+     -0.35
+    ],
+    "fov": 41
+   },
+   "move": {
+    "push": 0.045
+   },
+   "fg": [
+    "denFgTwo"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "act": {},
+   "hide": [
+    "gus"
+   ],
+   "props2d": [
+    {
+     "kind": "counter",
+     "id": "a5b1_CounterBoard_14",
+     "in": 25.68,
+     "out": 27.26,
+     "x": 960,
+     "y": 235,
+     "text": "THE PEAK",
+     "from": 0,
+     "to": 100,
+     "prefix": "",
+     "size": 130,
+     "color": "#ffd34a"
+    }
+   ]
+  },
+  {
+   "id": "s015",
+   "set": "server",
+   "start": 27.3,
+   "beat": "act5",
+   "cam": {
+    "pos": [
+     0.89,
+     1.6,
+     3.28
+    ],
+    "look": [
+     0.2,
+     1.12,
+     -0.5
+    ],
+    "fov": 51
+   },
+   "move": {
+    "push": 0.04
+   },
+   "fg": [
+    "srvFgTech"
+   ],
+   "armW": {
+    "tech": 2.7
+   },
+   "preset": "wide",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   },
+   "act": {},
+   "props2d": [
+    {
+     "kind": "chart",
+     "id": "a5b1_ChartTrack_15",
+     "in": 27.36,
+     "out": 29.0,
+     "x": 1490,
+     "y": 560,
+     "text": "THE FALL",
+     "series": [
+      8,
+      14,
+      11,
+      22,
+      30,
+      26,
+      44,
+      60,
+      52,
+      78,
+      96
+     ],
+     "w": 470,
+     "h": 250
+    }
+   ]
+  },
+  {
+   "id": "s016",
+   "set": "server",
+   "start": 29.04,
+   "beat": "act5",
+   "cam": {
+    "pos": [
+     1.07,
+     1.64,
+     1.42
+    ],
+    "look": [
+     0.0,
+     1.12,
+     -0.5
+    ],
+    "fov": 40
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "srvFgTech"
+   ],
+   "armW": {
+    "tech": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   },
+   "act": {},
+   "props2d": [
+    {
+     "kind": "counter",
+     "id": "a5b1_CounterBoard_16",
+     "in": 29.1,
+     "out": 30.84,
+     "x": 960,
+     "y": 235,
+     "text": "THE FALL",
+     "from": 0,
+     "to": 100,
+     "prefix": "",
+     "size": 130,
+     "color": "#ffd34a"
+    }
+   ]
+  },
+  {
+   "id": "s017",
+   "set": "vault",
+   "start": 30.88,
+   "beat": "act5",
+   "cam": {
+    "pos": [
+     -0.26,
+     1.68,
+     4.04
+    ],
+    "look": [
+     -0.23,
+     1.14,
+     0.2
+    ],
+    "fov": 53
+   },
+   "move": {
+    "push": 0.045
+   },
+   "fg": [
+    "vaultFgTable"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "wide",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   },
+   "act": {},
+   "hide": [
+    "dot"
+   ],
+   "props2d": [
+    {
+     "kind": "gauge",
+     "id": "a5b1_GaugeProp_17",
+     "in": 30.94,
+     "out": 32.32,
+     "x": 430,
+     "y": 560,
+     "text": "FEVER",
+     "from": 0.1,
+     "to": 0.86,
+     "r": 130
+    }
+   ]
+  },
+  {
+   "id": "s018",
+   "set": "vault",
+   "start": 32.36,
+   "beat": "act5",
+   "cam": {
+    "pos": [
+     1.02,
+     1.72,
+     2.15
+    ],
+    "look": [
+     0.18,
+     1.14,
+     0.2
+    ],
+    "fov": 39
+   },
+   "move": {
+    "push": -0.035
+   },
+   "fg": [
+    "vaultFgTable"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "act": {},
+   "hide": [
+    "gus"
+   ],
+   "props2d": [
+    {
+     "kind": "counter",
+     "id": "a5b1_CounterBoard_18",
+     "in": 32.42,
+     "out": 34.18,
+     "x": 960,
+     "y": 235,
+     "text": "THE PRICE",
+     "from": 0,
+     "to": 100,
+     "prefix": "",
+     "size": 130,
+     "color": "#ffd34a"
+    },
+    {
+     "kind": "lowerthird",
+     "id": "lt18",
+     "in": 32.48,
+     "out": 34.22,
+     "x": 372,
+     "y": 858,
+     "w": 620,
+     "name": "MARKETING WAS HANDLED",
+     "sub": "HOW THE SOUTH SEA BUBBLE BURST"
+    },
+    {
+     "kind": "polaroid",
+     "id": "ps18",
+     "in": 32.56,
+     "out": 34.22,
+     "x": 1520,
+     "y": 620,
+     "w": 280,
+     "caption": "BLUNT",
+     "rot": -0.07
+    }
+   ]
+  },
+  {
+   "id": "s019",
+   "set": "stage",
+   "start": 34.22,
+   "beat": "act5",
+   "cam": {
+    "pos": [
+     0.46,
+     1.74,
+     4.28
+    ],
+    "look": [
+     0.28,
+     1.2,
+     -0.3
+    ],
+    "fov": 52
+   },
+   "move": {
+    "push": 0.04
+   },
+   "fg": [
+    "stageFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0
+   },
+   "act": {},
+   "hide": [
+    "gus"
+   ],
+   "props2d": [
+    {
+     "kind": "chart",
+     "id": "a5b1_ChartTrack_19",
+     "in": 34.28,
+     "out": 35.708,
+     "x": 1490,
+     "y": 560,
+     "text": "THE CURVE",
+     "series": [
+      8,
+      14,
+      11,
+      22,
+      30,
+      26,
+      44,
+      60,
+      52,
+      78,
+      96
+     ],
+     "w": 470,
+     "h": 250
+    }
+   ]
+  },
+  {
+   "id": "s020",
+   "type": "card",
+   "start": 35.928,
+   "beat": "card",
+   "segs": [
+    [
+     "the number was never real",
+     36.028,
+     37.378
+    ]
+   ],
+   "size": 108
+  },
+  {
+   "id": "s021",
+   "set": "stage",
+   "start": 37.528,
+   "beat": "act5",
+   "cam": {
+    "pos": [
+     0.78,
+     1.78,
+     2.03
+    ],
+    "look": [
+     0.1,
+     1.2,
+     -0.3
+    ],
+    "fov": 39
+   },
+   "move": {
+    "push": 0.045
+   },
+   "fg": [
+    "stageFgWide"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "act": {},
+   "hide": [
+    "dot"
+   ],
+   "props2d": [
+    {
+     "kind": "receipt",
+     "id": "a5b3_ReceiptMachine_21",
+     "in": 37.588,
+     "out": 39.04,
+     "x": 430,
+     "y": 560,
+     "text": "THE SALE",
+     "lines": [
+      "ONE ORDER",
+      "ONE BAD DAY",
+      "TOTAL: ALL OF IT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s022",
+   "set": "map_room",
+   "start": 39.08,
+   "beat": "act5",
+   "cam": {
+    "pos": [
+     -0.12,
+     1.68,
+     4.0
+    ],
+    "look": [
+     0.01,
+     1.14,
+     0.4
+    ],
+    "fov": 52
+   },
+   "move": {
+    "push": -0.035
+   },
+   "fg": [
+    "mapFgTable"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "wide",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "act": {},
+   "hide": [
+    "dot"
+   ],
+   "props2d": [
+    {
+     "kind": "chart",
+     "id": "a5b3_ChartTrack_22",
+     "in": 39.14,
+     "out": 40.68,
+     "x": 1490,
+     "y": 560,
+     "text": "THE PEAK",
+     "series": [
+      4,
+      6,
+      9,
+      14,
+      22,
+      35,
+      58,
+      91,
+      120,
+      96,
+      61,
+      33
+     ],
+     "w": 470,
+     "h": 250
+    }
+   ]
+  },
+  {
+   "id": "s023",
+   "set": "map_room",
+   "start": 40.72,
+   "beat": "act5",
+   "cam": {
+    "pos": [
+     1.31,
+     1.72,
+     2.23
+    ],
+    "look": [
+     0.5,
+     1.14,
+     0.4
+    ],
+    "fov": 41
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "mapFgTable"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.025,
+    "sat": 1.22,
+    "lift": 0.005
+   },
+   "act": {},
+   "hide": [
+    "gus"
+   ],
+   "props2d": [
+    {
+     "kind": "gauge",
+     "id": "a5b3_GaugeProp_23",
+     "in": 40.78,
+     "out": 42.264,
+     "x": 430,
+     "y": 560,
+     "text": "SOUTH BUBBLE",
+     "from": 0.1,
+     "to": 0.86,
+     "r": 130
+    }
+   ]
+  },
+  {
+   "id": "s024",
+   "set": "city",
+   "start": 42.604,
+   "beat": "act5",
+   "cam": {
+    "pos": [
+     1.83,
+     0.78,
+     18.16
+    ],
+    "look": [
+     0.0,
+     13.5,
+     -16.0
+    ],
+    "fov": 51
+   },
+   "move": {
+    "push": 0.04
+   },
+   "fg": [
+    "cityFg"
+   ],
+   "armW": {},
+   "preset": "wide",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.11,
+    "sat": 1.46,
+    "lift": 0.012
+   },
+   "props2d": [
+    {
+     "kind": "chart",
+     "id": "a5b4_ChartTrack_24",
+     "in": 42.664,
+     "out": 44.508,
+     "x": 1490,
+     "y": 560,
+     "text": "THE FALL",
+     "series": [
+      8,
+      14,
+      11,
+      22,
+      30,
+      26,
+      44,
+      60,
+      52,
+      78,
+      96
+     ],
+     "w": 470,
+     "h": 250
+    },
+    {
+     "kind": "lowerthird",
+     "id": "lt24",
+     "in": 42.724,
+     "out": 44.548,
+     "x": 372,
+     "y": 858,
+     "w": 620,
+     "name": "THIRTY DAYS.",
+     "sub": "HOW THE SOUTH SEA BUBBLE BURST"
+    }
+   ]
+  }
+ ],
+ "end": 44.808
+}

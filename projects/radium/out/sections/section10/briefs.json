@@ -1,0 +1,990 @@
+{
+ "section": 10,
+ "shots": [
+  {
+   "id": "s052",
+   "set": "map_room",
+   "start": 125.762,
+   "beat": "act5",
+   "cam": {
+    "pos": [
+     0.14,
+     1.68,
+     4.0
+    ],
+    "look": [
+     0.17,
+     1.14,
+     0.4
+    ],
+    "fov": 52
+   },
+   "move": {
+    "push": -0.035
+   },
+   "fg": [
+    "mapFgTable"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "wide",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.1,
+    "sat": 1.42,
+    "lift": 0.03,
+    "gam": 1.1,
+    "con": 1.09,
+    "vig": 0.4,
+    "flrMin": 0.105,
+    "flrTint": [
+     0.105,
+     0.082,
+     0.07
+    ]
+   },
+   "act": {
+    "gus": "gusKeys"
+   },
+   "hide": [
+    "dot",
+    "obj_national"
+   ]
+  },
+  {
+   "id": "s053",
+   "set": "map_room",
+   "start": 128.96,
+   "beat": "act5",
+   "cam": {
+    "pos": [
+     1.8,
+     1.78,
+     2.41
+    ],
+    "look": [
+     0.4,
+     1.14,
+     0.4
+    ],
+    "fov": 51
+   },
+   "move": {
+    "push": 0.04
+   },
+   "fg": [
+    "mapFgTable"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.1,
+    "sat": 1.42,
+    "lift": 0.03,
+    "gam": 1.1,
+    "con": 1.09,
+    "vig": 0.4,
+    "flrMin": 0.105,
+    "flrTint": [
+     0.105,
+     0.082,
+     0.07
+    ]
+   },
+   "whipIn": true,
+   "act": {
+    "gus": "gusKeys"
+   },
+   "hide": [
+    "dot",
+    "obj_national"
+   ]
+  },
+  {
+   "id": "s054",
+   "set": "city",
+   "start": 130.838,
+   "beat": "act5",
+   "cam": {
+    "pos": [
+     1.35,
+     1.34,
+     18.16
+    ],
+    "look": [
+     -0.29,
+     13.5,
+     -16.0
+    ],
+    "fov": 51
+   },
+   "move": {
+    "pan": [
+     0.35,
+     0,
+     0
+    ]
+   },
+   "fg": [
+    "cityFg"
+   ],
+   "armW": {},
+   "preset": "wide",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0,
+    "gam": 1.1,
+    "con": 1.09,
+    "vig": 0.32,
+    "flrMin": 0.105,
+    "flrTint": [
+     0.09,
+     0.078,
+     0.066
+    ]
+   },
+   "hide": [
+    "obj_national",
+    "obj_this"
+   ]
+  }
+ ],
+ "acting": {
+  "dotKeys": [
+   [
+    1.62,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    2.17,
+    "lookLeft",
+    0.22,
+    "back"
+   ],
+   [
+    5.1,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    5.702,
+    "browUp",
+    0.22,
+    "back"
+   ],
+   [
+    6.476,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    8.396,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    8.946,
+    "sweatDrop",
+    0.22,
+    "back"
+   ],
+   [
+    10.408,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    13.08,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    13.63,
+    "facepalm",
+    0.22,
+    "back"
+   ],
+   [
+    15.528,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    16.068,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    16.728,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    22.364,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    22.914,
+    "doubleTake",
+    0.22,
+    "back"
+   ],
+   [
+    24.16,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    24.83,
+    "frozen",
+    0.22,
+    "back"
+   ],
+   [
+    27.64,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    28.31,
+    "shakeNo",
+    0.22,
+    "back"
+   ],
+   [
+    31.24,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    31.91,
+    "sparkle",
+    0.22,
+    "back"
+   ],
+   [
+    34.72,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    45.52,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    46.07,
+    "lookLeft",
+    0.22,
+    "back"
+   ],
+   [
+    47.5,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    52.72,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    53.27,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    55.14,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    57.666,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    58.216,
+    "sweatDrop",
+    0.22,
+    "back"
+   ],
+   [
+    61.146,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    67.58,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    68.13,
+    "facepalm",
+    0.22,
+    "back"
+   ],
+   [
+    70.12,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    70.79,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    73.0,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    76.562,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    77.112,
+    "doubleTake",
+    0.22,
+    "back"
+   ],
+   [
+    79.38,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    84.56,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    84.924,
+    "frozen",
+    0.22,
+    "back"
+   ],
+   [
+    85.48,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    86.15,
+    "shakeNo",
+    0.22,
+    "back"
+   ],
+   [
+    89.0,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    90.526,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    91.076,
+    "browUp",
+    0.22,
+    "back"
+   ],
+   [
+    94.006,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    94.676,
+    "lookLeft",
+    0.22,
+    "back"
+   ],
+   [
+    97.606,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    100.446,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    100.859,
+    "browUp",
+    0.22,
+    "back"
+   ],
+   [
+    101.506,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    108.926,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    109.36,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    110.046,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    110.716,
+    "sweatDrop",
+    0.22,
+    "back"
+   ],
+   [
+    113.566,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    117.286,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    117.836,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    119.22,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    122.58,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    123.13,
+    "doubleTake",
+    0.22,
+    "back"
+   ],
+   [
+    124.042,
+    "readScreen",
+    0.25,
+    "io"
+   ]
+  ],
+  "gusKeys": [
+   [
+    0.0,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    0.55,
+    "lookLeft",
+    0.22,
+    "back"
+   ],
+   [
+    1.5,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    16.848,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    17.398,
+    "browWorried",
+    0.22,
+    "back"
+   ],
+   [
+    18.98,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    19.65,
+    "browUp",
+    0.22,
+    "back"
+   ],
+   [
+    22.244,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    37.592,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    38.142,
+    "browWorried",
+    0.22,
+    "back"
+   ],
+   [
+    39.724,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    81.678,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    82.228,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    84.44,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    89.12,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    89.612,
+    "doubleTake",
+    0.22,
+    "back"
+   ],
+   [
+    90.406,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    97.726,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    98.276,
+    "browUp",
+    0.22,
+    "back"
+   ],
+   [
+    100.326,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    101.626,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    102.176,
+    "browWorried",
+    0.22,
+    "back"
+   ],
+   [
+    103.758,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    113.686,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    114.236,
+    "sparkle",
+    0.22,
+    "back"
+   ],
+   [
+    117.166,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    125.762,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    126.312,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    128.84,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    129.51,
+    "browUp",
+    0.22,
+    "back"
+   ],
+   [
+    130.718,
+    "mugIdle",
+    0.25,
+    "io"
+   ]
+  ],
+  "techKeys": [
+   [
+    39.844,
+    "idle",
+    0.18,
+    "io"
+   ],
+   [
+    40.394,
+    "lookLeft",
+    0.22,
+    "back"
+   ],
+   [
+    43.324,
+    "idle",
+    0.25,
+    "io"
+   ],
+   [
+    43.994,
+    "browUp",
+    0.22,
+    "back"
+   ],
+   [
+    45.4,
+    "idle",
+    0.25,
+    "io"
+   ],
+   [
+    47.62,
+    "idle",
+    0.18,
+    "io"
+   ],
+   [
+    48.076,
+    "sweatDrop",
+    0.22,
+    "back"
+   ],
+   [
+    48.804,
+    "idle",
+    0.25,
+    "io"
+   ],
+   [
+    50.474,
+    "idle",
+    0.18,
+    "io"
+   ],
+   [
+    51.024,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    52.6,
+    "idle",
+    0.25,
+    "io"
+   ]
+  ]
+ },
+ "project": {
+  "title": "The Radium Girls",
+  "fps": 30,
+  "size": [
+   1280,
+   720
+  ],
+  "output": "film.mp4",
+  "cast": "cast.json",
+  "grade": {
+   "sat": 1.34,
+   "satClose": 1.44,
+   "vig": 0.38,
+   "warm": 0.04
+  },
+  "sets": {
+   "boardroom": {
+    "cast": {
+     "worker1": {
+      "pos": [
+       0.5,
+       0.0,
+       1.2
+      ],
+      "rotY": 0.14,
+      "worldH": 1.76
+     },
+     "worker2": {
+      "pos": [
+       -0.5,
+       0.0,
+       1.2
+      ],
+      "rotY": -0.14,
+      "worldH": 1.72
+     }
+    }
+   },
+   "vault": {
+    "cast": {
+     "worker1": {
+      "pos": [
+       0.75,
+       0.0,
+       0.33
+      ],
+      "rotY": 0.14,
+      "worldH": 1.76
+     },
+     "worker2": {
+      "pos": [
+       -0.25,
+       0.0,
+       0.36
+      ],
+      "rotY": -0.14,
+      "worldH": 1.72
+     }
+    }
+   },
+   "desk": {
+    "cast": {
+     "obj_national": {
+      "pos": [
+       0.7,
+       0,
+       0.3
+      ],
+      "rotY": -0.14,
+      "worldH": 1.52
+     },
+     "worker1": {
+      "pos": [
+       -0.54,
+       0.0,
+       -4.12
+      ],
+      "rotY": -0.14,
+      "worldH": 1.76
+     }
+    }
+   },
+   "den": {
+    "cast": {
+     "obj_national": {
+      "pos": [
+       -1.4,
+       0,
+       -0.55
+      ],
+      "rotY": 0.14,
+      "worldH": 1.62
+     },
+     "worker1": {
+      "pos": [
+       0.98,
+       0.0,
+       -1.46
+      ],
+      "rotY": 0.14,
+      "worldH": 1.76
+     }
+    }
+   },
+   "server": {
+    "cast": {
+     "obj_national": {
+      "pos": [
+       0.9,
+       0,
+       0
+      ],
+      "rotY": -0.14,
+      "worldH": 1.7
+     },
+     "tech": {
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "worldH": 1.7
+     }
+    }
+   },
+   "city": {},
+   "restaurant": {
+    "cast": {
+     "obj_national": {
+      "pos": [
+       -1.47,
+       0,
+       0.42
+      ],
+      "rotY": 0.14,
+      "worldH": 1.62
+     },
+     "worker1": {
+      "pos": [
+       0.75,
+       0.0,
+       -0.75
+      ],
+      "rotY": 0.14,
+      "worldH": 1.76
+     }
+    }
+   },
+   "stage": {
+    "cast": {
+     "obj_national": {
+      "pos": [
+       -1.6,
+       0,
+       -0.4
+      ],
+      "rotY": 0.14,
+      "worldH": 1.62
+     },
+     "worker1": {
+      "pos": [
+       -1.25,
+       0.0,
+       -1.55
+      ],
+      "rotY": -0.14,
+      "worldH": 1.76
+     }
+    }
+   },
+   "map_room": {
+    "cast": {
+     "obj_national": {
+      "pos": [
+       -1.35,
+       0,
+       0.7
+      ],
+      "rotY": 0.14,
+      "worldH": 1.78
+     },
+     "worker1": {
+      "pos": [
+       -0.47,
+       0.0,
+       -0.64
+      ],
+      "rotY": -0.14,
+      "worldH": 1.76
+     }
+    }
+   }
+  }
+ }
+}

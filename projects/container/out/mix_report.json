@@ -1,0 +1,24 @@
+{
+ "duration_ms": 52525,
+ "sfx_cues": 63,
+ "music_duck_db": -22.0,
+ "music_pause_db": -14.0,
+ "silence_windows": 4,
+ "lufs_before": {
+  "input_i": -26.21,
+  "input_tp": -5.57,
+  "input_lra": 2.4
+ },
+ "lufs_after": {
+  "input_i": -14.21,
+  "input_tp": -0.94,
+  "input_lra": 1.9
+ },
+ "speech_ratio": 0.855,
+ "music_bed": "7 CC0 beds, one per chapter",
+ "music_from_dir": true,
+ "sfx_from_dir": 63,
+ "sfx_fallback": 0,
+ "sfx_dir": "/tmp/pbpro/assets/sfx",
+ "music_dir": "/tmp/pbpro/assets/music"
+}

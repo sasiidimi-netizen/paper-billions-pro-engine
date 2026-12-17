@@ -55,17 +55,13 @@ def head_box(cam, pos_xyz, world_h=1.66, head_r=205, head_y=560, W=1920, H=1080,
     return min(xs), min(ys), max(xs), max(ys)
 
 
-def body_box(cam, pos_xyz, world_h=1.66, W=1920, H=1080, head_r=205, head_y=560):
-    """The whole figure on screen: the drawn ink, feet to the top of the hair.
-
-    Measured against two rendered frames (one figure, known camera, empty-versus-figure diff): this box used to
-    be the card's PLANE, which carries 23% of empty canvas above the hair and 2% below the feet, and it
-    over-predicted the figure by 30% at both distances (52.8% of frame height measured, 68.7% predicted at
-    z=2.45; 37.3% against 48.7% at z=3.6). A fit solved against the plane opens the frame for air."""
+def body_box(cam, pos_xyz, world_h=1.66, W=1920, H=1080):
+    """The whole figure on screen: the card's ink plane, feet to head top. The engine measures a figure's
+    framing from this same plane, so a brief that fits here fits the picture the gate reads."""
     x, y, z = pos_xyz[0], pos_xyz[1] if len(pos_xyz) > 1 else 0.0, pos_xyz[2]
+    pad = world_h * (1 - FOOT / CH)              # the 2% of canvas below the feet
     hw = world_h * 1024 / CH / 2.0               # the card is 1024 px wide for 1536 tall
-    top = y + world_h * (FOOT - (head_y - head_r)) / CH     # the top of the hair, canvas y 355
-    bot = y                                                  # the soles, canvas y 1500
+    top, bot = y + world_h - pad, y - pad
     pts = [project(cam, [x - hw, top, z], W, H), project(cam, [x + hw, top, z], W, H),
            project(cam, [x - hw, bot, z], W, H), project(cam, [x + hw, bot, z], W, H)]
     if any(p is None for p in pts):
@@ -87,25 +83,10 @@ ROLES = {
                "stevedore", "loader", "miner", "mechanic", "crew", "rigger", "trucker", "driver", "hauler"],
         body=("hoodie", "#5f6b4a"), hair=("short", "#33261f"), hat="hardhat", hat_color="#e0a92e",
         glasses=None, skin=["#c98f60", "#b07a4c"], worldH=1.72, prop=None),
-    # a bench painter: the hands that painted watch dials work at a bench with a brush, so a beat that says
-    # brush or dials gets this person, not the nearest labourer in a hard hat at a machine. bob hair and a
-    # cardigan: the dial painters were women, and the set's own bench carries the brush.
-    "dialpainter": dict(
-        words=["brush", "brushes", "painter", "painters", "dial", "dials", "seamstress", "lip-pointed"],
-        body=("cardigan", "#8a7a6a"), hair=("bob", "#3a2a20"), hat=None, hat_color=None,
-        glasses=None, skin=["#e2b78d", "#c99a6e"], worldH=1.64, prop=None),
-    # an engineer is a person at a bench in a shirt and tie, not a labourer in a hard hat: the hard hat belongs
-    # to the worker role, and putting one on every profession made the whole cast look like a building site
     "engineer": dict(
         words=["engineer", "engineers", "technician", "designer", "architect", "inventor", "welder", "fitter"],
-        body=("tie", "#4a6b8a"), hair=("short", "#2b2622"), hat=None, hat_color=None,
+        body=("tie", "#4a6b8a"), hair=("short", "#2b2622"), hat="hardhat", hat_color="#e8d24a",
         glasses="#3a3a44", skin=["#d8a374", "#b8814f"], worldH=1.74, prop=None),
-    # the people a company answers to: a suit, no hat, no tools
-    "executive": dict(
-        words=["executive", "executives", "boss", "bosses", "director", "directors", "chairman", "board",
-               "shareholder", "shareholders", "manager", "managers"],
-        body=("suit", "#333b4a"), hair=("short", "#4a4038"), hat=None, hat_color=None,
-        glasses=None, skin=["#d9a877", "#c08b5c"], worldH=1.76, prop=None),
     "founder": dict(
         words=["founder", "entrepreneur", "ceo", "owner", "businessman", "industrialist", "tycoon"],
         body=("suit", "#3a4356"), hair=("short", "#2a2320"), hat=None, hat_color=None,

@@ -288,9 +288,7 @@ export function dressCourt(scene) {
   // for a bench shot from behind counsel's table (camera about [-0.7, 1.75, 0.8]): a brass pendant hanging close to the lens at
   // the top right, a lectern with law books at the bottom left
   { const g = F.add('courtFgTitle'); pendant(g, [-0.12, 2.12, 0.02], { i: 1.2, dist: 1.6, cord: 1.2, scale: 0.6, shade: 0x6a4a1a });
-    // the lectern is a FOREGROUND: it belongs at the edge of the frame, framing the shot, not standing on the
-    // sight line to the witness where it crossed 39% of his face
-    g.add(box(0.42, 1.32, 0.36, 0x4a2c1a, [-1.78, 0, 0.15], { outline: 0.01 })); g.add(box(0.48, 0.04, 0.42, 0x5c3a24, [-1.78, 1.32, 0.15], { outline: 0.006 })); books(g, [-1.78, 1.36, 0.15], 0.25, 0.36, 41); }
+    g.add(box(0.42, 1.32, 0.36, 0x4a2c1a, [-0.98, 0, -0.28], { outline: 0.01 })); g.add(box(0.48, 0.04, 0.42, 0x5c3a24, [-0.98, 1.32, -0.28], { outline: 0.006 })); books(g, [-0.98, 1.36, -0.28], 0.25, 0.36, 41); }
   { const g = F.add('courtFgTable'); g.add(cyl(0.05, 0.045, 0.2, mat(0xcfe6f0, { emissive: 0x2a3a40, ei: 0.2 }), [-1.0, 0.79, 0.8], { outline: 0.005 })); g.add(cyl(0.03, 0.028, 0.1, 0xcfe6f0, [-0.88, 0.79, 0.86], { outline: 0.004 })); books(g, [1.0, 0.79, 0.75], 0.2, 0.25, 42); }
   return { set: F.set, groups: F.groups, update() {} };
 }

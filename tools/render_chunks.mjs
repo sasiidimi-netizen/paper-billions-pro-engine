@@ -90,7 +90,7 @@ async function session(frames, type) {
   page.on('pageerror', (e) => console.error('[pageerror]', e.message));
   if (process.env.PBDEBUG) page.on('console', (m) => console.error('[page]', m.text()));
   const boot = ((Date.now() - t0) / 1000).toFixed(1);
-  await page.goto(`http://127.0.0.1:${srv.address().port}/index.html?w=${W}&h=${H}&nopre=1${process.env.PBDEBUG ? '&dbg=1' : ''}${process.env.PB_NO_REFIT ? '&norefit=1' : ''}`, { waitUntil: 'load' });
+  await page.goto(`http://127.0.0.1:${srv.address().port}/index.html?w=${W}&h=${H}&nopre=1${process.env.PBDEBUG ? '&dbg=1' : ''}`, { waitUntil: 'load' });
   await page.waitForFunction('window.__ready === true || !!window.__error', { timeout: 600000, polling: 500 });
   const err = await page.evaluate(() => window.__error);
   if (err) { console.error('engine failed:\n' + err); await browser.close(); srv.close(); process.exit(1); }
@@ -105,15 +105,6 @@ async function session(frames, type) {
       fs.writeFileSync(path.join(outDir, `f${String(f).padStart(5, '0')}.${ext}`), shot);
       made.push(f);
     }
-  // what the page actually built: where each shot's figures stand, the camera each shot is rendered with after
-  // the refit, and any refit that walked past its ceiling. The gates read this instead of trusting project.json.
-  try {
-    const m = await page.evaluate(() => ({ figs: window.PB_FIGS || {}, figsAt: window.PB_FIGS_AT || {},
-                                           cam: window.PB_CAM || {}, refitFail: window.PB_REFIT_FAIL || [], rules: window.PB_RULES || {} }));
-    const outF = path.join(projDir, "out", "render_measure.json");
-    fs.mkdirSync(path.dirname(outF), { recursive: true });
-    fs.writeFileSync(outF, JSON.stringify(m, null, 1));
-  } catch (e) { console.error('could not write render_measure.json:', e.message); }
   } catch (e) {
     // the page or the browser went away mid-chunk. The frames already written are on disk and the loop that calls
     // this resumes from them, so a dead session is a short chunk, not a lost run - and it exits cleanly.

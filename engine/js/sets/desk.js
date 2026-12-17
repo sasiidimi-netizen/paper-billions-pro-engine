@@ -61,19 +61,6 @@ export function makeDesk(cfg = {}, ctx) {
   scene.add(cyl(0.05, 0.05, 0.12, 0x3a5a8a, [0.95, 0.765, -0.5], { outline: 0.006 }));
   for (let i = 0; i < 4; i++) { const p = cyl(0.005, 0.005, 0.16, [0xd0a02f, 0xc03a3a, 0x2f6fd0, 0x222222][i], [0.93 + (i % 2) * 0.03, 0.84, -0.52 + (i > 1 ? 0.03 : 0)], { outline: 0 }); p.rotation.z = (i - 1.5) * 0.15; scene.add(p); }
   for (let k = 0; k < 4; k++) scene.add(box(0.32, 0.012, 0.24, [0xf2ece0, 0xe8e0d0][k % 2], [-1.15 + k * 0.01, 0.77 + k * 0.012, -0.4], { outline: 0.004 }));
-  // A TELEPHONE on the desk. Half the business stories this engine will ever tell turn on one, and the beat that
-  // says "moved into phones" had nothing to point at. Body, handset and a dial: readable at a distance as a
-  // desk phone rather than a slab, and small enough to sit beside the mug without crowding the desk.
-  {
-    const px = -0.32, pz = -0.42, py = 0.775;
-    scene.add(box(0.24, 0.09, 0.19, 0x2f3238, [px, py + 0.045, pz], { outline: 0.008 }));
-    scene.add(box(0.2, 0.02, 0.15, 0x3d4148, [px, py + 0.1, pz], { outline: 0.005 }));
-    scene.add(box(0.26, 0.045, 0.055, 0x24262b, [px, py + 0.115, pz - 0.085], { outline: 0.006 }));
-    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++)
-      scene.add(cyl(0.011, 0.011, 0.012, 0xd8d2c4, [px - 0.05 + j * 0.05, py + 0.108, pz + 0.02 + i * 0.035], { outline: 0 }));
-    const cord = cyl(0.008, 0.008, 0.22, 0x24262b, [px + 0.13, py + 0.02, pz - 0.02], { outline: 0 });
-    cord.rotation.z = Math.PI / 2.4; scene.add(cord);
-  }
   scene.add(cyl(0.09, 0.11, 0.04, 0x2b2b2b, [1.25, 0.765, -0.6], { outline: 0.008 }));
   scene.add(cyl(0.012, 0.012, 0.3, 0xb8962e, [1.25, 0.79, -0.6], { outline: 0.005 }));
   scene.add(box(0.3, 0.08, 0.12, mat(0x2d6a44), [1.2, 1.1, -0.58], { outline: 0.01 }));

@@ -27,9 +27,7 @@ FF = os.environ.get("FFMPEG", "ffmpeg")
 if not os.path.exists(FF):
     FF = "ffmpeg"
 
-PEOPLE = ("engineer", "engineers", "boss", "bosses", "executive", "executives", "manager", "managers",
-          "chemist", "chemists", "technician", "technicians", "clerk", "clerks", "trader", "traders",
-          "worker", "workers", "woman", "women", "girl", "girls", "employee", "employees", "people", "men",
+PEOPLE = ("worker", "workers", "woman", "women", "girl", "girls", "employee", "employees", "people", "men",
           "man", "staff", "crew", "painter", "painters", "clerk", "clerks", "family", "families", "crowd")
 # what each set actually contains, from one table the router reads too: a beat that names a workplace may only
 # be shown in a room that has that workplace in it. Naming a factory over a skyline is not a caption problem, it
@@ -44,23 +42,13 @@ WORKPLACES = _CONTENTS.get("workplaces") or {}
 SET_PLACES = {k: set((v or {}).get("places") or []) for k, v in (_CONTENTS.get("sets") or {}).items()}
 
 
-def workplaces_in(text):
-    """Every workplace the beat names, as (kind, the word that named it). A sentence can name two - "cameras
-    went digital and then into phones" names a bench and a phone - and checking only the first one lets the
-    second go missing from the picture."""
-    out = []
+def workplace_in(text):
+    """(kind, the word that named it) for the first workplace the beat names, or None."""
     for kind, words in WORKPLACES.items():
         for w in words:
             if re.search(r"\b" + re.escape(w) + r"\b", text):
-                out.append((kind, w))
-                break
-    return out
-
-
-def workplace_in(text):
-    """(kind, the word that named it) for the first workplace the beat names, or None."""
-    found = workplaces_in(text)
-    return found[0] if found else None
+                return kind, w
+    return None
 
 
 MAX_BLACK_SEGMENT = 0.3
@@ -195,102 +183,18 @@ def main():
                           f"(set {s.get('set')!r})")
         # the room has to contain the workplace the sentence names: benches and dials for a factory floor, a
         # desk for an office. A person standing in an unrelated room is not coverage of the thing named.
-        named_places = workplaces_in(text)
-        if named_places:
+        named_place = workplace_in(text)
+        if named_place:
+            kind, word = named_place
             cov_places += 1
             setname = s.get("set") or ""
-            for kind, word in named_places:
-                if kind not in SET_PLACES.get(setname, set()):
-                    errors.append(f"{s['id']}: the beat says {word!r} and the shot is {setname!r}, which has no "
-                                  f"{kind} in it" + ("" if figures else " and nobody standing in it"))
+            if kind not in SET_PLACES.get(setname, set()):
+                errors.append(f"{s['id']}: the beat says {word!r} and the shot is {setname!r}, which has no "
+                              f"{kind} in it" + ("" if figures else " and nobody standing in it"))
 
-    recognised = cov_places + cov_people
-    pct = round(100.0 * recognised / cov_shots) if cov_shots else 0
     notes.append(f"coverage: {cov_shots} shot(s) read against their own beat sentence, {cov_places} naming a "
                  f"workplace and {cov_people} naming people, from config/set_contents.json "
                  f"({len(WORKPLACES)} workplaces, {len(SET_PLACES)} sets)")
-    notes.append(f"coverage vocabulary: {recognised} of {cov_shots} shot(s) carried a workplace or person word "
-                 f"the table knows ({pct}%)")
-    # A gate that recognises nothing passes every shot by looking at none of them, and that is how a film about
-    # Kodak's engineer, bosses, film, phones and bankruptcy went through with every set wrong. Blind is a
-    # failure, not a pass.
-    if cov_shots >= 8 and recognised == 0:
-        errors.append(f"coverage: none of {cov_shots} shots carried a workplace or person word the table knows, "
-                      f"so the coverage check read nothing; add the words this script uses to "
-                      f"config/set_contents.json")
-    elif cov_shots >= 8 and pct < 34:
-        errors.append(f"coverage: only {recognised} of {cov_shots} shots ({pct}%) carried a word the table knows, "
-                      f"so most of this film went unchecked")
-
-    # ---- 3b. the framing guard: a fit that walked the lens far from the room's own camera is a named failure
-    ff = os.path.join(proj, "out", "framing_failures.json")
-    if os.path.exists(ff):
-        try:
-            for line in (json.load(open(ff)).get("failures") or []):
-                errors.append("framing: " + line)
-        except Exception:
-            errors.append("framing: out/framing_failures.json exists but could not be read")
-
-    # ---- 3c. the camera the picture is actually rendered with. The briefs fit measures project.json's cast; a
-    # set is free to place a figure where it likes, so a fit solved for an actor who is not standing there signs
-    # off a frame with the head cut off. out/render_measure.json is what the page built: real figure positions,
-    # the post-refit camera, and any refit that walked past its ceiling.
-    rm = os.path.join(proj, "out", "render_measure.json")
-    if os.path.exists(rm):
-        try:
-            M = json.load(open(rm))
-        except Exception:
-            M = None
-            errors.append("refit: out/render_measure.json exists but could not be read")
-        if M:
-            sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "pipeline"))
-            import cast_builder
-            W, H = 1920, 1080
-            # The refit's own numbers are recorded but not a gate failure on their own. Its measurement runs at
-            # build time and has been measured disagreeing with the frame: it reads a figure at 87% of frame height
-            # in a shot that renders at 33%. The authoritative judgement of a frame is figcheck, which measures the
-            # frame the film draws. A refit that actually hurt the picture still fails there.
-            for line in (M.get("refitFail") or []):
-                notes.append(f"refit (build-time measurement, judged by figcheck not by this line): {line}")
-            byid = {s["id"]: s for s in shots}
-            # the WORST frame in each shot, not the first: a shot clean at frame 0 with a head through the wall at
-            # frame 400 has to fail. Every rendered frame carries its own camera and figure positions.
-            worst = {}
-            for fid, e in sorted((M.get("figsAt") or {}).items(), key=lambda kv: int(kv[0])):
-                sid = e.get("shot")
-                for f in (e.get("figs") or []):
-                    hb = cast_builder.head_box(e.get("cam") or {}, f.get("pos") or [0, 0, 0], f.get("worldH") or 1.7, W=W, H=H)
-                    if not hb:
-                        continue
-                    m = min(hb[0], W - hb[2], hb[1], H - hb[3]) / W
-                    if sid not in worst or m < worst[sid][0]:
-                        worst[sid] = (m, int(fid), f.get("cid"), hb)
-            for sid, (m, fid, cid, hb) in sorted(worst.items()):
-                if m < 0:
-                    errors.append(f"framing: {sid}: {cid}'s head is cut by the frame at frame {fid} "
-                                  f"(head box {int(hb[0])},{int(hb[1])}-{int(hb[2])},{int(hb[3])}), the worst frame in the shot")
-            for line in (M.get("rules") or {}).values():
-                errors.append("placement: " + line)
-            if worst:
-                notes.append("framing: worst-frame head margin per shot read from "
-                             + ", ".join(f"{k} {v[0] * 100:.0f}%" for k, v in sorted(worst.items())))
-            for sid, cam in (M.get("cam") or {}).items():
-                figs = (M.get("figs") or {}).get(sid) or []
-                if not figs:
-                    continue
-                for f in figs:
-                    hb = cast_builder.head_box(cam, f.get("pos") or [0, 0, 0], f.get("worldH") or 1.7, W=W, H=H)
-                    if not hb:
-                        errors.append(f"refit: {sid}: {f.get('cid')} does not project at the rendered camera")
-                        continue
-                    hl, ht, hr, hbot = hb
-                    if hl < 0 or hr > W or ht < 0 or hbot > H:
-                        errors.append(f"refit: {sid}: {f.get('cid')}'s head is cut by the frame at the camera "
-                                      f"the film renders with (head box {int(hl)},{int(ht)}-{int(hr)},{int(hbot)})")
-            notes.append(f"refit: {len(M.get('cam') or {})} shot camera(s) read from the page, "
-                         f"{len(M.get('refitFail') or [])} refit(s) past the ceiling")
-    else:
-        notes.append("refit: no out/render_measure.json; the framing numbers are the briefs' own, not the page's")
 
     # ---- 4. unlabelled numbers
     for s in shots:

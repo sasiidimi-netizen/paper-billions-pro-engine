@@ -1,0 +1,112 @@
+{
+ "topic": "The Milk Strike That Built Amul",
+ "concept_class": "authored",
+ "place": "",
+ "thing": "The Milk Strike That Built Amul",
+ "wpm": 160,
+ "acts": [
+  {
+   "act": 1,
+   "title": "1946",
+   "beats": [
+    {
+     "id": "c1b0",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "text": "1946, Gujarat. Farmers poured their milk onto the road instead of selling it to one company.",
+     "act": 1,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "CounterBoard",
+        "position": "center",
+        "text": "1946, Gujarat. Farmers poured their milk onto the road instead of selling it to one company."
+       }
+      ]
+     },
+     "gap_after_ms": 220
+    },
+    {
+     "id": "c1b1",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "text": "One dairy, Polson, bought their milk at low prices and sold it to Bombay.",
+     "act": 1,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "ChartTrack",
+        "position": "center",
+        "text": "One dairy, Polson, bought their milk at low prices and sold it to Bombay."
+       }
+      ]
+     },
+     "gap_after_ms": 220
+    },
+    {
+     "id": "c1b2",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "text": "So they stopped selling. Every village collected its own milk, and the union in Anand processed and sold it.",
+     "act": 1,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "ReceiptMachine",
+        "position": "center",
+        "text": "So they stopped selling. Every village collected its own milk, and the union in Anand processed and sold it."
+       }
+      ]
+     },
+     "gap_after_ms": 220
+    },
+    {
+     "id": "c1b3",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "text": "A young engineer from Kerala, Verghese Kurien, joined them in 1949. With H.M. Dalaya's milk powder breakthrough, buffalo milk could be stored and sold anywhere.",
+     "act": 1,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "ReceiptMachine",
+        "position": "center",
+        "text": "A young engineer from Kerala, Verghese Kurien, joined them in 1949. With H.M. Dalaya's milk powder breakthrough, buffalo milk could be stored and sold anywhere."
+       }
+      ]
+     },
+     "gap_after_ms": 220
+    },
+    {
+     "id": "c1b4",
+     "kind": "narration",
+     "voice": "narrator",
+     "prosody": "standard",
+     "text": "Today, millions of farmers own that company. Profit goes back to them.",
+     "act": 1,
+     "on_screen": {
+      "props": [
+       {
+        "kind": "CounterBoard",
+        "position": "center",
+        "text": "Today, millions of farmers own that company. Profit goes back to them."
+       }
+      ]
+     },
+     "gap_after_ms": 220
+    }
+   ]
+  }
+ ],
+ "word_count": 86,
+ "est_narration_s": 32.2,
+ "sources": [],
+ "facts_used": [],
+ "voice_speed": 0.94,
+ "authored": true,
+ "source_file": "/tmp/pbpro/examples/script.amul.json"
+}

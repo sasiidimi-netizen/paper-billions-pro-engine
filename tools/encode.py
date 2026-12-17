@@ -90,7 +90,7 @@ def main():
         cmd = [FF, "-y", "-hide_banner", "-loglevel", "error", "-i", video, "-i", audio, "-map", "0:v", "-map", "1:a", "-c:v", "copy"]
         if vol:
             cmd += ["-af", f"volume={vol}dB"]
-        cmd += ["-c:a", "aac", "-b:a", "192k", "-ac", "2", "-ar", "48000", "-shortest", "-movflags", "+faststart", final]
+        cmd += ["-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-shortest", "-movflags", "+faststart", final]
         run(cmd)
         tp = true_peak(final)
         print(f"[encode] mux at {vol} dB -> true peak {tp} dBTP")
@@ -101,7 +101,7 @@ def main():
     else:
         if best:
             run([FF, "-y", "-hide_banner", "-loglevel", "error", "-i", video, "-i", audio, "-map", "0:v", "-map", "1:a",
-                 "-c:v", "copy", "-af", f"volume={best[0]}dB", "-c:a", "aac", "-b:a", "192k", "-ac", "2", "-ar", "48000",
+                 "-c:v", "copy", "-af", f"volume={best[0]}dB", "-c:a", "aac", "-b:a", "256k", "-ar", "48000",
                  "-shortest", "-movflags", "+faststart", final])
     r = run([FPROBE, "-v", "error", "-show_entries", "format=duration,size", "-of", "json", final])
     info = json.loads(r.stdout)["format"]

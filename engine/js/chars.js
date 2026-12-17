@@ -471,29 +471,8 @@ export function drawPerson(g, D, S) {
     g.beginPath(); g.moveTo(cx - r * 0.3, top); g.lineTo(cx, top + r * 0.35); g.lineTo(cx + r * 0.3, top); g.fillStyle = '#ffffff'; g.fill();
     g.beginPath(); g.moveTo(cx - r * 0.07, top + r * 0.3); g.lineTo(cx + r * 0.07, top + r * 0.3); g.lineTo(cx + r * 0.1, top + r * 1.3); g.lineTo(cx, top + r * 1.45); g.lineTo(cx - r * 0.1, top + r * 1.3); g.closePath(); g.fillStyle = '#a8322c'; g.fill(); inkStroke(g, lw * 0.6);
   } else if (B.style === 'suit') {
-    // a suit has to read as a suit at four metres: a white shirt in the V, two lapels, a tie, and a button.
-    // A dark shape with a collar band reads as a featureless blob, which is what an executive looked like.
+    // dark jacket seen from behind: a centre vent and a collar band
     g.fillStyle = shade(B.color, -0.18); g.fillRect(cx - B.w, top, B.w * 2, r * 0.22);
-    // shirt
-    g.beginPath(); g.moveTo(cx - r * 0.26, top + r * 0.04); g.lineTo(cx + r * 0.26, top + r * 0.04);
-    g.lineTo(cx + r * 0.14, top + r * 1.05); g.lineTo(cx - r * 0.14, top + r * 1.05); g.closePath();
-    g.fillStyle = '#f2ede2'; g.fill(); inkStroke(g, lw * 0.6);
-    // lapels, one each side of the shirt
-    for (const sgn of [-1, 1]) {
-      g.beginPath();
-      g.moveTo(cx + sgn * r * 0.30, top + r * 0.02);
-      g.lineTo(cx + sgn * r * 0.58, top + r * 0.30);
-      g.lineTo(cx + sgn * r * 0.20, top + r * 0.95);
-      g.lineTo(cx + sgn * r * 0.14, top + r * 0.30);
-      g.closePath();
-      g.fillStyle = shade(B.color, 0.12); g.fill(); inkStroke(g, lw * 0.55);
-    }
-    // tie
-    g.beginPath(); g.moveTo(cx - r * 0.075, top + r * 0.16); g.lineTo(cx + r * 0.075, top + r * 0.16);
-    g.lineTo(cx + r * 0.10, top + r * 0.95); g.lineTo(cx, top + r * 1.12); g.lineTo(cx - r * 0.10, top + r * 0.95);
-    g.closePath(); g.fillStyle = '#8f2f2c'; g.fill(); inkStroke(g, lw * 0.55);
-    // one button, so the jacket has a front
-    g.beginPath(); g.arc(cx, top + r * 1.25, r * 0.05, 0, Math.PI * 2); g.fillStyle = shade(B.color, -0.5); g.fill();
     strokeLine(g, [[cx, bot - (bot - top) * 0.35], [cx, bot]], lw * 0.6, shade(B.color, -0.45));
   }
   g.restore();

@@ -1,0 +1,510 @@
+{
+ "audio": "narration.wav",
+ "duration_ms": 38345,
+ "words": [
+  {
+   "word": "In",
+   "start_ms": 0,
+   "end_ms": 420,
+   "prob": 0.679
+  },
+  {
+   "word": "2000,",
+   "start_ms": 420,
+   "end_ms": 1060,
+   "prob": 0.985
+  },
+  {
+   "word": "a",
+   "start_ms": 1580,
+   "end_ms": 1680,
+   "prob": 0.995
+  },
+  {
+   "word": "small",
+   "start_ms": 1680,
+   "end_ms": 2100,
+   "prob": 0.993
+  },
+  {
+   "word": "DVD",
+   "start_ms": 2100,
+   "end_ms": 2520,
+   "prob": 0.75
+  },
+  {
+   "word": "-by",
+   "start_ms": 2520,
+   "end_ms": 2860,
+   "prob": 0.648
+  },
+  {
+   "word": "-mail",
+   "start_ms": 2860,
+   "end_ms": 3040,
+   "prob": 0.966
+  },
+  {
+   "word": "company",
+   "start_ms": 3040,
+   "end_ms": 3500,
+   "prob": 0.999
+  },
+  {
+   "word": "offered",
+   "start_ms": 3500,
+   "end_ms": 3920,
+   "prob": 0.997
+  },
+  {
+   "word": "to",
+   "start_ms": 3920,
+   "end_ms": 4120,
+   "prob": 0.999
+  },
+  {
+   "word": "sell",
+   "start_ms": 4120,
+   "end_ms": 4320,
+   "prob": 0.996
+  },
+  {
+   "word": "itself",
+   "start_ms": 4320,
+   "end_ms": 4680,
+   "prob": 0.993
+  },
+  {
+   "word": "to",
+   "start_ms": 4680,
+   "end_ms": 4900,
+   "prob": 0.998
+  },
+  {
+   "word": "Blockbuster",
+   "start_ms": 4900,
+   "end_ms": 5360,
+   "prob": 0.887
+  },
+  {
+   "word": "for",
+   "start_ms": 5360,
+   "end_ms": 5900,
+   "prob": 0.994
+  },
+  {
+   "word": "$50",
+   "start_ms": 5900,
+   "end_ms": 6340,
+   "prob": 0.968
+  },
+  {
+   "word": "million.",
+   "start_ms": 6340,
+   "end_ms": 6680,
+   "prob": 0.969
+  },
+  {
+   "word": "Blockbuster",
+   "start_ms": 7740,
+   "end_ms": 8540,
+   "prob": 0.958
+  },
+  {
+   "word": "said",
+   "start_ms": 8540,
+   "end_ms": 8840,
+   "prob": 0.996
+  },
+  {
+   "word": "no.",
+   "start_ms": 8840,
+   "end_ms": 9160,
+   "prob": 0.907
+  },
+  {
+   "word": "Blockbuster",
+   "start_ms": 10220,
+   "end_ms": 10900,
+   "prob": 0.935
+  },
+  {
+   "word": "had",
+   "start_ms": 10900,
+   "end_ms": 11140,
+   "prob": 0.995
+  },
+  {
+   "word": "thousands",
+   "start_ms": 11140,
+   "end_ms": 11560,
+   "prob": 0.989
+  },
+  {
+   "word": "of",
+   "start_ms": 11560,
+   "end_ms": 11780,
+   "prob": 0.998
+  },
+  {
+   "word": "stores.",
+   "start_ms": 11780,
+   "end_ms": 12200,
+   "prob": 0.996
+  },
+  {
+   "word": "Netflix",
+   "start_ms": 12780,
+   "end_ms": 13180,
+   "prob": 0.975
+  },
+  {
+   "word": "had",
+   "start_ms": 13180,
+   "end_ms": 13540,
+   "prob": 0.998
+  },
+  {
+   "word": "a",
+   "start_ms": 13540,
+   "end_ms": 13640,
+   "prob": 0.999
+  },
+  {
+   "word": "website",
+   "start_ms": 13640,
+   "end_ms": 14060,
+   "prob": 0.989
+  },
+  {
+   "word": "and",
+   "start_ms": 14060,
+   "end_ms": 14460,
+   "prob": 0.795
+  },
+  {
+   "word": "a",
+   "start_ms": 14460,
+   "end_ms": 14560,
+   "prob": 0.989
+  },
+  {
+   "word": "few",
+   "start_ms": 14560,
+   "end_ms": 14740,
+   "prob": 0.999
+  },
+  {
+   "word": "red",
+   "start_ms": 14740,
+   "end_ms": 15080,
+   "prob": 0.953
+  },
+  {
+   "word": "envelopes.",
+   "start_ms": 15080,
+   "end_ms": 15740,
+   "prob": 0.993
+  },
+  {
+   "word": "But",
+   "start_ms": 16300,
+   "end_ms": 16860,
+   "prob": 0.992
+  },
+  {
+   "word": "Netflix",
+   "start_ms": 16860,
+   "end_ms": 17160,
+   "prob": 0.988
+  },
+  {
+   "word": "kept",
+   "start_ms": 17160,
+   "end_ms": 17560,
+   "prob": 0.999
+  },
+  {
+   "word": "going.",
+   "start_ms": 17560,
+   "end_ms": 17980,
+   "prob": 0.997
+  },
+  {
+   "word": "It",
+   "start_ms": 18500,
+   "end_ms": 18660,
+   "prob": 0.996
+  },
+  {
+   "word": "moved",
+   "start_ms": 18660,
+   "end_ms": 18900,
+   "prob": 0.996
+  },
+  {
+   "word": "to",
+   "start_ms": 18900,
+   "end_ms": 19140,
+   "prob": 0.999
+  },
+  {
+   "word": "monthly",
+   "start_ms": 19140,
+   "end_ms": 19480,
+   "prob": 0.995
+  },
+  {
+   "word": "subscriptions",
+   "start_ms": 19480,
+   "end_ms": 20120,
+   "prob": 0.996
+  },
+  {
+   "word": "than",
+   "start_ms": 20120,
+   "end_ms": 20680,
+   "prob": 0.226
+  },
+  {
+   "word": "to",
+   "start_ms": 20680,
+   "end_ms": 20860,
+   "prob": 0.958
+  },
+  {
+   "word": "streaming.",
+   "start_ms": 20860,
+   "end_ms": 21260,
+   "prob": 0.994
+  },
+  {
+   "word": "In",
+   "start_ms": 22500,
+   "end_ms": 22660,
+   "prob": 0.982
+  },
+  {
+   "word": "2010,",
+   "start_ms": 22660,
+   "end_ms": 23220,
+   "prob": 0.999
+  },
+  {
+   "word": "Blockbuster",
+   "start_ms": 23780,
+   "end_ms": 24300,
+   "prob": 0.983
+  },
+  {
+   "word": "filed",
+   "start_ms": 24300,
+   "end_ms": 24680,
+   "prob": 0.976
+  },
+  {
+   "word": "for",
+   "start_ms": 24680,
+   "end_ms": 24920,
+   "prob": 0.999
+  },
+  {
+   "word": "bankruptcy.",
+   "start_ms": 24920,
+   "end_ms": 25340,
+   "prob": 0.993
+  },
+  {
+   "word": "Today,",
+   "start_ms": 26400,
+   "end_ms": 26940,
+   "prob": 0.352
+  },
+  {
+   "word": "Netflix",
+   "start_ms": 27480,
+   "end_ms": 27720,
+   "prob": 0.972
+  },
+  {
+   "word": "is",
+   "start_ms": 27720,
+   "end_ms": 28260,
+   "prob": 0.992
+  },
+  {
+   "word": "one",
+   "start_ms": 28260,
+   "end_ms": 28460,
+   "prob": 0.998
+  },
+  {
+   "word": "of",
+   "start_ms": 28460,
+   "end_ms": 28540,
+   "prob": 0.997
+  },
+  {
+   "word": "the",
+   "start_ms": 28540,
+   "end_ms": 28640,
+   "prob": 0.998
+  },
+  {
+   "word": "biggest",
+   "start_ms": 28640,
+   "end_ms": 29020,
+   "prob": 0.992
+  },
+  {
+   "word": "entertainment",
+   "start_ms": 29020,
+   "end_ms": 29680,
+   "prob": 0.997
+  },
+  {
+   "word": "companies",
+   "start_ms": 29680,
+   "end_ms": 30180,
+   "prob": 0.998
+  },
+  {
+   "word": "in",
+   "start_ms": 30180,
+   "end_ms": 30440,
+   "prob": 0.998
+  },
+  {
+   "word": "the",
+   "start_ms": 30440,
+   "end_ms": 30560,
+   "prob": 0.999
+  },
+  {
+   "word": "world.",
+   "start_ms": 30560,
+   "end_ms": 30880,
+   "prob": 0.998
+  },
+  {
+   "word": "The",
+   "start_ms": 31560,
+   "end_ms": 32100,
+   "prob": 0.995
+  },
+  {
+   "word": "biggest",
+   "start_ms": 32100,
+   "end_ms": 32360,
+   "prob": 0.992
+  },
+  {
+   "word": "threat",
+   "start_ms": 32360,
+   "end_ms": 32700,
+   "prob": 0.994
+  },
+  {
+   "word": "is",
+   "start_ms": 32700,
+   "end_ms": 33040,
+   "prob": 0.991
+  },
+  {
+   "word": "rarely",
+   "start_ms": 33040,
+   "end_ms": 33460,
+   "prob": 0.991
+  },
+  {
+   "word": "a",
+   "start_ms": 33460,
+   "end_ms": 33720,
+   "prob": 0.955
+  },
+  {
+   "word": "rival",
+   "start_ms": 33720,
+   "end_ms": 34060,
+   "prob": 0.98
+  },
+  {
+   "word": "that",
+   "start_ms": 34060,
+   "end_ms": 34300,
+   "prob": 0.997
+  },
+  {
+   "word": "looks",
+   "start_ms": 34300,
+   "end_ms": 34540,
+   "prob": 0.995
+  },
+  {
+   "word": "like",
+   "start_ms": 34540,
+   "end_ms": 34740,
+   "prob": 0.998
+  },
+  {
+   "word": "you.",
+   "start_ms": 34740,
+   "end_ms": 35000,
+   "prob": 0.999
+  },
+  {
+   "word": "It's",
+   "start_ms": 35500,
+   "end_ms": 35780,
+   "prob": 0.979
+  },
+  {
+   "word": "the",
+   "start_ms": 35780,
+   "end_ms": 35900,
+   "prob": 0.998
+  },
+  {
+   "word": "one",
+   "start_ms": 35900,
+   "end_ms": 36040,
+   "prob": 0.998
+  },
+  {
+   "word": "that",
+   "start_ms": 36040,
+   "end_ms": 36180,
+   "prob": 0.995
+  },
+  {
+   "word": "looks",
+   "start_ms": 36180,
+   "end_ms": 36380,
+   "prob": 0.994
+  },
+  {
+   "word": "too",
+   "start_ms": 36380,
+   "end_ms": 36620,
+   "prob": 0.991
+  },
+  {
+   "word": "small",
+   "start_ms": 36620,
+   "end_ms": 36940,
+   "prob": 0.999
+  },
+  {
+   "word": "to",
+   "start_ms": 36940,
+   "end_ms": 37140,
+   "prob": 0.996
+  },
+  {
+   "word": "matter.",
+   "start_ms": 37140,
+   "end_ms": 37440,
+   "prob": 0.991
+  }
+ ]
+}
