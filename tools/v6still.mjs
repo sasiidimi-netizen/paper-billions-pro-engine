@@ -16,10 +16,44 @@ const name = flag('--name', 'first');
 const W = 1920, H = 1080;
 const scenes = JSON.parse(fs.readFileSync(scenesPath, 'utf8'));
 const scene = scenes[name] || Object.values(scenes)[0];
-const html = `<!doctype html><html><body style="margin:0;background:#000">
+const sheet = argv.includes('--sheet');
+const html = sheet ? `<!doctype html><html><body style="margin:0;background:#000">
 <canvas id="c" width="${W}" height="${H}"></canvas>
 <script type="module">
-import { drawScene, cameraTransform, grainAndVignette } from '/engine/js/v6/scene2d.js';
+import { PALETTE, drawFigure, grainAndVignette } from '/engine/js/v6/scene2d.js';
+import { PROPS, PROP_IDS, drawProp } from '/engine/js/v6/props.js';
+import { buildFor, distinctBuilds } from '/engine/js/v6/characters.js';
+const c = document.getElementById('c'); const ctx = c.getContext('2d');
+ctx.fillStyle = PALETTE.paper; ctx.fillRect(0, 0, ${W}, ${H});
+// the prop library, every entry, in a grid
+const cols = 8, cw = ${W} / cols, ch = ${H} * 0.52 / Math.ceil(PROP_IDS.length / cols);
+ctx.font = '20px Arial'; ctx.fillStyle = PALETTE.ink; ctx.textAlign = 'center';
+PROP_IDS.forEach((id, i) => {
+  const x = (i % cols) * cw, y = Math.floor(i / cols) * ch;
+  const spec = PROPS[id];
+  const boxH = ch * 0.58, boxW = boxH * (spec.w / spec.h);
+  drawProp(ctx, id, x + (cw - boxW) / 2, y + ch * 0.08, boxW, boxH, {});
+  ctx.fillStyle = PALETTE.ink; ctx.fillText(id, x + cw / 2, y + ch * 0.86);
+});
+// a row of distinct builds from the character library, drawn from descriptors
+const n = 8, gy = ${H} * 0.95, top = ${H} * 0.56;
+const roles = ['engineer', 'boss', 'analyst', 'worker', 'reporter', 'clerk', 'founder', 'inspector'];
+const fam = ['industrial', 'office', 'creative', 'industrial', 'public', 'office', 'creative', 'office'];
+const keys = [];
+roles.forEach((r, i) => {
+  const d = buildFor(r, fam[i], keys); keys.push(d.key);
+  drawFigure(ctx, ${W} * (i + 0.5) / n, gy, (gy - top) * 0.95, d, { arms: 0.12, elbow: 0.2 });
+});
+ctx.textAlign = 'left'; ctx.font = '22px Arial';
+ctx.fillText('props: ' + PROP_IDS.length + '   distinct character builds: ' + distinctBuilds(), 24, ${H} - 18);
+grainAndVignette(ctx, ${W}, ${H}, 0.08);
+window.__ready = true;
+</script></body></html>` : `<!doctype html><html><body style="margin:0;background:#000">
+<canvas id="c" width="${W}" height="${H}"></canvas>
+<script type="module">
+import { drawScene, cameraTransform, grainAndVignette, setPropRenderer } from '/engine/js/v6/scene2d.js';
+import { drawProp } from '/engine/js/v6/props.js';
+setPropRenderer(drawProp);
 const c = document.getElementById('c'); const ctx = c.getContext('2d');
 const scene = ${JSON.stringify(scene)};
 ctx.save(); cameraTransform(ctx, ${W}, ${H}, scene.cam || {}); drawScene(ctx, ${W}, ${H}, scene); ctx.restore();

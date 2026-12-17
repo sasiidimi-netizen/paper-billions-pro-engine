@@ -112,35 +112,41 @@ export function drawFigure(ctx, x, groundY, h, desc, pose = {}) {
   ctx.lineTo(bodyW / 2, bodyTop + bodyH);
   ctx.closePath();
   fillInk(ctx, d.shirt, OUTER);
-  // arms: a shoulder at the top of the body, an elbow, and a hand. A single tube from the hip to the floor is
-  // what made the first frame read as stiff.
-  const armW = h * 0.042;
-  const shoulderY = bodyTop + bodyH * 0.06;
-  const upper = bodyH * 0.40, fore = bodyH * 0.36;
+  // arms: ONE continuous limb, drawn as a stroked path with round joins and an ink outline under it. Two tubes
+  // with a seam at the elbow is what made the previous frame read as a mannequin.
+  const armW = h * 0.048;
+  const shoulderY = bodyTop + bodyH * 0.07;
+  const upper = bodyH * 0.42, fore = bodyH * 0.38;
   for (const side of [-1, 1]) {
-    // arms hang at the sides: a positive swing opens the arm away from the body and the elbow bends it back in,
-    // which is why the hands sit beside the hips instead of meeting in the middle
     const swing = (pose.arms ?? 0.10) * side * -1;
-    const elbowBend = (pose.elbow ?? 0.18) * side;
-    ctx.save();
-    ctx.translate(side * (bodyW / 2 - armW * 0.1), shoulderY);
-    ctx.rotate(swing);
-    roundRect(ctx, -armW / 2, 0, armW, upper, armW / 2, d.shirt, 4);
-    ctx.translate(0, upper);
-    ctx.rotate(elbowBend);
-    roundRect(ctx, -armW / 2, 0, armW, fore, armW / 2, d.shirt, 4);
-    ctx.translate(0, fore);
+    const bend = (pose.elbow ?? 0.18) * side;
+    const sx = side * (bodyW / 2 - armW * 0.15);
+    const ex = sx + Math.sin(swing) * upper;
+    const ey = shoulderY + Math.cos(swing) * upper;
+    const wx = ex + Math.sin(swing + bend) * fore;
+    const wy = ey + Math.cos(swing + bend) * fore;
+    const path = () => {
+      ctx.beginPath();
+      ctx.moveTo(sx, shoulderY);
+      ctx.quadraticCurveTo((sx + ex) / 2 + side * armW * 0.25, (shoulderY + ey) / 2, ex, ey);
+      ctx.quadraticCurveTo(ex + (wx - ex) * 0.4, ey + (wy - ey) * 0.6, wx, wy);
+    };
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    path(); ctx.strokeStyle = PALETTE.ink; ctx.lineWidth = armW + OUTER * 0.9; ctx.stroke();
+    path(); ctx.strokeStyle = d.shirt; ctx.lineWidth = armW; ctx.stroke();
     // a hand, not a cap: a mitten palm with a thumb, so the figure can point at a prop or hold a document
-    const hr = armW * 0.78;
+    const hr = armW * 0.82;
+    ctx.save(); ctx.translate(wx, wy); ctx.rotate(swing + bend);
     ctx.beginPath();
     ctx.moveTo(-hr, 0);
-    ctx.quadraticCurveTo(-hr * 1.1, hr * 1.7, 0, hr * 1.9);
-    ctx.quadraticCurveTo(hr * 1.1, hr * 1.7, hr, 0);
-    ctx.closePath(); fillInk(ctx, d.skin, INNER + 1);
-    ctx.beginPath(); ctx.ellipse(-hr * 1.05, hr * 0.55, hr * 0.42, hr * 0.62, -0.5, 0, Math.PI * 2);
+    ctx.quadraticCurveTo(-hr * 1.1, hr * 1.8, 0, hr * 2.0);
+    ctx.quadraticCurveTo(hr * 1.1, hr * 1.8, hr, 0);
+    ctx.closePath(); fillInk(ctx, d.skin, INNER + 1.5);
+    ctx.beginPath(); ctx.ellipse(-hr * 1.02, hr * 0.62, hr * 0.40, hr * 0.60, -0.5, 0, Math.PI * 2);
     fillInk(ctx, d.skin, INNER);
     ctx.restore();
   }
+
   // collar and tie
   poly(ctx, [[-bodyW * 0.16, bodyTop + 2], [0, bodyTop + bodyH * 0.14], [bodyW * 0.16, bodyTop + 2]],
        '#f6efe2', 3);
@@ -157,13 +163,50 @@ export function drawFigure(ctx, x, groundY, h, desc, pose = {}) {
   ctx.save();
   ctx.beginPath();
   if (d.hairStyle === 'bob') {
-    ctx.ellipse(0, headCy - headR * 0.34, headR * 1.10, headR * 0.98, 0, Math.PI, Math.PI * 2);
-    ctx.rect(-headR * 1.10, headCy - headR * 0.34, headR * 0.30, headR * 1.16);
-    ctx.rect(headR * 0.80, headCy - headR * 0.34, headR * 0.30, headR * 1.16);
+    ctx.ellipse(0, headCy - headR * 0.30, headR * 1.06, headR * 1.02, 0, Math.PI, Math.PI * 2);
+    ctx.moveTo(-headR * 1.02, headCy - headR * 0.34);
+    ctx.quadraticCurveTo(-headR * 1.24, headCy + headR * 0.55, -headR * 0.86, headCy + headR * 0.72);
+    ctx.lineTo(-headR * 0.62, headCy - headR * 0.1);
+    ctx.moveTo(headR * 1.02, headCy - headR * 0.34);
+    ctx.quadraticCurveTo(headR * 1.24, headCy + headR * 0.55, headR * 0.86, headCy + headR * 0.72);
+    ctx.lineTo(headR * 0.62, headCy - headR * 0.1);
+  } else if (d.hairStyle === 'long') {
+    ctx.ellipse(0, headCy - headR * 0.26, headR * 1.08, headR * 1.04, 0, Math.PI, Math.PI * 2);
+    ctx.moveTo(-headR * 1.04, headCy - headR * 0.3);
+    ctx.quadraticCurveTo(-headR * 1.3, headCy + headR * 1.0, -headR * 0.7, headCy + headR * 1.25);
+    ctx.lineTo(-headR * 0.5, headCy - headR * 0.1);
+    ctx.moveTo(headR * 1.04, headCy - headR * 0.3);
+    ctx.quadraticCurveTo(headR * 1.3, headCy + headR * 1.0, headR * 0.7, headCy + headR * 1.25);
+    ctx.lineTo(headR * 0.5, headCy - headR * 0.1);
+  } else if (d.hairStyle === 'curly') {
+    for (let i = -2; i <= 2; i++) {
+      ctx.arc(i * headR * 0.42, headCy - headR * 0.62, headR * 0.44, 0, Math.PI * 2);
+    }
+    ctx.moveTo(-headR * 1.0, headCy - headR * 0.1);
+    ctx.arc(-headR * 0.82, headCy - headR * 0.35, headR * 0.36, 0, Math.PI * 2);
+    ctx.moveTo(headR * 1.0, headCy - headR * 0.1);
+    ctx.arc(headR * 0.82, headCy - headR * 0.35, headR * 0.36, 0, Math.PI * 2);
+  } else if (d.hairStyle === 'ponytail') {
+    ctx.ellipse(0, headCy - headR * 0.34, headR * 1.04, headR * 0.94, 0, Math.PI, Math.PI * 2);
+    ctx.moveTo(headR * 0.9, headCy - headR * 0.5);
+    ctx.quadraticCurveTo(headR * 1.7, headCy - headR * 0.1, headR * 1.2, headCy + headR * 0.9);
+    ctx.quadraticCurveTo(headR * 1.05, headCy + headR * 0.2, headR * 0.86, headCy - headR * 0.2);
+  } else if (d.hairStyle === 'receding') {
+    ctx.ellipse(0, headCy - headR * 0.52, headR * 0.98, headR * 0.52, 0, Math.PI, Math.PI * 2);
+    ctx.moveTo(-headR * 0.95, headCy - headR * 0.5);
+    ctx.arc(-headR * 0.9, headCy - headR * 0.1, headR * 0.34, Math.PI * 0.9, Math.PI * 1.9);
+    ctx.moveTo(headR * 0.95, headCy - headR * 0.5);
+    ctx.arc(headR * 0.9, headCy - headR * 0.1, headR * 0.34, Math.PI * 1.1, Math.PI * 2.1);
   } else if (d.hairStyle === 'bald') {
-    ctx.ellipse(0, headCy - headR * 0.52, headR * 0.9, headR * 0.42, 0, Math.PI, Math.PI * 2);
+    ctx.ellipse(0, headCy - headR * 0.56, headR * 0.9, headR * 0.38, 0, Math.PI, Math.PI * 2);
+  } else if (d.hairStyle === 'flat') {
+    ctx.moveTo(-headR, headCy - headR * 0.2);
+    ctx.lineTo(-headR * 0.95, headCy - headR * 0.95);
+    ctx.lineTo(headR * 0.95, headCy - headR * 0.95);
+    ctx.lineTo(headR, headCy - headR * 0.2);
+    ctx.closePath();
   } else {
-    ctx.ellipse(0, headCy - headR * 0.28, headR * 1.04, headR * 0.86, 0, Math.PI, Math.PI * 2);
+    ctx.ellipse(0, headCy - headR * 0.30, headR * 1.02, headR * 0.88, 0, Math.PI, Math.PI * 2);
   }
   ctx.fillStyle = d.hair; ctx.fill(); ctx.restore();
   // glasses
@@ -280,11 +323,24 @@ export function grainAndVignette(ctx, W, H, amount = 0.13, seed = 7) {
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 }
 
+// the prop library is imported lazily so this file has no dependency cycle at module load
+let _drawProp = null;
+function drawPropRef(ctx, pr) {
+  if (!_drawProp) return;
+  _drawProp(ctx, pr.id, pr.x, pr.y, pr.w, pr.h, pr);
+}
+export function setPropRenderer(fn) { _drawProp = fn; }
+
 // ------------------------------------------------------------------ a whole scene, drawn once
 export function drawScene(ctx, W, H, scene) {
   ctx.save();
   ctx.fillStyle = PALETTE.paper; ctx.fillRect(0, 0, W, H);
   const horizon = drawRoom(ctx, W, H, scene.room || {});
+  for (const pr of (scene.props || [])) {
+    // props are drawn between the set and the figures unless a layer says otherwise
+    if ((pr.layer || 'mid') !== 'mid') continue;
+    drawPropRef(ctx, pr);
+  }
   for (const fig of (scene.figures || [])) {
     drawFigure(ctx, fig.x, fig.groundY ?? horizon + (H - horizon) * 0.55, fig.h ?? H * 0.5, fig.design, fig.pose || {});
   }
