@@ -51,6 +51,8 @@ export function pendant(par, [x, y, z], o = {}) {
   const s = o.scale ?? 1;
   g.add(cyl(0.004, 0.004, o.cord ?? 0.8, 0x111111, [0, 0.06 * s, 0], { outline: 0 }));
   g.add(cyl(0.04 * s, 0.17 * s, 0.14 * s, mat(o.shade ?? 0x8a5a2a, { emissive: 0x3a2008, ei: 0.3 }), [0, -0.08 * s, 0], { outline: 0.008, open: true }));
+  // a shade with a rim: a bare cone reads as a flat triangle at frame size
+  g.add(cyl(0.175 * s, 0.175 * s, 0.022 * s, mat(o.shade ?? 0x8a5a2a, { emissive: 0x2a1606, ei: 0.2 }), [0, -0.15 * s, 0], { outline: 0.007 }));
   const bulb = new THREE.Mesh(new THREE.CircleGeometry(0.15 * s, 24), basic(0xfff0c8)); bulb.rotation.x = Math.PI / 2; bulb.position.y = -0.082 * s; g.add(bulb);
   g.add(glow(0xffc070, 0.8 * s, [0, -0.12 * s, 0], o.glow ?? 0.55));
   if (o.light !== false) g.add(pointLight(o.color ?? 0xffb468, o.i ?? 5, o.dist ?? 4, [0, -0.2 * s, 0]));

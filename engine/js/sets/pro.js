@@ -54,17 +54,17 @@ function cityBokeh(scene, n, seed, area, o = {}) {
   return (T) => { for (const [b, ph, op] of out) b.material.opacity = op * (0.72 + 0.28 * Math.sin(T * 1.1 + ph)); };
 }
 function nightWindow(scene, w, h, pos, seed) {
-  const ct = canvasTex(768, 512, null);
+  const ct = canvasTex(1536, 1024, null);
   const R = rng(seed), bld = [];
   for (let i = 0; i < 16; i++) {
-    const x = R() * 768, bw = 50 + R() * 110, bh = 120 + R() * 300, win = [];
-    for (let y = 512 - bh + 12; y < 512; y += 24) for (let xx = x + 8; xx < x + bw - 8; xx += 18) if (R() < 0.42) win.push([xx, y, R() < 0.68, R() * 10]);
+    const x = R() * 1536, bw = 100 + R() * 220, bh = 240 + R() * 600, win = [];
+    for (let y = 1024 - bh + 24; y < 1024; y += 26) for (let xx = x + 16; xx < x + bw - 16; xx += 26) if (R() < 0.42) win.push([xx, y, R() < 0.68, R() * 10]);
     bld.push({ x, bw, bh, win });
   }
   ct.redraw = (T) => ct.draw((g, ww, hh) => {
     const gr = g.createLinearGradient(0, 0, 0, hh); gr.addColorStop(0, '#0b1230'); gr.addColorStop(1, '#26305c');
     g.fillStyle = gr; g.fillRect(0, 0, ww, hh);
-    for (const b of bld) { g.fillStyle = '#111a33'; g.fillRect(b.x, hh - b.bh, b.bw, b.bh); for (const [x, y, warm, ph] of b.win) { if (Math.sin(T * 0.7 + ph * 3) < -0.94) continue; g.fillStyle = warm ? '#ffd98a' : '#bfe0ff'; g.fillRect(x, y, 9, 11); } }
+    for (const b of bld) { g.fillStyle = '#111a33'; g.fillRect(b.x, hh - b.bh, b.bw, b.bh); for (const [x, y, warm, ph] of b.win) { if (Math.sin(T * 0.7 + ph * 3) < -0.94) continue; g.fillStyle = warm ? '#ffd98a' : '#bfe0ff'; g.globalAlpha = 0.55 + 0.45 * ((ph % 1)); g.fillRect(x, y, 11, 13); } g.globalAlpha = 1; }
   }, Math.floor(T * 4));
   ct.redraw(0);
   const m = basic(0xffffff, { map: ct.tex }); m.color.setScalar(0.92);
@@ -233,30 +233,54 @@ export function makeRestaurant(cfg = {}, ctx) {
   const chair = (x, z, rot) => {
     const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rot || 0; scene.add(g);
     const wood = 0x5a3a26, seat = 0x6a4830;
-    g.add(box(0.44, 0.05, 0.44, seat, [0, 0.45, 0], { outline: 0.01 }));
+    g.add(box(0.44, 0.09, 0.44, seat, [0, 0.41, 0], { outline: 0.01 }));
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.add(box(0.045, 0.45, 0.045, wood, [sx * 0.18, 0, sz * 0.18], { outline: 0.006 }));
     for (const sx of [-1, 1]) g.add(box(0.045, 0.46, 0.045, wood, [sx * 0.18, 0.45, -0.19], { outline: 0.006 }));
     g.add(box(0.4, 0.16, 0.05, seat, [0, 0.78, -0.19], { outline: 0.008 }));
     g.add(box(0.4, 0.04, 0.05, wood, [0, 0.62, -0.19], { outline: 0.006 }));
     return g;
   };
-  chair(1.25, 0.62, -2.2);
+  chair(1.18, 0.28, -2.62);
   chair(-1.05, -0.72, 0.5);
   // hanging lamps over the room
   for (const x of [-2.3, 2.0]) scene.add(pendant(scene, [x, 2.5, -0.8], { scale: 1.0, shade: 0x7a4a20, i: 4 }));
   // shelves and bottles on the back wall
   scene.add(box(1.9, 1.3, 0.3, 0x3a2a1c, [2.7, 0.8, -2.7], { outline: 0.012 }));
   for (const y of [1.0, 1.45]) for (let i = 0; i < 7; i++) scene.add(cyl(0.035, 0.045, 0.26, [0x3a6a3a, 0x6a2a2a, 0x8a6a2a][i % 3], [2.0 + i * 0.22, y, -2.5], { outline: 0.004 }));
-  scene.add(new THREE.HemisphereLight(0x8a7a98, 0x241608, 0.26));
+  // The room light is the fill the grade is allowed to work with. At 0.26 the left half of the room rendered black
+  // and the wall read as one dark maroon smear with a hard floor line, so the room carries its own dim light, a
+  // baseboard along the wall base, and a wash on the left wall so no half of the frame is a void.
+  scene.add(new THREE.HemisphereLight(0x9a8aa0, 0x3a2410, 0.62));
+  scene.add(box(9.0, 0.14, 0.08, 0x2a1c12, [0, 0.07, -2.94], { outline: 0.008 }));
+  const washT = canvasTex(256, 256, (g, w, h) => {
+    const gr = g.createRadialGradient(w * 0.5, h * 0.55, 6, w * 0.5, h * 0.55, w * 0.55);
+    gr.addColorStop(0, 'rgba(255,196,140,0.13)'); gr.addColorStop(0.6, 'rgba(200,140,90,0.06)'); gr.addColorStop(1, 'rgba(120,80,50,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  });
+  scene.add(plane(5.4, 3.4, new THREE.MeshBasicMaterial({ map: washT.tex, transparent: true, depthWrite: false, toneMapped: false }), [-1.4, 1.6, -2.93]));
+  // a picture on the left wall: a frame with something in it, not an empty rectangle
+  const artT = canvasTex(320, 240, (g, w, h) => {
+    const sky = g.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, '#4a5f8a'); sky.addColorStop(0.55, '#c08a5a'); sky.addColorStop(1, '#5a4030');
+    g.fillStyle = sky; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#33261a'; g.beginPath(); g.moveTo(0, h * 0.72); g.lineTo(w * 0.3, h * 0.5); g.lineTo(w * 0.58, h * 0.74); g.lineTo(w, h * 0.58); g.lineTo(w, h); g.lineTo(0, h); g.closePath(); g.fill();
+    g.fillStyle = 'rgba(255,200,130,0.5)'; g.beginPath(); g.arc(w * 0.72, h * 0.28, 18, 0, Math.PI * 2); g.fill();
+  });
+  scene.add(box(0.86, 0.66, 0.05, 0x7a5630, [-1.95, 1.48, -2.9], { outline: 0.012 }));
+  scene.add(plane(0.74, 0.54, new THREE.MeshBasicMaterial({ map: artT.tex, toneMapped: false }), [-1.95, 1.52, -2.86]));
   const cards = placeCast(scene, ctx, cfg.cast ?? { dot: { pos: [-0.62, 0, 0.42], worldH: 1.6 }, gus: { pos: [0.7, 0, 0.38], worldH: 1.76 } });
   const F = fgSet(scene, FG_PRO.restaurant);
   // the foreground plate and its table: a plate and a disc floating in the near field read as debris, so the
   // foreground table is built under them and runs out of frame
-  { const g = F.groups.restFgTwo; g.add(box(0.34, 0.02, 0.24, 0xf2ece0, [1.05, 0.72, 1.85], { outline: 0.004 })); }
+  // this group is shown on its own in some shots, so it carries nothing that needs a table under it: a plate in
+  // the near field with no table reads as a plank lying on the floor. The near table and its plate live together
+  // in restFgTable, which is shown with its table.
+  { const g = F.groups.restFgTwo; g.add(box(0.9, 0.02, 0.6, 0x2a1a12, [0.9, 0.005, 1.5], { outline: 0 })); }
   { const g = F.groups.restFgTable;
-    g.add(cyl(0.72, 0.72, 0.05, 0xe4d6bc, [0.9, 0.68, 1.5], { outline: 0.01 }));
-    g.add(cyl(0.08, 0.11, 0.68, 0x3a2a1c, [0.9, 0, 1.5], { outline: 0.008 }));
-    g.add(cyl(0.2, 0.18, 0.02, 0xf6f0e2, [0.9, 0.72, 1.42], { outline: 0.004 })); }
+    g.add(cyl(0.74, 0.7, 0.09, 0xe4d6bc, [0.9, 0.66, 1.5], { outline: 0.012 }));     // the top, with thickness
+    g.add(cyl(0.76, 0.72, 0.1, 0xece0c8, [0.9, 0.60, 1.5], { outline: 0.008 }));     // the cloth over its edge
+    g.add(cyl(0.09, 0.12, 0.60, 0x3a2a1c, [0.9, 0, 1.5], { outline: 0.008 }));       // the column
+    g.add(cyl(0.3, 0.34, 0.06, 0x3a2a1c, [0.9, 0, 1.5], { outline: 0.008 }));        // the foot
+    g.add(cyl(0.2, 0.18, 0.02, 0xf6f0e2, [0.9, 0.71, 1.42], { outline: 0.004 })); }
   const bokeh = cityBokeh(scene, 14, 13, [-2.4, 3.0, 1.1, 2.4, -2.6, -2.2]);
   return {
     scene, setFg: F.set, fgGroups: Object.keys(F.groups), cards,
