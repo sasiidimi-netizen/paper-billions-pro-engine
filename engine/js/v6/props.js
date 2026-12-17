@@ -67,6 +67,8 @@ export const PROPS = {
   workbench: { w: 2.2, h: 1.0, shapes: [
     { k: 'rect', x: 0, y: 0.22, w: 1, h: 0.22, fill: '#b9843f', lw: 0.9 },
     { k: 'rect', x: 0.02, y: 0.44, w: 0.96, h: 0.06, fill: '#8d6029', lw: 0.6 },
+    // an apron panel between the legs, for the same reason: nothing shows through the bench
+    { k: 'rect', x: 0.10, y: 0.52, w: 0.80, h: 0.46, fill: '#7a5222', lw: 0.6 },
     { k: 'rect', x: 0.06, y: 0.50, w: 0.08, h: 0.50, fill: '#8d6029', lw: 0.6 },
     { k: 'rect', x: 0.86, y: 0.50, w: 0.08, h: 0.50, fill: '#8d6029', lw: 0.6 },
     { k: 'rect', x: 0.06, y: 0.74, w: 0.88, h: 0.05, fill: '#a9762f', lw: 0.5 },
@@ -251,6 +253,40 @@ export const PROPS = {
     { k: 'poly', pts: [[0.0, 0.42], [0.0034, 0.362], [0.0135, 0.3047], [0.0302, 0.249], [0.0532, 0.1956], [0.0823, 0.1452], [0.117, 0.0986], [0.1569, 0.0563], [0.2014, 0.0189], [0.25, -0.013], [0.302, -0.0391], [0.3566, -0.059], [0.4132, -0.0724], [0.4709, -0.0792], [0.5291, -0.0792], [0.5868, -0.0724], [0.6434, -0.059], [0.698, -0.0391], [0.75, -0.013], [0.7986, 0.0189], [0.8431, 0.0563], [0.883, 0.0986], [0.9177, 0.1452], [0.9468, 0.1956], [0.9698, 0.249], [0.9865, 0.3047], [0.9966, 0.362], [1.0, 0.42], [0.775, 0.795], [0.5, 1.0], [0.225, 0.795]], fill: 'accent0', lw: 0.7 },
     { k: 'ellipse', x: 0.33, y: 0.24, w: 0.34, h: 0.30, fill: '#f6efe0', lw: 0.3 },
   ] },
+  // ---- room fittings
+  pendantLamp: { w: 0.8, h: 1.7, shapes: [
+    { k: 'line', x1: 0.5, y1: 0.0, x2: 0.5, y2: 0.32, lw: 0.7 },
+    { k: 'poly', pts: [[0.04, 0.66], [0.96, 0.66], [0.70, 0.34], [0.30, 0.34]], fill: '#4a4f58', lw: 0.9 },
+    { k: 'ellipse', x: 0.02, y: 0.62, w: 0.96, h: 0.08, fill: '#3a3f48', lw: 0.6 },
+    { k: 'ellipse', x: 0.38, y: 0.60, w: 0.24, h: 0.12, fill: 'accent2', lw: 0.5 },
+  ] },
+  desk: { w: 2.4, h: 1.0, shapes: [
+    { k: 'rect', x: 0, y: 0.14, w: 1, h: 0.16, fill: '#a9773c', lw: 0.9 },
+    { k: 'rect', x: 0, y: 0.30, w: 1, h: 0.06, fill: '#7d5225', lw: 0.6 },
+    // a solid front: an open knee-hole lets a figure standing behind the desk show through it, which reads as
+    // clipping even when the layer order is right
+    { k: 'rect', x: 0.02, y: 0.36, w: 0.96, h: 0.64, fill: '#96662f', lw: 0.7 },
+    { k: 'line', x1: 0.02, y1: 0.56, x2: 0.98, y2: 0.56, lw: 0.5 },
+    { k: 'line', x1: 0.02, y1: 0.78, x2: 0.98, y2: 0.78, lw: 0.5 },
+    { k: 'rect', x: 0.10, y: 0.42, w: 0.10, h: 0.05, fill: '#3a3f4a', lw: 0.3 },
+    { k: 'rect', x: 0.10, y: 0.64, w: 0.10, h: 0.05, fill: '#3a3f4a', lw: 0.3 },
+    { k: 'rect', x: 0.80, y: 0.64, w: 0.10, h: 0.05, fill: '#3a3f4a', lw: 0.3 },
+    { k: 'rect', x: 0.56, y: 0.02, w: 0.22, h: 0.13, fill: '#f4ecd8', lw: 0.4 },
+  ] },
+  memoCard: { w: 1.0, h: 1.3, shapes: [
+    // a card that carries real words: a heading band, ruled lines with text, and a typed date
+    { k: 'rect', x: 0, y: 0, w: 1, h: 1, fill: '#fdf7e8', lw: 1 },
+    { k: 'rect', x: 0, y: 0, w: 1, h: 0.16, fill: '#efe2c6', lw: 0.5 },
+    { k: 'text', x: 0.5, y: 0.08, t: 'MEMO', size: 0.085 },
+    { k: 'text', x: 0.5, y: 0.26, t: '1975', size: 0.10 },
+    { k: 'line', x1: 0.10, y1: 0.36, x2: 0.90, y2: 0.36, lw: 0.4 },
+    { k: 'text', x: 0.5, y: 0.48, t: 'KODAK', size: 0.115 },
+    { k: 'text', x: 0.5, y: 0.64, t: 'NO FILM', size: 0.085 },
+    { k: 'line', x1: 0.10, y1: 0.76, x2: 0.72, y2: 0.76, lw: 0.35 },
+    { k: 'line', x1: 0.10, y1: 0.86, x2: 0.84, y2: 0.86, lw: 0.35 },
+    { k: 'line', x1: 0.10, y1: 0.94, x2: 0.62, y2: 0.94, lw: 0.35 },
+  ] },
+
 };
 
 export function drawProp(ctx, id, x, y, w, h, opts = {}) {

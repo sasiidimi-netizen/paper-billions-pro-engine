@@ -183,6 +183,34 @@ export function drawHandOver(ctx, x, y, h, desc = {}) {
   ctx.restore();
 }
 
+// ------------------------------------------------------------------ hair anchored to the skull
+// A hair shape is built from two arcs: the OUTER edge follows the top of the skull, and the INNER edge is a hairline
+// expressed as a fraction of the head half-height above the head centre. Because both are measured against the skull,
+// a hairline can never slide down the face. The version before this drew a shape whose inner edge crossed the brow,
+// which is why it read as a headband across the forehead rather than as hair.
+function skullY(hh, cy, t, out = 1) {
+  return cy - hh * Math.sqrt(Math.max(0, 1 - Math.min(1, Math.abs(t)) ** 2)) * out;
+}
+function hairFromSkull(ctx, hw, hh, cy, hairline, out = 1.05, steps = 30) {
+  ctx.beginPath();
+  for (let i = 0; i <= steps; i++) {
+    const t = -1 + (2 * i) / steps, x = t * hw * out, y = skullY(hh, cy, t, out);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  for (let i = steps; i >= 0; i--) {
+    const t = -1 + (2 * i) / steps;
+    ctx.lineTo(t * hw, cy - hh * Math.max(0.02, hairline(t)));
+  }
+  ctx.closePath();
+}
+// hairline(t) for t in [-1, 1] across the head: how far above the head centre the hair stops
+export const HAIRLINES = {
+  short: (t) => 0.12 + 0.46 * Math.cos(t * Math.PI / 2) + 0.05 * Math.sin(t * 2.4),
+  flat: (t) => 0.16 + 0.42 * Math.cos(t * Math.PI / 2) + 0.10 * t,
+  receding: (t) => 0.34 + 0.40 * Math.cos(t * Math.PI / 2),
+  bald: (t) => 0.44 + 0.34 * Math.cos(t * Math.PI / 2),
+};
+
 export function drawFigure(ctx, x, groundY, h, desc, pose = {}) {
   // Proportions are the style. A head at 43% of the figure's height with a bean torso and thin noodle limbs reads as
   // an illustrated character; a small head on a rectangular torso reads as a Flash puppet, which is what the first
@@ -293,9 +321,12 @@ export function drawFigure(ctx, x, groundY, h, desc, pose = {}) {
       ex = side * torsoW * 0.60; ey = neckY + h * 0.15;
       wx = side * torsoW * 0.22; wy = neckY + h * 0.19;
     } else {
-      ex = sx + side * Math.sin(Math.abs(swing)) * upper * 0.5;
-      ey = shoulderY + upper;
-      wx = ex + side * Math.sin(Math.abs(swing)) * fore * 0.5;
+      // the upper arm leaves the body before the elbow drops: without that outward bend the arm is glued to the
+      // torso and the figure reads as a mascot
+      const out = 0.16 + Math.abs(swing) * 0.5;
+      ex = sx + side * upper * out;
+      ey = shoulderY + upper * 0.94;
+      wx = ex - side * fore * 0.10;
       wy = ey + fore;
     }
     const path = () => {
@@ -334,30 +365,30 @@ export function drawFigure(ctx, x, groundY, h, desc, pose = {}) {
   ctx.fillStyle = face; ctx.fill();
   ctx.strokeStyle = PALETTE.ink; ctx.lineWidth = INK * 1.15; ctx.stroke();
 
-  // ---- hair: a sculpted silhouette with its own gradient, not a pancake on top
+  // ---- hair: a sculpted silhouette with its own gradient, anchored to the skull arc
   ctx.save();
   const hairGrad = ctx.createLinearGradient(-hw, headCy - hh, hw, headCy + hh * 0.2);
   hairGrad.addColorStop(0, shade(d.hair, 1.35));
   hairGrad.addColorStop(0.5, d.hair);
   hairGrad.addColorStop(1, shade(d.hair, 0.75));
-  ctx.beginPath();
   const hs = d.hairStyle;
-  if (hs === 'bob') {
-    ctx.moveTo(-hw * 1.06, headCy - hh * 0.10);
-    ctx.bezierCurveTo(-hw * 1.20, headCy - hh * 1.15, hw * 1.20, headCy - hh * 1.15, hw * 1.06, headCy - hh * 0.10);
-    ctx.bezierCurveTo(hw * 1.02, headCy + hh * 0.55, hw * 0.80, headCy + hh * 0.72, hw * 0.66, headCy + hh * 0.62);
-    ctx.lineTo(hw * 0.52, headCy - hh * 0.10);
-    ctx.lineTo(-hw * 0.52, headCy - hh * 0.10);
-    ctx.lineTo(-hw * 0.66, headCy + hh * 0.62);
-    ctx.bezierCurveTo(-hw * 0.80, headCy + hh * 0.72, -hw * 1.02, headCy + hh * 0.55, -hw * 1.06, headCy - hh * 0.10);
+  const hl = HAIRLINES[hs];
+  if (hl) {
+    hairFromSkull(ctx, hw, hh, headCy, hl, hs === 'short' ? 1.06 : 1.03);
+  } else if (hs === 'bob') {
+    hairFromSkull(ctx, hw, hh, headCy, (t) => 0.10 + 0.40 * Math.cos(t * Math.PI / 2), 1.10);
+    for (const side of [-1, 1]) {
+      ctx.moveTo(side * hw * 1.06, headCy - hh * 0.10);
+      ctx.bezierCurveTo(side * hw * 1.14, headCy + hh * 0.40, side * hw * 1.00, headCy + hh * 0.66, side * hw * 0.74, headCy + hh * 0.70);
+      ctx.bezierCurveTo(side * hw * 0.92, headCy + hh * 0.40, side * hw * 0.98, headCy + hh * 0.16, side * hw * 0.98, headCy - hh * 0.06);
+    }
   } else if (hs === 'long') {
-    ctx.moveTo(-hw * 1.08, headCy - hh * 0.08);
-    ctx.bezierCurveTo(-hw * 1.22, headCy - hh * 1.18, hw * 1.22, headCy - hh * 1.18, hw * 1.08, headCy - hh * 0.08);
-    ctx.bezierCurveTo(hw * 1.10, headCy + hh * 0.95, hw * 0.86, headCy + hh * 1.25, hw * 0.52, headCy + hh * 1.30);
-    ctx.lineTo(hw * 0.46, headCy - hh * 0.05);
-    ctx.lineTo(-hw * 0.46, headCy - hh * 0.05);
-    ctx.lineTo(-hw * 0.52, headCy + hh * 1.30);
-    ctx.bezierCurveTo(-hw * 0.86, headCy + hh * 1.25, -hw * 1.10, headCy + hh * 0.95, -hw * 1.08, headCy - hh * 0.08);
+    hairFromSkull(ctx, hw, hh, headCy, (t) => 0.08 + 0.40 * Math.cos(t * Math.PI / 2), 1.10);
+    for (const side of [-1, 1]) {
+      ctx.moveTo(side * hw * 1.08, headCy - hh * 0.08);
+      ctx.bezierCurveTo(side * hw * 1.16, headCy + hh * 0.60, side * hw * 1.02, headCy + hh * 1.05, side * hw * 0.70, headCy + hh * 1.18);
+      ctx.bezierCurveTo(side * hw * 0.90, headCy + hh * 0.80, side * hw * 0.96, headCy + hh * 0.30, side * hw * 0.96, headCy - hh * 0.04);
+    }
   } else if (hs === 'curly') {
     for (let i = -2; i <= 2; i++) {
       ctx.moveTo(i * hw * 0.42 + hw * 0.42, headCy - hh * 0.72);
@@ -368,41 +399,29 @@ export function drawFigure(ctx, x, groundY, h, desc, pose = {}) {
     ctx.moveTo(hw * 1.02, headCy - hh * 0.12);
     ctx.arc(hw * 0.86, headCy - hh * 0.34, hw * 0.34, 0, Math.PI * 2);
   } else if (hs === 'ponytail') {
-    ctx.moveTo(-hw * 1.02, headCy - hh * 0.12);
-    ctx.bezierCurveTo(-hw * 1.14, headCy - hh * 1.12, hw * 1.14, headCy - hh * 1.12, hw * 1.02, headCy - hh * 0.12);
-    ctx.bezierCurveTo(hw * 0.94, headCy - hh * 0.62, -hw * 0.94, headCy - hh * 0.62, -hw * 1.02, headCy - hh * 0.12);
+    hairFromSkull(ctx, hw, hh, headCy, (t) => 0.12 + 0.40 * Math.cos(t * Math.PI / 2), 1.08);
     ctx.moveTo(hw * 0.92, headCy - hh * 0.42);
     ctx.bezierCurveTo(hw * 1.70, headCy - hh * 0.05, hw * 1.34, headCy + hh * 0.85, hw * 1.04, headCy + hh * 0.92);
     ctx.bezierCurveTo(hw * 1.10, headCy + hh * 0.30, hw * 1.00, headCy + hh * 0.02, hw * 0.86, headCy - hh * 0.20);
-  } else if (hs === 'receding') {
-    ctx.moveTo(-hw * 1.00, headCy - hh * 0.10);
-    ctx.bezierCurveTo(-hw * 1.02, headCy - hh * 0.72, -hw * 0.42, headCy - hh * 0.96, -hw * 0.10, headCy - hh * 0.86);
-    ctx.bezierCurveTo(hw * 0.10, headCy - hh * 0.94, hw * 0.42, headCy - hh * 0.96, hw * 1.00, headCy - hh * 0.10);
-    ctx.bezierCurveTo(hw * 0.86, headCy - hh * 0.44, hw * 0.56, headCy - hh * 0.56, hw * 0.30, headCy - hh * 0.40);
-    ctx.bezierCurveTo(0, headCy - hh * 0.30, -hw * 0.56, headCy - hh * 0.44, -hw * 1.00, headCy - hh * 0.10);
-  } else if (hs === 'bald') {
-    ctx.moveTo(-hw * 0.96, headCy - hh * 0.30);
-    ctx.bezierCurveTo(-hw * 0.96, headCy - hh * 0.78, -hw * 0.30, headCy - hh * 0.92, 0, headCy - hh * 0.90);
-    ctx.bezierCurveTo(hw * 0.30, headCy - hh * 0.92, hw * 0.96, headCy - hh * 0.78, hw * 0.96, headCy - hh * 0.30);
-    ctx.bezierCurveTo(hw * 0.80, headCy - hh * 0.62, -hw * 0.80, headCy - hh * 0.62, -hw * 0.96, headCy - hh * 0.30);
-  } else if (hs === 'flat') {
-    // a side-parted block: high on one side, swept across, with a corner that breaks the round silhouette
-    ctx.moveTo(-hw * 1.04, headCy + hh * 0.02);
-    ctx.bezierCurveTo(-hw * 1.16, headCy - hh * 0.78, -hw * 0.60, headCy - hh * 1.16, hw * 0.10, headCy - hh * 1.14);
-    ctx.bezierCurveTo(hw * 0.86, headCy - hh * 1.12, hw * 1.14, headCy - hh * 0.72, hw * 1.06, headCy + hh * 0.02);
-    ctx.bezierCurveTo(hw * 0.96, headCy - hh * 0.42, hw * 0.62, headCy - hh * 0.70, hw * 0.16, headCy - hh * 0.66);
-    ctx.bezierCurveTo(-hw * 0.30, headCy - hh * 0.62, -hw * 0.74, headCy - hh * 0.40, -hw * 1.04, headCy + hh * 0.02);
-  } else {                                   // short: a swept fringe that reaches the temples
-    ctx.moveTo(-hw * 1.04, headCy + hh * 0.16);
-    ctx.bezierCurveTo(-hw * 1.16, headCy - hh * 0.85, -hw * 0.40, headCy - hh * 1.10, 0, headCy - hh * 1.08);
-    ctx.bezierCurveTo(hw * 0.40, headCy - hh * 1.10, hw * 1.16, headCy - hh * 0.85, hw * 1.04, headCy + hh * 0.16);
-    ctx.bezierCurveTo(hw * 1.02, headCy - hh * 0.10, hw * 0.80, headCy - hh * 0.34, hw * 0.34, headCy - hh * 0.26);
-    ctx.bezierCurveTo(hw * 0.04, headCy - hh * 0.20, -hw * 0.30, headCy - hh * 0.24, -hw * 0.56, headCy - hh * 0.34);
-    ctx.bezierCurveTo(-hw * 0.88, headCy - hh * 0.16, -hw * 1.02, headCy + hh * 0.02, -hw * 1.04, headCy + hh * 0.16);
   }
-  ctx.closePath();
   ctx.fillStyle = hairGrad; ctx.fill();
   ctx.strokeStyle = PALETTE.ink; ctx.lineWidth = INK; ctx.stroke();
+  // a receding hairline is two side tufts and a thin temple line, never a band across the forehead
+  if (hs === 'receding' || hs === 'bald') {
+    for (const side of [-1, 1]) {
+      ctx.beginPath();
+      ctx.ellipse(side * hw * 0.88, headCy - hh * 0.14, hw * 0.19, hh * 0.25, side * 0.30, 0, Math.PI * 2);
+      ctx.fillStyle = hairGrad; ctx.fill();
+      ctx.strokeStyle = PALETTE.ink; ctx.lineWidth = INK * 0.9; ctx.stroke();
+    }
+  }
+  // a side part, so a flat style reads as combed hair rather than a helmet
+  if (hs === 'flat') {
+    ctx.beginPath();
+    ctx.moveTo(hw * 0.16, headCy - hh * 0.62);
+    ctx.quadraticCurveTo(hw * 0.02, headCy - hh * 0.86, -hw * 0.30, headCy - hh * 0.90);
+    ctx.strokeStyle = shade(d.hair, 0.55); ctx.lineWidth = INK * 0.7; ctx.stroke();
+  }
   ctx.restore();
 
   // ---- face: brows, eyes with a highlight, a nose, and a mouth that changes with the beat
@@ -497,6 +516,30 @@ function shade(hex, k) {
   return `rgb(${r},${g},${b})`;
 }
 
+
+// ------------------------------------------------------------------ background plates
+// A set can be drawn, or it can be a picture. Everything the engine already does - the light pass, the cast, the
+// foreground, grain - stays exactly the same either way, which is the point: swapping the art of a background is a
+// file, not a rewrite. The plate is scaled to COVER the frame and cropped, never stretched, so a 4:3 still and a
+// 21:9 still both work.
+export function drawPlate(ctx, W, H, img, opts = {}) {
+  const iw = img.naturalWidth || img.width || 0;
+  const ih = img.naturalHeight || img.height || 0;
+  if (!iw || !ih) return null;
+  const scale = Math.max(W / iw, H / ih) * (opts.zoom ?? 1);
+  const dw = iw * scale, dh = ih * scale;
+  const dx = (W - dw) * (opts.anchorX ?? 0.5);
+  const dy = (H - dh) * (opts.anchorY ?? 0.5);
+  ctx.save();
+  ctx.drawImage(img, dx, dy, dw, dh);
+  // a plate arrives with its own light already in it, so the engine's light pass must not double it. A dim and a
+  // tint are here so a plate can be brought into the film's palette instead of fighting it.
+  if (opts.dim) { ctx.fillStyle = `rgba(18,14,10,${opts.dim})`; ctx.fillRect(0, 0, W, H); }
+  if (opts.tint) { ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = opts.tint; ctx.fillRect(0, 0, W, H); }
+  ctx.restore();
+  return { dx, dy, dw, dh, scale, horizon: dy + dh * (opts.horizon ?? 0.62) };
+}
+
 // ------------------------------------------------------------------ a room, in three layers
 export function drawRoom(ctx, W, H, opts = {}) {
   const warm = opts.warm ?? true;
@@ -506,13 +549,44 @@ export function drawRoom(ctx, W, H, opts = {}) {
 
   // background: wall, a window band, a soft sky
   ctx.fillStyle = wall; ctx.fillRect(0, 0, W, horizon);
+  const wx = W * (opts.windowX ?? 0.08), wy = H * 0.12, ww = W * 0.34, wh = H * 0.34;
   if (opts.window !== false) {
-    const wx = W * (opts.windowX ?? 0.08), wy = H * 0.12, ww = W * 0.34, wh = H * 0.34;
     rect(ctx, wx, wy, ww, wh, PALETTE.sky, 6);
     ctx.save(); ctx.beginPath(); ctx.rect(wx, wy, ww, wh); ctx.clip();
-    ctx.fillStyle = PALETTE.skyDeep;
-    ctx.beginPath(); ctx.ellipse(wx + ww * 0.3, wy + wh * 0.85, ww * 0.5, wh * 0.35, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(wx + ww * 0.85, wy + wh * 0.95, ww * 0.45, wh * 0.4, 0, 0, Math.PI * 2); ctx.fill();
+    if (opts.skyline) {
+      // a city at dusk: sky gradient, building masses at two depths, and warm lit windows. Placed on a seeded grid,
+      // not a loop of offsets - the old version walked a diagonal and read as a trail of dots across the glass.
+      const r = rnd(opts.skySeed ?? 11);
+      const sky = ctx.createLinearGradient(0, wy, 0, wy + wh);
+      sky.addColorStop(0, '#1c2a44'); sky.addColorStop(0.55, '#4c4468'); sky.addColorStop(1, '#b07a52');
+      ctx.fillStyle = sky; ctx.fillRect(wx, wy, ww, wh);
+      for (let layer = 0; layer < 2; layer++) {
+        const base = wy + wh * (0.70 + layer * 0.16), col = layer ? '#141a26' : '#1e2634';
+        let x = wx - ww * 0.05;
+        while (x < wx + ww) {
+          const bw = ww * (0.06 + r() * 0.10), bh = wh * (0.16 + r() * (layer ? 0.34 : 0.26));
+          ctx.fillStyle = col; ctx.fillRect(x, base - bh, bw, bh);
+          ctx.fillStyle = layer ? 'rgba(255,206,140,0.75)' : 'rgba(255,224,170,0.55)';
+          for (let wy2 = base - bh + wh * 0.03; wy2 < base - wh * 0.02; wy2 += wh * 0.055) {
+            for (let wxi = x + bw * 0.16; wxi < x + bw * 0.84; wxi += bw * 0.28) {
+              if (r() > 0.42) ctx.fillRect(wxi, wy2, bw * 0.14, wh * 0.022);
+            }
+          }
+          x += bw + ww * 0.008;
+        }
+      }
+      // a few out-of-focus lights in front of the buildings, so the glass has depth
+      for (let i = 0; i < 14; i++) {
+        const bx = wx + r() * ww, by = wy + wh * (0.30 + r() * 0.60), br = wh * (0.012 + r() * 0.022);
+        const g2 = ctx.createRadialGradient(bx, by, 0, bx, by, br);
+        g2.addColorStop(0, 'rgba(255,228,170,0.55)'); g2.addColorStop(1, 'rgba(255,228,170,0)');
+        ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
+      }
+    } else {
+      ctx.fillStyle = PALETTE.skyDeep;
+      ctx.beginPath(); ctx.ellipse(wx + ww * 0.3, wy + wh * 0.85, ww * 0.5, wh * 0.35, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(wx + ww * 0.85, wy + wh * 0.95, ww * 0.45, wh * 0.4, 0, 0, Math.PI * 2); ctx.fill();
+    }
     ctx.restore();
     ink(ctx, 6); ctx.beginPath();
     ctx.moveTo(wx + ww / 2, wy); ctx.lineTo(wx + ww / 2, wy + wh);
@@ -546,6 +620,22 @@ export function drawRoom(ctx, W, H, opts = {}) {
     ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
   }
   ctx.globalAlpha = 1;
+  if (opts.reflect) {
+    // a dark floor reflects the bright thing in the room. One vertical smear under the window does more for depth
+    // than any amount of extra floor detail.
+    const rx = wx + ww * 0.5;
+    const rg = ctx.createLinearGradient(rx, horizon, rx, H);
+    rg.addColorStop(0, 'rgba(255,206,150,0.26)');
+    rg.addColorStop(0.45, 'rgba(255,190,130,0.10)');
+    rg.addColorStop(1, 'rgba(255,190,130,0)');
+    ctx.fillStyle = rg;
+    ctx.beginPath();
+    ctx.moveTo(rx - ww * 0.42, horizon); ctx.lineTo(rx + ww * 0.42, horizon);
+    ctx.lineTo(rx + ww * 0.30, H); ctx.lineTo(rx - ww * 0.30, H);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.05)';
+    for (let i = 1; i < 5; i++) ctx.fillRect(rx - ww * 0.36, horizon + (H - horizon) * (i / 5), ww * 0.72, H * 0.004);
+  }
   return horizon;
 }
 
@@ -588,7 +678,10 @@ export function setPropRenderer(fn) { _drawProp = fn; }
 export function drawScene(ctx, W, H, scene, lightFn = null) {
   ctx.save();
   ctx.fillStyle = PALETTE.paper; ctx.fillRect(0, 0, W, H);
-  const horizon = drawRoom(ctx, W, H, scene.room || {});
+  // a set is either drawn or photographed: if the shot carries a plate, the plate IS the set, and the light pass,
+  // the cast, the furniture and the foreground are drawn over it exactly as before
+  const plate = scene.plate ? drawPlate(ctx, W, H, scene.plate, scene.plateOpts || {}) : null;
+  const horizon = plate ? plate.horizon : drawRoom(ctx, W, H, scene.room || {});
   const layer = (want) => (scene.props || []).filter((pr) => (pr.layer || 'mid') === want);
   for (const pr of layer('back')) {
     try { drawPropRef(ctx, pr); } catch (e) { console.warn('prop ' + pr.id + ' failed:', e.message); }
@@ -602,6 +695,15 @@ export function drawScene(ctx, W, H, scene, lightFn = null) {
   }
   for (const pr of layer('front')) {
     try { drawPropRef(ctx, pr); } catch (e) { console.warn('prop ' + pr.id + ' failed:', e.message); }
+    // a prop can say whose hands are holding it: the hands are then drawn over the prop, which is the difference
+    // between an object in a hand and an object pasted in front of a figure
+    if (pr.handOver) {
+      const ho = pr.handOver;
+      for (const side of [-1, 1]) {
+        const hp = handPoint(ho.x, ho.groundY, ho.h, { hands: 'hold' }, side);
+        drawHandOver(ctx, hp.x, hp.y + ho.h * 0.012, ho.h, ho.design);
+      }
+    }
   }
   // the light pass runs over everything drawn so far, so one rig lights a whole set without redrawing it
   if (lightFn && scene.light) lightFn(ctx, W, H, scene.light);

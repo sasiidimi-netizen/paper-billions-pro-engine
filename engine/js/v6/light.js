@@ -22,6 +22,11 @@ export const LIGHT_RIGS = {
   'pendant':      { x: 0.50, y: 0.10, warm: 0.72, pool: 0.40, ambient: 0.52, shadow: 0.35, tint: [255, 208, 140] },
   'bulb':         { x: 0.50, y: 0.14, warm: 0.66, pool: 0.46, ambient: 0.44, shadow: 0.20, tint: [255, 216, 156] },
   'overcast':     { x: 0.50, y: 0.00, warm: 0.30, pool: 0.18, ambient: 0.78, shadow: 0.0, tint: [226, 236, 246] },
+  // rigs that sit on a real object in the frame: the pool has a visible origin, which is what stops a glow reading
+  // as a blob on an empty wall
+  'desk-lamp':    { x: 0.62, y: 0.40, warm: 0.70, pool: 0.30, ambient: 0.46, shadow: 0.35, tint: [255, 196, 118] },
+  'ceiling':      { x: 0.50, y: 0.08, warm: 0.70, pool: 0.42, ambient: 0.50, shadow: 0.30, tint: [255, 210, 145] },
+  'screen':       { x: 0.50, y: 0.44, warm: 0.26, pool: 0.26, ambient: 0.50, shadow: 0.15, tint: [150, 200, 255] },
 };
 export const LIGHT_RIG_IDS = Object.keys(LIGHT_RIGS);
 
@@ -56,7 +61,8 @@ export function castShadow(ctx, x, groundY, h, dir = 1.0, alpha = 0.30, width = 
  */
 export function applyLight(ctx, W, H, rigId = 'window-left', opts = {}) {
   const rig = LIGHT_RIGS[rigId] || LIGHT_RIGS['window-left'];
-  const sx = rig.x * W, sy = rig.y * H;
+  // the source can be placed by the shot, so the pool lands on the lamp that is actually in the picture
+  const sx = (opts.x ?? rig.x) * W, sy = (opts.y ?? rig.y) * H;
   const [r, g, b] = rig.tint;
   const strength = opts.strength ?? 1.0;
 
@@ -83,10 +89,12 @@ export function applyLight(ctx, W, H, rigId = 'window-left', opts = {}) {
   ctx.fillStyle = pool;
   ctx.fillRect(0, 0, W, H);
 
-  // a brighter core right at the source, so the eye finds it
-  const core = ctx.createRadialGradient(sx, sy, 0, sx, sy, H * 0.16);
-  core.addColorStop(0, `rgba(255,248,232,${0.30 * strength})`);
-  core.addColorStop(1, 'rgba(255,248,232,0)');
+  // a brighter core right at the source, in the source's own colour. A WHITE core is what reads as a floating blob:
+  // it has no colour, so the eye cannot tell what emitted it.
+  const ct = opts.coreTint || rig.tint;
+  const core = ctx.createRadialGradient(sx, sy, 0, sx, sy, H * (opts.coreSize ?? 0.12));
+  core.addColorStop(0, `rgba(${ct[0]},${ct[1]},${ct[2]},${0.26 * strength})`);
+  core.addColorStop(1, `rgba(${ct[0]},${ct[1]},${ct[2]},0)`);
   ctx.fillStyle = core;
   ctx.fillRect(0, 0, W, H);
   ctx.restore();
@@ -100,6 +108,22 @@ export function applyLight(ctx, W, H, rigId = 'window-left', opts = {}) {
   ctx.fillRect(0, 0, W, H);
   ctx.restore();
   return rig;
+}
+
+/**
+ * The visible glow at a practical light: a lamp shade, a bulb, a screen. Draw it where the emitter is, then the light
+ * pass at the same point, and the pool belongs to an object instead of floating on a wall.
+ */
+export function lightEmitter(ctx, x, y, r, tint = [255, 210, 150], alpha = 0.55) {
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, `rgba(${tint[0]},${tint[1]},${tint[2]},${alpha})`);
+  g.addColorStop(0.35, `rgba(${tint[0]},${tint[1]},${tint[2]},${alpha * 0.45})`);
+  g.addColorStop(1, `rgba(${tint[0]},${tint[1]},${tint[2]},0)`);
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
 }
 
 /** Where a figure's shadow should point, given the rig. */

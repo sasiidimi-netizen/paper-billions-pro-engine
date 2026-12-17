@@ -1,0 +1,437 @@
+{
+  "topic": "print shop (engine test fixture, not the user's script)",
+  "note": "Four frames from a topic that is NOT Kodak, written only as engine test data, to prove the six rules are enforced by the engine rather than tuned for one film.",
+  "frames": [
+    {
+      "id": "demo_dialogue",
+      "mood": "amber",
+      "view": {
+        "kind": "daylight",
+        "windowX": 0.06
+      },
+      "furniture": [
+        {
+          "id": "desk",
+          "band": "front",
+          "x": 0.0,
+          "y": 0.72,
+          "w": 0.66,
+          "h": 0.3
+        }
+      ],
+      "cast": [
+        {
+          "role": "owner",
+          "x": 0.34,
+          "groundY": 0.99,
+          "h": 0.92,
+          "pose": {
+            "hands": "hold"
+          },
+          "design": {
+            "skin": "#c98f63",
+            "hair": "#4a3a2a",
+            "hairStyle": "flat",
+            "glasses": true,
+            "shirt": "#3f4b5c",
+            "shirtStyle": "tie",
+            "silhouette": "broad",
+            "face": "square",
+            "expression": "worried"
+          }
+        },
+        {
+          "role": "apprentice",
+          "x": 0.74,
+          "groundY": 0.99,
+          "h": 0.88,
+          "pose": {
+            "hands": "hold"
+          },
+          "design": {
+            "skin": "#e8b98c",
+            "hair": "#2b2118",
+            "hairStyle": "short",
+            "glasses": false,
+            "shirt": "#6f8f74",
+            "shirtStyle": "shirt",
+            "silhouette": "straight",
+            "face": "oval",
+            "expression": "smile"
+          }
+        }
+      ],
+      "handProps": [
+        {
+          "id": "ledger",
+          "role": "owner",
+          "w": 0.24,
+          "h": 0.17
+        },
+        {
+          "id": "memoCard",
+          "role": "apprentice",
+          "w": 0.17,
+          "h": 0.22
+        }
+      ],
+      "surfaceProps": [
+        {
+          "id": "mug",
+          "on": "desk",
+          "u": 0.1,
+          "w": 0.055,
+          "h": 0.07
+        },
+        {
+          "id": "stackPaper",
+          "on": "desk",
+          "u": 0.46,
+          "w": 0.1,
+          "h": 0.065
+        }
+      ],
+      "lights": [
+        {
+          "type": "window",
+          "anchor": "view",
+          "color": "window"
+        }
+      ]
+    },
+    {
+      "id": "demo_night",
+      "mood": "dusk",
+      "view": {
+        "kind": "skyline",
+        "windowX": 0.05,
+        "reflect": true
+      },
+      "furniture": [
+        {
+          "id": "desk",
+          "band": "front",
+          "x": 0.22,
+          "y": 0.7,
+          "w": 0.7,
+          "h": 0.32
+        }
+      ],
+      "cast": [
+        {
+          "role": "owner",
+          "x": 0.5,
+          "groundY": 0.97,
+          "h": 0.8,
+          "pose": {
+            "hands": "pockets",
+            "shadowAlpha": 0.4
+          },
+          "design": {
+            "skin": "#c98f63",
+            "hair": "#4a3a2a",
+            "hairStyle": "flat",
+            "glasses": true,
+            "shirt": "#3f4b5c",
+            "shirtStyle": "tie",
+            "silhouette": "broad",
+            "face": "square",
+            "expression": "worried"
+          }
+        }
+      ],
+      "surfaceProps": [
+        {
+          "id": "deskLamp",
+          "on": "desk",
+          "u": 0.14,
+          "w": 0.115,
+          "h": 0.225
+        },
+        {
+          "id": "mug",
+          "on": "desk",
+          "u": 0.34,
+          "w": 0.05,
+          "h": 0.065
+        },
+        {
+          "id": "stackPaper",
+          "on": "desk",
+          "u": 0.62,
+          "w": 0.1,
+          "h": 0.065
+        },
+        {
+          "id": "document",
+          "on": "desk",
+          "u": 0.8,
+          "w": 0.07,
+          "h": 0.09
+        }
+      ],
+      "wallProps": [
+        {
+          "id": "clock",
+          "x": 0.86,
+          "y": 0.18,
+          "w": 0.08,
+          "h": 0.14
+        }
+      ],
+      "lights": [
+        {
+          "type": "lamp",
+          "anchor": "prop:deskLamp",
+          "color": "amber"
+        }
+      ]
+    },
+    {
+      "id": "demo_split",
+      "primitive": "split",
+      "layout": "three-columns",
+      "style": "ink",
+      "panels": [
+        {
+          "mood": "sepia",
+          "framing": "push",
+          "view": {
+            "kind": "daylight",
+            "windowX": 0.04
+          },
+          "furniture": [
+            {
+              "id": "filingWall",
+              "band": "back",
+              "x": 0.6,
+              "y": 0.3,
+              "w": 0.34,
+              "h": 0.34
+            }
+          ],
+          "cast": [
+            {
+              "role": "printer",
+              "x": 0.5,
+              "groundY": 0.97,
+              "h": 0.6,
+              "pose": {
+                "hands": "hold"
+              },
+              "design": {
+                "skin": "#dda878",
+                "hair": "#6d4a2a",
+                "hairStyle": "receding",
+                "glasses": false,
+                "shirt": "#8a5a3a",
+                "silhouette": "broad",
+                "face": "round",
+                "expression": "flat"
+              }
+            }
+          ],
+          "handProps": [
+            {
+              "id": "gear",
+              "role": "printer",
+              "w": 0.24,
+              "h": 0.18
+            }
+          ],
+          "lights": [
+            {
+              "type": "window",
+              "anchor": "view",
+              "color": "window"
+            }
+          ]
+        },
+        {
+          "mood": "dusk",
+          "framing": "low",
+          "view": {
+            "kind": "skyline",
+            "windowX": 0.46,
+            "reflect": true
+          },
+          "furniture": [
+            {
+              "id": "desk",
+              "band": "front",
+              "x": 0.02,
+              "y": 0.74,
+              "w": 0.96,
+              "h": 0.34
+            }
+          ],
+          "cast": [
+            {
+              "role": "owner",
+              "x": 0.5,
+              "groundY": 0.97,
+              "h": 0.6,
+              "pose": {
+                "hands": "hold"
+              },
+              "design": {
+                "skin": "#c98f63",
+                "hair": "#4a3a2a",
+                "hairStyle": "flat",
+                "glasses": true,
+                "shirt": "#3f4b5c",
+                "shirtStyle": "tie",
+                "silhouette": "broad",
+                "face": "square",
+                "expression": "worried"
+              }
+            }
+          ],
+          "handProps": [
+            {
+              "id": "smartphone",
+              "role": "owner",
+              "w": 0.11,
+              "h": 0.19
+            }
+          ],
+          "lights": [
+            {
+              "type": "screen",
+              "anchor": "prop:smartphone",
+              "color": "cyan"
+            }
+          ]
+        },
+        {
+          "mood": "teal",
+          "framing": "wide",
+          "view": {
+            "kind": "daylight",
+            "windowX": 0.04
+          },
+          "furniture": [
+            {
+              "id": "chair",
+              "band": "back",
+              "x": 0.68,
+              "y": 0.52,
+              "w": 0.24,
+              "h": 0.36
+            }
+          ],
+          "cast": [
+            {
+              "role": "buyer",
+              "x": 0.5,
+              "groundY": 0.97,
+              "h": 0.6,
+              "pose": {
+                "hands": "hold"
+              },
+              "design": {
+                "skin": "#dda878",
+                "hair": "#5a3a24",
+                "hairStyle": "bob",
+                "glasses": false,
+                "shirt": "#7a4a62",
+                "silhouette": "slim",
+                "face": "long",
+                "expression": "flat"
+              }
+            }
+          ],
+          "handProps": [
+            {
+              "id": "memoCard",
+              "role": "buyer",
+              "w": 0.24,
+              "h": 0.3
+            }
+          ],
+          "lights": [
+            {
+              "type": "window",
+              "anchor": "view",
+              "color": "window"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "demo_document",
+      "mood": "paper",
+      "view": {
+        "kind": "none"
+      },
+      "furniture": [
+        {
+          "id": "desk",
+          "band": "front",
+          "x": -0.02,
+          "y": 0.72,
+          "w": 1.04,
+          "h": 0.26
+        }
+      ],
+      "wallProps": [
+        {
+          "id": "pendantLamp",
+          "x": 0.42,
+          "y": -0.02,
+          "w": 0.16,
+          "h": 0.34
+        }
+      ],
+      "surfaceProps": [
+        {
+          "id": "mug",
+          "on": "desk",
+          "u": 0.94,
+          "w": 0.06,
+          "h": 0.075
+        },
+        {
+          "id": "stackPaper",
+          "on": "desk",
+          "u": 0.06,
+          "w": 0.1,
+          "h": 0.07
+        }
+      ],
+      "docs": [
+        {
+          "on": "desk",
+          "u": 0.46,
+          "w": 0.26,
+          "ratio": 1.3,
+          "kicker": "NOTICE",
+          "date": "1998",
+          "title": "THE PRESS",
+          "subtitle": "FINAL RUN",
+          "body": [
+            "The press has run the same plates since 1961.",
+            "Orders arrive by wire now, not by hand.",
+            "This is the last run."
+          ],
+          "fine": [
+            "Set by hand, sheet by sheet.",
+            "Filed at the shop."
+          ],
+          "stamp": {
+            "text": "CLOSED",
+            "year": "1998"
+          }
+        }
+      ],
+      "lights": [
+        {
+          "type": "pendant",
+          "anchor": "prop:pendantLamp",
+          "color": "warm"
+        }
+      ]
+    }
+  ]
+}

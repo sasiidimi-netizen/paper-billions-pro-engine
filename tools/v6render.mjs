@@ -24,6 +24,18 @@ const specPath = flag('--spec', path.join(ROOT, 'projects', 'kodakfilm', 'v6_sho
 const stillsDir = flag('--stills', path.join(ROOT, 'projects', 'kodakfilm', 'out', 'v6_stills'));
 const onlyShot = flag('--shot', null);
 const singleOut = flag('--out', null);
+// --plate set=path (repeatable): a set's background can be a picture instead of a drawing. The light pass, the cast
+// and the foreground are drawn over it exactly as before, so choosing between drawn sets and plates is a file.
+const plateArgs = [];
+for (let i = 0; i < argv.length; i++) if (argv[i] === '--plate') plateArgs.push(argv[i + 1]);
+const PLATES = {};
+for (const a of plateArgs) {
+  const [id, ...rest] = String(a || '').split('=');
+  const p = rest.join('=');
+  if (!id || !p || !fs.existsSync(p)) { console.error('v6render: bad --plate', a); process.exit(2); }
+  const ext = path.extname(p).slice(1).toLowerCase() || 'png';
+  PLATES[id] = `data:image/${ext === 'jpg' ? 'jpeg' : ext};base64,${fs.readFileSync(p).toString('base64')}`;
+}
 const W = 1920, H = 1080;
 
 const { buildFor, posesFor } = await import(path.join(ROOT, 'engine/js/v6/characters.js'));
@@ -81,6 +93,9 @@ function shotData(shot) {
   return {
     id: shot.id, primitive: shot.primitive, layout: shot.layout || 'two-columns', style: shot.style || 'ink',
     room: set.room, figures, light: shot.light || set.light || 'window-left',
+    // a --plate named after the SET replaces that set's background; a shot can also name its own plate
+    plate: shot.plate || set.plate || (PLATES[shot.set] ? shot.set : null),
+    plateOpts: shot.plateOpts || set.plateOpts || {},
     props: [
       ...(set.props || []).map((pr) => ({ ...pr, x: W * pr.x, y: H * pr.y, w: W * pr.w, h: H * pr.h })),
       ...(shot.props || []).map((id, i) => ({
@@ -123,6 +138,14 @@ import { drawSplitPanels, drawCorkboard, drawMapJourney } from '/engine/js/v6/pr
 setPropRenderer(drawProp);
 const c = document.getElementById('c'); const ctx = c.getContext('2d');
 const shots = ${JSON.stringify(shots)};
+const PLATES = ${JSON.stringify(PLATES)};
+const loaded = {};
+for (const [id, src] of Object.entries(PLATES)) {
+  const img = new Image();
+  img.src = src;
+  await img.decode();
+  loaded[id] = img;
+}
 const W = ${W}, H = ${H};
 function drawShot(ctx, s) {
   if (s.primitive === 'map_journey') {
@@ -165,7 +188,8 @@ function drawShot(ctx, s) {
     grainAndVignette(ctx, W, H, 0.11);
     return;
   }
-  drawScene(ctx, W, H, { room: s.room, figures: s.figures, props: s.props, grain: 0.04, light: s.light }, applyLight);
+  drawScene(ctx, W, H, { room: s.room, figures: s.figures, props: s.props, grain: 0.04, light: s.light,
+                         plate: s.plate ? loaded[s.plate] : null, plateOpts: s.plateOpts }, applyLight);
 }
 let i = 0;
 window.__next = () => {
