@@ -217,7 +217,7 @@
    "beat": "act1",
    "cam": {
     "pos": [
-     -0.455,
+     -0.155,
      1.53,
      4.125
     ],
@@ -226,7 +226,7 @@
      0.96,
      -0.9
     ],
-    "fov": 53
+    "fov": 50
    },
    "move": {
     "push": 0.05
@@ -255,7 +255,10 @@
    "act": {},
    "hide": [
     "obj_four",
-    "painter"
+    "obj_what",
+    "painter",
+    "worker1",
+    "worker2"
    ]
   },
   {
@@ -263,7 +266,7 @@
    "text": "A factory paints watch dials with a paint that glows in the dark.",
    "cam": {
     "pos": [
-     -0.455,
+     -0.155,
      1.53,
      4.125
     ],
@@ -272,7 +275,7 @@
      0.96,
      -0.9
     ],
-    "fov": 53
+    "fov": 50
    },
    "move": {
     "push": 0.05
@@ -311,10 +314,7 @@
      7.301
     ]
    ],
-   "size": 108,
-   "hide": [
-    "obj_four"
-   ]
+   "size": 108
   },
   {
    "id": "s003",
@@ -324,16 +324,16 @@
    "beat": "act1",
    "cam": {
     "pos": [
-     0.928,
-     1.84,
-     4.974
+     0.82,
+     1.72,
+     4.17
     ],
     "look": [
      0.28,
      1.12,
      0.15
     ],
-    "fov": 51
+    "fov": 57
    },
    "move": {
     "pan": [
@@ -366,7 +366,13 @@
    },
    "act": {
     "dot": "dotKeys"
-   }
+   },
+   "hide": [
+    "obj_four",
+    "obj_what",
+    "worker1",
+    "worker2"
+   ]
   },
   {
    "id": "s004",
@@ -422,7 +428,10 @@
    },
    "hide": [
     "gus",
-    "obj_four"
+    "obj_four",
+    "obj_what",
+    "worker1",
+    "worker2"
    ]
   },
   {
@@ -433,16 +442,16 @@
    "beat": "act2",
    "cam": {
     "pos": [
-     0.83,
-     1.74,
-     1.76
+     1.114,
+     2.172,
+     3.448
     ],
     "look": [
      0.1,
      1.2,
      -0.35
     ],
-    "fov": 41
+    "fov": 47
    },
    "move": {},
    "fg": [
@@ -472,7 +481,10 @@
    },
    "hide": [
     "gus",
-    "obj_four"
+    "obj_four",
+    "obj_what",
+    "worker1",
+    "worker2"
    ],
    "props2d": [],
    "tag": {
@@ -492,16 +504,16 @@
    "beat": "act2",
    "cam": {
     "pos": [
-     -0.48,
-     1.72,
-     4.38
+     -0.508,
+     1.801,
+     4.947
     ],
     "look": [
      -0.29,
      1.18,
      0.6
     ],
-    "fov": 51
+    "fov": 57
    },
    "move": {
     "push": 0.05
@@ -534,7 +546,10 @@
    },
    "hide": [
     "gus",
-    "obj_four"
+    "obj_four",
+    "obj_what",
+    "worker1",
+    "worker2"
    ],
    "props2d": [
     {
@@ -601,7 +616,13 @@
    },
    "act": {
     "dot": "dotKeys"
-   }
+   },
+   "hide": [
+    "obj_four",
+    "obj_what",
+    "worker1",
+    "worker2"
+   ]
   },
   {
    "set": "desk",
@@ -820,7 +841,10 @@
    },
    "hide": [
     "gus",
-    "obj_four"
+    "obj_four",
+    "obj_what",
+    "worker1",
+    "worker2"
    ],
    "tag": {
     "text": "THE PAYOFF",
@@ -880,7 +904,10 @@
    "act": {},
    "hide": [
     "obj_four",
-    "painter"
+    "obj_what",
+    "painter",
+    "worker1",
+    "worker2"
    ]
   },
   {
@@ -891,16 +918,16 @@
    "beat": "act3",
    "cam": {
     "pos": [
-     1.686,
-     1.858,
-     1.772
+     0.11,
+     1.44,
+     0.32
     ],
     "look": [
      -1.05,
      1.06,
      -1.0
     ],
-    "fov": 48
+    "fov": 42
    },
    "move": {},
    "fg": [],
@@ -927,7 +954,10 @@
    "act": {},
    "hide": [
     "obj_four",
-    "painter"
+    "obj_what",
+    "painter",
+    "worker1",
+    "worker2"
    ]
   },
   {
@@ -935,16 +965,16 @@
    "text": "What the hearings changed is what a factory owes the people inside it.",
    "cam": {
     "pos": [
-     1.686,
-     1.858,
-     1.772
+     0.11,
+     1.44,
+     0.32
     ],
     "look": [
      -1.05,
      1.06,
      -1.0
     ],
-    "fov": 48
+    "fov": 42
    },
    "move": {},
    "fg": [],
@@ -1032,6 +1062,8 @@
     "dot": "dotKeys"
    },
    "hide": [
+    "dialpainter1",
+    "dialpainter2",
     "gus",
     "obj_four",
     "obj_what"
@@ -1105,6 +1137,8 @@
     "dot": "dotKeys"
    },
    "hide": [
+    "dialpainter2",
+    "gus",
     "obj_four",
     "obj_what"
    ]

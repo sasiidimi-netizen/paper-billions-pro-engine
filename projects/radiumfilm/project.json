@@ -2,8 +2,8 @@
  "title": "The Radium Girls",
  "fps": 30,
  "size": [
-  960,
-  540
+  1920,
+  1080
  ],
  "output": "film.mp4",
  "cast": "cast.json",
@@ -17,87 +17,89 @@
   "city": {},
   "workshop": {
    "cast": {
-    "obj_four": {
+    "dialpainter1": {
      "pos": [
-      -1.85,
-      0,
-      -0.42
-     ],
-     "rotY": -0.18,
-     "worldH": 1.72
-    },
-    "worker1": {
-     "pos": [
-      -0.75,
+      -2.0,
       0.0,
-      -0.36
+      -0.3
      ],
      "rotY": -0.18,
-     "worldH": 1.76
+     "worldH": 1.68
+    },
+    "dialpainter2": {
+     "pos": [
+      0.0,
+      0.0,
+      -0.3
+     ],
+     "rotY": 0.18,
+     "worldH": 1.64
     }
    }
   },
   "desk": {
    "cast": {
-    "worker1": {
+    "dialpainter1": {
      "pos": [
       -1.2,
       0.0,
       0.42
      ],
      "rotY": -0.18,
-     "worldH": 1.76
+     "worldH": 1.68
     },
-    "worker2": {
+    "dialpainter2": {
      "pos": [
       0.8,
       0.0,
       0.42
      ],
      "rotY": 0.18,
-     "worldH": 1.72
+     "worldH": 1.64
     }
    }
   },
   "den": {
    "cast": {
-    "obj_four": {
+    "dialpainter1": {
      "pos": [
-      -1.4,
-      0,
-      -0.55
+      0.5,
+      0.0,
+      -0.46
      ],
      "rotY": 0.14,
-     "worldH": 1.62
+     "worldH": 1.68
     },
-    "gus": {
+    "dialpainter2": {
      "pos": [
-      0.62,
-      0,
-      -0.75
+      -0.5,
+      0.0,
+      -0.44
      ],
-     "worldH": 1.78
+     "rotY": -0.14,
+     "worldH": 1.64
     }
    }
   },
   "boardroom": {
    "cast": {
-    "obj_four": {
+    "dialpainter1": {
      "pos": [
-      -1.75,
-      0,
-      1.15
+      0.5,
+      0.0,
+      1.2
      ],
      "rotY": 0.14,
-     "worldH": 1.62
+     "worldH": 1.68
     },
-    "gus": {
+    "dialpainter2": {
      "pos": [
-      1.0,
-      0,
-      1.0
+      -0.5,
+      0.0,
+      1.2
      ],
-     "worldH": 1.78
+     "rotY": -0.14,
+     "worldH": 1.64
     }
    }
   },

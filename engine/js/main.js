@@ -348,7 +348,7 @@ async function main() {
       if (!figs.length) continue;
       const measure = () => {
         // worst room to the nearest edge, plus the NDC offset of the figure that has the least of it
-        let worst = 1, cx = 0, cy = 0, d = 0, id = null;
+        let worst = 1, cx = 0, cy = 0, d = 0, id = null, size = 0;
         for (const [cid, c] of figs) {
           c.face(camera);
           // the billboard turn is a rotation on the mesh: without refreshing the world matrix the box below is
@@ -361,14 +361,16 @@ async function main() {
                                         i & 4 ? bb.max.z : bb.min.z).project(camera);
             xs.push(v.x); ys.push(v.y);
           }
-          let m = Math.min(Math.min(...xs) + 1, 1 - Math.max(...xs), Math.min(...ys) + 1, 1 - Math.max(...ys));
-          // a body may be cut at the bottom of the frame; a head may not. The head is the top of the card, and
-          // it has to sit inside the frame with a margin on every side, or the fit is not finished however much
-          // room the body has: a head drifting into the bottom-right corner is the fault this measures.
-          const headX = (Math.min(...xs) + Math.max(...xs)) / 2;
-          const headY = Math.max(...ys) - (Math.max(...ys) - Math.min(...ys)) * 0.10;
-          const mHead = Math.min(1 - Math.abs(headX), headY + 1);
-          m = Math.min(m, mHead);
+          const L = Math.min(...xs), R = Math.max(...xs), B = Math.min(...ys), T = Math.max(...ys);
+          // A body cut at the bottom of the frame is normal cinema; a head cut at any edge is the fault. So the
+          // body is measured on the left, right and top only, and the head has to sit inside the frame with a
+          // margin on every side. Measuring the whole body on all four edges pulled the lens back until the
+          // figure was small in the middle of the room, which is a worse shot than the crop it fixed.
+          const headX = (L + R) / 2, headHalfW = (R - L) * 0.18;
+          const headTop = T, headBot = T - (T - B) * 0.22;
+          const mHead = Math.min(1 - Math.abs(headX) - headHalfW, 1 - Math.abs(headTop), headBot + 1);
+          const m = Math.min(L + 1, 1 - R, 1 - T, mHead);
+          size = Math.max(size, (T - B) / 2 * 100);      // this figure's height as a share of the frame
           if (m < worst) {
             worst = m; id = cid;
             cx = (Math.min(...xs) + Math.max(...xs)) / 2; cy = (Math.min(...ys) + Math.max(...ys)) / 2;
@@ -376,7 +378,7 @@ async function main() {
             d = p.distanceTo(camera.position);
           }
         }
-        return { worst, cx, cy, d, id };
+        return { worst, cx, cy, d, id, size };
       };
       const sample = () => {
         let worst = 1, best = null;
@@ -389,10 +391,28 @@ async function main() {
       };
       const right = new THREE.Vector3(), up = new THREE.Vector3(), fwd = new THREE.Vector3();
       let steps = 0, opened = 0;
+      // phase zero: close the lens in until the head is near the edge, so the shot is close as well as whole.
+      // The fit used to only ever pull back, which turned a close-up into a distant wide; the head margin is
+      // what limits how close it may come, and the moment a step would break it the step is taken back.
+      for (let k = 0; k < 14; k++) {
+        const before = sample();
+        if (!before.size || before.worst <= 0.085) break;
+        const c = sh.cam, keep = [c.pos, c.look];
+        const toward = 0.07;
+        c.pos = [c.pos[0] - (c.pos[0] - c.look[0]) * toward, c.pos[1] - (c.pos[1] - c.look[1]) * toward,
+                 c.pos[2] - (c.pos[2] - c.look[2]) * toward];
+        const after = sample();
+        if (after.worst < 0.055) { c.pos = keep[0]; c.look = keep[1]; break; }
+        steps++;
+      }
       // phase one: give the lens room, a little back and a little wider each step, until every body is whole
+      // a floor on the pull-back: past this the fit stops rather than turn the shot into a distant wide. A
+      // subject at 34% of the frame height is still the subject of the shot; below that the room is.
+      const MIN_SUBJECT_PCT = 34;
       for (; steps < 18; steps++) {
         const r = sample();
         if (r.worst >= 0.055) break;
+        if (r.size && r.size <= MIN_SUBJECT_PCT) break;
         const c = sh.cam, pull = 0.10;
         c.pos = [c.pos[0] + (c.pos[0] - c.look[0]) * pull, c.pos[1] + (c.pos[1] - c.look[1]) * pull,
                  c.pos[2] + (c.pos[2] - c.look[2]) * pull];

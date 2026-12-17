@@ -1647,6 +1647,274 @@
    }
   }
  },
+ "dialpainter1": {
+  "about": "A dialpainter the engine generated for this topic from the narration's own words. No likeness of a real person.",
+  "design": {
+   "headR": 210,
+   "headY": 572,
+   "skin": "#c99a6e",
+   "body": {
+    "top": 705,
+    "bot": 1318,
+    "w": 434,
+    "color": "#887868",
+    "style": "cardigan"
+   },
+   "hair": {
+    "style": "bob",
+    "color": "#3a2a20"
+   },
+   "legs": {
+    "top": 1290,
+    "foot": 1488,
+    "shoe": "#3a2a26"
+   },
+   "eyeX": 0.31,
+   "browY": 0.36,
+   "armW": 2.7
+  },
+  "worldH": 1.68,
+  "light": {
+   "x": 0.75,
+   "y": 0.15,
+   "color": "#ffd9a0",
+   "rim": 0.9,
+   "dark": 0.14
+  },
+  "talks": false,
+  "blink": {
+   "offset": 61
+  },
+  "breath": {
+   "rate": 2.2,
+   "amp": 4,
+   "phase": 5
+  },
+  "tint": 1,
+  "rest": "idle",
+  "poses": {
+   "idle": {
+    "armL": {
+     "e": [
+      330,
+      1020
+     ],
+     "h": [
+      372,
+      1180
+     ],
+     "hand": "open"
+    },
+    "armR": {
+     "e": [
+      700,
+      1020
+     ],
+     "h": [
+      658,
+      1180
+     ],
+     "hand": "open"
+    },
+    "tilt": 0.0,
+    "lean": 0.0,
+    "headDy": 0,
+    "bob": 0,
+    "eyes": "open"
+   },
+   "listen": {
+    "use": "idle",
+    "tilt": -0.05,
+    "headDx": 26,
+    "eyes": "open"
+   },
+   "lookUp": {
+    "use": "idle",
+    "tilt": -0.08,
+    "headDy": -10,
+    "look": [
+     0.3,
+     -1
+    ]
+   },
+   "point": {
+    "use": "idle",
+    "armR": {
+     "e": [
+      735,
+      900
+     ],
+     "h": [
+      830,
+      690
+     ],
+     "hand": "open"
+    },
+    "tilt": -0.05
+   },
+   "work": {
+    "use": "idle",
+    "lean": 0.07,
+    "armL": {
+     "e": [
+      345,
+      900
+     ],
+     "h": [
+      430,
+      1000
+     ],
+     "hand": "grip"
+    },
+    "armR": {
+     "e": [
+      690,
+      900
+     ],
+     "h": [
+      600,
+      1000
+     ],
+     "hand": "grip"
+    },
+    "tilt": 0.06
+   }
+  }
+ },
+ "dialpainter2": {
+  "about": "A dialpainter the engine generated for this topic from the narration's own words. No likeness of a real person.",
+  "design": {
+   "headR": 200,
+   "headY": 572,
+   "skin": "#c99a6e",
+   "body": {
+    "top": 705,
+    "bot": 1318,
+    "w": 434,
+    "color": "#8a7a6a",
+    "style": "cardigan"
+   },
+   "hair": {
+    "style": "bob",
+    "color": "#3a2a20"
+   },
+   "legs": {
+    "top": 1290,
+    "foot": 1488,
+    "shoe": "#3a2a26"
+   },
+   "eyeX": 0.31,
+   "browY": 0.36,
+   "armW": 2.7
+  },
+  "worldH": 1.64,
+  "light": {
+   "x": 0.75,
+   "y": 0.15,
+   "color": "#ffd9a0",
+   "rim": 0.9,
+   "dark": 0.14
+  },
+  "talks": false,
+  "blink": {
+   "offset": 31
+  },
+  "breath": {
+   "rate": 2.2,
+   "amp": 4,
+   "phase": 3
+  },
+  "tint": 1,
+  "rest": "idle",
+  "poses": {
+   "idle": {
+    "armL": {
+     "e": [
+      330,
+      1020
+     ],
+     "h": [
+      372,
+      1180
+     ],
+     "hand": "open"
+    },
+    "armR": {
+     "e": [
+      700,
+      1020
+     ],
+     "h": [
+      658,
+      1180
+     ],
+     "hand": "open"
+    },
+    "tilt": 0.0,
+    "lean": 0.0,
+    "headDy": 0,
+    "bob": 0,
+    "eyes": "open"
+   },
+   "listen": {
+    "use": "idle",
+    "tilt": -0.05,
+    "headDx": 26,
+    "eyes": "open"
+   },
+   "lookUp": {
+    "use": "idle",
+    "tilt": -0.08,
+    "headDy": -10,
+    "look": [
+     0.3,
+     -1
+    ]
+   },
+   "point": {
+    "use": "idle",
+    "armR": {
+     "e": [
+      735,
+      900
+     ],
+     "h": [
+      830,
+      690
+     ],
+     "hand": "open"
+    },
+    "tilt": -0.05
+   },
+   "work": {
+    "use": "idle",
+    "lean": 0.07,
+    "armL": {
+     "e": [
+      345,
+      900
+     ],
+     "h": [
+      430,
+      1000
+     ],
+     "hand": "grip"
+    },
+    "armR": {
+     "e": [
+      690,
+      900
+     ],
+     "h": [
+      600,
+      1000
+     ],
+     "hand": "grip"
+    },
+    "tilt": 0.06
+   }
+  }
+ },
  "worker1": {
   "about": "A worker the engine generated for this topic from the narration's own words. No likeness of a real person.",
   "design": {
