@@ -1,0 +1,374 @@
+"""
+Stage 3 - director compiler.
+
+Turns beats + word timestamps into timeline.json: a strict shot list where every
+cut, prop trigger, title card and SFX lands on a spoken word, no shot exceeds
+4.0s (hook shots target 0.8-1.5s, measured from the reference), and the physical
+prop rule is honoured per beat (competing numbers -> ScaleProp, threshold breach
+-> DestructibleBeam, time series -> ChartTrack/Stage3DTrack, spend -> ReceiptMachine
+or CheckWriter, counter -> CounterBoard, inspection -> GaugeProp).
+"""
+from __future__ import annotations
+import argparse, json, math, sys
+
+MAX_SHOT_MS = 4000
+HOOK_SHOT_MS = 1000
+
+STAGE_CYCLE = ["Stage25D", "Stage25D", "Stage3DTrack", "Stage25D", "SplitScreen3Col",
+               "Stage25D", "Stage3DVault", "Stage25D"]
+TRANS_CYCLE = ["cut", "WhipPan", "push_in", "NestedZoomOut", "WhipPan", "cut", "NestedZoomOut"]
+ROOMS = ["office", "street", "vault", "dinner", "skyline"]
+
+ROOM_BY_MEANING = [
+    (("secret", "nobody", "hidden", "buried", "bank", "vault", "ledger"), "vault"),
+    (("crowd", "street", "queue", "everyone", "city", "people", "sold"), "street"),
+    (("price", "market", "number", "worth", "value", "record", "peak"), "office"),
+    (("lord", "king", "duke", "minister", "company", "board", "he", "she"), "dinner"),
+    (("end", "gone", "never", "again", "last", "after"), "skyline"),
+]
+
+def pick_room(text: str, prev_room, i: int) -> str:
+    """A set is chosen by what the beat is about, not by a fixed cycle. A cycle
+    repeats every five shots and reads as a loop; the reference motivates the set."""
+    low = (text or "").lower()
+    for keys, room in ROOM_BY_MEANING:
+        if any(k in low for k in keys) and room != prev_room:
+            return room
+    for k in range(len(ROOMS)):
+        room = ROOMS[(i + k) % len(ROOMS)]
+        if room != prev_room:
+            return room
+    return ROOMS[i % len(ROOMS)]
+
+def snap(ms, words, floor_ms):
+    best, bestd = ms, 10 ** 9
+    for w in words:
+        d = abs(w["start_ms"] - ms)
+        if d < bestd and w["start_ms"] > floor_ms:
+            best, bestd = w["start_ms"], d
+    return best
+
+def split_span(span, words, hook):
+    start, end = span["start_ms"], span["end_ms"]
+    dur = end - start
+    if dur <= MAX_SHOT_MS:
+        return [(start, end)]
+    target = HOOK_SHOT_MS if hook else 1600
+    n = max(2, math.ceil(dur / target))
+    n = min(n, max(2, math.ceil(dur / MAX_SHOT_MS) * 2))
+    cuts = [start]
+    for i in range(1, n):
+        cuts.append(snap(int(start + dur * i / n), words, cuts[-1] + 400))
+    cuts.append(end)
+    cuts = sorted(set(cuts))
+    return [(cuts[i], cuts[i + 1]) for i in range(len(cuts) - 1) if cuts[i + 1] - cuts[i] > 250]
+
+def short_label(text: str) -> str:
+    """A prop caption is a label, not a sentence: keep the number or the first
+    two words, never a full narration line."""
+    import re as _re
+    m = _re.search(r"(?:\$|£|€|¥|ƒ)\s?\d[\d,.]*\s?(?:billion|million|trillion|thousand)?|\d[\d,.]*\s?(?:guilders|dollars|%)", text)
+    if m:
+        return m.group(0)[:18]
+    words = text.split()
+    return " ".join(words[:2]).strip(".,").upper()[:18]
+
+MONEY_PROPS = ("CounterBoard", "ChartTrack", "ReceiptMachine")
+KIND_POOL = {
+    "ScaleProp": ["WEIGH IT", "WORTH IT", "ON THE SCALES"],
+    "GaugeProp": ["RISK", "FEVER", "PRESSURE"],
+    "DestructibleBeam": ["CRACK", "IT BREAKS"],
+    "BalloonProp": ["PUMP IT", "MORE AIR"],
+    "CheckWriter": ["THE BET", "THE BILL"],
+    "CounterBoard": ["THE PRICE", "THE PEAK", "THE FALL"],
+    "ChartTrack": ["THE CURVE", "THE PEAK", "THE FALL"],
+    "ReceiptMachine": ["THE BET", "THE SALE"],
+}
+KIND_LABEL = {k: v[0] for k, v in KIND_POOL.items()}
+
+def prop_label(kind, text, used):
+    """Prop captions read like the reference's labels: the number where the beat is
+    about money, a two-word tag otherwise. Dutch guilders keep the Dutch dot."""
+    import re
+    t = (text or "").replace("\u0192", "fl ").replace("\u00a0", " ")
+    t = " ".join(t.split())
+    if kind in MONEY_PROPS:
+        m = re.search(r"fl\s?\d[\d,.]*\s?(?:billion|million|trillion|thousand)?", t)
+        if m and used.get(m.group(0), 0) < 3:
+            used[m.group(0)] = used.get(m.group(0), 0) + 1
+            return m.group(0)[:18]
+        y = re.search(r"\b1[0-9]{3}\b", t)
+        if y and used.get(y.group(0), 0) < 2:
+            used[y.group(0)] = used.get(y.group(0), 0) + 1
+            return y.group(0)
+        pool = KIND_POOL.get(kind, ["THE PRICE"])
+        n = used.get("_rot_" + kind, 0); used["_rot_" + kind] = n + 1
+        return pool[n % len(pool)]
+    m = re.search(r"fl\s?\d[\d,.]*", t)
+    if m:
+        return KIND_LABEL.get(kind, "THE PRICE")
+    words = [w for w in re.sub(r"[^A-Za-z ]", " ", t).split() if len(w) > 3]
+    if words:
+        return " ".join(words[:2]).upper()[:18]
+    pool = KIND_POOL.get(kind, ["", ""])
+    n = used.get("_rot_" + kind, 0); used["_rot_" + kind] = n + 1
+    return pool[n % len(pool)]
+
+def clip_words(text: str, limit: int) -> str:
+    """Cut a caption at a word boundary. A hard character slice leaves the last
+    word half-drawn on screen, which reads as a rendering fault, not a caption."""
+    t = " ".join((text or "").split())
+    if len(t) <= limit:
+        return t
+    cut = t[:limit].rsplit(" ", 1)[0].rstrip(" ,.;:-")
+    tail = {"was", "is", "are", "were", "the", "a", "an", "of", "to", "and", "in", "on",
+            "that", "which", "had", "has", "have", "for", "with", "at", "by", "as", "its"}
+    words = cut.split()
+    while len(words) > 2 and words[-1].lower().strip(",.;:") in tail:
+        words.pop()
+    return " ".join(words) or t[:limit]
+
+def word_at(ms, words):
+    for w in words:
+        if w["start_ms"] >= ms:
+            return w["word"]
+    return ""
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--script", required=True)
+    ap.add_argument("--spans", required=True)
+    ap.add_argument("--words", required=True)
+    ap.add_argument("--tokens", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--demo", action="store_true")
+    ap.add_argument("--res", default="1080p", choices=["1080p", "4k"])
+    a = ap.parse_args(argv)
+
+    script = json.load(open(a.script))
+    spans = json.load(open(a.spans))
+    wj = json.load(open(a.words))
+    words = wj["words"]
+    tokens = json.load(open(a.tokens))
+    W, H = (1920, 1080) if a.res == "1080p" else (3840, 2160)
+    fps = tokens["motion"]["fps"]
+    total = wj["duration_ms"]
+    if a.demo:
+        total = min(total, 31500)
+
+    shots, sfx, cards = [], [], []
+    idx = 0
+    cycle = 0
+    prev_prop = None
+    prev_room = None
+    cast_i = 0
+    used_labels = {}
+    CAST = ["CHAR_AUTHORITY", "CHAR_INSIDER", "CHAR_ANALYST"]
+    FALLBACK = ["GaugeProp", "ReceiptMachine", "ChartTrack", "ScaleProp"]
+    for sp in spans:
+        if sp["start_ms"] >= total:
+            break
+        end_clip = min(sp["end_ms"], total)
+        if sp["kind"] == "black_card":
+            cards.append({"id": f"card{idx}", "text": sp["text"], "in_ms": sp["start_ms"],
+                          "out_ms": end_clip, "style": "brush"})
+            shots.append({"id": f"s{idx:03d}", "start_ms": sp["start_ms"], "end_ms": end_clip,
+                          "act": 1, "stage": "BlackTitleCard", "room": "none",
+                          "transition": "BlackTitleCard",
+                          "camera": {"move": "static", "scale": 1.0},
+                          "subtitle": sp["text"], "props": [], "overlays": [], "characters": []})
+            sfx.append({"t_ms": sp["start_ms"], "file": "thud_slam.wav", "db": -8.0, "event": "black_card"})
+            idx += 1
+            continue
+        act = 1
+        for x in script["acts"]:
+            if any(b["id"] == sp["id"] for b in x["beats"]):
+                act = x["act"]
+        hook = act == 1
+        for (s0, s1) in split_span(sp, words, hook):
+            if s0 >= total:
+                break
+            s1 = min(s1, total)
+            stage = STAGE_CYCLE[cycle % len(STAGE_CYCLE)]
+            trans = "cut" if idx == 0 else TRANS_CYCLE[cycle % len(TRANS_CYCLE)]
+            if hook and idx > 0:
+                trans = "WhipPan" if cycle % 3 == 1 else "cut"
+            room = pick_room(sp.get("text", ""), prev_room, idx)
+            props = []
+            hints = list((sp.get("on_screen") or {}).get("props", []))
+            # never repeat the same prop in two consecutive shots
+            if hints and hints[0]["kind"] == prev_prop:
+                pool = [k for k in FALLBACK if k != prev_prop]
+                alt = pool[cycle % len(pool)]
+                hints = [dict(hints[0], kind=alt)]
+            PHYSICAL = ("ScaleProp", "GaugeProp", "ReceiptMachine", "DestructibleBeam",
+                        "BalloonProp", "CheckWriter")
+            if room in ("street", "skyline"):
+                hints = [h for h in hints if h["kind"] not in PHYSICAL]
+                if not hints and any(w in (sp.get("text") or "").lower()
+                                     for w in ("price", "rose", "fell", "market", "worth")):
+                    hints = [{"kind": "ChartTrack", "position": "center",
+                              "series": [4, 6, 9, 14, 22, 35, 58, 91, 120, 96, 61, 33]}]
+            for p in hints:
+                pr = {"kind": p["kind"], "id": f"{sp['id']}_{p['kind']}_{idx}",
+                      "in_ms": s0 + 60, "out_ms": s1 - 40,
+                      "position": p.get("position", "center")}
+                lbl = prop_label(p["kind"], p.get("text") or sp.get("text", ""), used_labels)
+                if lbl:
+                    pr["text"] = lbl
+                if p.get("series"):
+                    pr["series"] = p["series"]
+                pr["impact_ms"] = min(s1 - 200, s0 + max(300, (s1 - s0) // 2))
+                pr["accent"] = tokens["color"]["accent_red"] if p["kind"] == "DestructibleBeam" else tokens["color"]["accent_mustard"]
+                props.append(pr)
+                sfx.append({"t_ms": pr["in_ms"], "file": "pop.wav", "db": -10.0, "event": "prop_enter"})
+                if p["kind"] in ("DestructibleBeam", "ScaleProp", "BalloonProp"):
+                    # only the physical props land with weight; the rest must not thud
+                    sfx.append({"t_ms": pr["impact_ms"], "file": "thud_slam.wav", "db": -7.0, "event": "prop_impact"})
+                    sfx.append({"t_ms": pr["impact_ms"] + 60, "file": "dust_puff.wav", "db": -14.0, "event": "prop_impact"})
+                if p["kind"] == "CounterBoard":
+                    for k in range(6):
+                        sfx.append({"t_ms": pr["in_ms"] + k * 90, "file": "tick.wav", "db": -13.0, "event": "counter_roll"})
+                if p["kind"] == "CheckWriter":
+                    sfx.append({"t_ms": pr["in_ms"], "file": "pen_write.wav", "db": -10.0, "event": "check_writer"})
+            overlays = []
+            if cycle % 5 == 2:
+                overlays.append({"kind": "LowerThird", "id": f"lt{idx}",
+                                 "in_ms": s0 + 120, "out_ms": min(s1, s0 + 2200),
+                                 "name": (clip_words(sp.get("text", ""), 26).upper() or "THE NUMBER"),
+                                 "pose": "hold",
+                                 "sub": script["topic"][:44].upper()})
+            if cycle % 7 == 3 and room in ("office", "dinner", "vault"):
+                # a white photo card floating in a dark exterior reads pasted on
+                overlays.append({"kind": "PolaroidSnap", "id": f"ps{idx}", "in_ms": s0 + 200,
+                                 "out_ms": min(s1, s0 + 2000), "caption": word_at(s0, words)[:18].upper()})
+                sfx.append({"t_ms": s0 + 200, "file": "shutter.wav", "db": -8.0, "event": "overlay"})
+            if cycle % 6 == 5:
+                overlays.append({"kind": "SpeedParticles", "id": f"sp{idx}", "in_ms": s0,
+                                 "out_ms": s1, "mode": "speedlines"})
+            chars = []
+            if sp.get("voice", "narrator") == "narrator" and stage == "Stage25D" and cycle % 3 == 2:
+                # rooms are populated in the reference: a non-speaking character stands in
+                who = CAST[cast_i % len(CAST)]
+                cast_i += 1
+                chars.append({"id": who, "name": who.replace("CHAR_", "").title(), "voice": who,
+                              "pose": ["point", "cross", "hold"][cast_i % 3],
+                              "x_pct": 26 if cycle % 2 == 0 else 74,
+                              "head": f"heads/{who.lower()}_closed.png",
+                              "glasses": cycle % 5 == 0, "shades": False, "lip_sync": False,
+                              "lines": []})
+            if sp.get("voice", "narrator") != "narrator":
+                chars.append({"id": sp["voice"], "name": sp["voice"].replace("CHAR_", "").title(),
+                              "voice": sp["voice"], "x_pct": 34 if idx % 2 == 0 else 66,
+                              "head": f"heads/{sp['voice'].lower()}_closed.png",
+                              "glasses": False, "shades": False, "lip_sync": True,
+                              "lines": [{"text": sp["text"], "start_ms": s0, "end_ms": s1}]})
+            cam = {"move": "push_in" if cycle % 3 == 0 else ("static" if cycle % 3 == 1 else "pull_back"),
+                   "scale": 1.08 if cycle % 3 == 0 else 1.0}
+            if stage == "Stage3DTrack":
+                cam = {"move": "spline", "scale": 1.0,
+                       "spline": [[0, 1.2, 4.2], [0.6, 1.0, 3.0], [0.2, 0.8, 2.2]]}
+            if stage == "Stage3DVault":
+                cam = {"move": "orbit", "scale": 1.0}
+            shots.append({"id": f"s{idx:03d}", "start_ms": s0, "end_ms": s1, "act": act,
+                          "stage": stage if stage != "SplitScreen3Col" else "Stage25D",
+                          "room": room, "transition": trans, "camera": cam,
+                          "subtitle": clip_words(sp.get("text", ""), 110),
+                          "props": props, "overlays": overlays, "characters": chars,
+                          # a three-column split needs three things to show; with fewer
+                          # props its columns are empty panels, so it stays a single room
+                          "splits": (["stage", "chart", "counter"]
+                                     if stage == "SplitScreen3Col" and len(props) >= 3 else [])})
+            if trans == "WhipPan":
+                sfx.append({"t_ms": s0, "file": "whoosh_whip.wav", "db": -7.0, "event": "transition"})
+            if trans == "NestedZoomOut":
+                sfx.append({"t_ms": s0, "file": "whoosh_whip.wav", "db": -11.0, "event": "transition"})
+            sfx.append({"t_ms": s0, "file": "tick.wav", "db": -17.0, "event": "beat_cut"})
+            if not props and not chars and sp.get("kind") != "black_card":
+                # a bare room with nothing in it reads as a mistake, not a choice
+                who = CAST[cast_i % len(CAST)]
+                cast_i += 1
+                chars.append({"id": who, "name": who.replace("CHAR_", "").title(), "voice": who,
+                              "pose": ["point", "cross", "hold"][cast_i % 3],
+                              "x_pct": 30 if cast_i % 2 == 0 else 70,
+                              "head": f"heads/{who.lower()}_closed.png",
+                              "glasses": cast_i % 4 == 0, "shades": False, "lip_sync": False,
+                              "lines": []})
+            elif stage in ("Stage25D", "SplitScreen3Col") and not chars:
+                # a room beat that carries only a prop still needs a person in it:
+                # an empty stage with a floating number reads as an unfinished shot
+                who = CAST[cast_i % len(CAST)]
+                cast_i += 1
+                chars.append({"id": who, "name": who.replace("CHAR_", "").title(), "voice": who,
+                              "pose": ["hold", "point", "cross"][cast_i % 3],
+                              "x_pct": 26 if cast_i % 2 == 0 else 74,
+                              "head": f"heads/{who.lower()}_closed.png",
+                              "glasses": cast_i % 4 == 0, "shades": False, "lip_sync": False,
+                              "lines": []})
+            if props:
+                prev_prop = props[0]["kind"]
+            prev_room = room
+            idx += 1
+            cycle += 1
+
+    # Rhythm shape measured from the reference: the hooks cut fast, the body settles.
+    # A short body shot is a stub, so fold it into the shot before it rather than
+    # leaving the cut faster than the reference's own mean.
+    BODY_MIN_MS = 1000        # only a true stub gets absorbed
+    BODY_MERGED_MAX = 2400    # and the result must not become a long take
+    kept = []
+    for sh in sorted(shots, key=lambda x: x["start_ms"]):
+        prev = kept[-1] if kept else None
+        mergeable = (prev is not None
+                     and prev.get("stage") != "BlackTitleCard"
+                     and sh.get("stage") != "BlackTitleCard"
+                     and prev.get("act") == sh.get("act")
+                     and not prev.get("_merged")
+                     and (sh["end_ms"] - sh["start_ms"]) < BODY_MIN_MS
+                     and (sh["end_ms"] - prev["start_ms"]) <= BODY_MERGED_MAX)
+        if mergeable:
+            prev["end_ms"] = sh["end_ms"]
+            prev["_merged"] = True
+            continue
+        kept.append(sh)
+    shots = kept
+
+    for s in shots:
+        s.pop("_merged", None)
+    shots = [s for s in shots if s["start_ms"] < total]
+    for s in shots:
+        s["end_ms"] = min(s["end_ms"], total)
+    shots.sort(key=lambda s: s["start_ms"])
+    for i, s in enumerate(shots):
+        if i + 1 < len(shots):
+            s["end_ms"] = shots[i + 1]["start_ms"]
+    sfx = sorted([x for x in sfx if 0 <= x["t_ms"] < total], key=lambda x: x["t_ms"])
+    cards = [c for c in cards if c["in_ms"] < total]
+
+    chapters = []
+    for a_ in script["acts"]:
+        t = next((s["start_ms"] for s in shots if s["act"] == a_["act"]), 0)
+        chapters.append({"t_ms": t, "title": a_["title"]})
+
+    timeline = {
+        "meta": {"topic": script["topic"], "fps": fps, "width": W, "height": H,
+                 "duration_ms": total, "demo": bool(a.demo),
+                 "style_tokens": "config/style_tokens.json",
+                 "resolution_label": a.res},
+        "audio": {"master": "audio/master_audio.wav", "music": "audio/music.wav",
+                  "narration": "audio/narration.wav", "words": "audio/words.json",
+                  "lufs": tokens["audio"]["master_lufs"],
+                  "silences": [{"start_ms": c["in_ms"], "end_ms": c["out_ms"]} for c in cards]},
+        "shots": shots, "sfx": sfx, "title_cards": cards, "chapters": chapters,
+    }
+    json.dump(timeline, open(a.out, "w"), indent=1)
+    print(f"[3] {len(shots)} shots over {total/1000:.2f}s  "
+          f"(mean {sum(s['end_ms']-s['start_ms'] for s in shots)/max(1,len(shots))/1000:.2f}s, "
+          f"max {max((s['end_ms']-s['start_ms']) for s in shots)/1000:.2f}s), "
+          f"{len(sfx)} sfx cues, {len(cards)} title cards")
+    long = [s for s in shots if s["end_ms"] - s["start_ms"] > MAX_SHOT_MS + 1]
+    print(f"[3] shots over {MAX_SHOT_MS}ms: {len(long)}")
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())

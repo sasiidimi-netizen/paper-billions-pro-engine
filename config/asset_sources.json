@@ -1,0 +1,23 @@
+{
+  "_meta": "Pinned Wikimedia Commons sources for fetched prop art. Pinning makes the asset factory deterministic: the same file is used on every run, and its licence and author are recorded in assets/manifest.json.",
+  "terms": {
+    "ScaleProp": "weighing scale brass",
+    "BalloonProp": "toy balloon",
+    "CheckWriter": "cheque book",
+    "DestructibleBeam": "wooden beam construction",
+    "GaugeProp": "pressure gauge dial",
+    "ReceiptMachine": "receipt printer",
+    "ChartTrack": "line chart",
+    "CounterBoard": "split-flap display"
+  },
+  "never_fetch": [
+    "ChartTrack",
+    "CheckWriter",
+    "CounterBoard",
+    "DestructibleBeam",
+    "GaugeProp",
+    "ReceiptMachine",
+    "ScaleProp"
+  ],
+  "_never_fetch_reason": "these props must be drawn by the engine so their values stay live and their fills stay flat; a fetched photo of a dull brass object posterises into one illegible mass at frame size, so the flat SVG scale with a 3px ink outline reads far better in the house style"
+}

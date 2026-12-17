@@ -1,0 +1,117 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://paper-billions-engine/schemas/timeline.schema.json",
+  "title": "Paper Billions timeline",
+  "type": "object",
+  "required": ["meta", "audio", "shots", "sfx", "title_cards"],
+  "additionalProperties": false,
+  "definitions": {
+    "ms": {"type": "integer", "minimum": 0},
+    "prop": {
+      "type": "object",
+      "required": ["kind", "id", "in_ms", "out_ms", "position"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {"enum": ["ScaleProp", "CheckWriter", "DestructibleBeam", "GaugeProp", "CounterBoard", "ReceiptMachine", "ChartTrack", "BalloonProp"]},
+        "id": {"type": "string"},
+        "in_ms": {"$ref": "#/definitions/ms"},
+        "out_ms": {"$ref": "#/definitions/ms"},
+        "position": {"enum": ["center", "left", "right", "top", "bottom"]},
+        "text": {"type": "string"},
+        "value": {"type": "number"},
+        "unit": {"type": "string"},
+        "series": {"type": "array", "items": {"type": "number"}},
+        "labels": {"type": "array", "items": {"type": "string"}},
+        "accent": {"type": "string"},
+        "impact_ms": {"type": "integer"}
+      }
+    },
+    "overlay": {
+      "type": "object",
+      "required": ["kind", "id", "in_ms", "out_ms"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {"enum": ["LowerThird", "DashedConnector", "PolaroidSnap", "SpeedParticles"]},
+        "id": {"type": "string"},
+        "in_ms": {"$ref": "#/definitions/ms"},
+        "out_ms": {"$ref": "#/definitions/ms"},
+        "name": {"type": "string"},
+        "sub": {"type": "string"},
+        "from": {"type": "string"},
+        "to": {"type": "string"},
+        "icon": {"type": "string"},
+        "caption": {"type": "string"},
+        "asset": {"type": "string"},
+        "mode": {"enum": ["speedlines", "confetti", "bills"]}
+      }
+    },
+    "character": {
+      "type": "object",
+      "required": ["id", "name", "voice", "x_pct", "head"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "voice": {"type": "string"},
+        "x_pct": {"type": "number"},
+        "head": {"type": "string"},
+        "glasses": {"type": "boolean"},
+        "shades": {"type": "boolean"},
+        "lip_sync": {"type": "boolean"},
+        "lines": {"type": "array", "items": {"type": "object", "required": ["text", "start_ms", "end_ms"], "properties": {"text": {"type": "string"}, "start_ms": {"$ref": "#/definitions/ms"}, "end_ms": {"$ref": "#/definitions/ms"}}}}
+      }
+    },
+    "shot": {
+      "type": "object",
+      "required": ["id", "start_ms", "end_ms", "stage", "transition", "camera"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string"},
+        "start_ms": {"$ref": "#/definitions/ms"},
+        "end_ms": {"$ref": "#/definitions/ms"},
+        "act": {"type": "integer"},
+        "stage": {"enum": ["Stage25D", "Stage3DTrack", "Stage3DVault", "BlackTitleCard", "WindowBackdrop"]},
+        "room": {"enum": ["office", "vault", "street", "dinner", "skyline", "none"]},
+        "transition": {"enum": ["cut", "WhipPan", "NestedZoomOut", "SplitScreen3Col", "push_in", "BlackTitleCard"]},
+        "camera": {"type": "object", "required": ["move"], "additionalProperties": false,
+          "properties": {"move": {"enum": ["static", "push_in", "pull_back", "pan_lr", "orbit", "spline"]},
+                         "scale": {"type": "number"}, "spline": {"type": "array", "items": {"type": "array", "items": {"type": "number"}}}}},
+        "subtitle": {"type": "string"},
+        "props": {"type": "array", "items": {"$ref": "#/definitions/prop"}},
+        "overlays": {"type": "array", "items": {"$ref": "#/definitions/overlay"}},
+        "characters": {"type": "array", "items": {"$ref": "#/definitions/character"}},
+        "splits": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "title_card": {
+      "type": "object",
+      "required": ["id", "text", "in_ms", "out_ms"],
+      "additionalProperties": false,
+      "properties": {"id": {"type": "string"}, "text": {"type": "string"},
+                     "in_ms": {"$ref": "#/definitions/ms"}, "out_ms": {"$ref": "#/definitions/ms"},
+                     "style": {"enum": ["brush", "stamp"]}}
+    }
+  },
+  "properties": {
+    "meta": {"type": "object", "required": ["topic", "fps", "width", "height", "duration_ms"],
+      "additionalProperties": false,
+      "properties": {"topic": {"type": "string"}, "fps": {"type": "integer", "enum": [30]},
+                     "width": {"type": "integer", "enum": [1920, 3840]},
+                     "height": {"type": "integer", "enum": [1080, 2160]},
+                     "duration_ms": {"$ref": "#/definitions/ms"},
+                     "demo": {"type": "boolean"}, "style_tokens": {"type": "string"},
+                     "resolution_label": {"type": "string"}}},
+    "audio": {"type": "object", "required": ["master", "music", "narration"],
+      "additionalProperties": false,
+      "properties": {"master": {"type": "string"}, "music": {"type": "string"}, "narration": {"type": "string"},
+                     "words": {"type": "string"}, "lufs": {"type": "number"},
+                     "silences": {"type": "array", "items": {"type": "object", "required": ["start_ms", "end_ms"],
+                        "properties": {"start_ms": {"$ref": "#/definitions/ms"}, "end_ms": {"$ref": "#/definitions/ms"}}}}}},
+    "shots": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/shot"}},
+    "sfx": {"type": "array", "items": {"type": "object", "required": ["t_ms", "file", "db"],
+      "additionalProperties": false,
+      "properties": {"t_ms": {"$ref": "#/definitions/ms"}, "file": {"type": "string"}, "db": {"type": "number"}, "event": {"type": "string"}}}},
+    "title_cards": {"type": "array", "items": {"$ref": "#/definitions/title_card"}},
+    "chapters": {"type": "array", "items": {"type": "object", "properties": {"t_ms": {"$ref": "#/definitions/ms"}, "title": {"type": "string"}}}}
+  }
+}

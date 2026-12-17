@@ -1,0 +1,98 @@
+{
+ "_meta": {
+  "engine": "paper-billions-engine",
+  "note": "edge-tts neural voices, $0, no key. SSML prosody presets mirror the measured Paper Billions cadence."
+ },
+ "narrator": {
+  "voice": "en-US-AndrewNeural",
+  "wpm_target": 160,
+  "base_prosody": {
+   "rate": "-9%",
+   "pitch": "+0Hz",
+   "volume": "+0%"
+  },
+  "presets": {
+   "cold_open": {
+    "rate": "-11%",
+    "pitch": "-1Hz"
+   },
+   "standard": {
+    "rate": "-9%",
+    "pitch": "+0Hz"
+   },
+   "fast_list": {
+    "rate": "+2%",
+    "pitch": "+0Hz"
+   },
+   "reveal": {
+    "rate": "-14%",
+    "pitch": "-2Hz"
+   },
+   "conspiratorial": {
+    "rate": "-12%",
+    "pitch": "-3Hz"
+   },
+   "payoff": {
+    "rate": "-16%",
+    "pitch": "-2Hz"
+   }
+  }
+ },
+ "characters": [
+  {
+   "id": "CHAR_AUTHORITY",
+   "label": "authority",
+   "voice": "en-US-GuyNeural",
+   "prosody": {
+    "rate": "+0%",
+    "pitch": "-2Hz"
+   },
+   "use": "executive, regulator, official"
+  },
+  {
+   "id": "CHAR_EVERYMAN",
+   "label": "everyman",
+   "voice": "en-US-BrianNeural",
+   "prosody": {
+    "rate": "+4%",
+    "pitch": "+0Hz"
+   },
+   "use": "skeptic, customer, trader"
+  },
+  {
+   "id": "CHAR_ANALYST",
+   "label": "analyst",
+   "voice": "en-GB-RyanNeural",
+   "prosody": {
+    "rate": "+2%",
+    "pitch": "+1Hz"
+   },
+   "use": "reporter, analyst, narrator foil"
+  },
+  {
+   "id": "CHAR_INSIDER",
+   "label": "insider",
+   "voice": "en-US-ChristopherNeural",
+   "prosody": {
+    "rate": "-3%",
+    "pitch": "-1Hz"
+   },
+   "use": "whistleblower, insider, founder"
+  }
+ ],
+ "interjection_rules": {
+  "interval_s": [
+   12,
+   18
+  ],
+  "max_words": 6,
+  "min_words": 2,
+  "duck_narration_db": -3
+ },
+ "ssml": {
+  "punchline_break_ms": 350,
+  "sentence_gap_ms": 120,
+  "black_card_gap_ms": 900,
+  "wrap_template": "<speak><prosody rate=\"{rate}\" pitch=\"{pitch}\">{text}</prosody></speak>"
+ }
+}
