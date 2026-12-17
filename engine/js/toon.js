@@ -81,6 +81,38 @@ export function canvasTex(w, h, drawFn, o = {}) {
   return ct;
 }
 
+// ---- surface: paper grain and a two-tone wash for a large flat face -------------------------------------------
+// A wall that is one flat tone reads as paper, and the reference never has one. This is the smallest honest break
+// that keeps the cel law: the tone does not gradient across the form, it carries a fine grain (the hand-made surface)
+// and, if asked, a second tone washed across part of it with a soft edge - a painted backdrop, not a 3D gradient.
+export function surfaceTex(baseHex, o = {}) {
+  const W = 256, H = 256;
+  const ct = canvasTex(W, H, (g) => {
+    g.fillStyle = baseHex; g.fillRect(0, 0, W, H);
+    const grain = o.grain ?? 0.10;
+    if (grain > 0) {
+      const n = 2600;
+      for (let i = 0; i < n; i++) {
+        const x = Math.random() * W, y = Math.random() * H, r = 0.5 + Math.random() * 1.6;
+        const a = (Math.random() - 0.5) * grain * 0.55;
+        g.fillStyle = a > 0 ? `rgba(255,255,255,${a})` : `rgba(0,0,0,${-a})`;
+        g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+      }
+    }
+    if (o.wash) {
+      const y0 = (o.wash.from ?? 0) * H, y1 = (o.wash.to ?? 0.55) * H;
+      const grd = g.createLinearGradient(0, y0, 0, y1);
+      const a = o.wash.opacity ?? 0.38;
+      grd.addColorStop(0, `rgba(${(o.wash.rgb >> 16) & 255},${(o.wash.rgb >> 8) & 255},${o.wash.rgb & 255},0)`);
+      grd.addColorStop(0.35, `rgba(${(o.wash.rgb >> 16) & 255},${(o.wash.rgb >> 8) & 255},${o.wash.rgb & 255},${a})`);
+      grd.addColorStop(1, `rgba(${(o.wash.rgb >> 16) & 255},${(o.wash.rgb >> 8) & 255},${o.wash.rgb & 255},0)`);
+      g.fillStyle = grd; g.fillRect(0, y0, W, y1 - y0);
+    }
+  });
+  return ct.tex;
+}
+const hexOf = (c) => '#' + (c >>> 0).toString(16).padStart(6, '0');
+
 // soft round glow (fake bokeh / lamp bloom), additive
 const glowTexCache = new Map();
 export function glowTex(soft = 0.5) {

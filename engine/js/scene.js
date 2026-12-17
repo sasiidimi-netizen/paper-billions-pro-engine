@@ -6,14 +6,39 @@
 // Colour may only be a harvested palette role: "wall:0" means role "wall", colour 0 of 6. A literal hex in a scene
 // description throws, because a hand-picked colour is a style decision and style is locked at the engine.
 import * as THREE from 'three';
-import { mat, box, cyl, plane, floorPlane, glow, pointLight, basic, canvasTex, inkMat, liftFace, contactShadow } from './toon.js';
+import { mat, box, cyl, plane, floorPlane, glow, pointLight, basic, canvasTex, inkMat, liftFace, contactShadow, surfaceTex } from './toon.js';
 import { Card, bgPerson, drawPerson } from './chars.js';
 import * as OV from './overlay.js';
 import { rng } from './util.js';
 
 const HEX6 = /^#?[0-9a-fA-F]{6}$/;
 
-export function makeResolver(palette) {
+// PER-ACT PALETTE. A description may shift the harvested palette as a whole - rotate its hue, push its saturation,
+// lift or drop its value - so an act can be cold and the next warm without any description ever naming a colour.
+// `palette: { shift: { hue: 0.06, sat: 1.08, value: 0.94 } }` at the top of a description. hue is a fraction of the
+// wheel, sat and value are multipliers.
+function shiftRgb(rgb, sh) {
+  if (!sh) return rgb;
+  let r = ((rgb >> 16) & 255) / 255, g = ((rgb >> 8) & 255) / 255, b = (rgb & 255) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  let h = 0, sat = 0;
+  if (d > 1e-6) {
+    sat = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+    if (mx === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+    else if (mx === g) h = ((b - r) / d + 2) / 6;
+    else h = ((r - g) / d + 4) / 6;
+  }
+  h = (h + (sh.hue || 0) + 1) % 1;
+  sat = Math.max(0, Math.min(1, sat * (sh.sat ?? 1)));
+  const l2 = Math.max(0, Math.min(1, l * (sh.value ?? 1)));
+  const q = l2 < 0.5 ? l2 * (1 + sat) : l2 + sat - l2 * sat, pp = 2 * l2 - q;
+  const f = (t) => { t = (t + 1) % 1; return t < 1 / 6 ? pp + (q - pp) * 6 * t : t < 1 / 2 ? q : t < 2 / 3 ? pp + (q - pp) * (2 / 3 - t) * 6 : pp; };
+  const to = (v) => Math.round(Math.max(0, Math.min(1, v)) * 255);
+  return (to(f(h + 1 / 3)) << 16) | (to(f(h)) << 8) | to(f(h - 1 / 3));
+}
+
+const SHIFT_KEEP = ['skin', 'ink'];   // a palette shift moves the room, not the people: skin and ink stay put
+export function makeResolver(palette, shift) {
   return function colour(spec, what) {
     if (typeof spec !== 'string') throw new Error(`scene: ${what} needs a palette reference like "wood:2", got ${JSON.stringify(spec)}`);
     if (HEX6.test(spec)) throw new Error(`scene: ${what} uses the literal colour ${spec}. A scene may only name a harvested palette role (config/style_tokens.json scene_palette), never a colour of its own.`);
@@ -23,7 +48,8 @@ export function makeResolver(palette) {
     if (!list || !list.length) throw new Error(`scene: ${what} names palette role "${m[1]}", which the palette does not have (roles: ${Object.keys(palette).join(', ')})`);
     const i = m[2] === undefined ? 0 : parseInt(m[2], 10);
     if (i >= list.length) throw new Error(`scene: ${what} names ${spec}, but role "${m[1]}" has ${list.length} colours`);
-    return parseInt(list[i], 16);
+    const keep = (shift && Array.isArray(shift.keep) ? shift.keep : SHIFT_KEEP).includes(m[1]);
+    return shiftRgb(parseInt(list[i], 16), keep ? null : shift);
   };
 }
 
@@ -297,9 +323,52 @@ function buildFigure(f, C, camera, opt) {
   return card;
 }
 
+// one item's geometry, with no placement: the item loop places it, and a grid places its children
+function buildItemGeom(it, C, ctx = {}) {
+  const rand = ctx.rand || (() => 0.5);
+  if (it.type === 'rack') return buildRack(it, C, rand);
+  if (it.type === 'bin') return buildBin(it, C, rand);
+  if (it.type === 'sign') return buildSign(it, C, ctx.fonts);
+  if (it.type === 'slab') return box(it.w, it.h, it.d, mat(C(it.tone, 'slab')), [0, 0, 0], { center: false, outline: 0.008 });
+  if (it.type === 'cyl') return cyl(it.rt ?? it.r, it.rb ?? it.r, it.h, mat(C(it.tone, 'cylinder')), [0, 0, 0], { seg: it.seg ?? 40, outline: 0.01 });
+  if (it.type === 'cone') return cyl(0.02, it.r, it.h, mat(C(it.tone, 'cone')), [0, 0, 0], { seg: it.seg ?? 40, outline: 0.01 });
+  if (it.type === 'shape') return buildShape(it, C);
+  if (it.type === 'lathe') return buildLathe(it, C);
+  if (it.type === 'beam') return buildBeam(it, C);
+  if (it.type === 'grid') return buildGrid(it, C, ctx);
+  throw new Error(`scene: item type "${it.type}" is not a thing this builder can draw`);
+}
+
+// ---- a grid: N of one item in a regular pattern ----------------------------------------------------------------
+// The reference's most reliable device is the graphic frame: a grid of objects, a wall of boxes, a page of print seen
+// flat on. This places the same item cols x rows at a declared spacing, with an optional jitter and per-cell tone
+// variation, so it reads as drawn rather than stamped.
+function buildGrid(it, C, ctx = {}) {
+  const g = new THREE.Group();
+  const cols = Math.max(1, it.cols ?? 3), rows = Math.max(1, it.rows ?? 2);
+  const sx = it.step?.[0] ?? 0.4, sy = it.step?.[1] ?? 0.3;
+  const jitter = it.jitter ?? 0, seed = it.seed ?? 7;
+  const h = (n) => { const s = Math.sin(n * 91.7 + seed * 13.3) * 43758.5; return s - Math.floor(s); };
+  const tones = it.tones || null;
+  let k = 0;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++, k++) {
+      if (it.gap && h(k * 3 + 1) < it.gap) continue;
+      const tpl = { ...(it.item || { type: 'slab', w: 0.2, h: 0.2, d: 0.2, tone: it.tone }) };
+      if (tones && tones.length) tpl.tone = tones[Math.floor(h(k * 5 + 2) * tones.length) % tones.length];
+      const child = buildItemGeom(tpl, C, ctx);
+      const jx = (h(k * 7 + 3) - 0.5) * jitter * sx, jy = (h(k * 11 + 4) - 0.5) * jitter * sy;
+      child.position.set((c - (cols - 1) / 2) * sx + jx, r * sy + jy, (h(k * 13 + 5) - 0.5) * jitter * 0.2);
+      if (it.face) child.rotation.y = it.face;
+      g.add(child);
+    }
+  }
+  return g;
+}
+
 export function buildScene(desc, opt = {}) {
   const palette = opt.palette || {};
-  const C = makeResolver(palette);
+  const C = makeResolver(palette, desc.palette && desc.palette.shift);
   const rand = rng(desc.seed || 7);
   const scene = new THREE.Scene();
   const meta = { boxes: 0, lights: 0, palette_roles: new Set() };
@@ -307,10 +376,19 @@ export function buildScene(desc, opt = {}) {
 
   // ---- ground: how far it runs, in metres, and what it is made of
   const gr = desc.ground || {};
+  // a large face may declare a surface: fine grain plus an optional two-tone wash (see surfaceTex)
+  const surfaceMat = (base, spec) => {
+    if (!spec) return null;
+    const wash = spec.wash ? { ...spec.wash, rgb: C(spec.wash.tone, 'surface wash') } : null;
+    return mat(0xffffff, { map: surfaceTex('#' + (base >>> 0).toString(16).padStart(6, '0'), { grain: spec.grain ?? 0.10, wash }) });
+  };
   let ground;
   if (gr.pattern) {
     const p = gr.pattern, ct = patternTex(p, C(gr.tone || 'floor:4', 'ground'), C(p.tone || 'skirting:3', 'ground pattern'), gr.w || 30, gr.d || 30);
     ground = floorPlane(gr.w || 30, gr.d || 30, 0xffffff, gr.y || 0, { map: ct.tex });
+  } else if (gr.surface) {
+    const sm = surfaceMat(C(gr.tone || 'floor:4', 'ground'), gr.surface);
+    ground = floorPlane(gr.w || 30, gr.d || 30, 0xffffff, gr.y || 0, { map: sm.map });
   } else {
     ground = floorPlane(gr.w || 30, gr.d || 30, C(gr.tone || 'floor:4', 'ground'), gr.y || 0);
   }
@@ -329,7 +407,8 @@ export function buildScene(desc, opt = {}) {
     const [x0, z0] = w.from, [x1, z1] = w.to;
     const dx = x1 - x0, dz = z1 - z0, len = Math.hypot(dx, dz), rot = Math.atan2(dx, dz);
     const g = new THREE.Group();
-    g.add(box(w.thick || 0.2, w.h, len, mat(C(w.tone, 'wall')), [0, 0, 0], { center: true, outline: 0.01 }));
+    const wallMat = w.surface ? surfaceMat(C(w.tone, 'wall'), w.surface) : mat(C(w.tone, 'wall'));
+    g.add(box(w.thick || 0.2, w.h, len, wallMat, [0, 0, 0], { center: true, outline: 0.01 }));
     // a skirting: the line where the wall meets the floor is what makes it a room rather than a card
     g.add(box((w.thick || 0.2) + 0.03, 0.14, len, mat(C(w.skirt_tone || 'skirting:3', 'skirting')), [0, 0, 0], { center: true, outline: 0.006 }));
     g.position.set((x0 + x1) / 2, (gr.y || 0) + w.h / 2, (z0 + z1) / 2);
@@ -345,20 +424,7 @@ export function buildScene(desc, opt = {}) {
   }
   // ---- furniture and props, each one a declared size at a declared place
   for (const it of desc.items || []) {
-    let g;
-    if (it.type === 'rack') g = buildRack(it, C, rand);
-    else if (it.type === 'bin') g = buildBin(it, C, rand);
-    else if (it.type === 'sign') g = buildSign(it, C, opt.fonts);
-    // a slab's `at` is its base, like every other item: the box is built sitting ON the group origin and the loop
-    // below puts the origin at at[]. Built centred it was half underground, which is why a table top hovered and a
-    // pedestal came out as a block near a slab.
-    else if (it.type === 'slab') g = box(it.w, it.h, it.d, mat(C(it.tone, 'slab')), [0, 0, 0], { center: false, outline: 0.008 });
-    else if (it.type === 'cyl') g = cyl(it.rt ?? it.r, it.rb ?? it.r, it.h, mat(C(it.tone, 'cylinder')), [0, 0, 0], { seg: it.seg ?? 40, outline: 0.01 });
-    else if (it.type === 'cone') g = cyl(0.02, it.r, it.h, mat(C(it.tone, 'cone')), [0, 0, 0], { seg: it.seg ?? 40, outline: 0.01 });
-    else if (it.type === 'shape') g = buildShape(it, C);
-    else if (it.type === 'lathe') g = buildLathe(it, C);
-    else if (it.type === 'beam') g = buildBeam(it, C);
-    else throw new Error(`scene: item type "${it.type}" is not a thing this builder can draw`);
+    let g = buildItemGeom(it, C, { rand, fonts: opt.fonts });
     // a box item stands ON its at[] point; a cylinder or cone also declares its height, so its base sits there and it
     // rises from it. (A body at 0.36 with h 12.4 occupies 0.36..12.76, which is what a stacked rocket needs.)
     if (!g.userData.placed) {
@@ -374,7 +440,8 @@ export function buildScene(desc, opt = {}) {
     // a form standing on the floor gets a soft contact pool at its foot: the key light's shadow answers "where is the
     // light" and can fall out of frame, the pool answers "what is this standing on". Flat things (a mat, a floor tile)
     // are skipped, and an item can opt out with "contact": false.
-    const onFloor = (it.at?.[1] ?? 0) <= 0.02 && (it.h ?? 0) > 0.15 && it.contact !== false;
+    // an item placed by from/to (a beam) or by its own points (a shape) has no at[], and a contact pool needs a place
+    const onFloor = Array.isArray(it.at) && (it.at[1] ?? 0) <= 0.02 && (it.h ?? 0) > 0.15 && it.contact !== false;
     if (onFloor) {
       const fx = Math.max(it.w ?? (it.r ?? 0.2) * 2, it.d ?? (it.r ?? 0.2) * 2);
       scene.add(contactShadow(fx * 1.7, (it.d ?? (it.r ?? 0.2) * 2) * 1.7,

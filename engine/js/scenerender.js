@@ -37,7 +37,7 @@ async function main() {
   // is composed inside the picture, and framegate measures the content box only.
   const LB = desc.letterbox ?? 0.128;
   ov.setTransform(W / 1920, 0, 0, (H * (1 - 2 * LB)) / 1080, 0, H * LB);
-  const C = makeResolver(palette);
+  const C = makeResolver(palette, desc.palette && desc.palette.shift);
   const css = (ref) => '#' + C(ref, 'overlay text').toString(16).padStart(6, '0');
 
   const { scene, camera, meta } = buildScene(desc, { palette, w: W, h: H, fonts: { sign: 'Lucky' } });

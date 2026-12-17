@@ -95,6 +95,7 @@ and it rises from it. `shape` and `beam` place themselves differently and say so
 | `rack` | `len`, `dep`, `h`, `tone`, `board_tone`, `back_side`, `boards` `[y, ...]`, `goods` |
 | `bin` | `w`, `d`, `h`, `tone`, `goods` |
 | `sign` | `w`, `h`, `t`, `tone`, `ink`, `text`, `text_fill`, `underline`; a board with hand lettering painted on its face |
+| `grid` | `cols`, `rows`, `step`, `item`, `tones`, `jitter`, `gap`, `seed`, `face`; one item repeated in a regular pattern - a wall of boxes, a shelf of jars, a grid of pages |
 
 A `sign` board's `at` is its bottom edge, like every other item. Its lettering is fitted, never clipped: the engine
 measures the string in the brush alphabet at `text_fill * face height` (the face is 1024 px wide and `text_fill`, the
@@ -108,6 +109,39 @@ both widths:
 
 `tools/textfit.mjs` measures a string the same way from the command line, and framegate rule 6 re-measures every sign in
 a description, so a clipped board fails the gate even on a frame that has already been drawn.
+
+A grid places the same item `cols` x `rows` at `step: [x, y]` metres, starting at its `at`:
+
+    { "type": "grid", "at": [-1.9, 0, -3.4], "cols": 5, "rows": 4, "step": [0.34, 0.3], "jitter": 0.12,
+      "item": { "type": "slab", "w": 0.26, "h": 0.26, "d": 0.26 },
+      "tones": ["paper:0", "paper:1", "wood:1"], "gap": 0.1 }
+
+`item` is any item above and `tones` picks a palette role per cell, so the pattern is drawn rather than stamped;
+`jitter` moves each cell by that share of the step, `gap` skips a share of the cells, `seed` fixes the scatter.
+
+## Surfaces: a large flat face with grain and a wash
+
+A wall or a floor that is one flat tone reads as paper. `surface` gives it the smallest honest break that keeps the
+cel law: a fine grain, and optionally a second tone washed across part of it with a soft edge.
+
+    "ground": { "tone": "floor:3", "surface": { "grain": 0.14, "wash": { "tone": "floor:0", "from": 0.0, "to": 0.7, "opacity": 0.30 } } }
+    "walls": [ { "from": [-4.5,-4], "to": [4.5,-4], "h": 3.2, "tone": "wall:0",
+                 "surface": { "grain": 0.12, "wash": { "tone": "wall:2", "from": 0.0, "to": 0.62, "opacity": 0.45 } } } ]
+
+`grain` is the strength of the paper noise (0 to about 0.2), `wash` blends a second palette role across the face from
+`from` to `to` (fractions of its height) at `opacity`, with soft ends. It is a painted backdrop, not a gradient across
+the form: the tone still steps, the ink still holds the shape.
+
+## Per-act palette
+
+A description may shift the whole harvested palette, so an act can be cold and the next warm without any description
+naming a colour:
+
+    "palette": { "shift": { "hue": 0.42, "sat": 0.9, "value": 0.96, "keep": ["skin", "ink"] } }
+
+`hue` is a fraction of the colour wheel added to every role (0.5 takes orange to blue, 0.42 to teal), `sat` and
+`value` are multipliers, and `keep` names the roles that do not move - skin and ink by default, because a palette
+shift moves the room, not the people.
 
 ## Props that stand on the floor
 
