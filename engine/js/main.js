@@ -337,10 +337,14 @@ async function main() {
   {
     const fixed = [];
     for (const sh of TL.shots) {
-      if (sh.type || !sh.cam) continue;
+      // a typing card draws its room behind the words, so it is refit like any other shot with a set
+      if (!sh.cam || !sh.set) continue;
       const S = sets[sh.set]; if (!S || !S.cards) continue;
       const hide = new Set(sh.hide || []);
-      const figs = Object.entries(S.cards).filter(([cid, c]) => !hide.has(cid) && c.mesh);
+      // a set's own background crew (role 'bg') are scenery: the camera is refitted for the figures the shot is
+      // about, not for the whole room's extras, or one walk-on at the edge drags the lens back across the room
+      const figs = Object.entries(S.cards).filter(([cid, c]) => !hide.has(cid) && c.mesh
+        && c.role !== 'bg' && c.role !== 'set');
       if (!figs.length) continue;
       const measure = () => {
         // worst room to the nearest edge, plus the NDC offset of the figure that has the least of it
@@ -527,6 +531,7 @@ async function main() {
     const figures = [];
     for (const [cid, card] of Object.entries(cards)) {
       const g = card.group; if (!g || !g.visible) continue;
+      if (card.role === 'bg' || card.role === 'set') continue;   // scenery, not a figure the shot is about
       const p = new THREE.Vector3(); g.getWorldPosition(p);
       const h = (g.userData && g.userData.worldH) || (card.mesh?.geometry?.parameters?.height) || 1.6;
       const parts = { head: 0.93, chest: 0.70, hips: 0.50, knees: 0.28 };

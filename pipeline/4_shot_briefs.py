@@ -61,6 +61,11 @@ SETS = {
     "den": {"cast": {"dot": {"pos": [-0.55, 0, -0.55], "worldH": 1.62}, "gus": {"pos": [0.62, 0, -0.75], "worldH": 1.78}}, "cam": ([0.05, 1.52, 3.05], [0, 1.2, -0.35], 46), "fg": "denFgTwo"},
     "server": {"cast": {"tech": {"pos": [0, 0, 0], "worldH": 1.7}}, "cam": ([0.45, 1.42, 2.6], [0, 1.12, -0.5], 46), "fg": "srvFgTech"},
     "vault": {"cast": {"gus": {"pos": [0.55, 0, 0.85], "worldH": 1.78}, "dot": {"pos": [-0.85, 0, 0.6], "worldH": 1.62}}, "cam": ([0.1, 1.5, 3.35], [0, 1.14, 0.2], 46), "fg": "vaultFgTable"},
+    # one bench room that reads as a factory floor, a dial floor, a watch atelier or a paint bench: two benches,
+    # a row of dials, paint pots and brushes, tools on the wall, and people standing at the benches
+    "workshop": {"cast": {"worker": {"pos": [-0.95, 0, -0.35], "worldH": 1.72},
+                          "painter": {"pos": [0.95, 0, -0.30], "worldH": 1.66}},
+                 "cam": ([0.0, 1.52, 3.55], [0, 1.10, -0.55], 46), "fg": None},
     "boardroom": {"cast": {"dot": {"pos": [-0.9, 0, 1.15], "worldH": 1.62}, "gus": {"pos": [1.0, 0, 1.0], "worldH": 1.78}}, "cam": ([0.0, 1.54, 3.7], [0, 1.18, 0.6], 46), "fg": "boardFgWide"},
     "restaurant": {"cast": {"dot": {"pos": [-0.62, 0, 0.42], "worldH": 1.62}, "gus": {"pos": [0.7, 0, 0.38], "worldH": 1.78}}, "cam": ([0.0, 1.5, 3.25], [0, 1.14, 0.2], 46), "fg": "restFgTwo"},
     "stage": {"cast": {"dot": {"pos": [-0.75, 0, -0.4], "worldH": 1.62}, "gus": {"pos": [0.95, 0, -0.6], "worldH": 1.78}}, "cam": ([0.0, 1.56, 3.45], [0, 1.2, -0.3], 48), "fg": "stageFgWide"},
@@ -103,6 +108,34 @@ NO_CAST_SETS = {"city", "metaphor_tankflow", "metaphor_papertower", "metaphor_cl
 # Rooms whose camera presets cannot hold a standing object in frame at this size. The set keeps its own cast;
 # a thing the lens cannot hold is not put in the room until that set's slots are re-solved for objects.
 NO_OBJECT_SETS = {"vault"}
+
+# what each set actually contains, in one table the coverage gate reads too: a beat that names a workplace may
+# only be shown in a room that has that workplace in it. A workplace no set contains is a missing set, not a
+# licence to use the nearest room.
+SET_CONTENTS = {}
+try:
+    SET_CONTENTS = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                               "config", "set_contents.json")))
+except Exception:
+    SET_CONTENTS = {}
+WORKPLACE_WORDS = SET_CONTENTS.get("workplaces") or {}
+SET_PLACES = {k: set((v or {}).get("places") or []) for k, v in (SET_CONTENTS.get("sets") or {}).items()}
+
+
+PEOPLE_WORDS = ("worker", "workers", "woman", "women", "girl", "girls", "employee", "employees", "people",
+                "men", "man", "staff", "crew", "painter", "painters", "clerk", "clerks", "family", "families",
+                "crowd")
+
+
+def named_workplace(text):
+    """(kind, the word that named it) for the first workplace the beat names, or None."""
+    import re as _re
+    for kind, words in WORKPLACE_WORDS.items():
+        for w in words:
+            if _re.search(r"\b" + _re.escape(w) + r"\b", text or ""):
+                return kind, w
+    return None
+
 
 # every set a topic family owns: reachable only while that family is the active one
 FAMILY_SETS = {st for _keys, _sets in TOPIC_FAMILIES for st in _sets}
@@ -416,6 +449,29 @@ def pick_set(text, room, prev, used, family=None, ban=(), allow_metaphor=False):
     ban holds the sets used in the last two shots: a set that comes back after one shot between reads as a
     loop, so it is skipped unless the family has nothing else left."""
     low = (text or "").lower()
+    named = named_workplace(low)
+    people_named = any(re.search(r"\b" + w + r"\b", low) for w in PEOPLE_WORDS)
+    if named or people_named:
+        # a beat that names a workplace may only be shown in a room that has that workplace in it, and a beat
+        # that names people may only be shown in a room where people stand. If nothing in the library is that
+        # room the beat does not get the nearest room instead: it is reported, and the coverage gate fails on the
+        # picture until a set exists that contains it.
+        def fits(s2):
+            if named and named[0] not in SET_PLACES.get(s2, set()):
+                return False
+            if people_named and not (SET_CONTENTS.get("sets", {}).get(s2) or {}).get("people"):
+                return False
+            return True
+        pool = [s2 for s2 in SETS if fits(s2)]
+        if family:
+            pool = [s2 for s2 in pool if s2 in family] or pool
+        pool = [s2 for s2 in pool if s2 != prev] or pool
+        if pool:
+            free = [s2 for s2 in pool if s2 not in ban] or pool
+            return free[0], True
+        what = named[0] if named else "people"
+        print(f"[4] no set contains a {what!r} (the beat says {(named[1] if named else 'people')!r}); the shot "
+              f"keeps {prev or 'boardroom'} and the coverage gate will fail until a set exists that contains one")
     if allow_metaphor:
         # a metaphor is chosen before the room, because it replaces the room for that beat
         m = pick_metaphor(text, used)
@@ -907,7 +963,9 @@ def main(argv=None):
             if abs(s0 - ct) < 0.02:
                 tag = {"text": title.upper()[:26], "t0": round(s0 + 0.05, 2), "t1": round(s0 + 0.45, 2),
                        "x": 110, "y": 165, "size": 62}
-        brief = {"id": sh["id"], "set": setname, "start": round(s0, 3), "beat": f"act{sh.get('act', 1)}",
+        # the beat's own sentence rides with the brief: the coverage gate reads the picture against the words
+        # that are spoken over it, and it cannot do that if the sentence stops at the director's timeline
+        brief = {"id": sh["id"], "set": setname, "text": text or "", "start": round(s0, 3), "beat": f"act{sh.get('act', 1)}",
                  "cam": cam, "move": move_for(_planned(sh.get("camera") or {}, pic_i), i),
                  "fg": [SETS[setname]["fg"]] if SETS[setname].get("fg") else [], "armW": {w: (1.9 if framing == "close" else 2.7) for w in subjects},
                  "preset": preset, "mood": mood,
@@ -1049,6 +1107,16 @@ def main(argv=None):
             builtin = SETS[name]["cast"]
             solved = (SET_SLOTS.get(name) or {}).get("slots")
             if solved:
+                # a solved slot is a position the head is inside the frame from, not a position a person reads
+                # from: the desk's table held three slots four metres behind the desk where the head is 7% of the
+                # frame, and the first two of them became two figures buried behind the furniture. Rank by how
+                # big the person actually reads, and drop the ones too small to be a person at all.
+                def readable(sl):
+                    # the smallest the head gets across the presets this slot was solved for: a place that only
+                    # reads in a close-up is not a place to stand a person in a wide
+                    fr = [f for f in (sl.get("frac") or []) if f]
+                    return min(fr) if fr else 0.0
+                solved = sorted([sl for sl in solved if readable(sl) >= 0.10], key=readable, reverse=True) or solved
                 slots = [{"pos": list(sl["pos"]), "rotY": sl.get("rotY", 0.0)} for sl in solved]
                 # A solved slot is solved for framing, not for furniture: in the boardroom two of the solved slots
                 # sit inside the table, so a generated figure standing there is a man in a hole. A place the set's
@@ -1059,6 +1127,16 @@ def main(argv=None):
                     ahead = [sl for sl in slots if sl["pos"][2] >= z0 - 0.35]
                     if ahead:
                         slots = ahead
+                    else:
+                        # every solved slot is behind the furniture, so the room's own cast plane is the only
+                        # place a person reads from: derive the slots from it rather than stand someone in a desk
+                        base = sorted(builtin.values(), key=lambda p: p["pos"][0])
+                        slots = []
+                        for k in range(4):
+                            b = base[min(k // 2, len(base) - 1)]["pos"]
+                            side = -1 if k % 2 == 0 else 1
+                            slots.append({"pos": [b[0] + side * (1.0 + 0.85 * (k // 2)), 0.0, b[2] + 0.12],
+                                          "rotY": side * 0.18})
             elif builtin:
                 base = sorted(builtin.values(), key=lambda p: p["pos"][0])
                 slots = []

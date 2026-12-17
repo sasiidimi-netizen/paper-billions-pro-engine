@@ -4,16 +4,17 @@
  "briefs_out": 17,
  "sets": [
   "city",
+  "workshop",
   "desk",
+  "den",
   "boardroom",
   "map_room",
-  "den",
-  "metaphor_papertower",
   "stage"
  ],
  "cast": [
   "dot",
-  "gus"
+  "gus",
+  "worker"
  ],
  "audit": [
   {
@@ -32,8 +33,10 @@
    "shot": "s001",
    "kind": "picture",
    "from": "Stage25D/street",
-   "to": "city",
-   "subjects": [],
+   "to": "workshop",
+   "subjects": [
+    "worker"
+   ],
    "props": [],
    "overlays": [],
    "camera": "push_in"
@@ -60,7 +63,7 @@
    "shot": "s004",
    "kind": "picture",
    "from": "Stage25D/dinner",
-   "to": "desk",
+   "to": "den",
    "subjects": [
     "dot"
    ],
@@ -72,7 +75,7 @@
    "shot": "s005",
    "kind": "picture",
    "from": "Stage25D/skyline",
-   "to": "boardroom",
+   "to": "den",
    "subjects": [
     "dot"
    ],
@@ -100,9 +103,9 @@
    "shot": "s007",
    "kind": "picture",
    "from": "Stage25D/street",
-   "to": "map_room",
+   "to": "desk",
    "subjects": [
-    "gus"
+    "dot"
    ],
    "props": [],
    "overlays": [],
@@ -130,8 +133,10 @@
    "shot": "s010",
    "kind": "picture",
    "from": "Stage3DTrack/dinner",
-   "to": "city",
-   "subjects": [],
+   "to": "map_room",
+   "subjects": [
+    "gus"
+   ],
    "props": [],
    "overlays": [],
    "camera": "pan_ud"
@@ -152,8 +157,10 @@
    "shot": "s012",
    "kind": "picture",
    "from": "Stage25D/street",
-   "to": "metaphor_papertower",
-   "subjects": [],
+   "to": "workshop",
+   "subjects": [
+    "worker"
+   ],
    "props": [],
    "overlays": [],
    "camera": "push_in"
@@ -162,8 +169,10 @@
    "shot": "s013",
    "kind": "picture",
    "from": "Stage25D/vault",
-   "to": "metaphor_papertower",
-   "subjects": [],
+   "to": "workshop",
+   "subjects": [
+    "worker"
+   ],
    "props": [],
    "overlays": [],
    "camera": "push_in"
@@ -192,7 +201,7 @@
    "shot": "s016",
    "kind": "picture",
    "from": "Stage25D/office",
-   "to": "stage",
+   "to": "boardroom",
    "subjects": [
     "dot"
    ],

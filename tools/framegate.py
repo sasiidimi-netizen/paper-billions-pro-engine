@@ -29,13 +29,28 @@ if not os.path.exists(FF):
 
 PEOPLE = ("worker", "workers", "woman", "women", "girl", "girls", "employee", "employees", "people", "men",
           "man", "staff", "crew", "painter", "painters", "clerk", "clerks", "family", "families", "crowd")
-WORKPLACE = {"factory": ("factory", "plant", "workshop", "mill", "floor", "dairy", "lab"),
-             "plant": ("factory", "plant", "workshop", "mill", "floor", "dairy", "lab"),
-             "office": ("office", "desk", "boardroom", "court"),
-             "court": ("court", "boardroom"),
-             "lab": ("lab", "desk", "server", "workshop"),
-             "shop": ("shop", "market", "restaurant", "dairy", "counter"),
-             "market": ("market", "shop", "dairy", "restaurant", "counter")}
+# what each set actually contains, from one table the router reads too: a beat that names a workplace may only
+# be shown in a room that has that workplace in it. Naming a factory over a skyline is not a caption problem, it
+# is a missing set, and this is the check that says so instead of passing a room that is merely not it.
+_CONTENTS = {}
+try:
+    _cp = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config", "set_contents.json")
+    _CONTENTS = json.load(open(_cp))
+except Exception:
+    _CONTENTS = {}
+WORKPLACES = _CONTENTS.get("workplaces") or {}
+SET_PLACES = {k: set((v or {}).get("places") or []) for k, v in (_CONTENTS.get("sets") or {}).items()}
+
+
+def workplace_in(text):
+    """(kind, the word that named it) for the first workplace the beat names, or None."""
+    for kind, words in WORKPLACES.items():
+        for w in words:
+            if re.search(r"\b" + re.escape(w) + r"\b", text):
+                return kind, w
+    return None
+
+
 MAX_BLACK_SEGMENT = 0.3
 MAX_BLACK_SHARE = 0.02
 
@@ -146,23 +161,28 @@ def main():
         text = (s.get("subtitle") or s.get("text") or segs or "").lower()
         if not text:
             continue
-        if s.get("type") == "card":
+        if s.get("type") == "card" and not s.get("set"):
+            # a card with no room behind it is the worst case of both faults: a caption over black
             named = [w for w in PEOPLE if re.search(r"\b" + w + r"\b", text)]
             if named:
                 errors.append(f"{s['id']}: the caption says {named[0]!r} over a card with no shot behind it")
             continue
+        # a card that carries a room is a picture with words on it, and it is checked like one
         cast = ((sets.get(s.get("set")) or {}).get("cast")) or {}
         figures = [c for c in cast if not str(c).startswith("obj_")]
         named_people = [w for w in PEOPLE if re.search(r"\b" + w + r"\b", text)]
         if named_people and not figures:
             errors.append(f"{s['id']}: the beat says {named_people[0]!r} and the shot has no person in it "
                           f"(set {s.get('set')!r})")
-        for word, vocab in WORKPLACE.items():
-            if re.search(r"\b" + word + r"\b", text):
-                setname = (s.get("set") or "")
-                if not any(v in setname for v in vocab) and not figures:
-                    errors.append(f"{s['id']}: the beat names a {word!r} and the shot is {setname!r} with nobody in it")
-                break
+        # the room has to contain the workplace the sentence names: benches and dials for a factory floor, a
+        # desk for an office. A person standing in an unrelated room is not coverage of the thing named.
+        named_place = workplace_in(text)
+        if named_place:
+            kind, word = named_place
+            setname = s.get("set") or ""
+            if kind not in SET_PLACES.get(setname, set()):
+                errors.append(f"{s['id']}: the beat says {word!r} and the shot is {setname!r}, which has no "
+                              f"{kind} in it" + ("" if figures else " and nobody standing in it"))
 
     # ---- 4. unlabelled numbers
     for s in shots:
