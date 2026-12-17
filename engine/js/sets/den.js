@@ -13,7 +13,8 @@ import { dress } from './dress.js';
 
 export function makeDen(cfg = {}, ctx) {
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x120c0a, 6, 16);
+  scene.fog = new THREE.Fog(0x392620, 10.2, 30.4)
+  scene.background = new THREE.Color(0x392620);;
   const wallTex = canvasTex(512, 512, (g, w, h) => { paint(g, w, h, '#5a3b2a', { top: '#62412e', bottom: '#46301f', seed: 31 }); g.fillStyle = 'rgba(0,0,0,0.12)'; for (let i = 0; i < 8; i++) g.fillRect(i * 64 + 30, 0, 6, h); g.fillStyle = '#3a2618'; g.fillRect(0, h * 0.66, w, 14); }, { repeat: [6, 2] });
   scene.add(plane(12, 4, mat(0xffffff, { map: wallTex.tex }), [0, 2, -2.6]));
   const floorT = canvasTex(512, 512, (g, w, h) => { paint(g, w, h, '#3a2a20', { seed: 4 }); g.strokeStyle = '#2a1d16'; g.lineWidth = 4; for (let i = 0; i < 8; i++) { g.beginPath(); g.moveTo(0, i * 64); g.lineTo(w, i * 64); g.stroke(); } }, { repeat: [6, 5] });

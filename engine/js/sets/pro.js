@@ -90,7 +90,8 @@ function screenTex(scene, w, h, pos, rotY = 0) {
 // ---------------------------------------------------------------- BOARDROOM
 export function makeBoardroom(cfg = {}, ctx) {
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x0d1018, 7, 20);
+  scene.fog = new THREE.Fog(0x29334c, 11.9, 38.0)
+  scene.background = new THREE.Color(0x29334c);;
   // a blue-grey wall under a warm grade turns maroon and reads as a smear rather than a wall: the boardroom wall
   // is a warm neutral, so the grade warms it instead of recolouring it, and the pendants light it from above
   wallAndFloor(scene, { wall: '#4b463d', wallTop: '#585247', wallBot: '#39352e', floor: '#3a3026', seed: 11, z: -3.4 });
@@ -149,7 +150,7 @@ export function makeBoardroom(cfg = {}, ctx) {
 // ---------------------------------------------------------------- VAULT
 export function makeVault(cfg = {}, ctx) {
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x120d08, 5, 14);
+  scene.fog = new THREE.Fog(0x392919, 8.5, 26.6);
   wallAndFloor(scene, { wall: '#3b3229', wallTop: '#463b30', wallBot: '#2b241c', floor: '#2e2620', seed: 17, z: -2.9 });
   // the door: a steel circle in a frame, with its wheel and spokes
   const door = new THREE.Group(); door.position.set(-1.5, 1.15, -2.8); scene.add(door);
@@ -192,7 +193,7 @@ export function makeVault(cfg = {}, ctx) {
 // ---------------------------------------------------------------- STAGE
 export function makeStage(cfg = {}, ctx) {
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x0a0a10, 6, 18);
+  scene.fog = new THREE.Fog(0x202033, 10.2, 34.2);
   const floorT = canvasTex(512, 512, (g, w, h) => { paint(g, w, h, '#3a2a1e', { seed: 23 }); g.strokeStyle = 'rgba(0,0,0,0.3)'; g.lineWidth = 5; for (let i = 0; i < 8; i++) { g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64, h); g.stroke(); } }, { repeat: [8, 6] });
   scene.add(plane(16, 12, mat(0xffffff, { map: floorT.tex }), [0, 0.02, 0], [-Math.PI / 2, 0, 0]));
   // back wall + curtains
@@ -240,7 +241,7 @@ export function makeStage(cfg = {}, ctx) {
 // ---------------------------------------------------------------- RESTAURANT
 export function makeRestaurant(cfg = {}, ctx) {
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x0e0b08, 5, 16);
+  scene.fog = new THREE.Fog(0x2c2319, 8.5, 30.4);
   wallAndFloor(scene, { wall: '#4a3428', wallTop: '#57402f', wallBot: '#38261c', floor: '#4a382a', seed: 31, z: -3.0 });
   const win = nightWindow(scene, 4.4, 2.0, [0.3, 1.85, -2.96], 41);
   for (const x of [-1.9, 0.3, 2.5]) scene.add(box(0.08, 2.2, 0.1, 0x2a1c14, [x, 0, -2.92], { outline: 0.01 }));
@@ -325,7 +326,7 @@ export function makeRestaurant(cfg = {}, ctx) {
 // ---------------------------------------------------------------- MAP ROOM
 export function makeMapRoom(cfg = {}, ctx) {
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x0c1014, 6, 18);
+  scene.fog = new THREE.Fog(0x263340, 10.2, 34.2);
   wallAndFloor(scene, { wall: '#26302c', wallTop: '#2e3a35', wallBot: '#1e2724', floor: '#2a2622', seed: 43, z: -3.2 });
   // the wall map: painted landmass blocks, pins, strings
   const mapT = canvasTex(1024, 512, (g, w, h) => {

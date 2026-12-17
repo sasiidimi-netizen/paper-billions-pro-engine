@@ -158,7 +158,15 @@ async function main() {
   // AMBIENT FILL, every set. A set places its own practicals, which left the room around them nearly black - a lit
   // island in a void. One hemisphere fill per set gives the room a base of light to sit in; a beat that wants to be
   // dark asks for it in its mood grade instead of relying on having no ambient at all.
-  for (const S of Object.values(sets)) if (S && S.scene) S.scene.add(new THREE.HemisphereLight(0xb9c6d8, 0x2a2018, 0.85));
+  for (const S of Object.values(sets)) if (S && S.scene) {
+    // ambient fill + a soft key from the front-top: the practicals in a set are pools, not room light, so without a
+    // fill the walls sit near black and the room reads as a lit island in a void
+    S.scene.add(new THREE.HemisphereLight(0xd8e2f0, 0x6a5240, 3.1));
+    const fill = new THREE.DirectionalLight(0xffe8cc, 2.35); fill.position.set(-4, 6, 7); S.scene.add(fill);
+    const bounce = new THREE.DirectionalLight(0xdfe8ff, 1.25); bounce.position.set(5, 2, -6); S.scene.add(bounce);
+    // a floor bounce: light that has hit the floor comes back up, which is what stops a room reading as a card
+    const floorBounce = new THREE.DirectionalLight(0xffdfbc, 0.95); floorBounce.position.set(0, -3, 4); S.scene.add(floorBounce);
+  }
   // ---- the slot repair. A slot is solved for a body; when a generated figure lands inside furniture, the room
   // does not ship that way: the figure moves to the nearest place in the same room that passes the same test, and
   // a figure that cannot be placed anywhere is reported. This runs once at build time, before any frame.

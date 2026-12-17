@@ -29,9 +29,10 @@ export function makeDesk(cfg = {}, ctx) {
   // every word on this screen comes from the film's own cfg.screen - the module invents none
   const SC = { mode: 'inbox', title: '', time: '', sender: '', subject: '', count: 10, ...(cfg.screen || {}) };
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x0e0a08, 3, 10);
+  scene.fog = new THREE.Fog(0x2c2019, 5.1, 19.0)
+  scene.background = new THREE.Color(0x2c2019);;
   const wallT = canvasTex(512, 512, (g, w, h) => { paint(g, w, h, '#3e3a44', { top: '#46424e', bottom: '#2a2730', seed: 21 }); });
-  scene.add(plane(8, 4, mat(0xffffff, { map: wallT.tex }), [0, 2, -1.6]));
+  scene.add(plane(16, 8, mat(0xffffff, { map: wallT.tex }), [0, 2, -1.6]));
   // window blinds with the city at dawn behind
   const blinds = canvasTex(1024, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#1a2550'); gr.addColorStop(1, '#c2765a'); g.fillStyle = gr; g.fillRect(0, 0, w, h); const R = rng(5); for (let i = 0; i < 14; i++) { const x = R() * w, bw = 50 + R() * 90, bh = 120 + R() * 260; g.fillStyle = '#141a33'; g.fillRect(x, h - bh, bw, bh); for (let y = h - bh + 12; y < h; y += 22) for (let xx = x + 8; xx < x + bw - 8; xx += 18) if (R() < 0.4) { g.fillStyle = '#ffd98a'; g.fillRect(xx, y, 9, 10); } } g.fillStyle = 'rgba(30,24,20,0.85)'; for (let y = 0; y < h; y += 26) g.fillRect(0, y, w, 13); });
   scene.add(plane(2.6, 1.3, basic(0xbbbbbb, { map: blinds.tex }), [-0.9, 1.75, -1.58]));
@@ -48,7 +49,7 @@ export function makeDesk(cfg = {}, ctx) {
   scene.add(box(1.25, 0.8, 0.06, 0x15161b, [0, 0.82, -0.75], { outline: 0.014 }));
   scene.add(box(0.12, 0.1, 0.12, 0x15161b, [0, 0.74, -0.72], { outline: 0.01 }));
   { const sm = basic(0xffffff, { map: scr.tex }); sm.color.setScalar(0.85); scene.add(plane(1.16, 0.72, sm, [0, 1.22, -0.718])); }
-  const scrGlow = pointLight(0xbfe8ff, 2.4, 3, [0, 1.2, -0.3]); scene.add(scrGlow);
+  const scrGlow = pointLight(0xbfe8ff, 3.4, 3.6, [0, 1.2, -0.3]); scene.add(scrGlow);
   // sticky notes on the monitor bezel (cfg.stickies: false removes them, e.g. when the screen header must read in close-up)
   for (const [x, y, c, rz] of (cfg.stickies === false ? [] : [[0.52, 1.5, '#ffe36a', 0.1], [-0.55, 1.48, '#ff9ac0', -0.08], [0.56, 1.0, '#9ae0ff', 0.05]])) { const st = canvasTex(64, 64, (g) => { g.fillStyle = c; g.fillRect(0, 0, 64, 64); g.fillStyle = 'rgba(0,0,0,0.25)'; for (let i = 0; i < 3; i++) g.fillRect(10, 16 + i * 14, 40, 4); }); scene.add(plane(0.12, 0.12, basic(0xdddddd, { map: st.tex }), [x, y, -0.712], [0, 0, rz])); }
   if (!cfg.keyboard) {
@@ -65,8 +66,8 @@ export function makeDesk(cfg = {}, ctx) {
   scene.add(cyl(0.012, 0.012, 0.3, 0xb8962e, [1.25, 0.79, -0.6], { outline: 0.005 }));
   scene.add(box(0.3, 0.08, 0.12, mat(0x2d6a44), [1.2, 1.1, -0.58], { outline: 0.01 }));
   scene.add(glow(0xffc070, 0.5, [1.2, 1.05, -0.55], 0.55));
-  scene.add(pointLight(0xffb060, 3, 3, [1.15, 1.0, -0.4]));
-  scene.add(new THREE.HemisphereLight(0x8a90b8, 0x2a1810, 0.35));
+  scene.add(pointLight(0xffb060, 5.2, 3.6, [1.15, 1.0, -0.4]));
+  scene.add(new THREE.HemisphereLight(0xc6d0e0, 0x6a5240, 2.6));
   // envelopes flying out of the screen toward the camera
   const envT = canvasTex(128, 88, (g, w, h) => { g.fillStyle = '#fbf6ea'; g.fillRect(4, 4, w - 8, h - 8); g.strokeStyle = INKC; g.lineWidth = 6; g.strokeRect(4, 4, w - 8, h - 8); g.beginPath(); g.moveTo(4, 4); g.lineTo(w / 2, h * 0.6); g.lineTo(w - 4, 4); g.stroke(); g.fillStyle = '#d92a20'; g.beginPath(); g.arc(w / 2, h * 0.6, 9, 0, Math.PI * 2); g.fill(); });
   const envs = []; const RE = rng(33);

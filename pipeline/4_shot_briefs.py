@@ -518,15 +518,15 @@ PRESETS = ["wide", "over_shoulder", "close", "low", "top"]
 # Three lighting moods, applied as a grade on the set's own practicals (the engine grades per shot).
 # A mood is a whole look, not a nudge: warmth, saturation, lift, gamma, contrast and vignette all move together,
 # so two moods are told apart at a glance and one mood holds a whole beat together.
-MOODS = {"warm_amber": {"warm": 0.075, "sat": 1.34, "lift": 0.0, "gam": 1.10, "con": 1.09, "vig": 0.32,
+MOODS = {"warm_amber": {"warm": 0.075, "sat": 1.34, "lift": 0.17, "gam": 0.78, "con": 1.09, "vig": 0.24,
                          "flrMin": 0.105, "flrTint": [0.090, 0.078, 0.066]},
-         "cold_blue": {"warm": -0.035, "sat": 1.14, "lift": 0.006, "gam": 1.15, "con": 1.15, "vig": 0.44,
+         "cold_blue": {"warm": -0.035, "sat": 1.14, "lift": 0.15, "gam": 0.82, "con": 1.12, "vig": 0.30,
                        "flrMin": 0.080, "flrTint": [0.060, 0.072, 0.092]},
          "crisis_red": {"warm": 0.10, "sat": 1.42, "lift": 0.030, "gam": 1.10, "con": 1.09, "vig": 0.40,
                         "flrMin": 0.105, "flrTint": [0.105, 0.082, 0.070]},
          # a story that happened in the past is not lit like a story happening now: sepia is the archive look, and
          # it is a grade like any other rather than a filter applied to one film
-         "historical_sepia": {"warm": 0.055, "sat": 0.72, "lift": 0.018, "gam": 1.06, "con": 1.12, "vig": 0.40,
+         "historical_sepia": {"warm": 0.055, "sat": 0.72, "lift": 0.16, "gam": 0.84, "con": 1.10, "vig": 0.28,
                               "flrMin": 0.085, "flrTint": [0.105, 0.088, 0.066]}}
 MOOD_ORDER = ["warm_amber", "cold_blue", "crisis_red", "historical_sepia"]
 # The director names a transition for every shot and the sound already carries the whoosh, but the names were

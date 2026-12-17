@@ -17,7 +17,8 @@ export function makeCourt(cfg = {}, ctx) {
   const SCL = { left: '', right: '', tilt: 0.3, ...(cfg.scales || {}) };
   const DOC = { title: '', amount: '', lines: 7, ...(cfg.document || {}) };
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x120c08, 6, 15);
+  scene.fog = new THREE.Fog(0x392619, 10.2, 28.5)
+  scene.background = new THREE.Color(0x392619);;
   // wood panelling: vertical boards with inset panels and a dado rail
   const panel = canvasTex(512, 512, (g, w, h) => {
     paint(g, w, h, '#5e3a24', { top: '#6a4329', bottom: '#46291a', seed: 41 });

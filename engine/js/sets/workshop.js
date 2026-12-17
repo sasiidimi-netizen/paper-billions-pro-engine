@@ -40,7 +40,8 @@ export function makeWorkshop(cfg = {}, ctx) {
   const N = Math.max(2, cfg.dials ?? 6);
   const R = rng(71);
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x0b0a09, 4.5, 13);
+  scene.fog = new THREE.Fog(0x23201c, 7.6, 24.7)
+  scene.background = new THREE.Color(0x23201c);;
   // ---- the room: concrete floor, riveted steel wall, a strip of high windows with daylight in it
   const floorT = canvasTex(512, 512, (g, w, h) => paint(g, w, h, '#3b3730', { top: '#443f37', bottom: '#2e2a24', seed: 4, strokes: 0 }));
   scene.add(plane(16, 14, mat(0xffffff, { map: floorT.tex }), [0, 0, -2], [-Math.PI / 2, 0, 0]));

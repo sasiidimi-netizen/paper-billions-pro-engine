@@ -31,7 +31,8 @@ export function makeFloor(cfg = {}, ctx) {
   const MON = { title: '', count: 100, rows: [], note: '', status: '', ...(cfg.monitor || {}) };
   const perRow = MON.perRow ?? Math.max(1, Math.round(MON.count / 10));
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x120c0a, 9, 26);
+  scene.fog = new THREE.Fog(0x392620, 15.3, 49.4)
+  scene.background = new THREE.Color(0x392620);;
   const carpet = canvasTex(512, 512, (g, w, h) => { paint(g, w, h, '#22343a', { top: '#25393f', bottom: '#1d2d32', seed: 3, strokes: 0 }); g.strokeStyle = '#1a282d'; g.lineWidth = 6; for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * 128, 0); g.lineTo(i * 128, h); g.stroke(); g.beginPath(); g.moveTo(0, i * 128); g.lineTo(w, i * 128); g.stroke(); } g.fillStyle = 'rgba(255,255,255,0.04)'; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) g.fillRect(i * 128 + 54, j * 128 + 54, 20, 20); }, { repeat: [12, 10] });
   scene.add(plane(26, 22, mat(0xffffff, { map: carpet.tex }), [0, 0, -4], [-Math.PI / 2, 0, 0]));
   const wood = canvasTex(512, 512, (g, w, h) => { paint(g, w, h, '#4a3124', { top: '#56392a', bottom: '#3a261c', seed: 5 }); for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? 'rgba(255,220,180,0.05)' : 'rgba(0,0,0,0.05)'; g.fillRect(i * 64, 0, 64, h); g.fillStyle = INKC; g.fillRect(i * 64, 0, 4, h); } g.fillStyle = '#2e1f17'; g.fillRect(0, h * 0.62, w, 10); }, { repeat: [8, 2] });

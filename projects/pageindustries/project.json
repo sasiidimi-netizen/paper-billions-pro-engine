@@ -10,36 +10,28 @@
  "grade": {
   "sat": 1.34,
   "satClose": 1.44,
-  "vig": 0.26,
+  "vig": 0.24,
   "warm": 0.04,
-  "lift": 0.13,
-  "flrMin": 0.075,
+  "lift": 0.02,
+  "flrMin": 0.03,
   "flrTint": [
    0.075,
    0.068,
    0.06
-  ]
+  ],
+  "gam": 1.02
  },
  "sets": {
   "desk": {
    "cast": {
-    "obj_radium": {
-     "pos": [
-      0.7,
-      0,
-      0.3
-     ],
-     "rotY": -0.14,
-     "worldH": 1.52
-    },
     "worker1": {
      "pos": [
-      -0.54,
-      0.0,
-      -4.12
+      0.55,
+      0,
+      0.35
      ],
-     "rotY": -0.14,
-     "worldH": 1.76
+     "rotY": -0.2,
+     "worldH": 1.72
     }
    }
   }
