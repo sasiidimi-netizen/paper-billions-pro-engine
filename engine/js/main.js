@@ -184,7 +184,21 @@ async function main() {
     if (firstShot?.cam?.look) probe.lookAt(new THREE.Vector3(...firstShot.cam.look));
     probe.updateMatrixWorld(true);
     const pos = (cfg) => { const p = new THREE.Vector3(); cfg.group.getWorldPosition(p); return p; };
+    // a place is bad if the body is inside furniture OR most of it falls outside this camera's frame
+    const mostlyOut = (card, at) => {
+      const h = (card.group.userData && card.group.userData.worldH) || card.mesh?.geometry?.parameters?.height || 1.6;
+      const half = 0.30 * h;
+      const cs = [];
+      for (const [dx, dy, dz] of [[-half, 0, 0], [half, 0, 0], [-half, h, 0], [half, h, 0]]) {
+        const v = new THREE.Vector3(at.x + dx, dy, at.z + dz).project(probe);
+        cs.push(v);
+      }
+      const xs = cs.map((v) => v.x);
+      const insideX = (Math.min(Math.max(...xs), 1) - Math.max(Math.min(...xs), -1)) / Math.max(1e-6, Math.max(...xs) - Math.min(...xs));
+      return insideX < 0.6;
+    };
     const buried = (card, at) => {
+      if (mostlyOut(card, at)) return true;
       const h = (card.group.userData && card.group.userData.worldH) || card.mesh?.geometry?.parameters?.height || 1.6;
       // buried means the middle of the body is inside a box, or the head is hidden behind one. Legs behind a
       // table top is a different fault (the figure should be seated) and is not repaired by walking away from it.
@@ -459,7 +473,10 @@ async function main() {
         const xs = cs.map((v) => v.x), ys = cs.map((v) => v.y);
         const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
         const below = Math.max(0, -1 - minY) / Math.max(1e-6, maxY - minY);   // share of the body below the frame
-        if (minX < -0.02 || maxX > 1.02) cut = 'side';
+        const insideX = (Math.min(maxX, 1) - Math.max(minX, -1)) / Math.max(1e-6, maxX - minX);
+        // a close-up may crop the side of a body the way it crops the bottom; a figure with most of itself
+        // outside the frame is the fault
+        if (insideX < 0.6) cut = 'side';
         else if (maxY > 1.02) cut = 'head';
         else if (below > 0.55) cut = 'mostly_out';
       }
