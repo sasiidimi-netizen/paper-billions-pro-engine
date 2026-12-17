@@ -112,6 +112,8 @@ for (const s of pick) {
       faults.push({ kind: 'standing_behind_table', figure: fig.id, blockerTop: fig.hipBlockerTop });
     else if (fig.hidden.length) faults.push({ kind: 'occluded', figure: fig.id, parts: fig.hidden });
     if (fig.overlap > 0.10) faults.push({ kind: 'inside_furniture', figure: fig.id, share: fig.overlap, detail: 'a set piece takes ' + Math.round(fig.overlap * 100) + '% of the body volume' });
+    if (fig.torsoHits) faults.push({ kind: 'prop_through_torso', figure: fig.id, share: fig.torsoHits.share,
+                                     detail: `${fig.torsoHits.what} takes ${Math.round(fig.torsoHits.share * 100)}% of the torso` });
     if (fig.faceBlock) faults.push({ kind: 'prop_in_face', figure: fig.id, share: fig.faceBlock.share,
                                      detail: `${fig.faceBlock.what} covers ${Math.round(fig.faceBlock.share * 100)}% of the head` });
     if (fig.cut) faults.push({ kind: 'cut_by_frame', figure: fig.id, edge: fig.cut });

@@ -745,6 +745,22 @@ async function main() {
       // body is inside a box, or when a box takes most of the body's own volume
       const centre = new THREE.Vector3(p.x, h * 0.5, p.z);
       const centreInside = furniture.some((x) => x.b.containsPoint(centre));
+      // a chair through the torso is an INTERSECTION, not an occlusion, and the share of the whole body volume is
+      // the wrong metric for it: a chair back passing through a chest takes a small slice of a whole figure. Measure
+      // the torso itself, a slab round the body at chest height, and name any piece that takes a real part of it.
+      let torsoHits = null;
+      {
+        const tw = h * 0.28, td = h * 0.16, th = h * 0.30;
+        const tb = new THREE.Box3(new THREE.Vector3(p.x - tw / 2, h * 0.47, p.z - td / 2),
+                                  new THREE.Vector3(p.x + tw / 2, h * 0.47 + th, p.z + td / 2));
+        const tv = tw * td * th;
+        for (const x of furniture) {
+          if (!x.b.intersectsBox(tb)) continue;
+          const i = tb.clone().intersect(x.b), sz = i.getSize(new THREE.Vector3());
+          const share = (sz.x * sz.y * sz.z) / tv;
+          if (share > 0.2 && (!torsoHits || share > torsoHits.share)) torsoHits = { share: +share.toFixed(2), what: describe(x.o) };
+        }
+      }
       let worstOverlap = 0;
       for (const x of furniture) {
         if (!x.b.intersectsBox(bb)) continue;
@@ -760,7 +776,7 @@ async function main() {
         const hit = ray.intersectObjects(furniture.map((x) => x.o), false).find((q) => q.distance < dist - 0.02);
         if (hit) hipBlockerTop = +_b3(hit.object).max.y.toFixed(2);
       }
-      figures.push({ id: cid, worldH: +h.toFixed(2), visible: seen, blockers, faceBlock, cut,
+      figures.push({ id: cid, worldH: +h.toFixed(2), visible: seen, blockers, faceBlock, torsoHits, cut,
                      hidden: Object.entries(seen).filter(([, v]) => !v).map(([k]) => k),
                      centreInside, overlap: +worstOverlap.toFixed(2), hipBlockerTop });
     }
