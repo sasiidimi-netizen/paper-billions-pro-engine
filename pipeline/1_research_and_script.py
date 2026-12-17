@@ -465,6 +465,27 @@ def build_script(topic: str, research: dict, demo: bool, chapters: int = 5) -> d
               "sources": research.get("sources", []), "facts_used": facts[:8]}
     return script
 
+def write_facts_md(proj_dir: str, research: dict, facts: list, limit: int = 10):
+    """Write the film's FACTS.md from the research pass if it does not have one yet.
+
+    The fact gate reads FACTS.md before the voice runs, so a brand new topic has to arrive at that gate with a
+    file. This seeds it from the sources the research pass actually read: one bullet per claim, each carrying its
+    source URL. It never overwrites an existing file, because a hand-written claim set is better than a scraped one.
+    """
+    path = os.path.join(proj_dir, "FACTS.md")
+    if os.path.exists(path):
+        return path, False
+    src = (research.get("sources") or [""])[0] or "research pass"
+    lines = [f"# FACTS - {research.get('topic', '')}".rstrip(), "",
+             "Claims this film may make, each with its source. Seeded from the research pass; correct or add by hand",
+             "and keep a source on every line. The fact gate reads this file before the voice runs.", ""]
+    for f in facts[:limit]:
+        t = " ".join(f["text"].split())
+        lines.append(f"- {t} [source: {src}]")
+    open(path, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    return path, True
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--topic", required=True)
@@ -479,6 +500,8 @@ def main(argv=None):
     json.dump(research, open(os.path.join(a.out, "research.json"), "w"), indent=1)
     script = build_script(a.topic, research, a.demo, a.chapters)
     json.dump(script, open(os.path.join(a.out, "script.json"), "w"), indent=1)
+    fpath, made = write_facts_md(os.path.dirname(os.path.abspath(a.out)), research, extract_facts(research))
+    print(f"[1] facts: {'seeded' if made else 'kept'} {fpath}")
     print(f"[1] research: {len(extract_facts(research))} facts, {len(research.get('extract',''))} chars source")
     print(f"[1] chapters: " + ", ".join(x["title"] for x in script["acts"]))
     print(f"[1] script: {script['word_count']} words, ~{script['est_narration_s']}s narration, "
