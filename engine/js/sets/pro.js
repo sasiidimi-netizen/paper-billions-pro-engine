@@ -217,24 +217,46 @@ export function makeRestaurant(cfg = {}, ctx) {
   const win = nightWindow(scene, 4.4, 2.0, [0.3, 1.85, -2.96], 41);
   for (const x of [-1.9, 0.3, 2.5]) scene.add(box(0.08, 2.2, 0.1, 0x2a1c14, [x, 0, -2.92], { outline: 0.01 }));
   // the bistro table: round top, candle, two glasses, plates
-  scene.add(cyl(0.62, 0.62, 0.06, 0xf0e6d2, [0, 0.74, -0.2], { outline: 0.012 }));
-  scene.add(cyl(0.06, 0.09, 0.74, 0x3a2a1c, [0, 0, -0.2], { outline: 0.01 }));
+  // a table needs a top with an edge, a column and a foot: a disc on a stalk reads as a mushroom, and the candle
+  // light was set high enough to blow the cream top out to a glowing disc with no edge at all
+  scene.add(cyl(0.62, 0.62, 0.06, 0xe4d6bc, [0, 0.74, -0.2], { outline: 0.012 }));
+  scene.add(cyl(0.64, 0.6, 0.12, 0xece0c8, [0, 0.68, -0.2], { outline: 0.008 }));   // the cloth falling over the edge
+  scene.add(cyl(0.06, 0.09, 0.68, 0x3a2a1c, [0, 0, -0.2], { outline: 0.01 }));
+  scene.add(cyl(0.26, 0.3, 0.05, 0x3a2a1c, [0, 0, -0.2], { outline: 0.01 }));      // the foot
   scene.add(cyl(0.03, 0.04, 0.1, 0xe8dcc0, [0.05, 0.8, -0.35], { outline: 0.005 }));
-  scene.add(glow(0xffb060, 0.5, [0.05, 0.9, -0.35], 0.75));
-  scene.add(pointLight(0xffa850, 3.4, 3.4, [0.05, 1.0, -0.3]));
+  scene.add(glow(0xffb060, 0.42, [0.05, 0.9, -0.35], 0.6));
+  scene.add(pointLight(0xffa850, 0.85, 1.5, [0.05, 1.12, -0.35]));
   for (const [x, z] of [[-0.34, -0.05], [0.4, -0.1]]) { scene.add(cyl(0.05, 0.04, 0.14, mat(0xbfd8e8, { transparent: true, opacity: 0.5 }), [x, 0.8, z], { outline: 0.005 })); }
   for (const [x, z] of [[-0.36, -0.42], [0.42, -0.44]]) scene.add(cyl(0.16, 0.13, 0.02, 0xf6f0e2, [x, 0.8, z], { outline: 0.004 }));
-  { const x = 1.25; scene.add(box(0.4, 0.42, 0.4, 0x5a3a26, [x, 0, 0.6], { outline: 0.012 })); scene.add(box(0.42, 0.46, 0.09, 0x6a4830, [x, 0.42, 0.6], { outline: 0.01 })); }
+  // chairs: a seat on four legs with a back, at the table and opposite it. A solid box with a slab on top reads as
+  // a crate beside the table, which is what the audit found.
+  const chair = (x, z, rot) => {
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rot || 0; scene.add(g);
+    const wood = 0x5a3a26, seat = 0x6a4830;
+    g.add(box(0.44, 0.05, 0.44, seat, [0, 0.45, 0], { outline: 0.01 }));
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.add(box(0.045, 0.45, 0.045, wood, [sx * 0.18, 0, sz * 0.18], { outline: 0.006 }));
+    for (const sx of [-1, 1]) g.add(box(0.045, 0.46, 0.045, wood, [sx * 0.18, 0.45, -0.19], { outline: 0.006 }));
+    g.add(box(0.4, 0.16, 0.05, seat, [0, 0.78, -0.19], { outline: 0.008 }));
+    g.add(box(0.4, 0.04, 0.05, wood, [0, 0.62, -0.19], { outline: 0.006 }));
+    return g;
+  };
+  chair(1.25, 0.62, -2.2);
+  chair(-1.05, -0.72, 0.5);
   // hanging lamps over the room
   for (const x of [-2.3, 2.0]) scene.add(pendant(scene, [x, 2.5, -0.8], { scale: 1.0, shade: 0x7a4a20, i: 4 }));
   // shelves and bottles on the back wall
   scene.add(box(1.9, 1.3, 0.3, 0x3a2a1c, [2.7, 0.8, -2.7], { outline: 0.012 }));
-  for (const y of [1.0, 1.45]) for (let i = 0; i < 7; i++) scene.add(cyl(0.035, 0.045, 0.26, [0x3a6a3a, 0x6a2a2a, 0x8a6a2a][i % 3], [2.0 + i * 0.22, y, -2.6], { outline: 0.004 }));
+  for (const y of [1.0, 1.45]) for (let i = 0; i < 7; i++) scene.add(cyl(0.035, 0.045, 0.26, [0x3a6a3a, 0x6a2a2a, 0x8a6a2a][i % 3], [2.0 + i * 0.22, y, -2.5], { outline: 0.004 }));
   scene.add(new THREE.HemisphereLight(0x8a7a98, 0x241608, 0.26));
   const cards = placeCast(scene, ctx, cfg.cast ?? { dot: { pos: [-0.62, 0, 0.42], worldH: 1.6 }, gus: { pos: [0.7, 0, 0.38], worldH: 1.76 } });
   const F = fgSet(scene, FG_PRO.restaurant);
+  // the foreground plate and its table: a plate and a disc floating in the near field read as debris, so the
+  // foreground table is built under them and runs out of frame
   { const g = F.groups.restFgTwo; g.add(box(0.34, 0.02, 0.24, 0xf2ece0, [1.05, 0.72, 1.85], { outline: 0.004 })); }
-  { const g = F.groups.restFgTable; g.add(cyl(0.2, 0.18, 0.02, 0xf6f0e2, [0.9, 0.78, 1.5], { outline: 0.004 })); }
+  { const g = F.groups.restFgTable;
+    g.add(cyl(0.72, 0.72, 0.05, 0xe4d6bc, [0.9, 0.68, 1.5], { outline: 0.01 }));
+    g.add(cyl(0.08, 0.11, 0.68, 0x3a2a1c, [0.9, 0, 1.5], { outline: 0.008 }));
+    g.add(cyl(0.2, 0.18, 0.02, 0xf6f0e2, [0.9, 0.72, 1.42], { outline: 0.004 })); }
   const bokeh = cityBokeh(scene, 14, 13, [-2.4, 3.0, 1.1, 2.4, -2.6, -2.2]);
   return {
     scene, setFg: F.set, fgGroups: Object.keys(F.groups), cards,
