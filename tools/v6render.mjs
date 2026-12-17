@@ -46,23 +46,23 @@ for (const shot of spec.shots) {
 const SETS = {
   // a set is a room plus furniture. The furniture is drawn from the prop library, so a new set is an entry here
   // and a new room is a prop, not code.
-  workshop: { room: { warm: true }, figures: [{ x: 0.44, h: 0.70 }, { x: 0.70, h: 0.66 }],
+  workshop: { room: { warm: true, wall: '#d9c49a', floor: '#a97b45' }, light: 'window-left', figures: [{ x: 0.44, h: 0.70 }, { x: 0.70, h: 0.66 }],
     props: [{ id: 'workbench', x: 0.02, y: 0.52, w: 0.40, h: 0.34, layer: 'mid' },
             { id: 'filingWall', x: 0.74, y: 0.22, w: 0.20, h: 0.34, layer: 'back' },
-            { id: 'crate', x: 0.02, y: 0.30, w: 0.09, h: 0.12, layer: 'back' },
-            { id: 'crate', x: 0.80, y: 0.74, w: 0.17, h: 0.24, layer: 'front' }] },
-  boardroom: { room: { warm: false, picture: false }, figures: [{ x: 0.30, h: 0.68 }, { x: 0.60, h: 0.70 }],
+            { id: 'crate', x: 0.03, y: 0.62, w: 0.10, h: 0.15, layer: 'mid' },
+            { id: 'crate', x: 0.78, y: 0.70, w: 0.15, h: 0.22, layer: 'front' }] },
+  boardroom: { room: { warm: true, wall: '#e2c69c', floor: '#8d6238', picture: false }, light: 'pendant', figures: [{ x: 0.30, h: 0.68 }, { x: 0.60, h: 0.70 }],
     props: [{ id: 'chair', x: 0.26, y: 0.40, w: 0.10, h: 0.30, layer: 'back' },
             { id: 'chair', x: 0.52, y: 0.38, w: 0.11, h: 0.32, layer: 'back' },
             { id: 'chair', x: 0.74, y: 0.40, w: 0.10, h: 0.30, layer: 'back' },
             { id: 'boardTable', x: 0.16, y: 0.56, w: 0.66, h: 0.26, layer: 'mid' },
             { id: 'filingWall', x: 0.02, y: 0.20, w: 0.16, h: 0.30, layer: 'back' }] },
-  lab: { room: { warm: false, window: true, picture: false }, figures: [{ x: 0.34, h: 0.68 }, { x: 0.64, h: 0.66 }],
+  lab: { room: { warm: false, window: true, picture: false, wall: '#cfdde4', floor: '#9aa9b0' }, light: 'window-right', figures: [{ x: 0.34, h: 0.68 }, { x: 0.64, h: 0.66 }],
     props: [{ id: 'labBench', x: 0.48, y: 0.54, w: 0.40, h: 0.32, layer: 'mid' },
-            { id: 'crate', x: 0.06, y: 0.34, w: 0.10, h: 0.14, layer: 'back' }] },
-  desk: { room: { warm: true }, figures: [{ x: 0.28, h: 0.66 }],
+            { id: 'crate', x: 0.06, y: 0.62, w: 0.11, h: 0.16, layer: 'mid' }] },
+  desk: { room: { warm: true, wall: '#efe6d2', floor: '#c8b28c' }, light: 'pendant', figures: [{ x: 0.28, h: 0.66 }],
     props: [{ id: 'workbench', x: 0.10, y: 0.56, w: 0.50, h: 0.30, layer: 'mid' }] },
-  vault: { room: { warm: false, window: false, picture: false }, figures: [],
+  vault: { room: { warm: false, window: false, picture: false, wall: '#5c2c28', floor: '#3a1f1d' }, light: 'bulb', figures: [],
     props: [{ id: 'vaultDoor', x: 0.42, y: 0.16, w: 0.22, h: 0.42, layer: 'back' }] },
   board: { room: { warm: true }, figures: [], props: [] },
 };
@@ -80,7 +80,7 @@ function shotData(shot) {
   });
   return {
     id: shot.id, primitive: shot.primitive, layout: shot.layout || 'two-columns', style: shot.style || 'ink',
-    room: set.room, figures,
+    room: set.room, figures, light: shot.light || set.light || 'window-left',
     props: [
       ...(set.props || []).map((pr) => ({ ...pr, x: W * pr.x, y: H * pr.y, w: W * pr.w, h: H * pr.h })),
       ...(shot.props || []).map((id, i) => ({
@@ -88,6 +88,7 @@ function shotData(shot) {
       })),
     ],
     corkItems: (shot.items || []).map((id) => ({ prop: id, label: '' })),
+    mapTone: shot.mapTone, mapPoints: shot.mapPoints, mapProgress: shot.mapProgress,
     // a split shot can give each panel its own content; without that, three panels of the same person say one
     // thing three times
     panels: (shot.panels || []).map((pn) => ({
@@ -116,13 +117,19 @@ const html = `<!doctype html><html><body style="margin:0;background:#000">
 <canvas id="c" width="${W}" height="${H}"></canvas>
 <script type="module">
 import { drawScene, setPropRenderer, drawRoom, drawFigure, grainAndVignette, PALETTE } from '/engine/js/v6/scene2d.js';
+import { applyLight, LIGHT_RIGS } from '/engine/js/v6/light.js';
 import { drawProp } from '/engine/js/v6/props.js';
-import { drawSplitPanels, drawCorkboard } from '/engine/js/v6/primitives.js';
+import { drawSplitPanels, drawCorkboard, drawMapJourney } from '/engine/js/v6/primitives.js';
 setPropRenderer(drawProp);
 const c = document.getElementById('c'); const ctx = c.getContext('2d');
 const shots = ${JSON.stringify(shots)};
 const W = ${W}, H = ${H};
 function drawShot(ctx, s) {
+  if (s.primitive === 'map_journey') {
+    drawMapJourney(ctx, W, H, { tone: s.mapTone || 'atlas', points: s.mapPoints || [], progress: s.mapProgress ?? 1 });
+    grainAndVignette(ctx, W, H, 0.08);
+    return;
+  }
   if (s.primitive === 'evidence_corkboard') {
     drawCorkboard(ctx, W, H, { tone: 'cork', layout: 'scattered', string: 'chain' }, s.corkItems);
     return;
@@ -158,7 +165,7 @@ function drawShot(ctx, s) {
     grainAndVignette(ctx, W, H, 0.11);
     return;
   }
-  drawScene(ctx, W, H, { room: s.room, figures: s.figures, props: s.props, grain: 0.11 });
+  drawScene(ctx, W, H, { room: s.room, figures: s.figures, props: s.props, grain: 0.04, light: s.light }, applyLight);
 }
 let i = 0;
 window.__next = () => {

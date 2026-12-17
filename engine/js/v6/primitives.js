@@ -239,3 +239,134 @@ export function drawCorkboard(ctx, W, H, variant = {}, items = []) {
   frameOf(ctx, W, H);
   return { pins: pins.length, strings: pairs.length, cards: slots.length };
 }
+
+// ------------------------------------------------------------------ map_journey
+// A map is a grammar too: land, water, a grid, named points, and a route that draws itself. Nothing here knows
+// which story it is in - the points come from the shot, so a journey across a country and a journey across an
+// office floor use the same primitive.
+export const MAP_TONES = {
+  atlas:  { land: '#e8dcc0', water: '#a9c4cc', ink: '#3a3128', route: '#b3312a', grid: 'rgba(58,49,40,0.16)' },
+  night:  { land: '#3a4048', water: '#26323a', ink: '#e6dcc8', route: '#e0b45a', grid: 'rgba(230,220,200,0.14)' },
+  print:  { land: '#f2ead8', water: '#cfd8d2', ink: '#2b2620', route: '#2f6f8f', grid: 'rgba(43,38,32,0.12)' },
+};
+export const MAP_TONE_IDS = Object.keys(MAP_TONES);
+
+function blobPath(ctx, cx, cy, rx, ry, seed = 3, wobble = 0.12, n = 26) {
+  let s = seed;
+  const rnd = () => ((s = (Math.imul(s, 1103515245) + 12345) >>> 0) / 4294967296);
+  ctx.beginPath();
+  for (let i = 0; i <= n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    const k = 1 + (rnd() - 0.5) * 2 * wobble;
+    const x = cx + Math.cos(a) * rx * k, y = cy + Math.sin(a) * ry * k;
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+}
+
+/**
+ * drawMapJourney(ctx, W, H, { tone, points: [{x, y, label}], progress, route })
+ * x and y are fractions of the frame. progress 0..1 draws the route as far as the traveller has got, so a film can
+ * animate it frame by frame instead of cutting to a finished map.
+ */
+export function drawMapJourney(ctx, W, H, opts = {}) {
+  const tone = MAP_TONES[opts.tone] || MAP_TONES.atlas;
+  const points = opts.points || [];
+  ctx.fillStyle = tone.water;
+  ctx.fillRect(0, 0, W, H);
+  // land: two overlapping blobs, so the coast is not one smooth oval
+  ctx.fillStyle = tone.land;
+  blobPath(ctx, W * 0.46, H * 0.52, W * 0.36, H * 0.40, 7, 0.10);
+  ctx.fill();
+  blobPath(ctx, W * 0.74, H * 0.34, W * 0.20, H * 0.24, 19, 0.14);
+  ctx.fill();
+  ctx.strokeStyle = tone.ink;
+  ctx.lineWidth = Math.max(2, W * 0.0018);
+  blobPath(ctx, W * 0.46, H * 0.52, W * 0.36, H * 0.40, 7, 0.10);
+  ctx.stroke();
+  blobPath(ctx, W * 0.74, H * 0.34, W * 0.20, H * 0.24, 19, 0.14);
+  ctx.stroke();
+  // a river, because a map without one is a shape
+  ctx.beginPath();
+  ctx.moveTo(W * 0.18, H * 0.20);
+  ctx.bezierCurveTo(W * 0.30, H * 0.40, W * 0.24, H * 0.58, W * 0.42, H * 0.72);
+  ctx.bezierCurveTo(W * 0.56, H * 0.84, W * 0.60, H * 0.88, W * 0.72, H * 0.96);
+  ctx.strokeStyle = tone.water;
+  ctx.lineWidth = Math.max(3, W * 0.006);
+  ctx.stroke();
+  ctx.strokeStyle = tone.ink;
+  ctx.lineWidth = Math.max(1.5, W * 0.0012);
+  ctx.stroke();
+  // grid
+  ctx.strokeStyle = tone.grid;
+  ctx.lineWidth = Math.max(1, W * 0.0012);
+  for (let i = 1; i < 8; i++) {
+    ctx.beginPath(); ctx.moveTo((W * i) / 8, 0); ctx.lineTo((W * i) / 8, H); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, (H * i) / 6); ctx.lineTo(W, (H * i) / 6); ctx.stroke();
+  }
+  if (!points.length) return { points: 0, travelled: 0 };
+  // route: a gentle curve between consecutive points, drawn as far as progress allows
+  const pts = points.map((p) => [p.x * W, p.y * H]);
+  const progress = Math.max(0, Math.min(1, opts.progress ?? 1));
+  const segs = [];
+  let total = 0;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [x0, y0] = pts[i], [x1, y1] = pts[i + 1];
+    const mx = (x0 + x1) / 2 + (y1 - y0) * 0.18, my = (y0 + y1) / 2 - (x1 - x0) * 0.18;
+    const len = Math.hypot(x1 - x0, y1 - y0) * 1.08;
+    segs.push({ x0, y0, mx, my, x1, y1, len });
+    total += len;
+  }
+  let remaining = total * progress;
+  ctx.strokeStyle = tone.route;
+  ctx.lineWidth = Math.max(4, W * 0.0035);
+  ctx.lineCap = 'round';
+  ctx.setLineDash([Math.max(8, W * 0.012), Math.max(6, W * 0.009)]);
+  let traveller = pts[0];
+  for (const sg of segs) {
+    if (remaining <= 0) break;
+    const f = Math.min(1, remaining / sg.len);
+    ctx.beginPath();
+    ctx.moveTo(sg.x0, sg.y0);
+    // sample the quadratic so a partial segment ends where the line actually is
+    const steps = 24;
+    for (let k = 1; k <= steps * f; k++) {
+      const t = k / steps;
+      const x = (1 - t) * (1 - t) * sg.x0 + 2 * (1 - t) * t * sg.mx + t * t * sg.x1;
+      const y = (1 - t) * (1 - t) * sg.y0 + 2 * (1 - t) * t * sg.my + t * t * sg.y1;
+      ctx.lineTo(x, y);
+      if (k === Math.floor(steps * f)) traveller = [x, y];
+    }
+    ctx.stroke();
+    remaining -= sg.len;
+  }
+  ctx.setLineDash([]);
+  // pins and labels
+  points.forEach((p, i) => {
+    const [x, y] = pts[i];
+    ctx.beginPath();
+    ctx.arc(x, y, Math.max(6, W * 0.0075), 0, Math.PI * 2);
+    ctx.fillStyle = tone.ink;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(x, y, Math.max(3, W * 0.0035), 0, Math.PI * 2);
+    ctx.fillStyle = tone.land;
+    ctx.fill();
+    if (p.label) {
+      ctx.fillStyle = tone.ink;
+      ctx.font = `bold ${Math.round(W * 0.016)}px Arial`;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(p.label, x + W * 0.014, y - H * 0.02);
+    }
+  });
+  // the traveller
+  ctx.beginPath();
+  ctx.arc(traveller[0], traveller[1], Math.max(8, W * 0.010), 0, Math.PI * 2);
+  ctx.fillStyle = tone.route;
+  ctx.fill();
+  ctx.strokeStyle = tone.ink;
+  ctx.lineWidth = Math.max(2, W * 0.0018);
+  ctx.stroke();
+  return { points: points.length, travelled: total * progress };
+}
