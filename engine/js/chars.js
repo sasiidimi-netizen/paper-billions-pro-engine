@@ -300,7 +300,7 @@ function drawHat(g, hx, hy, r, H, L, lw) {
 }
 
 // ------------------------------------------------------------------ object with limbs
-// A company, a coin, a server, a concept: the same big-face rig on a body that is not a person. It gets the
+// A company, a coin, a concept: the same big-face rig on a body that is not a person. It gets the
 // rig's own eyes and mouth and two 3 px stick arms, so it can point, shrug and react beside the humans, and a
 // story beat never plays with nothing on screen that can act.
 export function drawObject(g, D, S) {
@@ -327,14 +327,6 @@ export function drawObject(g, D, S) {
     g.fillStyle = shade(D.body.color || '#d8b03a', -0.22); g.fill(); inkStroke(g, lw);
     g.beginPath(); g.ellipse(cx, ccy, w * 0.48, ry * 0.90, 0, 0, Math.PI * 2);
     g.fillStyle = D.body.color || '#d8b03a'; g.fill();
-  } else if (kind === 'server') {
-    lit(() => { const x0 = cx - w / 2, y0 = top; g.rect(x0, y0, w, h); }, D.body.color || '#2f3a44');
-    for (let i = 0; i < 5; i++) {
-      const y = top + h * (0.12 + i * 0.17);
-      g.beginPath(); g.rect(cx - w * 0.42, y, w * 0.84, h * 0.09); g.fillStyle = shade(D.body.color || '#2f3a44', -0.25); g.fill();
-      g.beginPath(); g.arc(cx + w * 0.36, y + h * 0.045, r * 0.035, 0, Math.PI * 2);
-      g.fillStyle = (Math.floor(t * 2 + i) % 3 === 0) ? '#8ce07a' : '#4a6a3a'; g.fill();
-    }
   } else if (kind === 'logo') {
     // a shopfront sign as a body: a tapered slab standing on a plinth, with its own contact shadow. A slab
     // that starts at the floor with straight sides reads as a headstone, not as an object.

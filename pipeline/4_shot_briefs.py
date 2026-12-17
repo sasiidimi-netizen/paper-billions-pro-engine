@@ -32,7 +32,6 @@ METAPHOR_META = {}   # deleted with the templates: no word maps to a room any mo
 # A metaphor answers a narration pattern, and only that pattern. The words are what a beat says, not what a
 # company's story says: a film that matches nothing gets a plain room rather than a metaphor shoehorned in.
 METAPHOR_RULES = []   # deleted with the templates: no word maps to a room any more
-METAPHOR_CAP = 0.18          # a metaphor is punctuation, not a room the film lives in
 
 SETS = {}   # deleted with the templates: no word maps to a room any more
 # a topic pulls its own visual family: the film's subject decides the set pool, not a fixed rotation
@@ -549,14 +548,7 @@ def main(argv=None):
 
         text = sh.get("subtitle") or ""
         ban = {b.get("set") for b in shots[-3:-1] if b.get("set")}
-        # a metaphor is allowed only while the film has spent less than METAPHOR_CAP of its picture shots on
-        # them, and never two shots running: one image, then back to the rooms
-        pic_so_far = max(1, len([b for b in shots if b.get("set")]))
-        metaphor_used = [b.get("set") for b in shots if (b.get("set") or "").startswith("metaphor_")]
-        allow_metaphor = (len(metaphor_used) < max(1, int(pic_so_far * METAPHOR_CAP))
-                          and not (prev_set or "").startswith("metaphor_"))
-        setname, forced = pick_set(text, sh.get("room"), prev_set, sets_used, family, ban,
-                                   allow_metaphor=allow_metaphor)
+        setname, forced = pick_set(text, sh.get("room"), prev_set, sets_used, family, ban)
         set_text.setdefault(setname, []).append(text)
         for r_ in cast_builder.roles_in(text):
             slot = set_roles.setdefault(setname, {})
