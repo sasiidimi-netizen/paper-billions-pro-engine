@@ -152,6 +152,7 @@ async function main() {
     sets[name] = SETS[kind](cfg, ctx);
     // the labels a script declared are painted onto the room, not floated over the picture
     if (cfg.signs && cfg.signs.length) sets[name].scene.add(placeSigns(cfg.signs));
+    else console.error(`[signs] ${name}: none`);
   }
   const kindOf = {}; for (const [name, cfg] of Object.entries(P.sets || {})) kindOf[name] = cfg.kind || name;
   for (const sh of TL.shots) {

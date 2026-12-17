@@ -658,9 +658,28 @@ def main(argv=None):
                 if _key in seen_lt:
                     continue
                 seen_lt.add(_key)
-                # a label is painted onto the room as a sign on the wall, never floated in a box
-                signs_out.setdefault(sh.get("set"), []).append({"text": lab, "w": 1.5, "h": 0.34,
-                                                                "y": 1.72, "z": -2.35})
+                # A label is painted onto the room as a sign on the wall, never floated in a box. It is placed
+                # where this shot's own camera can see it: behind the people, above their heads, and only if
+                # its corners project inside the frame. A label nobody can read is not a label.
+                import cast_builder as _cb
+                cam = sh.get("cam")
+                pos = None
+                if cam:
+                    cast_here = (project["sets"].get(sh.get("set")) or {}).get("cast") or {}
+                    xs = [c["pos"][0] for c in cast_here.values()] or [0.0]
+                    zs = [c["pos"][2] for c in cast_here.values()] or [0.0]
+                    mx, mz = sum(xs) / len(xs), min(zs) - 1.1
+                    for cand in ({"x": round(mx, 2), "y": 1.95, "z": round(mz, 2)},
+                                 {"x": round(mx + 1.0, 2), "y": 1.75, "z": round(mz, 2)},
+                                 {"x": round(mx - 1.0, 2), "y": 1.75, "z": round(mz, 2)}):
+                        half_w, half_h = 0.8, 0.2
+                        corners = [_cb.project(cam, [cand["x"] + dx, cand["y"] + dy, cand["z"]])
+                                   for dx in (-half_w, half_w) for dy in (-half_h, half_h)]
+                        if all(c and 0.04 * 1920 < c[0] < 0.96 * 1920 and 0.04 * 1080 < c[1] < 0.96 * 1080 for c in corners):
+                            pos = cand
+                            break
+                if pos:
+                    signs_out.setdefault(sh.get("set"), []).append(dict(pos, text=lab, w=1.5, h=0.34))
                 overlays_out.append("Sign")
             # (PolaroidSnap dropped: no photo content exists for it, and a blank card is a fault)
         # A year the voice says on this shot gets its own plain counter: it prints at its value from the first
