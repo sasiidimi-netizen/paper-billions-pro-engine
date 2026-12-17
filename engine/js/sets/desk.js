@@ -18,7 +18,7 @@
 //                    swapAt: t (the two fields trade places: before -> after)   sendAt: t (side button flashes, "SENT")
 //                    cancelAt: t (cancel button pressed)   failAt: t (red failText stamp, screen shakes)
 import * as THREE from 'three';
-import { mat, basic, box, cyl, plane, canvasTex, glow, pointLight } from '../toon.js';
+import { mat, basic, box, cyl, plane, canvasTex, glow, pointLight, floorPlane } from '../toon.js';
 import { rng, clamp } from '../util.js';
 import { INKC, FONT, HAND, paint, placeCast } from './common.js';
 import { makeKeyboard } from './keyboard.js';
@@ -33,6 +33,9 @@ export function makeDesk(cfg = {}, ctx) {
   scene.background = new THREE.Color(0x2c2019);;
   const wallT = canvasTex(512, 512, (g, w, h) => { paint(g, w, h, '#3e3a44', { top: '#46424e', bottom: '#2a2730', seed: 21 }); });
   scene.add(plane(16, 8, mat(0xffffff, { map: wallT.tex }), [0, 2, -1.6]));
+  // the floor the wall meets, and a skirting board along the join, so the room is a corner and not a wall in the air
+  scene.add(floorPlane(22, 22, 0x5a5c66, 0));
+  scene.add(box(16, 0.09, 0.06, 0x6a6c78, [0, 0.045, -1.57], { outline: 0.006 }));
   // window blinds with the city at dawn behind
   const blinds = canvasTex(1024, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#1a2550'); gr.addColorStop(1, '#c2765a'); g.fillStyle = gr; g.fillRect(0, 0, w, h); const R = rng(5); for (let i = 0; i < 14; i++) { const x = R() * w, bw = 50 + R() * 90, bh = 120 + R() * 260; g.fillStyle = '#141a33'; g.fillRect(x, h - bh, bw, bh); for (let y = h - bh + 12; y < h; y += 22) for (let xx = x + 8; xx < x + bw - 8; xx += 18) if (R() < 0.4) { g.fillStyle = '#ffd98a'; g.fillRect(xx, y, 9, 10); } } g.fillStyle = 'rgba(30,24,20,0.85)'; for (let y = 0; y < h; y += 26) g.fillRect(0, y, w, 13); });
   scene.add(plane(2.6, 1.3, basic(0xbbbbbb, { map: blinds.tex }), [-0.9, 1.75, -1.58]));

@@ -53,6 +53,13 @@ export function cyl(rt, rb, h, material, pos = [0, 0, 0], o = {}) {
   g.userData.mesh = m;
   return g;
 }
+// a room needs a floor: a wall with air under it is a card, not a room. Every set calls this so the wall meets a
+// surface the camera can see, and the desk stands on something.
+export function floorPlane(w, d, color, y = 0, o = {}) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat(color, o));
+  m.rotation.x = -Math.PI / 2; m.position.set(0, y, 0);
+  return m;
+}
 export function plane(w, h, material, pos = [0, 0, 0], rot = [0, 0, 0]) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), material);
   m.position.set(...pos); m.rotation.set(...rot);
