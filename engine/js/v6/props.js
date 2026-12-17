@@ -278,7 +278,9 @@ export const PROPS = {
     { k: 'rect', x: 0, y: 0, w: 1, h: 1, fill: '#fdf7e8', lw: 1 },
     { k: 'rect', x: 0, y: 0, w: 1, h: 0.16, fill: '#efe2c6', lw: 0.5 },
     { k: 'text', x: 0.5, y: 0.08, t: 'MEMO', size: 0.085 },
-    { k: 'text', x: 0.5, y: 0.26, t: '1975', size: 0.10 },
+    // NO DATE HERE. A date belongs to the beat, so a card carries one only when the beat supplies it; a hardcoded
+    // year on a generic prop leaked onto an unrelated topic, which is exactly the topic hack this engine forbids.
+    { k: 'line', x1: 0.22, y1: 0.26, x2: 0.78, y2: 0.26, lw: 0.5 },
     { k: 'line', x1: 0.10, y1: 0.36, x2: 0.90, y2: 0.36, lw: 0.4 },
     { k: 'text', x: 0.5, y: 0.48, t: 'KODAK', size: 0.115 },
     { k: 'text', x: 0.5, y: 0.64, t: 'NO FILM', size: 0.085 },

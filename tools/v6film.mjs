@@ -26,7 +26,7 @@ const audioPath = flag('--audio', null);
 const frameDir = flag('--frames', '/tmp/v6film_frames');
 const FPS = 30, W = 1920, H = 1080;
 
-const { buildFor } = await import(path.join(ROOT, 'engine/js/v6/characters.js'));
+const { descriptorFor } = await import(path.join(ROOT, 'engine/js/v6/cast.js'));
 const { checkSpec } = await import(path.join(HERE, 'v6rules.mjs'));
 
 // ------------------------------------------------------------------ sets: data, one entry per set
@@ -98,12 +98,13 @@ const shots = (spec.shots || spec.frames).filter((s) => !only || only.split(',')
 // ---- cast: one descriptor per role for the whole film, distinct by construction
 const cast = {};
 const avoid = [];
+let seed = 0;
 for (const shot of shots) {
   for (const role of shot.cast || []) {
     if (!cast[role]) {
-      const b = buildFor(role, shot.family || 'office', avoid);
-      avoid.push(b.key);
-      cast[role] = b;
+      const d = descriptorFor(role, avoid, seed++);
+      avoid.push(d.key);
+      cast[role] = d;
     }
   }
 }
@@ -198,9 +199,8 @@ page.on('pageerror', (e) => console.error('[pageerror]', e.message));
 await page.goto(`http://127.0.0.1:${srv.address().port}/index.html`, { waitUntil: 'load' });
 await page.waitForFunction('window.__ready === true', { timeout: 60000, polling: 200 });
 
-fs.rmSync(frameDir, { recursive: true, force: true });
 fs.mkdirSync(frameDir, { recursive: true });
-let n = 0;
+let n = 0, drawn = 0;
 const t0 = Date.now();
 for (const { R, cam, duration } of resolved) {
   const dur = secondsOverride ? Math.min(Number(secondsOverride), duration) : duration;
@@ -210,15 +210,24 @@ for (const { R, cam, duration } of resolved) {
     const zoom = cam.kind === 'push' ? 1 + cam.amount * t : 1 + cam.amount;
     const dx = cam.kind === 'pan' ? (t - 0.5) * W * cam.amount : 0;
     const dy = cam.kind === 'tilt' ? (0.5 - t) * H * cam.amount : 0;
-    await page.evaluate((r, z, x, y) => window.__frame(r, z, x, y), R, zoom, dx, dy);
-    await page.screenshot({ path: path.join(frameDir, `f${String(n).padStart(5, '0')}.png`) });
+    const file = path.join(frameDir, `f${String(n).padStart(5, '0')}.jpg`);
+    // RESUMABLE: a frame already on disk is kept, so a run that ends mid-render costs one frame, not the film
+    if (!fs.existsSync(file)) {
+      await page.evaluate((r, z, x, y) => window.__frame(r, z, x, y), R, zoom, dx, dy);
+      // jpeg at 95 is about three times faster to write than png at 1080p and keeps the grain; the film is encoded
+      // to h264 afterwards either way
+      await page.screenshot({ path: file, type: 'jpeg', quality: 95 });
+      drawn++;
+    }
     n++;
   }
 }
 await browser.close(); srv.close();
-console.error(`v6film: ${n} frames in ${((Date.now() - t0) / 1000).toFixed(1)}s (${(n / ((Date.now() - t0) / 1000)).toFixed(1)} fps)`);
+const total = n, have = fs.readdirSync(frameDir).filter((f) => /^f\d+\.jpg$/.test(f)).length;
+console.error(`v6film: ${drawn} new frame(s) in ${((Date.now() - t0) / 1000).toFixed(1)}s, ${have}/${total} on disk`);
+if (have < total) { console.error(`v6film: incomplete, ${total - have} frame(s) to draw - run again to resume`); process.exit(4); }
 
-const args = ['-y', '-v', 'error', '-framerate', String(FPS), '-i', path.join(frameDir, 'f%05d.png')];
+const args = ['-y', '-v', 'error', '-framerate', String(FPS), '-i', path.join(frameDir, 'f%05d.jpg')];
 if (audioPath && fs.existsSync(audioPath)) args.push('-i', audioPath, '-c:a', 'aac', '-b:a', '192k', '-shortest');
 args.push('-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', outPath);
 fs.mkdirSync(path.dirname(outPath), { recursive: true });

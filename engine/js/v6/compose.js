@@ -108,9 +108,15 @@ export function resolveScene(spec, W, H) {
 
   // ---- cast
   const figures = (spec.cast || []).map((c) => {
+    // 5-8% headroom: a figure is scaled down until the top of its head clears the frame edge, so a head is never
+    // crowding the top of a shot in any topic
+    const HEADROOM = 0.06;
     if (!c.design || !c.design.hairStyle) bad('hair-slot', `figure "${c.role}" has no hair slot`);
     else if (!HAIR_SLOTS.includes(c.design.hairStyle)) bad('hair-slot', `figure "${c.role}" hair "${c.design.hairStyle}" is not a slot`);
-    return { role: c.role, design: c.design, x: P.x(c.x), groundY: P.y(c.groundY), h: P.y(c.h), pose: c.pose || {} };
+    const groundY = P.y(c.groundY);
+    let h = P.y(c.h);
+    if (groundY - h < H * HEADROOM) h = groundY - H * HEADROOM;
+    return { role: c.role, design: c.design, x: P.x(c.x), groundY, h, pose: c.pose || {} };
   });
 
   // ---- props: every prop must be anchored, and its position comes from the anchor, never from the spec
@@ -128,9 +134,12 @@ export function resolveScene(spec, W, H) {
     const a = handPoint(fig.x, fig.groundY, fig.h, { hands: 'hold' }, -1);
     const b = handPoint(fig.x, fig.groundY, fig.h, { hands: 'hold' }, 1);
     const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
-    const w = fig.h * (pr.w ?? 0.20), h = fig.h * (pr.h ?? 0.14);
+    // a held object is wide enough that its outer edges reach the hands, so the hands land on the EDGES of a page
+    // rather than over its text, and the arms still meet the object
+    const span = Math.abs(b.x - a.x);
+    const w = Math.max(fig.h * (pr.w ?? 0.20), span * 1.22), h = fig.h * (pr.h ?? 0.14);
     props.push({ id: pr.id, band: 'props', x: cx - w / 2, y: cy - h / 2, w, h, anchor: `hand:${pr.role}`,
-      handOver: { x: fig.x, groundY: fig.groundY, h: fig.h, design: fig.design }, rot: pr.rot });
+      handOver: { x: fig.x, groundY: fig.groundY, h: fig.h, design: fig.design, edge: true }, rot: pr.rot });
   }
   for (const pr of (spec.wallProps || [])) {
     props.push({ id: pr.id, band: 'furniture_back', x: P.x(pr.x), y: P.y(pr.y), w: P.x(pr.w), h: P.y(pr.h),
@@ -157,7 +166,31 @@ export function resolveScene(spec, W, H) {
     }
     if (x == null) { bad('light-source', `light "${L.type}" anchored to "${L.anchor}" has no source in the frame`); continue; }
     lights.push({ type: L.type, color: L.color || 'amber', rig: col.rig, tint: col.tint, x, y,
+      anchorProp: typeof L.anchor === 'string' && L.anchor.startsWith('prop:') ? L.anchor.slice(5) : null,
       emitter: L.type === 'lamp' || L.type === 'pendant' || L.type === 'screen', strength: L.strength ?? 1 });
+  }
+
+  // ---- rule 1b: a prop may not sit inside a figure. The prop slides ALONG its surface to the nearest free span; it
+  // is never shrunk to fit and never left overlapping, because a lamp drawn across a torso reads as an error.
+  const bodyBox = (f) => ({ x0: f.x - f.h * 0.13, x1: f.x + f.h * 0.13, y0: f.groundY - f.h, y1: f.groundY });
+  const hits = (a, b) => a.x < b.x1 && a.x + a.w > b.x0 && a.y < b.y1 && a.y + a.h > b.y0;
+  for (const pr of props.filter((p) => p.anchor && p.anchor.startsWith('surface:'))) {
+    const f = surface(pr.anchor.slice(8));
+    const bodies = figures.map(bodyBox);
+    if (!bodies.some((b) => hits(pr, b))) continue;
+    const step = f.fit.w * 0.02;
+    let placed = false;
+    for (let k = 1; k <= 40 && !placed; k++) {
+      for (const dir of [-1, 1]) {
+        const nx = pr.x + dir * step * k;
+        if (nx < f.fit.x || nx + pr.w > f.fit.x + f.fit.w) continue;
+        if (!bodies.some((b) => hits({ ...pr, x: nx }, b))) { pr.x = nx; pr.moved = true; placed = true; break; }
+      }
+    }
+    if (!placed) bad('z-order', `surface prop "${pr.id}" cannot be placed clear of the cast on "${f.id}"`);
+    for (const L of lights) {
+      if (L.anchorProp === pr.id) { L.x = pr.x + pr.w * 0.78; L.y = pr.y + pr.h * 0.22; }
+    }
   }
 
   // ---- documents: stamps bound to the card's own year
@@ -173,6 +206,21 @@ export function resolveScene(spec, W, H) {
     const w = P.x(d.w ?? 0.3), h = w * (d.ratio ?? 1.3);
     docs.push({ ...d, band: 'props', x: f ? f.fit.x + f.fit.w * (d.u ?? 0.5) - w / 2 : P.x(d.x ?? 0.35),
       y: f ? f.topY - h : P.y(d.y ?? 0.2), w, h, anchor: d.on ? `surface:${d.on}` : 'wall' });
+  }
+
+  // ---- rule 5a: the depth generator fills a missing foreground band itself. A set with a surface but a shot that
+  // names no props is the common case, and "an empty wall with one box on the floor" must be impossible to produce -
+  // so the composer puts the set's own ordinary desk objects on the surface rather than failing the shot.
+  const DEFAULT_FOREGROUND = ['mug', 'stackPaper'];
+  if (!props.some((p) => p.band === 'props') && !docs.length) {
+    const f = furn.find((x) => x.surface);
+    if (f) {
+      DEFAULT_FOREGROUND.forEach((id, i) => {
+        const w = P.x(0.055), h = P.y(0.07);
+        props.push({ id, band: 'props', x: f.fit.x + f.fit.w * (0.08 + i * 0.84) - w / 2, y: f.topY - h, w, h,
+          anchor: `surface:${f.id}`, auto: true });
+      });
+    }
   }
 
   // ---- rule 5: three bands, or the scene is a violation
@@ -225,9 +273,18 @@ function drawProps(ctx, R) {
     drawProp(ctx, pr.id, pr.x, pr.y, pr.w, pr.h, { rot: pr.rot });
     if (pr.handOver) {
       const ho = pr.handOver;
-      for (const side of [-1, 1]) {
-        const hp = handPoint(ho.x, ho.groundY, ho.h, { hands: 'hold' }, side);
-        drawHandOver(ctx, hp.x, hp.y + ho.h * 0.012, ho.h, ho.design);
+      if (ho.edge) {
+        // hands at the left and right outer edges of the object, a little smaller than a free hand, so the text on a
+        // held page is never covered
+        for (const side of [-1, 1]) {
+          const hx = side < 0 ? pr.x + pr.w * 0.06 : pr.x + pr.w * 0.94;
+          drawHandOver(ctx, hx, pr.y + pr.h * 0.52, ho.h * 0.78, ho.design);
+        }
+      } else {
+        for (const side of [-1, 1]) {
+          const hp = handPoint(ho.x, ho.groundY, ho.h, { hands: 'hold' }, side);
+          drawHandOver(ctx, hp.x, hp.y + ho.h * 0.012, ho.h, ho.design);
+        }
       }
     }
   }
