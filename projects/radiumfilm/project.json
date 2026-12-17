@@ -10,8 +10,11 @@
  "grade": {
   "sat": 1.34,
   "satClose": 1.44,
-  "vig": 0.38,
-  "warm": 0.04
+  "vig": 0.26,
+  "warm": 0.04,
+  "lift": 0.02,
+  "flrMin": 0.03,
+  "gam": 1.02
  },
  "sets": {
   "city": {},

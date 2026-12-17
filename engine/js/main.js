@@ -162,6 +162,12 @@ async function main() {
     // ambient fill + a soft key from the front-top: the practicals in a set are pools, not room light, so without a
     // fill the walls sit near black and the room reads as a lit island in a void
     S.scene.add(new THREE.HemisphereLight(0xd8e2f0, 0x6a5240, 1.55));
+    // a room stands on a floor. A set that models its own ground is left alone; every other set gets one plane so the
+    // wall meets something the camera can see and the cast has something to stand on.
+    if (kindOf[name] !== 'floor') {
+      const fl = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshToonMaterial({ color: 0x5a5c66 }));
+      fl.rotation.x = -Math.PI / 2; S.scene.add(fl);
+    }
     const fill = new THREE.DirectionalLight(0xffd9a8, 2.7); fill.position.set(-6, 5, 5); S.scene.add(fill);
     const bounce = new THREE.DirectionalLight(0x9fc0e8, 1.95); bounce.position.set(7, 3, -5); S.scene.add(bounce);
     // a floor bounce: light that has hit the floor comes back up, which is what stops a room reading as a card
