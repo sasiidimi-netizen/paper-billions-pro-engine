@@ -103,12 +103,27 @@ export function makePaperStackTower(cfg = {}, ctx) {
   scene.add(box(3.4, 0.1, 1.8, basic(0x6b4a33), [0, 0.72, 0], { outline: 0.014 }));
   for (const sx of [-1.4, 1.4]) scene.add(box(0.14, 0.72, 0.14, basic(0x4f3625), [sx, 0, 0], { outline: 0.01 }));
   const TABLE = 0.82;
+  // printed page: ruled lines of unequal length, a heading rule and a paragraph block, so a sheet reads as a
+  // page of print at a glance. Lines only - the module writes no word of its own.
+  const pageTex = (seed) => canvasTex(512, 384, (g, w, h) => {
+    const R = rng(seed);
+    g.fillStyle = '#efe8d6'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = 'rgba(40,36,30,0.62)'; g.lineWidth = 5; g.lineCap = 'round';
+    g.fillStyle = 'rgba(40,36,30,0.75)'; g.fillRect(52, 34, 190, 13);
+    for (let i = 0; i < 17; i++) {
+      const y = 78 + i * 17.5;
+      const full = i % 6 === 5 ? 0.55 + R() * 0.2 : 0.9 + R() * 0.1;
+      g.beginPath(); g.moveTo(52, y); g.lineTo(52 + (w - 104) * full, y); g.stroke();
+    }
+  });
   const sheets = [];
   const R = rng(7);
   for (let i = 0; i < P.sheets; i++) {
     const m = box(1.5, 0.055, 1.1, basic(P.tint), [0, 0, 0], { outline: 0.01 });
     scene.add(m);
-    sheets.push({ m, rot: (R() - 0.5) * P.wobble, dx: (R() - 0.5) * 0.05, ph: R() * 6.28 });
+    const pg = plane(1.42, 1.02, basic(0xffffff, { map: pageTex(11 + i).tex }), [0, 0.029, 0], [-Math.PI / 2, 0, 0]);
+    m.add(pg);
+    sheets.push({ m, pg, rot: (R() - 0.5) * P.wobble, dx: (R() - 0.5) * 0.05, ph: R() * 6.28 });
   }
   if (P.label) {
     const t = plate(P.label);
@@ -122,6 +137,7 @@ export function makePaperStackTower(cfg = {}, ctx) {
       s.m.visible = i < shown;
       s.m.position.set(s.dx, TABLE + i * 0.055, 0);
       s.m.rotation.y = s.rot + Math.sin(t * 0.7 + s.ph) * 0.004;
+      if (s.pg) s.pg.rotation.z = s.m.rotation.y;
     });
     for (const c of cards.list || []) c.update && c.update(st);
   }
@@ -158,10 +174,18 @@ export function makeClubDoorBlacklist(cfg = {}, ctx) {
     g.fillStyle = '#efe9da'; g.fillRect(0, 0, w, h);
     g.strokeStyle = INKC; g.lineWidth = 8; g.strokeRect(4, 4, w - 8, h - 8);
     g.fillStyle = INKC; g.font = `26px ${FONT}`; g.textAlign = 'left'; g.textBaseline = 'middle';
-    P.names.slice(0, 8).forEach((n, i) => {
+    // with no names passed the list still reads as a list: abstract name bars of unequal width, no letters
+    const rowsN = P.names.length ? P.names.slice(0, 8) : [0, 1, 2, 3, 4, 5, 6].map(() => '');
+    rowsN.forEach((n, i) => {
       const y = 56 + i * 44;
-      g.fillStyle = INKC; g.fillText(String(n), 26, y);
-      if (i < P.admitted) { g.strokeStyle = '#8c1f1f'; g.lineWidth = 7; g.beginPath(); g.moveTo(20, y); g.lineTo(20 + g.measureText(String(n)).width + 10, y); g.stroke(); }
+      if (n) {
+        g.fillStyle = INKC; g.fillText(String(n), 26, y);
+        if (i < P.admitted) { g.strokeStyle = '#8c1f1f'; g.lineWidth = 7; g.beginPath(); g.moveTo(20, y); g.lineTo(20 + g.measureText(String(n)).width + 10, y); g.stroke(); }
+      } else {
+        const bw = [150, 104, 176, 122, 88, 160, 132][i % 7];
+        g.fillStyle = INKC; g.fillRect(26, y - 10, bw, 20);
+        if (i < P.admitted) { g.strokeStyle = '#8c1f1f'; g.lineWidth = 7; g.beginPath(); g.moveTo(20, y); g.lineTo(20 + bw + 10, y); g.stroke(); }
+      }
     });
   });
   drawList();
@@ -269,6 +293,7 @@ export function makeCableTrace(cfg = {}, ctx) {
   scene.add(box(0.12, 1.6, 1.4, basic(0x2b303a), [-2.2, 1.1, -0.6], { outline: 0.014 }));
   scene.add(box(0.9, 1.5, 0.8, basic(0x30353f), [2.3, 0.75, -0.6], { outline: 0.016 }));
   const cables = [];
+  let dot = null, dotCurve = null;
   const cols = [0x3a6fb0, 0xd0a02f, 0xc03a3a, 0x3aa060, 0x7a7a8a, 0x8a4ac0];
   for (let i = 0; i < P.cables; i++) {
     const isTraced = i === P.traced;
@@ -280,14 +305,33 @@ export function makeCableTrace(cfg = {}, ctx) {
       new THREE.Vector3(2.3, y1, -0.6),
     ]);
     const geo = new THREE.TubeGeometry(curve, 48, isTraced ? 0.075 : 0.032, 8, false);
-    const m = new THREE.Mesh(geo, basic(isTraced ? P.tint : cols[i % cols.length]));
+    let m;
+    if (isTraced) {
+      // colour ramp along the run: deep blue where it leaves the panel, gold where it lands
+      const uvA = geo.attributes.uv, posA = geo.attributes.position, colA = [];
+      const c0 = new THREE.Color(0x2b6fd0), c1 = new THREE.Color(P.tint), c2 = new THREE.Color(0xffffff);
+      const tmp = new THREE.Color();
+      for (let k = 0; k < uvA.count; k++) {
+        const f = uvA.getX(k);
+        if (f < 0.5) tmp.copy(c0).lerp(c1, f * 2); else tmp.copy(c1).lerp(c2, (f - 0.5) * 0.55);
+        colA.push(tmp.r, tmp.g, tmp.b);
+      }
+      geo.setAttribute('color', new THREE.Float32BufferAttribute(colA, 3));
+      m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }));
+    } else {
+      m = new THREE.Mesh(geo, basic(cols[i % cols.length]));
+    }
     scene.add(m);
     if (isTraced) {
       scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 48, 0.115, 8, false),
         basic(P.tint, { transparent: true, opacity: 0.22 })));
       scene.add(glow(P.tint, 1.1, [0.2, 1.1, -0.6], 0.35));
+      // the dot that travels the run the film is talking about
+      dot = new THREE.Mesh(new THREE.SphereGeometry(0.085, 14, 12), new THREE.MeshBasicMaterial({ color: 0xfff3c4, toneMapped: false }));
+      scene.add(dot);
+      scene.add(glow(0xfff3c4, 0.9, [0, 0, 0], 0.3));
     }
-    cables.push({ m, isTraced });
+    cables.push({ m, isTraced, curve });
   }
   if (P.label) {
     const t = plate(P.label);
@@ -296,7 +340,13 @@ export function makeCableTrace(cfg = {}, ctx) {
   const cards = placeCast(scene, ctx, P.cast || {});
   function update(st) {
     const t = st.t || 0;
-    for (const c of cables) if (c.isTraced) c.m.material.emissiveIntensity = 0.35 + 0.35 * (0.5 + 0.5 * Math.sin(t * 3.2));
+    if (dot) {
+      const traced = cables.find((c) => c.isTraced);
+      const f = (st.progress ?? 1) >= 1 ? ((t * 0.34) % 1) : Math.min(1, (st.progress ?? 0) * 1.4);
+      const p3 = traced.curve.getPointAt(Math.max(0.001, Math.min(0.999, f)));
+      dot.position.copy(p3);
+      dot.scale.setScalar(1 + 0.15 * Math.sin(t * 9));
+    }
     for (const c of cards.list || []) c.update && c.update(st);
   }
   return { scene, cards, update, anchors: { panel: [-2.2, 1.9, -0.6], machine: [2.3, 1.5, -0.6] } };

@@ -148,15 +148,21 @@ export function makeDesk(cfg = {}, ctx) {
       if (SC.mode === 'order') drawOrder(T, cue);
       else scr.draw((g, w, h) => {
         g.fillStyle = '#141a24'; g.fillRect(0, 0, w, h);
-        g.fillStyle = '#26334d'; g.fillRect(0, 0, w, 110); g.fillStyle = '#ffffff'; g.font = `62px ${FONT}`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText(SC.title, 40, 58);
-        g.textAlign = 'right'; g.font = `44px ${HAND}`; g.fillText(SC.time, w - 40, 58);
+        g.fillStyle = '#26334d'; g.fillRect(0, 0, w, 110); g.fillStyle = '#ffffff'; g.font = `62px ${FONT}`; g.textBaseline = 'middle'; g.textAlign = 'left';
+        // a header with no declared word is a content bar, not a blank: a screen must read as a screen
+        if (SC.title) g.fillText(SC.title, 40, 58); else { g.fillStyle = '#dfe8f6'; g.fillRect(40, 34, 210, 34); }
+        g.textAlign = 'right'; g.font = `44px ${HAND}`;
+        if (SC.time) g.fillText(SC.time, w - 40, 58); else { g.fillStyle = '#9fb0c8'; g.fillRect(w - 190, 40, 150, 24); }
         const rows = 9;
         for (let i = 0; i < rows; i++) {
           const y = 130 + i * 74;
           g.fillStyle = i === 0 && Math.floor(T * 12) % 2 ? '#4a3a12' : (i % 2 ? '#1c2432' : '#202a3a'); g.fillRect(20, y, w - 40, 66);
           g.fillStyle = '#d92a20'; g.beginPath(); g.arc(56, y + 33, 12, 0, Math.PI * 2); g.fill();
-          g.fillStyle = '#c8d4e6'; g.font = `40px ${HAND}`; g.textAlign = 'left'; { if (SC.sender) g.fillText(SC.sender, 90, y + 35); }
-          g.fillStyle = '#ff5a4a'; g.font = `42px ${FONT}`; { if (SC.subject) g.fillText(SC.subject, 320, y + 36); }
+          g.fillStyle = '#c8d4e6'; g.font = `40px ${HAND}`; g.textAlign = 'left';
+          // unlabelled rows carry abstract sender and subject bars of unequal width: content, never a hole
+          if (SC.sender) g.fillText(SC.sender, 90, y + 35); else { g.fillStyle = '#8fa2bd'; g.fillRect(90, y + 20, [92, 120, 74, 138, 104, 88, 126, 96, 112][i % 9], 24); }
+          if (SC.subject) { g.fillStyle = '#ff5a4a'; g.font = `42px ${FONT}`; g.fillText(SC.subject, 320, y + 36); }
+          else { g.fillStyle = i === 0 ? '#ff8a7a' : '#5d6b82'; g.fillRect(320, y + 20, [520, 430, 610, 480, 560, 400, 640, 450, 500][i % 9], 26); }
         }
         // the unread counter badge, shaking as it climbs
         g.save(); g.translate(w - 170 + (shake ? Math.sin(T * 60) * 6 : 0), h - 150 + (shake ? Math.cos(T * 55) * 5 : 0)); const pulse = shake ? 1 + 0.06 * Math.sin(T * 30) : 1; g.scale(pulse, pulse);
