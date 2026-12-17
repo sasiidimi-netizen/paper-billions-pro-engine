@@ -95,6 +95,37 @@ def to_wav(src: str, dst: str, sr: int = 44100) -> None:
     subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-i", src, "-ac", "1", "-ar", str(sr),
                     "-c:a", "pcm_s16le", dst], check=True)
 
+def trim_silence(path: str, sr: int = 44100, thresh: float = 0.006, pad_ms: int = 50) -> None:
+    """Cut the silence the synthesiser pads around a clip, keeping a small pad.
+
+    edge-tts leaves a few hundred milliseconds of silence at each end of every clip. The assembler then adds the
+    script's own gap on top of it, so a 180 ms gap became 700-1600 ms and a third of a 44 s film was dead air.
+    Trimming here makes the gap in the film the gap the script asked for.
+    """
+    import wave, array
+    with wave.open(path, "rb") as r:
+        sr0, ch, n = r.getframerate(), r.getnchannels(), r.getnframes()
+        raw = array.array("h"); raw.frombytes(r.readframes(n))
+    if not raw:
+        return
+    if ch > 1:
+        raw = array.array("h", raw[0::ch])
+    peak = max(abs(v) for v in raw) or 1
+    thr = max(thresh * 32768.0, peak * 0.02)
+    i0, i1 = 0, len(raw) - 1
+    while i0 < i1 and abs(raw[i0]) < thr:
+        i0 += 1
+    while i1 > i0 and abs(raw[i1]) < thr:
+        i1 -= 1
+    pad = int(sr0 * pad_ms / 1000)
+    i0, i1 = max(0, i0 - pad), min(len(raw) - 1, i1 + pad)
+    cut = raw[i0:i1 + 1]
+    if len(cut) == len(raw):
+        return
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr0)
+        w.writeframes(cut.tobytes())
+
 def dur_ms(path: str) -> int:
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                           "-of", "default=nw=1:nk=1", path], capture_output=True, text=True)
@@ -149,6 +180,7 @@ def main(argv=None):
             to_wav(str(mp3), str(wav))
         (out / "ssml" / f"{b['id']}.xml").write_text(
             ssml_document(b["text"], rate, pitch, voices["ssml"]["punchline_break_ms"] if b.get("prosody") == "reveal" else 0))
+        trim_silence(str(wav))
         files.append(str(wav))
         print(f"  tts {b['id']:8s} {vid:26s} {rate:>5s} {pitch:>6s} {dur_ms(str(wav)):6d}ms  {b['text'][:52]}")
 
