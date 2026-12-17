@@ -42,14 +42,16 @@ function wallAndFloor(scene, o) {
   // a room's shadow side is lit by its own bounce: without it a chair under the table renders as an outline with
   // nothing inside it, which is the wireframe read. This is the room's fill, not a lift on the grade.
   scene.add(new THREE.AmbientLight(0x6a5a48, 0.34));
-  const wallT = canvasTex(512, 512, (g, w, h) => paint(g, w, h, o.wall, { top: o.wallTop || o.wall, bottom: o.wallBot || o.wall, seed: o.seed || 3, blotchAlpha: 0.35, blotches: 40 }), { repeat: [5, 2] });
-  scene.add(plane(14, 4.2, mat(0xffffff, { map: wallT.tex }), [0, 2.1, o.z ?? -3.2]));
+  const wallT = canvasTex(512, 512, (g, w, h) => paint(g, w, h, o.wall, { top: o.wallTop || o.wall, bottom: o.wallBot || o.wall, seed: o.seed || 3, blotchAlpha: 0.35, blotches: 40 }), { repeat: [17, 6] });
+  // the wall and the floor run far past the widest camera in a film: a room whose wall plane ends inside the
+  // frame is a set wall, and the frame then sees the edge of the world as a black wedge in the corner
+  scene.add(plane(48, 18, mat(0xffffff, { map: wallT.tex }), [0, 9, o.z ?? -3.2]));
   const floorT = canvasTex(512, 512, (g, w, h) => {
     paint(g, w, h, o.floor, { seed: (o.seed || 3) + 7 });
     g.strokeStyle = 'rgba(0,0,0,0.22)'; g.lineWidth = 4;
     for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(0, i * 85); g.lineTo(w, i * 85); g.stroke(); }
-  }, { repeat: [6, 6] });
-  scene.add(plane(14, 12, mat(0xffffff, { map: floorT.tex }), [0, 0, 0], [-Math.PI / 2, 0, 0]));
+  }, { repeat: [17, 17] });
+  scene.add(plane(48, 48, mat(0xffffff, { map: floorT.tex }), [0, 0, 0], [-Math.PI / 2, 0, 0]));
 }
 function cityBokeh(scene, n, seed, area, o = {}) {
   const R = rng(seed), out = [];

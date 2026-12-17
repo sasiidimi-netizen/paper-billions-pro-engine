@@ -25,6 +25,36 @@ import beatnum as NUM
 # ---------------------------------------------------------------- set table
 # Every set here places cast members and has a foreground group, so no shot is an empty room.
 # cam: (pos, look, fov) for a medium two-shot; close-ups are derived from it.
+# The metaphor templates in engine/js/sets/metaphors.js. They carry no foreground group and no stock cast of their
+# own: a template is a shape the narration calls for, not a room with people in it.
+METAPHOR_META = {
+    "metaphor_tankflow":   {"cast": {}, "cam": ([0.0, 1.55, 3.55], [0, 1.15, 0.0], 46), "fg": None},
+    "metaphor_papertower": {"cast": {}, "cam": ([0.0, 1.5, 3.4], [0, 1.05, 0.0], 46), "fg": None},
+    "metaphor_clubdoor":   {"cast": {}, "cam": ([0.0, 1.6, 3.6], [0, 1.35, -0.6], 48), "fg": None},
+    "metaphor_tornsplit":  {"cast": {}, "cam": ([0.0, 1.5, 3.3], [0, 1.2, -0.3], 46), "fg": None},
+    "metaphor_cabletrace": {"cast": {}, "cam": ([0.0, 1.5, 3.4], [0, 1.1, -0.4], 46), "fg": None},
+}
+
+# A metaphor answers a narration pattern, and only that pattern. The words are what a beat says, not what a
+# company's story says: a film that matches nothing gets a plain room rather than a metaphor shoehorned in.
+METAPHOR_RULES = [
+    ("metaphor_tankflow", ("flow", "flows", "flowed", "drain", "drains", "drained", "fill", "fills", "filled",
+                           "empty", "empties", "emptied", "pour", "poured", "leak", "leaks", "leaked", "tank",
+                           "reservoir", "run dry", "runs dry", "supply")),
+    ("metaphor_papertower", ("pile", "piles", "piled", "stack", "stacks", "stacked", "debt", "debts", "owe",
+                             "owed", "owes", "scale", "scales", "scaled", "weigh", "weighs", "mountain of",
+                             "grows", "grew", "growth", "the number", "a number", "the figure", "the sum",
+                             "more of it", "more and more", "bigger", "adds up", "added up")),
+    ("metaphor_clubdoor", ("gate", "gated", "blacklist", "blacklisted", "ban", "bans", "banned", "door", "entry",
+                           "admit", "admitted", "refuse", "refused", "barred", "locked out", "members only")),
+    ("metaphor_tornsplit", ("split", "splits", "split in two", "compare", "compared", "versus", "before and after",
+                            "two halves", "divide", "divided", "half", "halves", "cut in two")),
+    ("metaphor_cabletrace", ("trace", "traces", "traced", "network", "route", "routes", "routed", "wire", "wires",
+                             "wiring", "follow the line", "follow the money", "trail", "chain", "thread",
+                             "led to", "leads to", "where it came from", "connected", "connection")),
+]
+METAPHOR_CAP = 0.18          # a metaphor is punctuation, not a room the film lives in
+
 SETS = {
     "desk": {"cast": {"dot": {"pos": [-0.2, 0, 0.3], "worldH": 1.52}}, "cam": ([0.15, 1.34, 2.35], [0, 1.12, 0.15], 44), "fg": "deskFgWide"},
     "den": {"cast": {"dot": {"pos": [-0.55, 0, -0.55], "worldH": 1.62}, "gus": {"pos": [0.62, 0, -0.75], "worldH": 1.78}}, "cam": ([0.05, 1.52, 3.05], [0, 1.2, -0.35], 46), "fg": "denFgTwo"},
@@ -336,12 +366,34 @@ def dodge_heads(shots, sets_cfg, W=1920, H=1080):
     return moved
 
 
-def pick_set(text, room, prev, used, family=None, ban=()):
+for _k, _v in METAPHOR_META.items():
+    SETS.setdefault(_k, _v)
+
+
+def pick_metaphor(text, used_names):
+    """The metaphor a beat's own words call for, or None. Matching nothing is a valid, common answer."""
+    low = " " + (text or "").lower() + " "
+    best = None
+    for name, keys in METAPHOR_RULES:
+        if name in used_names:
+            continue
+        hits = sum(1 for k in keys if (" %s " % k) in low or (" %ss " % k) in low)
+        if hits and (best is None or hits > best[1]):
+            best = (name, hits)
+    return best[0] if best else None
+
+
+def pick_set(text, room, prev, used, family=None, ban=(), allow_metaphor=False):
     """(set, forced): forced means the beat's own words pulled it there.
 
     ban holds the sets used in the last two shots: a set that comes back after one shot between reads as a
     loop, so it is skipped unless the family has nothing else left."""
     low = (text or "").lower()
+    if allow_metaphor:
+        # a metaphor is chosen before the room, because it replaces the room for that beat
+        m = pick_metaphor(text, used)
+        if m and m != prev:
+            return m, True
     if family:
         free = [s2 for s2 in family if s2 not in ban] or list(family)
         for keys, s2 in KEYWORD_SETS:
@@ -595,7 +647,14 @@ def main(argv=None):
 
         text = sh.get("subtitle") or ""
         ban = {b.get("set") for b in shots[-3:-1] if b.get("set")}
-        setname, forced = pick_set(text, sh.get("room"), prev_set, sets_used, family, ban)
+        # a metaphor is allowed only while the film has spent less than METAPHOR_CAP of its picture shots on
+        # them, and never two shots running: one image, then back to the rooms
+        pic_so_far = max(1, len([b for b in shots if b.get("set")]))
+        metaphor_used = [b.get("set") for b in shots if (b.get("set") or "").startswith("metaphor_")]
+        allow_metaphor = (len(metaphor_used) < max(1, int(pic_so_far * METAPHOR_CAP))
+                          and not (prev_set or "").startswith("metaphor_"))
+        setname, forced = pick_set(text, sh.get("room"), prev_set, sets_used, family, ban,
+                                   allow_metaphor=allow_metaphor)
         set_text.setdefault(setname, []).append(text)
         for r_ in cast_builder.roles_in(text):
             slot = set_roles.setdefault(setname, {})
@@ -797,7 +856,7 @@ def main(argv=None):
                        "x": 110, "y": 165, "size": 62}
         brief = {"id": sh["id"], "set": setname, "start": round(s0, 3), "beat": f"act{sh.get('act', 1)}",
                  "cam": cam, "move": move_for(_planned(sh.get("camera") or {}, pic_i), i),
-                 "fg": [SETS[setname]["fg"]], "armW": {w: (1.9 if framing == "close" else 2.7) for w in subjects},
+                 "fg": [SETS[setname]["fg"]] if SETS[setname].get("fg") else [], "armW": {w: (1.9 if framing == "close" else 2.7) for w in subjects},
                  "preset": preset, "mood": mood,
                  "grade": dict(MOODS[mood])}
         _tr = TRANSITIONS.get(sh.get("transition") or "cut")

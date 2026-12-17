@@ -63,7 +63,8 @@ def main():
     out = os.path.join(proj, "out")
     os.makedirs(os.path.join(out, "timeline"), exist_ok=True)
     os.makedirs(os.path.join(out, "audio"), exist_ok=True)
-    stages = ["research", "facts", "tts", "director", "briefs", "voice", "sectionqa", "figcheck", "mouths", "mix", "render", "encode", "checks"] \
+    stages = ["research", "facts", "tts", "director", "briefs", "visualqa", "voice", "sectionqa", "figcheck", "mouths",
+              "mix", "render", "encode", "checks"] \
         if a.stages == "all" else [s.strip() for s in a.stages.split(",")]
     py = lambda *x: [PY, *x]
 
@@ -73,7 +74,7 @@ def main():
             run(py(os.path.join(TOOLS, "factcheck.py"), "--project", proj))
         elif st == "sectionqa":
             # per-section still QA: every shot in every section gets one frame measured before the voice is cut
-            run(py(os.path.join(TOOLS, "section_qa.py"), "--project", proj, "--section", "all"), allow_fail=True)
+            run(py(os.path.join(TOOLS, "section_qa.py"), "--project", proj, "--section", "all"))
         elif st == "research":
             if a.script:
                 # authored script: validate it and skip research completely
@@ -104,6 +105,13 @@ def main():
         elif st == "figcheck":
             # the geometry check: a figure inside a plant or buried in a box is a failed shot, not a look
             run(["node", os.path.join(TOOLS, "figcheck.mjs"), "--project", proj])
+        elif st == "visualqa":
+            # the resolved cut has to exist before the checks can measure it: resolve it from the briefs first
+            if not os.path.exists(os.path.join(out, "timeline", "shots.json")):
+                run(["node", os.path.join(TOOLS, "resolve_shots.mjs"), proj])
+            # the gate the film has to pass before anyone sees it. Data level first: a build that fails here is
+            # wrong before a single frame is rendered, so it stops here rather than after a 20-minute render.
+            run(py(os.path.join(TOOLS, "visual_qa.py"), proj))
         elif st == "voice":
             run(py(os.path.join(TOOLS, "make_voice_timeline.py"), proj))
         elif st == "mouths":
@@ -130,8 +138,10 @@ def main():
         elif st == "encode":
             run(py(os.path.join(TOOLS, "encode.py"), proj, "--fps", str(a.fps)))
         elif st == "checks":
-            run(py(os.path.join(TOOLS, "editcheck.py"), proj), allow_fail=True)
-            run(py(os.path.join(TOOLS, "audiocheck.py"), proj, os.path.join(out, "film.mp4")), allow_fail=True)
+            # every check in this stage can stop the build: a check that cannot fail is not a check
+            run(py(os.path.join(TOOLS, "editcheck.py"), proj))
+            run(py(os.path.join(TOOLS, "audiocheck.py"), proj, os.path.join(out, "film.mp4")))
+            run(py(os.path.join(TOOLS, "visual_qa.py"), proj, "--video", os.path.join(out, "film.mp4")))
             fr = os.path.join(out, "frames")
             stills = sorted(f for f in os.listdir(fr) if f.endswith(".jpg")) if os.path.isdir(fr) else []
             pick = stills[::max(1, len(stills) // 6)][:6]
