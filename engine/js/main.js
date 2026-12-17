@@ -339,6 +339,84 @@ async function main() {
     return { shot: sh.id };
   }
 
+  // ---- the geometry check. A slot is solved for a body, and the body can change (a generated figure, a new
+  // pose, a set dressed differently), so the result is measured rather than assumed: for every figure in the
+  // shot, is the head, the torso and the legs each visible above whatever the set puts in front of them, does
+  // the body box cut into furniture, and is every word the set paints entirely inside the frame.
+  const _b3 = (o) => new THREE.Box3().setFromObject(o);
+  window.inspectFrame = (f) => {
+    renderFrame(f);
+    const sh = TL.shots.find((s) => f >= s.f0 && f < s.f1) || TL.shots[0];
+    const S = sets[sh.set];
+    const cards = (S && S.cards) || {};
+    const figRoots = new Set(Object.values(cards).map((c) => c.group));
+    const inFigure = (o) => { for (let n = o; n; n = n.parent) if (figRoots.has(n)) return true; return false; };
+    const furniture = [];
+    if (S && S.scene) S.scene.traverse((o) => {
+      if (!o.isMesh || inFigure(o)) return;
+      if (o.userData && (o.userData.hull || o.userData.noInk && o.geometry && o.geometry.type === 'PlaneGeometry')) return;
+      // light, glow, glass and shadow are not furniture: they never hide a body, and a light cone's box would
+      // swallow the figure standing in it
+      const m = o.material;
+      if (!m || m.transparent || (m.opacity != null && m.opacity < 0.999) || m.depthWrite === false) return;
+      const b = _b3(o), sz = b.getSize(new THREE.Vector3());
+      if (sz.x > 14 || sz.y > 14 || sz.z > 14) return;       // floor, walls, backdrop: the room itself
+      furniture.push({ b, o });
+    });
+    const ray = new THREE.Raycaster();
+    const figures = [];
+    for (const [cid, card] of Object.entries(cards)) {
+      const g = card.group; if (!g || !g.visible) continue;
+      const p = new THREE.Vector3(); g.getWorldPosition(p);
+      const h = (g.userData && g.userData.worldH) || (card.mesh?.geometry?.parameters?.height) || 1.6;
+      const parts = { head: 0.93, chest: 0.70, hips: 0.50, knees: 0.28 };
+      const seen = {};
+      for (const [name, u] of Object.entries(parts)) {
+        const target = new THREE.Vector3(p.x, h * u, p.z);
+        const dir = target.clone().sub(camera.position); const dist = dir.length(); dir.normalize();
+        ray.set(camera.position, dir); ray.far = dist - 0.02; ray.near = 0;
+        const hits = ray.intersectObjects(furniture.map((x) => x.o), false).filter((q) => q.distance < dist - 0.02);
+        seen[name] = hits.length === 0;
+      }
+      const bb = _b3(g).expandByScalar(-0.03);
+      const figVol = Math.max(1e-6, (bb.max.x - bb.min.x) * (bb.max.y - bb.min.y) * (bb.max.z - bb.min.z));
+      // a body can share a sliver of space with a desk it stands at; it is inside furniture when the middle of the
+      // body is inside a box, or when a box takes most of the body's own volume
+      const centre = new THREE.Vector3(p.x, h * 0.5, p.z);
+      const centreInside = furniture.some((x) => x.b.containsPoint(centre));
+      let worstOverlap = 0;
+      for (const x of furniture) {
+        if (!x.b.intersectsBox(bb)) continue;
+        const i = bb.clone().intersect(x.b), sz = i.getSize(new THREE.Vector3());
+        worstOverlap = Math.max(worstOverlap, (sz.x * sz.y * sz.z) / figVol);
+      }
+      // what blocks the hips: a box whose top is at table height means the figure is standing behind a table
+      let hipBlockerTop = null;
+      if (!seen.hips) {
+        const target = new THREE.Vector3(p.x, h * 0.5, p.z);
+        const dir = target.clone().sub(camera.position); const dist = dir.length(); dir.normalize();
+        ray.set(camera.position, dir); ray.far = dist - 0.02;
+        const hit = ray.intersectObjects(furniture.map((x) => x.o), false).find((q) => q.distance < dist - 0.02);
+        if (hit) hipBlockerTop = +_b3(hit.object).max.y.toFixed(2);
+      }
+      figures.push({ id: cid, worldH: +h.toFixed(2), visible: seen,
+                     hidden: Object.entries(seen).filter(([, v]) => !v).map(([k]) => k),
+                     centreInside, overlap: +worstOverlap.toFixed(2), hipBlockerTop });
+    }
+    const signs = [];
+    if (S && S.scene) S.scene.traverse((o) => {
+      if (!o.userData || !o.userData.setSign) return;
+      const b = _b3(o);
+      let outside = 0, worst = 0;
+      for (let i = 0; i < 8; i++) {
+        const v = new THREE.Vector3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).project(camera);
+        const over = Math.max(Math.abs(v.x) - 1, Math.abs(v.y) - 1);
+        if (over > 0) { outside++; worst = Math.max(worst, over); }
+      }
+      signs.push({ text: o.userData.setSign, outside, worst: +worst.toFixed(3) });
+    });
+    return { frame: f, shot: sh.id, set: sh.set || null, figures, signs };
+  };
   window.renderFrame = renderFrame;
   window.__total = TL.total;
   window.__shots = TL.shots.map((s) => ({ id: s.id, start: s.start, end: s.end, f0: s.f0, f1: s.f1, type: s.type || 'pic', set: s.set || null, move: s.move || null }));

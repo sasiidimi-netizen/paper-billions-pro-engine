@@ -63,7 +63,7 @@ def main():
     out = os.path.join(proj, "out")
     os.makedirs(os.path.join(out, "timeline"), exist_ok=True)
     os.makedirs(os.path.join(out, "audio"), exist_ok=True)
-    stages = ["research", "facts", "tts", "director", "briefs", "voice", "sectionqa", "mouths", "mix", "render", "encode", "checks"] \
+    stages = ["research", "facts", "tts", "director", "briefs", "voice", "sectionqa", "figcheck", "mouths", "mix", "render", "encode", "checks"] \
         if a.stages == "all" else [s.strip() for s in a.stages.split(",")]
     py = lambda *x: [PY, *x]
 
@@ -101,6 +101,9 @@ def main():
             # sections are written every time: the section QA and any single-section rebuild read them
             run(py(os.path.join(PIPE, "4_shot_briefs.py"), "--timeline", os.path.join(out, "timeline.json"),
                    "--project", proj, "--size", size, "--split-sections"))
+        elif st == "figcheck":
+            # the geometry check: a figure inside a plant or buried in a box is a failed shot, not a look
+            run(["node", os.path.join(TOOLS, "figcheck.mjs"), "--project", proj])
         elif st == "voice":
             run(py(os.path.join(TOOLS, "make_voice_timeline.py"), proj))
         elif st == "mouths":

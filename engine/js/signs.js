@@ -84,6 +84,7 @@ export function placeSigns(list) {
     const w = s.w ?? 1.2, h = s.h ?? 0.3;
     const sign = s.board === false ? makeSign(text, { w, h, ink: s.ink, bg: s.bg })
       : signBoard(text, { w, h, post: s.post !== false, board: s.boardColor, ink: s.ink, bg: s.bg });
+    sign.userData.setSign = text;          // the geometry check finds set text by this tag
     sign.position.set(s.x ?? 0, s.y ?? 1.55, s.z ?? -2.2);
     sign.rotation.y = s.rotY ?? 0;
     g.add(sign);
