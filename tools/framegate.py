@@ -107,7 +107,18 @@ def check_text(entries):
     return fails
 
 
-def still_mean_luma(png):
+def content_box(img, desc):
+    """The picture inside the letterbox bars. A bar is black by design, so measuring the whole frame would read a
+    0.128-per-side letterbox as a quarter of the frame gone dark and fail a perfectly lit picture."""
+    bar = 0.128 if not desc else desc.get("letterbox", 0.128)
+    if not bar:
+        return img
+    h = img.size[1]
+    top = int(round(h * float(bar)))
+    return img.crop((0, top, img.size[0], h - top))
+
+
+def still_mean_luma(png, desc=None):
     """Mean luma of a still under both weightings.
 
     BT.601 (0.299/0.587/0.114) is what the engine's shaders and the rest of these tools use; BT.709
@@ -117,7 +128,8 @@ def still_mean_luma(png):
     """
     import numpy as np
     from PIL import Image
-    a = np.asarray(Image.open(png).convert("RGB"), dtype=float) / 255.0
+    img = content_box(Image.open(png).convert("RGB"), desc)
+    a = np.asarray(img, dtype=float) / 255.0
     l601 = 0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2]
     l709 = 0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]
     return float(l601.mean()), float(l709.mean())
@@ -148,12 +160,12 @@ def check_still(png, desc_path):
             desc = json.load(open(desc_path))
         except Exception as e:
             return ["LUMA: cannot read description %s (%s), so the band cannot be certified" % (desc_path, e)]
-    m601, m709 = still_mean_luma(png)
+    m601, m709 = still_mean_luma(png, desc)
     dark = declares_dark(desc)
     lo = min(m601, m709)
     hi = max(m601, m709)
     ok = (lo >= LUMA_FLOOR or (dark and lo >= LUMA_DARK_FLOOR)) and hi <= LUMA_CEIL
-    print("  luma  %s  bt601 mean %.4f  bt709 mean %.4f  band %.2f-%.2f%s"
+    print("  luma  %s  bt601 mean %.4f  bt709 mean %.4f  band %.2f-%.2f%s  (measured inside the letterbox)"
           % (os.path.basename(png), m601, m709, LUMA_FLOOR, LUMA_CEIL, "  (declared dark)" if dark else ""))
     if not ok:
         if dark and lo < LUMA_DARK_FLOOR:

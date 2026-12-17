@@ -32,7 +32,10 @@ async function main() {
   document.getElementById('gl').style.width = W + 'px'; document.getElementById('gl').style.height = H + 'px';
   document.body.style.width = W + 'px'; document.body.style.height = H + 'px';
   const ov = ovc.getContext('2d');
-  ov.setTransform(W / 1920, 0, 0, H / 1080, 0, 0);
+  // letterbox: 0.128 per side is 2.39:1 inside a 16:9 still. The overlay is mapped into the content box so any text
+  // is composed inside the picture, and framegate measures the content box only.
+  const LB = desc.letterbox ?? 0.128;
+  ov.setTransform(W / 1920, 0, 0, (H * (1 - 2 * LB)) / 1080, 0, H * LB);
   const C = makeResolver(palette);
   const css = (ref) => '#' + C(ref, 'overlay text').toString(16).padStart(6, '0');
 
@@ -56,10 +59,10 @@ async function main() {
               ...(desc.grade || {}) };
   const grade = new ShaderPass({
     uniforms: { tDiffuse: { value: null }, lift: { value: G.lift }, warm: { value: G.warm }, sat: { value: G.sat }, gam: { value: G.gam },
-                con: { value: G.con }, vig: { value: G.vig }, flrMin: { value: G.flrMin }, scurve: { value: G.scurve },
+                con: { value: G.con }, vig: { value: G.vig }, flrMin: { value: G.flrMin }, scurve: { value: G.scurve }, bar: { value: LB },
                 flrTint: { value: new THREE.Vector3(0.012, 0.013, 0.018) }, aspect: { value: W / H } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-    fragmentShader: `uniform sampler2D tDiffuse; uniform float lift, warm, sat, vig, aspect, gam, con, flrMin, scurve; uniform vec3 flrTint; varying vec2 vUv;
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float lift, warm, sat, vig, aspect, gam, con, flrMin, scurve, bar; uniform vec3 flrTint; varying vec2 vUv;
       vec3 shoulder(vec3 x){ float k = 0.8; vec3 s = k + (1.0 - k) * 0.78 * (1.0 - exp(-(x - k) / ((1.0 - k) * 0.78))); return mix(x, s, step(k, x)); }
       // a filmic S: the toe and the shoulder steepen together, so the blacks go to black and the lit side keeps its
       // separation. Applied before the lift, which is why a dark frame can hold a true black at all.
@@ -74,6 +77,7 @@ async function main() {
         c = lift + c * (1.0 - lift);
         float lm = max(max(c.r, c.g), c.b);
         if (lm < flrMin) c = (lm > 0.002) ? c * (flrMin / lm) : flrTint;
+        if (bar > 0.0 && (vUv.y < bar || vUv.y > 1.0 - bar)) c = vec3(0.0);
         gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0); }`,
   });
   composer.addPass(grade);

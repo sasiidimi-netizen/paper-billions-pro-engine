@@ -1,0 +1,32 @@
+{
+ "shots": [
+  {
+   "id": "c1",
+   "type": "card",
+   "start": 0.0,
+   "set": "room",
+   "segs": [
+    [
+     "Two roommates could not pay the rent.",
+     0.0,
+     2.4
+    ]
+   ],
+   "cam": {
+    "pos": [
+     0.75,
+     1.42,
+     1.15
+    ],
+    "look": [
+     0.0,
+     1.02,
+     -3.4
+    ],
+    "fov": 42
+   },
+   "mood": "warm_amber"
+  }
+ ],
+ "end": 2.4
+}

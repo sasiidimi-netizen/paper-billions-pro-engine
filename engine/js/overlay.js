@@ -53,23 +53,36 @@ export function typingCard(g, segs, T, o = {}) {
   // black here is what put 7.33 seconds of black in a 42.8 second film, because the room behind it was already
   // rendered and this fill covered it.
   if (o.backdrop !== false) { g.fillStyle = '#000000'; g.fillRect(0, 0, W, H); }
-  let size = o.size || 124;
-  g.font = `${size}px ${HAND}`; g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  // THE BRUSH ALPHABET, not a font. A card is lettered the same way a sign board is, so the film has one hand in it.
+  // The type is laid out by measuring the ink width of each word (brushTextWidth) and revealed character by
+  // character as the voice says it, exactly as the font version did.
+  let size = o.size || 118;
+  const maxW = W * 0.86;
   const full = segs.map((s) => s[0]).join('').trim();
-  // never let a line run off the frame: shrink the type until the chosen layout fits
-  while (size > 60 && Math.max(...layout(g, full, W * 0.86).map((l) => g.measureText(l).width)) > W * 0.86) { size -= 6; g.font = `${size}px ${HAND}`; }
-  let shown = 0;
-  let acc = 0;
+  const words = full.split(/\s+/).filter(Boolean);
+  const wrap = (sz) => {
+    const lines = []; let cur = '';
+    for (const w of words) {
+      const t = cur ? cur + ' ' + w : w;
+      if (cur && brushTextWidth(t, sz) > maxW) { lines.push(cur); cur = w; } else cur = t;
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  };
+  let lines = wrap(size);
+  while (size > 60 && lines.some((l) => brushTextWidth(l, size) > maxW)) { size -= 6; lines = wrap(size); }
+  let shown = 0, acc = 0;
   for (const [txt, t0, t1] of segs) { if (T < t0) break; const u = clamp((T - t0) / Math.max(0.05, t1 - t0)); shown = acc + Math.ceil(u * txt.length); acc += txt.length; if (u < 1) break; }
-  const lines = layout(g, full, W * 0.86);
-  const lh = size * 1.12, y0 = H * 0.47 - (lines.length - 1) * lh / 2 + size * 0.3;
+  const lh = size * 1.30, y0 = H * 0.47 - (lines.length - 1) * lh / 2 + size * 0.3;
+  const fill = o.fill || '#f6f6f4';
   let used = 0;
-  g.fillStyle = '#f6f6f4';
   lines.forEach((ln, i) => {
-    const lw = g.measureText(ln).width, x = W / 2 - lw / 2;
     const vis = Math.max(0, Math.min(ln.length, shown - used));
-    g.fillText(ln.slice(0, vis), x, y0 + i * lh);
     used += ln.length + 1;
+    if (vis <= 0) return;
+    const part = ln.slice(0, vis);
+    const x = W / 2 - brushTextWidth(ln, size) / 2;
+    brushWord(g, part, x, y0 + i * lh, size, fill, { seed: 11 + i, weight: 0.155 });
   });
 }
 export function chapterCard(g, text, size = 136) {

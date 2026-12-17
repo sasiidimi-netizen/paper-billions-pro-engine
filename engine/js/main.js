@@ -141,7 +141,12 @@ async function main() {
   const glEl = document.getElementById('gl'); glEl.style.width = W + 'px'; glEl.style.height = H + 'px';
   document.body.style.width = W + 'px'; document.body.style.height = H + 'px';
   const ov = ovc.getContext('2d');
-  ov.setTransform(W / 1920, 0, 0, H / 1080, 0, 0);
+  // LETTERBOX. 0.128 of the frame height per side leaves 2.39:1 inside a 16:9 render, which is the reference's frame.
+  // The bars are drawn in the grade pass (pure black, ungraded) and the overlay is mapped into the content box, so a
+  // typing card is composed inside the picture instead of across the bars. A shot may override with "letterbox".
+  const LB = P.letterbox ?? 0.128;
+  const setOvTransform = (lb) => ov.setTransform(W / 1920, 0, 0, (H * (1 - 2 * lb)) / 1080, 0, H * lb);
+  setOvTransform(LB);
 
   // cast designs: a design can be literal, or {"bgPerson": [index, front]} for a generated extra
   const design = (id) => { const d = CAST[id].design; return d.bgPerson ? { ...bgPerson(...d.bgPerson), ...(d.override || {}) } : d; };
@@ -313,9 +318,9 @@ async function main() {
   const G = { sat: 1.35, satClose: 1.45, vig: 0.26, vigClose: 0.34, warm: 0.035, lift: 0.13, flrMin: 0.075,
               scurve: 0.35, flrTint: [0.075, 0.068, 0.060], ...(P.grade || {}) };
   const grade = new ShaderPass({
-    uniforms: { tDiffuse: { value: null }, lift: { value: 0.13 }, warm: { value: 0 }, sat: { value: 1.35 }, gam: { value: 1.12 }, con: { value: 1.08 }, vig: { value: 0.26 }, flrMin: { value: 0.075 }, scurve: { value: 0.35 }, flrTint: { value: new THREE.Vector3(0.075, 0.068, 0.060) }, aspect: { value: W / H } },
+    uniforms: { tDiffuse: { value: null }, lift: { value: 0.13 }, warm: { value: 0 }, sat: { value: 1.35 }, gam: { value: 1.12 }, con: { value: 1.08 }, vig: { value: 0.26 }, flrMin: { value: 0.075 }, scurve: { value: 0.35 }, bar: { value: 0.128 }, flrTint: { value: new THREE.Vector3(0.075, 0.068, 0.060) }, aspect: { value: W / H } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-    fragmentShader: `uniform sampler2D tDiffuse; uniform float lift, warm, sat, vig, aspect, gam, con, flrMin, scurve; uniform vec3 flrTint; varying vec2 vUv;
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float lift, warm, sat, vig, aspect, gam, con, flrMin, scurve, bar; uniform vec3 flrTint; varying vec2 vUv;
       vec3 shoulder(vec3 x){ float k = 0.8; vec3 s = k + (1.0 - k) * 0.78 * (1.0 - exp(-(x - k) / ((1.0 - k) * 0.78))); return mix(x, s, step(k, x)); }
       vec3 scurveOf(vec3 x, float k){ vec3 s = x * x * (3.0 - 2.0 * x); return mix(x, s, k); }
       void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb;
@@ -331,6 +336,8 @@ async function main() {
         // black and leaving its outline hanging in nothing. A true black takes the mood's dim tint instead.
         float lm = max(max(c.r, c.g), c.b);
         if (lm < flrMin) c = (lm > 0.002) ? c * (flrMin / lm) : flrTint;
+        // the bars are bars: nothing grades them, nothing lights them, nothing shows through them
+        if (bar > 0.0 && (vUv.y < bar || vUv.y > 1.0 - bar)) c = vec3(0.0);
         gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0); }`,
   });
   composer.addPass(grade);
@@ -508,6 +515,8 @@ async function main() {
     // a shot's grade is a whole look (the project's mood table), so every grade term is per shot, and a close-up
     // only lifts saturation and vignette relative to the shot's own values
     const SG = sh.grade || {};
+    const lb = sh.letterbox ?? LB;
+    grade.uniforms.bar.value = lb; setOvTransform(lb);
     // a shot that declares night or a dark interior is graded for it: no lift, no black floor, a closer vignette and a
     // harder S. Everything else keeps the band, and framegate still fails an undeclared dark frame.
     const shotDark = sh.dark === true || String(sh.mood || '').toLowerCase() === 'night';
