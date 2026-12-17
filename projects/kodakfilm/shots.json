@@ -148,12 +148,12 @@
    "cam": {
     "pos": [
      0.336,
-     1.666,
+     1.446,
      5.001
     ],
     "look": [
      0.0,
-     1.12,
+     1.32,
      0.15
     ],
     "fov": 52
@@ -200,7 +200,21 @@
     "x": 110,
     "y": 165,
     "size": 62
-   }
+   },
+   "camTuned": {
+    "pos": [
+     0.16,
+     1.38,
+     2.46
+    ],
+    "look": [
+     0.0,
+     1.32,
+     0.15
+    ],
+    "fov": 49
+   },
+   "framingFail": "s000: the fit moved the camera to 4.86m from a tuned 2.32m, 110% further than the room was framed for"
   },
   {
    "id": "s001",
@@ -210,13 +224,13 @@
    "beat": "act1",
    "cam": {
     "pos": [
-     -0.305,
-     1.53,
+     -0.155,
+     1.44,
      4.125
     ],
     "look": [
      -0.23,
-     0.96,
+     1.14,
      -0.9
     ],
     "fov": 53
@@ -253,20 +267,34 @@
     "obj_kodak",
     "painter"
    ],
-   "props2d": []
+   "props2d": [],
+   "camTuned": {
+    "pos": [
+     -0.38,
+     1.34,
+     2.45
+    ],
+    "look": [
+     -0.23,
+     1.14,
+     -0.9
+    ],
+    "fov": 50
+   },
+   "framingFail": "s001: the fit moved the camera to 5.03m from a tuned 3.36m, 50% further than the room was framed for"
   },
   {
    "set": "workshop",
    "text": "In 1975, a young engineer at Kodak built something strange: a camera with no film.",
    "cam": {
     "pos": [
-     -0.305,
-     1.53,
+     -0.155,
+     1.44,
      4.125
     ],
     "look": [
      -0.23,
-     0.96,
+     1.14,
      -0.9
     ],
     "fov": 53
@@ -308,7 +336,21 @@
      5.524
     ]
    ],
-   "size": 108
+   "size": 108,
+   "camTuned": {
+    "pos": [
+     -0.38,
+     1.34,
+     2.45
+    ],
+    "look": [
+     -0.23,
+     1.14,
+     -0.9
+    ],
+    "fov": 50
+   },
+   "framingFail": "s002: the fit moved the camera to 5.03m from a tuned 3.36m, 50% further than the room was framed for"
   },
   {
    "id": "s003",
@@ -363,7 +405,21 @@
     "executive2",
     "obj_kodak",
     "painter"
-   ]
+   ],
+   "camTuned": {
+    "pos": [
+     0.41,
+     1.44,
+     0.32
+    ],
+    "look": [
+     -0.87,
+     1.06,
+     -1.0
+    ],
+    "fov": 41
+   },
+   "framingFail": "s003: the fit moved the camera to 3.59m from a tuned 1.88m, 91% further than the room was framed for"
   },
   {
    "id": "s004",
@@ -374,12 +430,12 @@
    "cam": {
     "pos": [
      -0.247,
-     1.66,
+     1.6,
      4.36
     ],
     "look": [
      -0.13,
-     1.14,
+     1.34,
      0.2
     ],
     "fov": 56
@@ -421,7 +477,21 @@
     "engineer2",
     "executive2",
     "gus"
-   ]
+   ],
+   "camTuned": {
+    "pos": [
+     -0.22,
+     1.54,
+     3.4
+    ],
+    "look": [
+     -0.13,
+     1.34,
+     0.2
+    ],
+    "fov": 50
+   },
+   "framingFail": "s004: the fit moved the camera to 4.17m from a tuned 3.21m, 30% further than the room was framed for"
   },
   {
    "id": "s005",
@@ -431,13 +501,13 @@
    "beat": "act1",
    "cam": {
     "pos": [
-     0.19,
-     1.78,
+     0.04,
+     1.68,
      5.49
     ],
     "look": [
      0.1,
-     1.18,
+     1.38,
      0.6
     ],
     "fov": 54
@@ -474,7 +544,21 @@
     "executive2",
     "gus",
     "obj_kodak"
-   ]
+   ],
+   "camTuned": {
+    "pos": [
+     0.16,
+     1.58,
+     3.86
+    ],
+    "look": [
+     0.1,
+     1.38,
+     0.6
+    ],
+    "fov": 51
+   },
+   "framingFail": "s005: the fit moved the camera to 4.90m from a tuned 3.27m, 50% further than the room was framed for"
   },
   {
    "id": "s006",
@@ -527,7 +611,21 @@
     "dot",
     "engineer2",
     "executive2"
-   ]
+   ],
+   "camTuned": {
+    "pos": [
+     0.14,
+     1.72,
+     2.09
+    ],
+    "look": [
+     -0.29,
+     1.14,
+     0.2
+    ],
+    "fov": 40
+   },
+   "framingFail": "s006: the fit moved the camera to 4.20m from a tuned 2.02m, 107% further than the room was framed for"
   },
   {
    "id": "s008",
@@ -538,12 +636,12 @@
    "cam": {
     "pos": [
      0.41,
-     1.53,
+     1.44,
      4.125
     ],
     "look": [
      0.2,
-     0.96,
+     1.14,
      -0.9
     ],
     "fov": 53
@@ -578,7 +676,21 @@
     "executive2",
     "obj_kodak",
     "painter"
-   ]
+   ],
+   "camTuned": {
+    "pos": [
+     0.34,
+     1.34,
+     2.45
+    ],
+    "look": [
+     0.2,
+     1.14,
+     -0.9
+    ],
+    "fov": 50
+   },
+   "framingFail": "s008: the fit moved the camera to 5.04m from a tuned 3.36m, 50% further than the room was framed for"
   },
   {
    "set": "workshop",
@@ -586,12 +698,12 @@
    "cam": {
     "pos": [
      0.41,
-     1.53,
+     1.44,
      4.125
     ],
     "look": [
      0.2,
-     0.96,
+     1.14,
      -0.9
     ],
     "fov": 53
@@ -632,7 +744,21 @@
      20.81
     ]
    ],
-   "size": 108
+   "size": 108,
+   "camTuned": {
+    "pos": [
+     0.34,
+     1.34,
+     2.45
+    ],
+    "look": [
+     0.2,
+     1.14,
+     -0.9
+    ],
+    "fov": 50
+   },
+   "framingFail": "s009: the fit moved the camera to 5.04m from a tuned 3.36m, 50% further than the room was framed for"
   },
   {
    "id": "s010",
@@ -643,12 +769,12 @@
    "cam": {
     "pos": [
      -0.345,
-     1.614,
+     1.584,
      3.756
     ],
     "look": [
      -0.23,
-     1.2,
+     1.4,
      -0.35
     ],
     "fov": 55
@@ -686,7 +812,21 @@
     "engineer2",
     "executive2",
     "gus"
-   ]
+   ],
+   "camTuned": {
+    "pos": [
+     -0.33,
+     1.56,
+     3.22
+    ],
+    "look": [
+     -0.23,
+     1.4,
+     -0.35
+    ],
+    "fov": 49
+   },
+   "framingFail": "s010: the fit moved the camera to 4.11m from a tuned 3.57m, 15% further than the room was framed for"
   },
   {
    "id": "s011",
@@ -696,16 +836,16 @@
    "beat": "act1",
    "cam": {
     "pos": [
-     0.984,
-     1.588,
-     4.308
+     0.918,
+     1.446,
+     5.001
     ],
     "look": [
      0.18,
-     1.12,
+     1.32,
      0.15
     ],
-    "fov": 56
+    "fov": 50
    },
    "move": {
     "push": 0.05
@@ -740,7 +880,21 @@
     "executive1",
     "executive2",
     "obj_kodak"
-   ]
+   ],
+   "camTuned": {
+    "pos": [
+     0.46,
+     1.38,
+     2.46
+    ],
+    "look": [
+     0.18,
+     1.32,
+     0.15
+    ],
+    "fov": 50
+   },
+   "framingFail": "s011: the fit moved the camera to 4.91m from a tuned 2.33m, 111% further than the room was framed for"
   },
   {
    "id": "s012",
@@ -750,13 +904,13 @@
    "beat": "act1",
    "cam": {
     "pos": [
-     -0.27,
+     0.03,
      1.79,
      1.06
     ],
     "look": [
      0.28,
-     1.6,
+     1.8,
      -2.4
     ],
     "fov": 51
@@ -791,7 +945,20 @@
    "hide": [
     "engineer2",
     "executive2"
-   ]
+   ],
+   "camTuned": {
+    "pos": [
+     -0.27,
+     1.79,
+     1.06
+    ],
+    "look": [
+     0.28,
+     1.8,
+     -2.4
+    ],
+    "fov": 51
+   }
   },
   {
    "id": "s013",
@@ -843,7 +1010,20 @@
    "hide": [
     "engineer2",
     "executive2"
-   ]
+   ],
+   "camTuned": {
+    "pos": [
+     -0.3,
+     1.97,
+     -0.35
+    ],
+    "look": [
+     -0.13,
+     1.6,
+     -2.4
+    ],
+    "fov": 40
+   }
   },
   {
    "set": "court",
@@ -901,7 +1081,20 @@
      32.212
     ]
    ],
-   "size": 108
+   "size": 108,
+   "camTuned": {
+    "pos": [
+     -0.3,
+     1.97,
+     -0.35
+    ],
+    "look": [
+     -0.13,
+     1.6,
+     -2.4
+    ],
+    "fov": 40
+   }
   },
   {
    "id": "s015",
@@ -912,12 +1105,12 @@
    "cam": {
     "pos": [
      -0.575,
-     1.78,
+     1.68,
      5.49
     ],
     "look": [
      -0.29,
-     1.18,
+     1.38,
      0.6
     ],
     "fov": 54
@@ -954,7 +1147,21 @@
     "engineer2",
     "executive2",
     "obj_kodak"
-   ]
+   ],
+   "camTuned": {
+    "pos": [
+     -0.48,
+     1.58,
+     3.86
+    ],
+    "look": [
+     -0.29,
+     1.38,
+     0.6
+    ],
+    "fov": 51
+   },
+   "framingFail": "s015: the fit moved the camera to 4.91m from a tuned 3.27m, 50% further than the room was framed for"
   },
   {
    "id": "s016",
@@ -965,12 +1172,12 @@
    "cam": {
     "pos": [
      0.41,
-     1.78,
+     1.68,
      5.49
     ],
     "look": [
      0.2,
-     1.18,
+     1.38,
      0.6
     ],
     "fov": 55
@@ -1010,7 +1217,21 @@
     "executive2",
     "gus",
     "obj_kodak"
-   ]
+   ],
+   "camTuned": {
+    "pos": [
+     0.34,
+     1.58,
+     3.86
+    ],
+    "look": [
+     0.2,
+     1.38,
+     0.6
+    ],
+    "fov": 49
+   },
+   "framingFail": "s016: the fit moved the camera to 4.90m from a tuned 3.27m, 50% further than the room was framed for"
   }
  ],
  "end": 38.697

@@ -1,0 +1,193 @@
+{
+ "acting": {
+  "dotKeys": [
+   [
+    0.0,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    0.55,
+    "browWorried",
+    0.22,
+    "back"
+   ],
+   [
+    1.54,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    10.208,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    10.561,
+    "browUp",
+    0.22,
+    "back"
+   ],
+   [
+    11.096,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    11.766,
+    "sweatDrop",
+    0.22,
+    "back"
+   ],
+   [
+    12.845,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    22.555,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    23.105,
+    "facepalm",
+    0.22,
+    "back"
+   ],
+   [
+    24.158,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    24.828,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    27.605,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    35.786,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    36.336,
+    "doubleTake",
+    0.22,
+    "back"
+   ],
+   [
+    38.227,
+    "readScreen",
+    0.25,
+    "io"
+   ]
+  ],
+  "gusKeys": [
+   [
+    12.965,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    13.515,
+    "lookLeft",
+    0.22,
+    "back"
+   ],
+   [
+    15.294,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    33.111,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    33.661,
+    "browUp",
+    0.22,
+    "back"
+   ],
+   [
+    35.666,
+    "mugIdle",
+    0.25,
+    "io"
+   ]
+  ],
+  "techKeys": []
+ },
+ "shots": [
+  {
+   "id": "cal1",
+   "set": "workshop",
+   "text": "a bench",
+   "start": 0.0,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.0,
+     1.18,
+     2.45
+    ],
+    "look": [
+     0.0,
+     1.14,
+     -0.9
+    ],
+    "fov": 50
+   },
+   "move": {},
+   "fg": [],
+   "armW": {
+    "worker": 2.7
+   },
+   "preset": "wide",
+   "mood": "historical_sepia",
+   "grade": {
+    "warm": 0.055,
+    "sat": 0.72,
+    "lift": 0.018,
+    "gam": 1.06,
+    "con": 1.12,
+    "vig": 0.4,
+    "flrMin": 0.085,
+    "flrTint": [
+     0.105,
+     0.088,
+     0.066
+    ]
+   },
+   "whipIn": true,
+   "act": {},
+   "hide": [
+    "painter"
+   ],
+   "props2d": [],
+   "end": 3.0,
+   "type": "pic"
+  }
+ ],
+ "end": 3.0
+}

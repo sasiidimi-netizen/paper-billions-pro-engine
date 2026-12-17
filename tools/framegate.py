@@ -222,6 +222,15 @@ def main():
         errors.append(f"coverage: only {recognised} of {cov_shots} shots ({pct}%) carried a word the table knows, "
                       f"so most of this film went unchecked")
 
+    # ---- 3b. the framing guard: a fit that walked the lens far from the room's own camera is a named failure
+    ff = os.path.join(proj, "out", "framing_failures.json")
+    if os.path.exists(ff):
+        try:
+            for line in (json.load(open(ff)).get("failures") or []):
+                errors.append("framing: " + line)
+        except Exception:
+            errors.append("framing: out/framing_failures.json exists but could not be read")
+
     # ---- 4. unlabelled numbers
     for s in shots:
         for p in (s.get("props2d") or []):

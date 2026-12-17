@@ -73,7 +73,7 @@ SETS = {
                           "painter": {"pos": [1.10, 0, -0.48], "worldH": 1.66}},
                  # the camera sits low and close so the bench and the hands at it fill the frame's height
                  "cam": ([0.0, 1.15, 2.45], [0, 0.96, -0.90], 50), "fg": None,
-                 "camPresets": {"wide": {"pos": [0.0, 1.15, 2.45], "look": [0, 0.96, -0.90], "fov": 50},
+                 "camPresets": {"wide": {"pos": [0.0, 1.18, 2.45], "look": [0, 1.14, -0.90], "fov": 50},
                                 "over_shoulder": {"pos": [-0.05, 1.44, 0.32], "look": [-1.15, 1.06, -1.00], "fov": 42},
                                 "close": {"pos": [-0.35, 1.14, 0.30], "look": [-0.60, 1.06, -0.85], "fov": 38}}},
     "boardroom": {"cast": {"dot": {"pos": [-0.9, 0, 1.15], "worldH": 1.62}, "gus": {"pos": [1.0, 0, 1.0], "worldH": 1.78}}, "cam": ([0.0, 1.54, 3.7], [0, 1.18, 0.6], 46), "fg": "boardFgWide"},
@@ -428,6 +428,18 @@ def fix_framing(shots, sets_cfg, W=1920, H=1080, designs=None):
         if best or fallback:
             sh["cam"] = best or fallback
             moved += 1
+            # the guard: a fit that walks the lens a long way from the room's own tuned camera is not a fit, it is
+            # a room photographed from the back of a hall, and it used to happen silently. More than 15% further
+            # is a named failure, not a quiet adjustment.
+            tuned = sh.get("camTuned")
+            if tuned:
+                d0 = sum((tuned["pos"][k] - tuned["look"][k]) ** 2 for k in range(3)) ** 0.5
+                c = sh["cam"]
+                d1 = sum((c["pos"][k] - c["look"][k]) ** 2 for k in range(3)) ** 0.5
+                if d0 > 0 and d1 / d0 > 1.15:
+                    sh.setdefault("framingFail", (
+                        f"{sh.get('id')}: the fit moved the camera to {d1:.2f}m from a tuned {d0:.2f}m, "
+                        f"{round((d1 / d0 - 1) * 100)}% further than the room was framed for"))
     return moved
 
 
@@ -640,8 +652,11 @@ def _cam_for_base(setname, preset, look_shift=0.0):
     if preset == "wide":
         # 1.05 rather than 1.22: at 1.22 the furniture sat in a band across the middle of the frame with a third
         # of the picture below it as empty floor, and the lens was above the people looking down at it
+        # the look point rises with the lens: aimed at chest height from a lens above it, the frame fills its
+        # lower third with floor. Aimed a little higher, the room sits in the frame and the floor is a floor.
         p = [look[0] + (pos[0] - look[0]) * 1.05, pos[1] + 0.04, look[2] + (pos[2] - look[2]) * 1.05]
-        return {"pos": [round(v, 2) for v in p], "look": [round(v, 2) for v in look], "fov": 50}
+        return {"pos": [round(v, 2) for v in p], "look": [round(look[0], 2), round(look[1] + 0.20, 2),
+                                                         round(look[2], 2)], "fov": 50}
     if preset == "over_shoulder":
         p = [pos[0] + 0.62, pos[1] + 0.22, look[2] + (pos[2] - look[2]) * 0.62]
         return {"pos": [round(v, 2) for v in p], "look": [round(v, 2) for v in look], "fov": 40}
@@ -1332,7 +1347,21 @@ def main(argv=None):
             if last["hide"] is None:
                 del last["hide"]
             print(f"[4] closing shot {last['id']}: kept {people[0]} so the film does not end on an empty room")
+    for sh in shots:
+        if sh.get("cam"):
+            sh["camTuned"] = {"pos": list(sh["cam"]["pos"]), "look": list(sh["cam"]["look"]),
+                              "fov": sh["cam"].get("fov", 46)}
     framed = fix_framing(shots, project["sets"], designs=cast_all)
+    fails = [sh["framingFail"] for sh in shots if sh.get("framingFail")]
+    if fails:
+        print("[4] FRAMING FAIL: " + "; ".join(fails))
+        json.dump({"failures": fails}, open(os.path.join(proj, "out", "framing_failures.json"), "w"), indent=1)
+    else:
+        try:
+            os.path.exists(os.path.join(proj, "out", "framing_failures.json")) and os.remove(
+                os.path.join(proj, "out", "framing_failures.json"))
+        except Exception:
+            pass
     # a room whose camera cannot hold the thing does not show it: the person carries the beat instead
     dropped = 0
     for sh in shots:
