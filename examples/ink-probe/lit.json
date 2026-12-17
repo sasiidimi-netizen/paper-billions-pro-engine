@@ -1,0 +1,94 @@
+{
+ "dark": false,
+ "mood": "day",
+ "ground": {
+  "w": 9,
+  "d": 9,
+  "tone": "paper:3",
+  "pattern": {
+   "kind": "joints",
+   "step": 1.0,
+   "tone": "skirting:3",
+   "width": 0.05
+  }
+ },
+ "walls": [
+  {
+   "from": [
+    -4.5,
+    -4.0
+   ],
+   "to": [
+    4.5,
+    -4.0
+   ],
+   "h": 3.2,
+   "tone": "paper:0",
+   "skirt_tone": "skirting:3"
+  },
+  {
+   "from": [
+    -4.5,
+    -4.0
+   ],
+   "to": [
+    -4.5,
+    4.0
+   ],
+   "h": 3.2,
+   "tone": "paper:0",
+   "skirt_tone": "skirting:3"
+  }
+ ],
+ "ambient": 0.55,
+ "key": 0.18,
+ "fill": 0.06,
+ "bounce": 0.02,
+ "key_at": [
+  -2.6,
+  3.0,
+  -1.2
+ ],
+ "items": [
+  {
+   "type": "slab",
+   "at": [
+    0.0,
+    0.9,
+    -3.6
+   ],
+   "w": 1.6,
+   "h": 0.16,
+   "d": 0.3,
+   "tone": "wood:1"
+  }
+ ],
+ "lights": [
+  {
+   "at": [
+    0.0,
+    2.4,
+    -2.4
+   ],
+   "tone": "practical:1",
+   "intensity": 5.0,
+   "range": 6.0,
+   "decay": 2.0,
+   "glow": 0.0
+  }
+ ],
+ "figures": [],
+ "camera": {
+  "pos": [
+   0.0,
+   1.32,
+   -1.95
+  ],
+  "look": [
+   0.0,
+   0.98,
+   -3.6
+  ],
+  "fov": 42
+ }
+}
