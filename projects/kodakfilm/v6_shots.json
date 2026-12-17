@@ -29,13 +29,29 @@
    "voice": "narrator",
    "primitive": "split_panels",
    "set": "workshop",
-   "cast": [
-    "engineer"
-   ],
+   "cast": [],
    "holds": [],
    "layout": "three-columns",
    "style": "ink",
-   "duration_s": 4.25
+   "duration_s": 4.25,
+   "panels": [
+    {
+     "props": [
+      "camera"
+     ]
+    },
+    {
+     "props": [
+      "clock"
+     ]
+    },
+    {
+     "props": [
+      "document",
+      "camera"
+     ]
+    }
+   ]
   },
   {
    "id": "k_c1b2",
@@ -152,7 +168,19 @@
    "holds": [],
    "layout": "two-columns",
    "style": "ink",
-   "duration_s": 3.24
+   "duration_s": 3.24,
+   "panels": [
+    {
+     "roles": [
+      "rival1"
+     ]
+    },
+    {
+     "roles": [
+      "rival2"
+     ]
+    }
+   ]
   },
   {
    "id": "k_c1b9",
@@ -161,13 +189,23 @@
    "voice": "narrator",
    "primitive": "split_panels",
    "set": "lab",
-   "cast": [
-    "rival1"
-   ],
+   "cast": [],
    "holds": [],
    "layout": "two-columns",
    "style": "ink",
-   "duration_s": 4.49
+   "duration_s": 4.49,
+   "panels": [
+    {
+     "props": [
+      "camera"
+     ]
+    },
+    {
+     "props": [
+      "smartphone"
+     ]
+    }
+   ]
   },
   {
    "id": "k_c1b10",

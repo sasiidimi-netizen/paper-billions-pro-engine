@@ -198,13 +198,16 @@ export const PROPS = {
 export function drawProp(ctx, id, x, y, w, h, opts = {}) {
   const spec = PROPS[id];
   if (!spec) return false;
-  const sx = w / spec.w, sy = h / spec.h;
+  // fit the prop inside the box WITHOUT stretching it: a clock in a wide box is still a clock. The box says how
+  // much room the prop has, the prop's own w:h says its shape.
+  const s = Math.min(w / spec.w, h / spec.h);
+  const ox = x + (w - spec.w * s) / 2, oy = y + (h - spec.h * s) / 2;
   ctx.save();
   try {
-  ctx.translate(x, y);
+  ctx.translate(ox, oy);
   ctx.rotate((opts.rot || 0) * Math.PI / 180);
-  ctx.scale(sx, sy);
-  const lwScale = Math.min(sx, sy);
+  ctx.scale(s, s);
+  const lwScale = s;
   for (const sh of spec.shapes) {
     ctx.beginPath();
     if (sh.k === 'rect') { ctx.rect(sh.x * spec.w, sh.y * spec.h, sh.w * spec.w, sh.h * spec.h); }
