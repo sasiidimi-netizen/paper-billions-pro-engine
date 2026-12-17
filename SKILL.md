@@ -6,7 +6,7 @@ the harvested palette, the stroke weight, the brush ink pass, the cel shading, t
 construction. What is yours is **everything the frame is about**: the place, what is in it, where the light comes from,
 where the camera stands, who is in the shot.
 
-`engine/reference/scene-format.md` is the complete field reference: every field, its unit, its default and what throws.
+`reference/scene-format.md` is the complete field reference: every field, its unit, its default and what throws.
 Read it before writing a scene. The three worked examples are `projects/toysrus/scene.json`,
 `projects/spacex/scene.json` and `projects/spacex/close_musk.json`.
 
