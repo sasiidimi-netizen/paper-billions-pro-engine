@@ -249,6 +249,27 @@ def main():
             for line in (M.get("refitFail") or []):
                 errors.append(f"refit: {line}")
             byid = {s["id"]: s for s in shots}
+            # the WORST frame in each shot, not the first: a shot clean at frame 0 with a head through the wall at
+            # frame 400 has to fail. Every rendered frame carries its own camera and figure positions.
+            worst = {}
+            for fid, e in sorted((M.get("figsAt") or {}).items(), key=lambda kv: int(kv[0])):
+                sid = e.get("shot")
+                for f in (e.get("figs") or []):
+                    hb = cast_builder.head_box(e.get("cam") or {}, f.get("pos") or [0, 0, 0], f.get("worldH") or 1.7, W=W, H=H)
+                    if not hb:
+                        continue
+                    m = min(hb[0], W - hb[2], hb[1], H - hb[3]) / W
+                    if sid not in worst or m < worst[sid][0]:
+                        worst[sid] = (m, int(fid), f.get("cid"), hb)
+            for sid, (m, fid, cid, hb) in sorted(worst.items()):
+                if m < 0:
+                    errors.append(f"framing: {sid}: {cid}'s head is cut by the frame at frame {fid} "
+                                  f"(head box {int(hb[0])},{int(hb[1])}-{int(hb[2])},{int(hb[3])}), the worst frame in the shot")
+            for line in (M.get("rules") or {}).values():
+                errors.append("placement: " + line)
+            if worst:
+                notes.append("framing: worst-frame head margin per shot read from "
+                             + ", ".join(f"{k} {v[0] * 100:.0f}%" for k, v in sorted(worst.items())))
             for sid, cam in (M.get("cam") or {}).items():
                 figs = (M.get("figs") or {}).get(sid) or []
                 if not figs:

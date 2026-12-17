@@ -135,6 +135,8 @@ async function main() {
   const gl = renderer.getContext(); const dbg = gl.getExtension('WEBGL_debug_renderer_info');
   window.__info = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : 'unknown';
   const NOREFIT = new URLSearchParams(location.search).has('norefit');
+  // the closest a figure may stand to a lens. A room framed for people 3-5 m away cannot hold one at half a metre.
+  const MIN_FIG_DIST = 1.6;
   const ovc = document.getElementById('ov');
   ovc.width = W; ovc.height = H; ovc.style.width = W + 'px'; ovc.style.height = H + 'px';
   const glEl = document.getElementById('gl'); glEl.style.width = W + 'px'; glEl.style.height = H + 'px';
@@ -498,6 +500,33 @@ async function main() {
     if (sh.type === 'chapter') { OV.chapterCard(ov, sh.text, sh.size); return { shot: sh.id }; }
     const S = sets[sh.set];
     placeCamera(sh, t, f);
+    // where the figures stand AT THIS FRAME, not at build time: a set moves people during a shot, and the gate
+    // that judges the frame has to read the positions the frame was drawn with.
+    if (S && S.cards) {
+      // Per FRAME, not per build: a set moves people during a shot, and a gate that judges the build state is
+      // judging a frame that never exists. Each entry carries the camera this frame was drawn with, so the gate
+      // can measure the picture's own geometry.
+      window.PB_FIGS_AT = window.PB_FIGS_AT || {};
+      const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
+      const at = [];
+      for (const [cid, c] of Object.entries(S.cards)) {
+        if (!c || !c.group || !c.mesh || (sh.hide || []).includes(cid)) continue;
+        const q = new THREE.Vector3(); c.group.getWorldPosition(q);
+        at.push({ cid, pos: [+q.x.toFixed(3), +q.y.toFixed(3), +q.z.toFixed(3)],
+                  worldH: +(c.mesh.geometry.parameters.height).toFixed(3) });
+        // RULE: a set may never stand a figure inside the lens. s014's court put one 0.46 m from the camera and
+        // no preset in that room can frame him. Named, never repaired silently.
+        const d = camera.position.distanceTo(q);
+        if (d < MIN_FIG_DIST) {
+          window.PB_RULES = window.PB_RULES || {};
+          window.PB_RULES[`${sh.id}`] = `${sh.id}: ${sh.set} stood ${cid} ${d.toFixed(2)}m from the lens at frame ${f} `
+            + `(limit ${MIN_FIG_DIST.toFixed(2)}m) - no camera in that room can frame him`;
+        }
+      }
+      window.PB_FIGS_AT[f] = { shot: sh.id, cam: { pos: [+camera.position.x.toFixed(3), +camera.position.y.toFixed(3), +camera.position.z.toFixed(3)],
+        look: [+(camera.position.x + fwd.x).toFixed(3), +(camera.position.y + fwd.y).toFixed(3), +(camera.position.z + fwd.z).toFixed(3)],
+        fov: +camera.fov.toFixed(2) }, figs: at };
+    }
     if (S.setFg) S.setFg(sh.fg || []);
     S.update({ T, t, shot: sh, cue: sh.cue || {}, camera });
     const tq = Math.floor(T * 15) / 15;
