@@ -106,6 +106,15 @@ function buildSign(it, C, fonts) {
 // layer's own cast construction (chars.js) - a figure costs the description a height and a place, not new drawing code.
 function buildFigure(f, C, camera) {
   const def = bgPerson(f.variant ?? 0, f.front !== false);
+  // a design descriptor adjusts the cast construction - hair style and colour, the body colour, the skin - so a figure
+  // can read as a particular kind of person (a plain jacket, short dark hair) without a new drawing path or a portrait
+  if (f.design) {
+    const D = f.design;
+    if (D.hair) { if (D.hair.style) def.hair = { ...def.hair, style: D.hair.style }; if (D.hair.tone) def.hair = { ...def.hair, color: '#' + C(D.hair.tone, 'figure hair').toString(16).padStart(6, '0') }; }
+    if (D.body) { if (D.body.tone) def.body = { ...def.body, color: '#' + C(D.body.tone, 'figure body').toString(16).padStart(6, '0') }; if (D.body.style) def.body = { ...def.body, style: D.body.style }; }
+    if (D.skin) def.skin = '#' + C(D.skin, 'figure skin').toString(16).padStart(6, '0');
+    if (D.legs) def.legs = { ...(def.legs || { top: 1300, foot: 1488, shoe: '#2a2220' }), color: '#' + C(D.legs, 'figure legs').toString(16).padStart(6, '0') };
+  }
   const card = new Card((g, D, S) => drawPerson(g, D, S), def, { worldH: f.h || 1.65 });
   // the card's own quad must not show: the drawn figure is a cut-out, so the pixels around it are discarded rather
   // than shaded, and the quad never draws a face of its own
@@ -138,7 +147,7 @@ export function buildScene(desc, opt = {}) {
   const ground = floorPlane(gr.w || 30, gr.d || 30, C(gr.tone || 'floor:4', 'ground'), gr.y || 0);
   scene.add(ground);
   if (gr.walkway) {
-    const wk = plane(gr.walkway.w, gr.walkway.d, mat(C(gr.walkway.tone, 'walkway')), [gr.walkway.at[0], (gr.y || 0) + 0.004, gr.walkway.at[1]], [-Math.PI / 2, 0, 0]);
+    const wk = plane(gr.walkway.w, gr.walkway.d, mat(C(gr.walkway.tone, 'walkway')), [gr.walkway.at[0], (gr.y || 0) + 0.02, gr.walkway.at[1]], [-Math.PI / 2, 0, 0]);
     scene.add(wk);
   }
   // ---- walls: each one is a segment with a height, so it meets the floor the ground provides
@@ -167,8 +176,13 @@ export function buildScene(desc, opt = {}) {
     else if (it.type === 'bin') g = buildBin(it, C, rand);
     else if (it.type === 'sign') g = buildSign(it, C, opt.fonts);
     else if (it.type === 'slab') g = box(it.w, it.h, it.d, mat(C(it.tone, 'slab')), [0, 0, 0], { center: true, outline: 0.008 });
+    else if (it.type === 'cyl') g = cyl(it.rt ?? it.r, it.rb ?? it.r, it.h, mat(C(it.tone, 'cylinder')), [0, 0, 0], { seg: it.seg ?? 40, outline: 0.01 });
+    else if (it.type === 'cone') g = cyl(0.02, it.r, it.h, mat(C(it.tone, 'cone')), [0, 0, 0], { seg: it.seg ?? 40, outline: 0.01 });
     else throw new Error(`scene: item type "${it.type}" is not a thing this builder can draw`);
-    g.position.set(it.at[0], (gr.y || 0) + it.at[1], it.at[2]);
+    // a box item stands ON its at[] point; a cylinder or cone also declares its height, so its base sits there and it
+    // rises from it. (A body at 0.36 with h 12.4 occupies 0.36..12.76, which is what a stacked rocket needs.)
+    const baseY = (it.type === 'cyl' || it.type === 'cone') ? it.at[1] + it.h / 2 : it.at[1];
+    g.position.set(it.at[0], (gr.y || 0) + baseY, it.at[2]);
     if (it.rot) g.rotation.y = it.rot;
     if (it.face) g.rotation.y = it.face;
     scene.add(g); count(g);
@@ -179,10 +193,12 @@ export function buildScene(desc, opt = {}) {
     const col = C(L.tone, 'light');
     if (L.panel) {
       // the fitting itself: an emissive face you can see, plus the glow around it
-      const p = plane(L.panel[0], L.panel[1], basic(col, { toneMapped: false }), [L.at[0], L.at[1], L.at[2]], [Math.PI / 2, 0, 0]);
+      const p = plane(L.panel[0], L.panel[1], basic(col, { toneMapped: false }), [L.at[0], L.at[1], L.at[2]], L.panel_rot || [Math.PI / 2, 0, 0]);
       p.userData.noInk = true; scene.add(p);
       scene.add(glow(col, (L.panel[0] || 1) * 2.1, [L.at[0], L.at[1] - 0.05, L.at[2]], 0.55, 0.4));
     }
+    // a light may be off frame: it still throws, and its glow says where it is without a fitting you cannot see
+    if (L.glow) scene.add(glow(col, L.glow, [L.at[0], L.at[1], L.at[2]], L.glow_opacity ?? 0.5, 0.4));
     if (L.range) scene.add(pointLight(col, L.intensity ?? 2, L.range, L.at, L.decay ?? 1.5));
     if (L.direction) {
       const d = new THREE.DirectionalLight(col, L.intensity ?? 2);
