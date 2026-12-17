@@ -46,6 +46,8 @@ jobs:
 
       - name: toolchain
         run: |
+          # ubuntu-latest does not ship ffmpeg on this image; the pipeline shells out to it in stages 2 and 5
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           node -v; python3 -V; ffmpeg -version | head -1
           google-chrome --version || echo "no system chrome"
           npm install --no-audit --no-fund

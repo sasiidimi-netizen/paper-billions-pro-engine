@@ -1,0 +1,47 @@
+{
+  "topic": "How One Trader Destroyed Britain's Oldest Bank",
+  "notes": "Worked example of the authored-script format. Barings Bank / Nick Leeson, 1995. Every number here is spelled out and every number is from the two Wikipedia articles named in sources.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Barings_Bank",
+    "https://en.wikipedia.org/wiki/Nick_Leeson"
+  ],
+  "chapters": [
+    {
+      "title": "Cold open",
+      "beats": [
+        {"kind": "narration", "prosody": "cold_open",
+         "text": "In London, a bank founded in seventeen sixty-two held money for kings. It was brought down by one man, in one office, eight thousand miles away.",
+         "gap_after_ms": 140},
+        {"kind": "black_card", "text": "one account, one man", "gap_after_ms": 700},
+        {"kind": "dialogue", "voice": "CHAR_EVERYMAN", "text": "Which account?", "gap_after_ms": 200},
+        {"kind": "narration", "prosody": "reveal",
+         "text": "The five eights account. Number eight eight eight eight eight. It was supposed to hold small errors.",
+         "prop": "CounterBoard", "gap_after_ms": 260}
+      ]
+    },
+    {
+      "title": "The error account",
+      "beats": [
+        {"kind": "narration",
+         "text": "Nick Leeson was sent to Singapore to trade futures. He was twenty five years old. When a trade lost money, he did not report it. He hid the loss in that account, and doubled the bet.",
+         "prop": "ChartTrack", "gap_after_ms": 200},
+        {"kind": "narration",
+         "text": "By the end, the hole was eight hundred and twenty seven million pounds. In London, nobody asked what the account was for.",
+         "prop": "CounterBoard", "gap_after_ms": 220},
+        {"kind": "dialogue", "voice": "CHAR_INSIDER", "text": "Who was watching?", "gap_after_ms": 240}
+      ]
+    },
+    {
+      "title": "One pound",
+      "beats": [
+        {"kind": "narration", "prosody": "reveal",
+         "text": "In February nineteen ninety five, the losses could not be hidden any more. Barings collapsed. A bank with two hundred and thirty three years of history was sold for one pound.",
+         "prop": "ScaleProp", "gap_after_ms": 240},
+        {"kind": "narration",
+         "text": "Leeson was convicted in a Singapore court. He served more than four years in Changi prison. The account number is still the lesson. An error that nobody checks does not stay small.",
+         "prop": "GaugeProp", "gap_after_ms": 300},
+        {"kind": "black_card", "text": "the error was never small", "gap_after_ms": 400}
+      ]
+    }
+  ]
+}
