@@ -15,6 +15,12 @@
     -1.5
    ],
    "tone": "floor:2"
+  },
+  "pattern": {
+   "kind": "joints",
+   "step": 0.9,
+   "tone": "skirting:3",
+   "width": 0.06
   }
  },
  "ceiling": {

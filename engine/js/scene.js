@@ -27,6 +27,22 @@ export function makeResolver(palette) {
   };
 }
 
+// a ground or a walkway that is one flat tone reads as paper. A pattern is declared as a repeat: joints where slabs
+// meet, tiles, or stripes, at a declared spacing in metres and in palette tones. It is a texture, so it costs the
+// description two lines and costs the renderer nothing. The base tone is painted into the texture, so a lit pattern
+// keeps the same palette role as an unpatterned floor.
+function patternTex(p, baseHex, lineHex, w, d) {
+  const S = 256, lw = Math.max(1, Math.round(S * (p.width ?? 0.05))), step = p.step || 2.5;
+  const hx = (n) => '#' + n.toString(16).padStart(6, '0');
+  return canvasTex(S, S, (g, ww, hh) => {
+    g.fillStyle = hx(baseHex); g.fillRect(0, 0, ww, hh);
+    g.strokeStyle = hx(lineHex); g.lineWidth = lw; g.beginPath();
+    if (p.kind === 'stripes') { g.moveTo(0, hh / 2); g.lineTo(ww, hh / 2); }
+    else { g.moveTo(lw / 2, 0); g.lineTo(lw / 2, hh); g.moveTo(0, lw / 2); g.lineTo(ww, lw / 2); }
+    g.stroke();
+  }, { repeat: [w / step, d / step] });
+}
+
 // ---- one shelf unit: uprights, a back panel, boards at declared heights, goods declared per board -----------------
 function buildRack(it, C, rand) {
   const g = new THREE.Group();
@@ -229,10 +245,21 @@ export function buildScene(desc, opt = {}) {
 
   // ---- ground: how far it runs, in metres, and what it is made of
   const gr = desc.ground || {};
-  const ground = floorPlane(gr.w || 30, gr.d || 30, C(gr.tone || 'floor:4', 'ground'), gr.y || 0);
+  let ground;
+  if (gr.pattern) {
+    const p = gr.pattern, ct = patternTex(p, C(gr.tone || 'floor:4', 'ground'), C(p.tone || 'skirting:3', 'ground pattern'), gr.w || 30, gr.d || 30);
+    ground = floorPlane(gr.w || 30, gr.d || 30, 0xffffff, gr.y || 0, { map: ct.tex });
+  } else {
+    ground = floorPlane(gr.w || 30, gr.d || 30, C(gr.tone || 'floor:4', 'ground'), gr.y || 0);
+  }
   scene.add(ground);
   if (gr.walkway) {
-    const wk = plane(gr.walkway.w, gr.walkway.d, mat(C(gr.walkway.tone, 'walkway')), [gr.walkway.at[0], (gr.y || 0) + 0.02, gr.walkway.at[1]], [-Math.PI / 2, 0, 0]);
+    // a walkway laid over a patterned ground would hide the pattern where the camera is looking, so it takes the same
+    // repeat at its own size: the aisle is where the floor has to read, not the strip beside the shelves.
+    const wm = gr.pattern
+      ? mat(0xffffff, { map: patternTex(gr.pattern, C(gr.walkway.tone, 'walkway'), C(gr.pattern.tone || 'skirting:3', 'walkway pattern'), gr.walkway.w, gr.walkway.d).tex })
+      : mat(C(gr.walkway.tone, 'walkway'));
+    const wk = plane(gr.walkway.w, gr.walkway.d, wm, [gr.walkway.at[0], (gr.y || 0) + 0.02, gr.walkway.at[1]], [-Math.PI / 2, 0, 0]);
     scene.add(wk);
   }
   // ---- walls: each one is a segment with a height, so it meets the floor the ground provides
