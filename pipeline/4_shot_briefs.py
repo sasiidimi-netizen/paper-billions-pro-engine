@@ -1,0 +1,344 @@
+#!/usr/bin/env python3
+"""Stage 4 - SHOT BRIEFS: the director's cut sheet compiled into records the three.js engine renders.
+
+This is the seam between the two codebases, and it is the one place where the merge had to invent something.
+paper-billions-engine's stage 3 emits timeline.json: shots with a Remotion stage, a room name, a camera move,
+React props and overlays. animated-money-docs renders shots as {set, cam, move, act, cue, fg, tag, counter} and
+resolves them into frames itself. So this stage does not translate Remotion props into three.js props - it
+RE-DIRECTS: every timeline shot becomes a shot brief for a real three.js set, with the engine's own grammar
+(camera, move, acting keys on the voice, set cues), and the reference's data-prop vocabulary is drawn by the
+engine's brush-ink overlay (engine/js/props2d.js) instead of by React SVG.
+
+What survives from the director: cut times (every cut still lands on a word), act/chapter structure, the
+per-beat prop hint, the black title cards, the SFX cue list (stage 5 consumes it), and the "no empty shot" rule.
+What is dropped: stage names, React prop kinds, room names, transition kinds, x_pct character placement,
+generated head PNGs. Those are reported in out/timeline/briefs.json so the difference is auditable.
+
+usage: 4_shot_briefs.py --timeline out/timeline.json --project DIR [--size 960x540]
+"""
+from __future__ import annotations
+import argparse, json, math, os, sys
+
+# ---------------------------------------------------------------- set table
+# Every set here places cast members and has a foreground group, so no shot is an empty room.
+# cam: (pos, look, fov) for a medium two-shot; close-ups are derived from it.
+SETS = {
+    "desk": {"cast": {"dot": {"pos": [-0.2, 0, 0.3], "worldH": 1.52}}, "cam": ([0.15, 1.34, 2.35], [0, 1.12, 0.15], 44), "fg": "deskFgWide"},
+    "den": {"cast": {"dot": {"pos": [-0.55, 0, -0.55], "worldH": 1.62}, "gus": {"pos": [0.62, 0, -0.75], "worldH": 1.78}}, "cam": ([0.05, 1.52, 3.05], [0, 1.2, -0.35], 46), "fg": "denFgTwo"},
+    "server": {"cast": {"tech": {"pos": [0, 0, 0], "worldH": 1.7}}, "cam": ([0.45, 1.42, 2.6], [0, 1.12, -0.5], 46), "fg": "srvFgTech"},
+    "vault": {"cast": {"gus": {"pos": [0.55, 0, 0.85], "worldH": 1.78}, "dot": {"pos": [-0.85, 0, 0.6], "worldH": 1.62}}, "cam": ([0.1, 1.5, 3.35], [0, 1.14, 0.2], 46), "fg": "vaultFgTable"},
+    "boardroom": {"cast": {"dot": {"pos": [-0.9, 0, 1.15], "worldH": 1.62}, "gus": {"pos": [1.0, 0, 1.0], "worldH": 1.78}}, "cam": ([0.0, 1.54, 3.7], [0, 1.18, 0.6], 46), "fg": "boardFgWide"},
+    "restaurant": {"cast": {"dot": {"pos": [-0.62, 0, 0.42], "worldH": 1.62}, "gus": {"pos": [0.7, 0, 0.38], "worldH": 1.78}}, "cam": ([0.0, 1.5, 3.25], [0, 1.14, 0.2], 46), "fg": "restFgTwo"},
+    "stage": {"cast": {"dot": {"pos": [-0.75, 0, -0.4], "worldH": 1.62}, "gus": {"pos": [0.95, 0, -0.6], "worldH": 1.78}}, "cam": ([0.0, 1.56, 3.45], [0, 1.2, -0.3], 48), "fg": "stageFgWide"},
+    "map_room": {"cast": {"gus": {"pos": [-0.5, 0, 0.7], "worldH": 1.78}, "dot": {"pos": [1.5, 0, 0.5], "worldH": 1.62}}, "cam": ([0.35, 1.5, 3.35], [0.3, 1.14, 0.4], 46), "fg": "mapFgTable"},
+    "court": {"cast": {}, "cam": ([-0.7, 1.75, 0.9], [0, 1.6, -2.4], 50), "fg": "courtFgTable"},
+    "city": {"cast": {}, "cam": ([1.5, 0.6, 12.0], [0, 13.5, -16.0], 50), "fg": "cityFg"},
+}
+# room names the director emits -> the set that carries that meaning, in preference order
+ROOM_SETS = {
+    "office": ["boardroom", "desk", "map_room"],
+    "vault": ["vault", "map_room", "boardroom"],
+    "street": ["city", "stage"],
+    "dinner": ["restaurant", "den", "boardroom"],
+    "skyline": ["city", "map_room"],
+    "none": ["map_room"],
+}
+# a beat's own words can pull it to a set that shows what it is about
+KEYWORD_SETS = [
+    (("court", "trial", "judge", "verdict", "lawsuit", "legal"), "court"),
+    (("vault", "ledger", "secret", "hidden", "buried", "bank"), "vault"),
+    (("board", "committee", "minister", "chairman", "meeting", "shareholder"), "boardroom"),
+    (("stage", "speech", "announce", "audience", "conference", "present"), "stage"),
+    (("dinner", "restaurant", "party", "celebrat", "drank", "ate "), "restaurant"),
+    (("code", "server", "system", "machine", "software", "algorithm"), "server"),
+    (("map", "route", "country", "border", "world", "empire"), "map_room"),
+]
+CAST_MAP = {"CHAR_AUTHORITY": "gus", "CHAR_INSIDER": "tech", "CHAR_ANALYST": "dot", "narrator": "dot"}
+# data props the director asks for -> the brush-inked overlay prop that draws them
+PROP_MAP = {"CounterBoard": "counter", "ChartTrack": "chart", "GaugeProp": "gauge", "ScaleProp": "scale",
+            "ReceiptMachine": "receipt", "CheckWriter": "receipt", "DestructibleBeam": "gauge", "BalloonProp": "chart"}
+# safe bands on the 1920x1080 overlay: nothing lands on a face, the counter or a lower-third
+# per-shot coverage: a real edit does not put the same camera back on the same room every other shot
+COVER = ["mid", "wide", "close", "mid", "wide", "mid", "close", "wide"]
+OFFSET = [0.0, -0.38, 0.3, 0.46, -0.22, 0.16, -0.48, 0.34]
+BAND = {
+    "right": {"x": 1490, "y": 560},
+    "left": {"x": 430, "y": 560},
+    "top": {"x": 960, "y": 250},
+    "bottom": {"x": 960, "y": 830},
+}
+
+
+def pick_set(text, room, prev, used):
+    """(set, forced): forced means the beat's own words pulled it there."""
+    low = (text or "").lower()
+    for keys, s in KEYWORD_SETS:
+        if any(k in low for k in keys) and s != prev:
+            return s, True
+    for s in ROOM_SETS.get(room, ["boardroom"]):
+        if s != prev:
+            return s, False
+    # rotate through the ones with cast, never repeating
+    for s in ("boardroom", "map_room", "restaurant", "vault", "stage", "den"):
+        if s != prev:
+            return s, False
+    return "boardroom", False
+
+
+# Five camera presets every set answers, so the same room reads as a new room in the next chapter.
+PRESETS = ["wide", "over_shoulder", "close", "low", "top"]
+# Three lighting moods, applied as a grade on the set's own practicals (the engine grades per shot).
+MOODS = {"warm_amber": {"warm": 0.075, "sat": 1.34, "lift": 0.0},
+         "cold_blue": {"warm": -0.025, "sat": 1.22, "lift": 0.005},
+         "crisis_red": {"warm": 0.11, "sat": 1.46, "lift": 0.012}}
+MOOD_ORDER = ["warm_amber", "cold_blue", "crisis_red"]
+
+
+def cam_for(setname, preset, look_shift=0.0):
+    pos, look, fov = SETS[setname]["cam"]
+    pos, look = list(pos), list(look)
+    if look_shift:
+        look[0] += look_shift
+    if preset == "close":
+        p = [look[0] + (pos[0] - look[0]) * 0.52, look[1] + (pos[1] - look[1]) * 0.52 + 0.08, look[2] + (pos[2] - look[2]) * 0.52]
+        return {"pos": [round(v, 2) for v in p], "look": [round(v, 2) for v in look], "fov": 36}
+    if preset == "wide":
+        p = [look[0] + (pos[0] - look[0]) * 1.22, pos[1] + 0.18, look[2] + (pos[2] - look[2]) * 1.22]
+        return {"pos": [round(v, 2) for v in p], "look": [round(v, 2) for v in look], "fov": 52}
+    if preset == "over_shoulder":
+        p = [pos[0] + 0.62, pos[1] + 0.22, look[2] + (pos[2] - look[2]) * 0.62]
+        return {"pos": [round(v, 2) for v in p], "look": [round(v, 2) for v in look], "fov": 40}
+    if preset == "low":
+        p = [pos[0] - 0.1, max(0.45, pos[1] * 0.42), look[2] + (pos[2] - look[2]) * 0.9]
+        return {"pos": [round(v, 2) for v in p], "look": [round(v + 0.18, 2) for v in look], "fov": 50}
+    if preset == "top":
+        p = [pos[0] * 0.5, 3.1, look[2] + (pos[2] - look[2]) * 0.7]
+        return {"pos": [round(v, 2) for v in p], "look": [round(look[0], 2), round(max(0.5, look[1] - 0.5), 2), round(look[2], 2)], "fov": 46}
+    return {"pos": [round(v, 2) for v in pos], "look": [round(v, 2) for v in look], "fov": fov}
+
+
+def move_for(cam, cycle):
+    m = cam.get("move") if isinstance(cam, dict) else None
+    if m in ("push_in", "spline", "orbit"):
+        return {"push": 0.05 if m == "push_in" else 0.04}
+    if m == "pull_back":
+        return {"push": -0.035}
+    if m == "pan_lr":
+        return {"pan": [0.35, 0, 0]}
+    return {} if cycle % 4 == 3 else {"push": 0.045}
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--timeline", required=True)
+    ap.add_argument("--project", required=True)
+    ap.add_argument("--size", default="960x540")
+    a = ap.parse_args(argv)
+    TL = json.load(open(a.timeline))
+    proj = os.path.abspath(a.project)
+    os.makedirs(os.path.join(proj, "out", "timeline"), exist_ok=True)
+    dur = TL["meta"]["duration_ms"] / 1000.0
+
+    acting = {"dotKeys": [], "gusKeys": [], "techKeys": []}
+    BASE = {"dot": "readScreen", "gus": "mugIdle", "tech": "idle"}
+    REACT = {"dot": ["shock", "worried", "point", "deflate", "relief", "antic"], "gus": ["mugLook", "point", "shrug", "lean", "mugUp"], "tech": ["raise", "insert", "done", "walk"]}
+    cast_used, sets_used, shots, cards, audit = set(), {}, [], [], []
+    ri = {k: 0 for k in REACT}
+    prev_set, prev_prop, run_len, prop_i = None, None, 0, 0
+    last_interrupt = [-45.0]
+    share = {}
+    chapters = TL.get("chapters") or []
+    chap_at = {round(c["t_ms"] / 1000.0, 2): c["title"] for c in chapters}
+
+    for i, sh in enumerate(TL["shots"]):
+        s0, s1 = sh["start_ms"] / 1000.0, sh["end_ms"] / 1000.0
+        if s1 - s0 < 0.28:
+            continue
+        # ---- black title card: a typing card, silent, black
+        if sh["stage"] == "BlackTitleCard":
+            txt = sh.get("subtitle") or ""
+            shots.append({"id": sh["id"], "type": "card", "start": round(s0, 3), "beat": "card",
+                          "segs": [[txt, round(s0 + 0.1, 3), round(max(s0 + 0.5, s1 - 0.15), 3)]],
+                          "size": 108})
+            cards.append({"id": sh["id"], "text": txt, "in": s0, "out": s1})
+            audit.append({"shot": sh["id"], "kind": "card", "from": sh["stage"], "to": "typing card"})
+            continue
+
+        text = sh.get("subtitle") or ""
+        setname, forced = pick_set(text, sh.get("room"), prev_set, sets_used)
+        # a scene holds for at least two shots: cutting back and forth every other shot reads as a loop, not an edit
+        if prev_set and run_len < 2 and not forced:
+            setname = prev_set
+        # rule 4 by construction: no set may hold more than 20% of the film, so a set that is nearly full hands the
+        # shot to the least-used set that can carry it
+        if share.get(setname, 0.0) + (s1 - s0) > 0.20 * dur:
+            cands = [k for k in SETS if k != prev_set and share.get(k, 0.0) + (s1 - s0) <= 0.20 * dur]
+            if cands:
+                setname = min(cands, key=lambda k: share.get(k, 0.0))
+        sets_used[setname] = SETS[setname]
+        have = SETS[setname]["cast"]
+        subjects = [CAST_MAP.get(c["id"], "dot") for c in (sh.get("characters") or [])]
+        subjects = [w for w in dict.fromkeys(subjects) if w in have][:2]   # a set can only show the cast it places
+        if not subjects and have:
+            subjects = [list(have)[0]]
+        layout = "pair" if len(subjects) > 1 else ("single" if subjects else "scene")
+        look_shift = -0.55 if layout == "pair" else 0.0
+        recent = {(b.get("set"), b.get("preset")) for b in shots[-3:]}
+        preset = next((p for p in PRESETS if (setname, p) not in recent), PRESETS[i % len(PRESETS)])
+        framing = preset
+        cam = cam_for(setname, preset, look_shift)
+        cam["pos"][0] = round(cam["pos"][0] + OFFSET[i % len(OFFSET)], 2)
+        cam["look"][0] = round(cam["look"][0] + OFFSET[i % len(OFFSET)] * 0.6, 2)
+        cam["fov"] = max(30, min(58, cam["fov"] + (i % 3) - 1))
+        mood = MOOD_ORDER[(i // 3) % len(MOOD_ORDER)]
+        # ---- data props: the reference's own vocabulary, drawn by the engine's brush-ink overlay
+        props2d, overlays_out = [], []
+        band = BAND["left"] if layout == "pair" else BAND["right"]
+        if layout == "single" and subjects:
+            wx = (SETS[setname]["cast"].get(subjects[0]) or {}).get("pos", [0])[0]
+            # the camera's look point is where the frame centres; a subject right of it takes the right third
+            band = BAND["left"] if wx > cam["look"][0] else BAND["right"]
+        for j, p in enumerate(sh.get("props") or []):
+            kind = PROP_MAP.get(p["kind"])
+            if not kind:
+                continue
+            if kind == prev_prop and kind in ("gauge", "chart"):
+                kind = "scale" if kind == "gauge" else "gauge"
+            prev_prop = kind
+            spec = {"kind": kind, "id": p["id"], "in": round(max(s0 + 0.06, p["in_ms"] / 1000.0), 3),
+                    "out": round(min(s1 - 0.04, p["out_ms"] / 1000.0), 3),
+                    "x": band["x"], "y": band["y"], "text": p.get("text", "")[:18]}
+            if kind == "counter":
+                spec.update({"from": 0, "to": p.get("value") or 100, "prefix": "", "size": 130,
+                             "x": 960, "y": 235, "color": "#ffd34a"})
+            elif kind == "chart":
+                spec.update({"series": p.get("series") or [8, 14, 11, 22, 30, 26, 44, 60, 52, 78, 96],
+                             "w": 470, "h": 250})
+            elif kind == "gauge":
+                spec.update({"from": 0.1, "to": 0.86, "r": 130})
+            elif kind == "scale":
+                spec.update({"tilt": 0.26, "left": "PAID", "right": "KEPT"})
+            elif kind == "receipt":
+                spec.update({"lines": ["ONE ORDER", "ONE BAD DAY", "TOTAL: ALL OF IT"]})
+            props2d.append(spec)
+        for o in sh.get("overlays") or []:
+            if o["kind"] == "LowerThird":
+                props2d.append({"kind": "lowerthird", "id": o["id"], "in": round(o["in_ms"] / 1000.0, 3),
+                                "out": round(o["out_ms"] / 1000.0, 3), "x": 372, "y": 858, "w": 620,
+                                "name": (o.get("name") or "")[:26], "sub": (o.get("sub") or "")[:40]})
+                overlays_out.append(o["kind"])
+            elif o["kind"] == "PolaroidSnap":
+                props2d.append({"kind": "polaroid", "id": o["id"], "in": round(o["in_ms"] / 1000.0, 3),
+                                "out": round(o["out_ms"] / 1000.0, 3), "x": 1520, "y": 620, "w": 280,
+                                "caption": (o.get("caption") or "")[:18], "rot": -0.07})
+                overlays_out.append(o["kind"])
+        # zero empty shots: a picture with nothing in it is a mistake, not a choice
+        if not props2d and (layout == "scene" or not subjects):
+            # a scene shot with no story object still carries a data prop, rotating the vocabulary so three
+            # exterior beats in a row do not show the same chart three times
+            kind = ("chart", "counter", "gauge", "polaroid")[prop_i % 4]
+            prop_i += 1
+            spec = {"kind": kind, "id": f"fall{i}", "in": round(s0 + 0.05, 3), "out": round(s1 - 0.05, 3),
+                    "x": BAND["right"]["x"], "y": BAND["right"]["y"]}
+            if kind == "chart":
+                spec.update({"w": 470, "h": 250, "series": [10, 18, 26, 22, 40, 62, 90, 78, 120]})
+            elif kind == "counter":
+                spec.update({"from": 0, "to": 1000000, "size": 120, "x": 1470, "y": 300})
+            elif kind == "gauge":
+                spec.update({"from": 0.1, "to": 0.82, "r": 120})
+            else:
+                spec.update({"w": 260, "caption": "", "rot": -0.06})
+            props2d.append(spec)
+        # ---- acting: continuous keys per character, hitting the shot's first word and its middle
+        for who in subjects:
+            if who not in acting:
+                continue
+            keys = acting[who + "Keys"]
+            if not keys or s0 - keys[-1][0] > 0.6:
+                keys.append([round(s0, 3), BASE[who], 0.18, "io"])
+            pose = REACT[who][ri[who] % len(REACT[who])]
+            ri[who] += 1
+            keys.append([round(s0 + min(0.55, (s1 - s0) * 0.35), 3), pose, 0.22, "back"])
+            keys.append([round(s1 - 0.12, 3), BASE[who], 0.25, "io"])
+        # ---- chapter tag on the first shot of a chapter
+        tag = None
+        for ct, title in chap_at.items():
+            if abs(s0 - ct) < 0.02:
+                tag = {"text": title.upper()[:26], "t0": round(s0 + 0.05, 2), "t1": round(s0 + 0.45, 2),
+                       "x": 110, "y": 165, "size": 62}
+        brief = {"id": sh["id"], "set": setname, "start": round(s0, 3), "beat": f"act{sh.get('act', 1)}",
+                 "cam": cam, "move": move_for(sh.get("camera") or {}, i),
+                 "fg": [SETS[setname]["fg"]], "armW": {w: (1.9 if framing == "close" else 2.7) for w in subjects},
+                 "preset": preset, "mood": mood,
+                 "grade": dict(MOODS[mood])}
+        if subjects:
+            brief["act"] = {w: w + "Keys" for w in subjects if acting.get(w + "Keys")}
+        # only the shot's own subjects are on screen: a set places its cast once, so everyone else is hidden here
+        hide = [w for w in SETS[setname]["cast"] if w not in subjects]
+        if hide:
+            brief["hide"] = hide
+        # rule 3: every 45-60 s the film breaks out of the rooms into a full-frame data sequence
+        if s0 >= 20.0 and s0 - last_interrupt[0] >= 45.0:
+            kind = ("chart", "scale", "gauge", "receipt")[int(s0) % 4]
+            big = {"kind": kind, "id": f"int{int(s0)}", "in": round(s0 + 0.05, 3), "out": round(s1 - 0.05, 3),
+                   "x": 960, "y": 520, "w": 760, "h": 420, "size": 64,
+                   "series": [8, 12, 10, 18, 26, 24, 38, 52, 49, 71, 96],
+                   "from": 0.05, "to": 0.9, "r": 190, "tilt": 0.3, "left": "PAID", "right": "KEPT",
+                   "text": "THE NUMBER", "lines": ["ONE ORDER", "ONE BAD DAY", "TOTAL: ALL OF IT"]}
+            brief["props2d"] = [big] + [p for p in props2d if p["kind"] == "lowerthird"]
+            brief["hide"] = list(SETS[setname]["cast"].keys())
+            brief["interrupt"] = kind
+            last_interrupt[0] = s0
+        elif props2d:
+            brief["props2d"] = props2d
+        if tag:
+            brief["tag"] = tag
+        shots.append(brief)
+        cast_used.update(subjects)
+        audit.append({"shot": sh["id"], "kind": "picture", "from": f"{sh['stage']}/{sh.get('room')}",
+                      "to": setname, "subjects": subjects, "props": [p["kind"] for p in props2d],
+                      "overlays": overlays_out, "camera": (sh.get("camera") or {}).get("move")})
+        share[setname] = share.get(setname, 0.0) + (s1 - s0)
+        run_len = run_len + 1 if setname == prev_set else 1
+        prev_set = setname
+
+    # chapter cards, on the engine's own chapter type
+    for ct, title in chap_at.items():
+        if ct <= 0.01:
+            continue
+        # a chapter card cannot share a start with a picture brief (the engine gives a shot zero length), so a
+        # chapter that begins on a cut keeps its cut and shows its name as the marker tag instead
+        if any(abs(b.get("start", -9) - ct) < 0.15 for b in shots):
+            continue
+        nxt = next((s for s in shots if s.get("start", 0) > ct + 0.05), None)
+        end = min(nxt["start"] if nxt else ct + 2.0, ct + 2.0)
+        shots.append({"id": f"chap_{int(ct * 100)}", "type": "chapter", "start": round(ct, 3), "text": title.upper()[:28]})
+        cards.append({"id": f"chap_{int(ct * 100)}", "text": title, "in": ct, "out": end, "kind": "chapter"})
+    shots.sort(key=lambda s: s["start"])
+
+    # project.json: only the sets this film actually uses (build cost and memory), plus the size and grade
+    w, h = a.size.split("x")
+    project = {"title": TL["meta"]["topic"], "fps": TL["meta"]["fps"], "size": [int(w), int(h)],
+               "output": "film.mp4", "cast": "default", "grade": {"sat": 1.34, "satClose": 1.44, "vig": 0.38, "warm": 0.04},
+               "sets": {}}
+    for name in dict.fromkeys([s["set"] for s in shots if s.get("set")]):
+        cfg = {"cast": SETS[name]["cast"]} if SETS[name]["cast"] else {}
+        project["sets"][name] = cfg
+    json.dump(project, open(os.path.join(proj, "project.json"), "w"), indent=1)
+    json.dump({"acting": acting, "shots": shots, "end": round(dur, 3)},
+              open(os.path.join(proj, "shots.json"), "w"), indent=1)
+    json.dump({"source": a.timeline, "shots_in": len(TL["shots"]), "briefs_out": len(shots),
+               "sets": list(project["sets"]), "cast": sorted(cast_used), "audit": audit},
+              open(os.path.join(proj, "out", "timeline", "briefs.json"), "w"), indent=1)
+    lens = [b.get("start", 0) for b in shots]
+    print(f"[4] {len(TL['shots'])} director shots -> {len(shots)} engine briefs "
+          f"({len(cards)} cards) over {dur:.2f}s, {len(project['sets'])} sets built: {', '.join(project['sets'])}")
+    print(f"[4] cast on screen: {', '.join(sorted(cast_used)) or 'none'}; props drawn: "
+          f"{sum(len(b.get('props2d', [])) for b in shots)}")
+    if len(lens) != len(set(lens)):
+        print("[4] WARNING: two briefs share a start time")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
