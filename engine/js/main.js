@@ -361,7 +361,14 @@ async function main() {
                                         i & 4 ? bb.max.z : bb.min.z).project(camera);
             xs.push(v.x); ys.push(v.y);
           }
-          const m = Math.min(Math.min(...xs) + 1, 1 - Math.max(...xs), Math.min(...ys) + 1, 1 - Math.max(...ys));
+          let m = Math.min(Math.min(...xs) + 1, 1 - Math.max(...xs), Math.min(...ys) + 1, 1 - Math.max(...ys));
+          // a body may be cut at the bottom of the frame; a head may not. The head is the top of the card, and
+          // it has to sit inside the frame with a margin on every side, or the fit is not finished however much
+          // room the body has: a head drifting into the bottom-right corner is the fault this measures.
+          const headX = (Math.min(...xs) + Math.max(...xs)) / 2;
+          const headY = Math.max(...ys) - (Math.max(...ys) - Math.min(...ys)) * 0.10;
+          const mHead = Math.min(1 - Math.abs(headX), headY + 1);
+          m = Math.min(m, mHead);
           if (m < worst) {
             worst = m; id = cid;
             cx = (Math.min(...xs) + Math.max(...xs)) / 2; cy = (Math.min(...ys) + Math.max(...ys)) / 2;
