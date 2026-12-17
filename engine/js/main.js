@@ -319,7 +319,7 @@ async function main() {
     f = Math.max(0, Math.min(TL.total - 1, f));
     const T = f / FPS, sh = shotAt(f), t = T - sh.start;
     ov.clearRect(0, 0, 1920, 1080);
-    if (sh.type === 'card') { OV.typingCard(ov, sh.segs, T, { size: sh.size }); return { shot: sh.id }; }
+    if (sh.type === 'card' && !sh.set) { OV.typingCard(ov, sh.segs, T, { size: sh.size }); return { shot: sh.id }; }
     if (sh.type === 'chapter') { OV.chapterCard(ov, sh.text, sh.size); return { shot: sh.id }; }
     const S = sets[sh.set];
     placeCamera(sh, t, f);
@@ -380,6 +380,11 @@ async function main() {
     if (SG.flrTint) grade.uniforms.flrTint.value.set(SG.flrTint[0], SG.flrTint[1], SG.flrTint[2]);
     composer.render();
     // ---- overlay
+    if (sh.type === 'card') {
+      ov.save(); ov.fillStyle = 'rgba(6,8,12,0.34)'; ov.fillRect(0, 0, W, H); ov.restore();
+      OV.typingCard(ov, sh.segs, T, { size: sh.size, backdrop: false });
+      return { shot: sh.id };
+    }
     if (sh.tag) {
       const tg = sh.tag, u = clamp((T - tg.t0) / Math.max(0.1, tg.t1 - tg.t0));
       OV.tag(ov, tg.text, u, tg.x, tg.y, tg.size, tg.fill || '#ffffff');

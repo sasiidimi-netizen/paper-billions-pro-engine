@@ -49,7 +49,10 @@ function layout(g, full, maxW) {
 }
 // black typing card: segments [[text, t0, t1], ...] revealed in sync with the voice
 export function typingCard(g, segs, T, o = {}) {
-  g.fillStyle = '#000000'; g.fillRect(0, 0, W, H);
+  // A caption sits on the picture. The black bed is only for a card with nothing behind it: painting the frame
+  // black here is what put 7.33 seconds of black in a 42.8 second film, because the room behind it was already
+  // rendered and this fill covered it.
+  if (o.backdrop !== false) { g.fillStyle = '#000000'; g.fillRect(0, 0, W, H); }
   let size = o.size || 124;
   g.font = `${size}px ${HAND}`; g.textBaseline = 'alphabetic'; g.textAlign = 'left';
   const full = segs.map((s) => s[0]).join('').trim();

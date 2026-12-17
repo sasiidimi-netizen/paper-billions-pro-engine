@@ -29,7 +29,8 @@ import beatnum as NUM
 # own: a template is a shape the narration calls for, not a room with people in it.
 METAPHOR_META = {
     "metaphor_tankflow":   {"cast": {}, "cam": ([0.0, 1.55, 3.55], [0, 1.15, 0.0], 46), "fg": None},
-    "metaphor_papertower": {"cast": {}, "cam": ([0.0, 1.5, 3.4], [0, 1.05, 0.0], 46), "fg": None},
+    # hero framing: the idea is the biggest thing on screen, so the camera sits close and low on the stack
+    "metaphor_papertower": {"cast": {}, "cam": ([0.0, 1.30, 2.45], [0, 1.30, 0.0], 44), "fg": None},
     "metaphor_clubdoor":   {"cast": {}, "cam": ([0.0, 1.6, 3.6], [0, 1.35, -0.6], 48), "fg": None},
     "metaphor_tornsplit":  {"cast": {}, "cam": ([0.0, 1.5, 3.3], [0, 1.2, -0.3], 46), "fg": None},
     "metaphor_cabletrace": {"cast": {}, "cam": ([0.0, 1.5, 3.4], [0, 1.1, -0.4], 46), "fg": None},
@@ -95,7 +96,10 @@ TOPIC_FAMILIES = [
 # Sets whose camera cannot hold a person standing on the ground: the city set looks up at skylines from
 # the pavement, so a figure at ground level is under the frame. A topic still gets its people, in the sets
 # that can show them; this list is what keeps a generated farmer from being parked out of shot.
-NO_CAST_SETS = {"city"}
+# a metaphor template is an idea, not a room with people in it: a generated figure standing beside a stack of
+# paper is a body in the way, and the sentence that pulls a metaphor never names a person
+NO_CAST_SETS = {"city", "metaphor_tankflow", "metaphor_papertower", "metaphor_clubdoor", "metaphor_tornsplit",
+                "metaphor_cabletrace"}
 # Rooms whose camera presets cannot hold a standing object in frame at this size. The set keeps its own cast;
 # a thing the lens cannot hold is not put in the room until that set's slots are re-solved for objects.
 NO_OBJECT_SETS = {"vault"}
@@ -647,9 +651,16 @@ def main(argv=None):
             t_typed = min(s1 - 0.10, s0 + 0.42 * (s1 - s0))   # inside the 45% the gate allows, with margin for rounding
             # a typing card carries the set of the shot it covers, so the caption sits on the film's picture
             # instead of on a black bed
-            shots.append({"id": sh["id"], "type": "card", "start": round(s0, 3), "end": round(s1, 3),
-                          "beat": "card", "segs": [[txt, round(t_in, 3), round(t_typed, 3)]],
-                          "size": 108})
+            # A card sits over the live shot, so it carries that shot's whole brief: its set, its camera and the
+            # set parameters the room draws itself from (a city needs its time of day, a boardroom its window).
+            # Copying only the set name left sets drawing an empty sky, which is the black bed in another form.
+            base = next((b for b in reversed(shots) if b.get("set")), None)
+            card = {k: v for k, v in (base or {}).items()
+                    if k not in ("id", "start", "end", "segs", "size", "type", "props2d", "tag", "counter",
+                                 "title", "beat", "hide", "cue")}
+            card.update({"id": sh["id"], "type": "card", "start": round(s0, 3), "end": round(s1, 3),
+                         "beat": "card", "segs": [[txt, round(t_in, 3), round(t_typed, 3)]], "size": 108})
+            shots.append(card)
             cards.append({"id": sh["id"], "text": txt, "in": s0, "out": s1})
             audit.append({"shot": sh["id"], "kind": "card", "from": sh["stage"], "to": "typing card"})
             continue
