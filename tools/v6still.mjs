@@ -183,7 +183,34 @@ const scene = ${JSON.stringify(scene)};
 drawScene(ctx, ${W}, ${H}, scene);
 window.__ready = true;
 </script></body></html>`;
-const html = sheetArg === 'props' ? PROPS_HTML : sheetArg === 'bodies' ? BODIES_HTML : sheetArg === 'primitives' ? PRIM_HTML : sheetArg === 'builds' ? BUILDS_HTML : SCENE_HTML;
+const FACES_HTML = `<!doctype html><html><body style="margin:0;background:#000">
+<canvas id="c" width="${W}" height="${H}"></canvas>
+<script type="module">
+import { PALETTE, drawFigure, grainAndVignette, FACE_IDS, FACES } from '/engine/js/v6/scene2d.js';
+const c = document.getElementById('c'); const ctx = c.getContext('2d');
+ctx.fillStyle = PALETTE.paper; ctx.fillRect(0, 0, ${W}, ${H});
+const hairs = ['short', 'bob', 'curly'];
+const cols = FACE_IDS.length, rows = hairs.length;
+const left = 150, top = 130, cw = (${W} - left - 40) / cols, ch = (${H} - top - 100) / rows;
+ctx.fillStyle = PALETTE.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = 'bold 24px Arial';
+FACE_IDS.forEach((f, j) => ctx.fillText(FACES[f].label, left + j * cw + cw / 2, top - 66));
+hairs.forEach((hs, i) => {
+  ctx.save(); ctx.translate(60, top + i * ch + ch / 2); ctx.rotate(-Math.PI / 2);
+  ctx.fillStyle = PALETTE.ink; ctx.font = 'bold 22px Arial'; ctx.textAlign = 'center';
+  ctx.fillText(hs, 0, 0); ctx.restore();
+  FACE_IDS.forEach((f, j) => {
+    const x = left + j * cw + cw / 2, gy = top + i * ch + ch * 0.94;
+    const d = { skin: '#d9a06a', hair: '#2a2018', hairStyle: hs, glasses: false, shirt: '#5f7d8c',
+                shirtStyle: 'shirt', build: 1.0, hat: null, moustache: false, face: f, silhouette: 'straight' };
+    drawFigure(ctx, x, gy, ch * 0.84, d, { arms: 0.04 });
+  });
+});
+ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.font = '22px Arial'; ctx.fillStyle = PALETTE.ink;
+ctx.fillText('v6 faces: ' + FACE_IDS.length + ' face shapes across 3 hair styles, one descriptor otherwise', 24, ${H} - 20);
+grainAndVignette(ctx, ${W}, ${H}, 0.06);
+window.__ready = true;
+</script></body></html>`;
+const html = sheetArg === 'props' ? PROPS_HTML : sheetArg === 'bodies' ? BODIES_HTML : sheetArg === 'primitives' ? PRIM_HTML : sheetArg === 'builds' ? BUILDS_HTML : sheetArg === 'faces' ? FACES_HTML : SCENE_HTML;
 const srv = http.createServer((req, rsp) => {
   const url = req.url.split('?')[0];
   if (url === '/' || url === '/index.html') { rsp.writeHead(200, { 'Content-Type': 'text/html' }); return rsp.end(html); }

@@ -68,6 +68,7 @@ export function figureDescriptor(d = {}) {
     hatColor: d.hatColor ?? null,
     build: d.build ?? 1.0,
     moustache: !!d.moustache,
+    face: d.face ?? 'oval',
   };
 }
 
@@ -92,6 +93,17 @@ export const BODY_TYPES = {
   slim:     { shoulder: 0.80, waist: 0.70, legW: 0.72, head: 1.09, label: 'slim' },
 };
 export const BODY_TYPE_IDS = Object.keys(BODY_TYPES);
+
+// A face is a shape before it is a feature. One head across three bodies is one person in three builds, which is
+// the same ceiling as one body with many hats, one level up. jaw is how square the chin is, tall is how long the
+// face runs, and brow lifts or drops the whole face under the hair.
+export const FACES = {
+  oval:   { wide: 1.00, tall: 1.06, jaw: 0.62, brow: 0.00, label: 'oval' },
+  square: { wide: 1.10, tall: 0.98, jaw: 1.00, brow: -0.02, label: 'square' },
+  long:   { wide: 0.84, tall: 1.22, jaw: 0.52, brow: 0.03, label: 'long' },
+  round:  { wide: 1.08, tall: 0.94, jaw: 0.80, brow: 0.00, label: 'round' },
+};
+export const FACE_IDS = Object.keys(FACES);
 
 // An idle pose is mostly where the hands are. 'hang' follows the shoulder swing the way a relaxed arm does;
 // the others name the elbow and the wrist, and the same continuous path is drawn through them, so a folded arm
@@ -188,35 +200,45 @@ export function drawFigure(ctx, x, groundY, h, desc, pose = {}) {
     const t = handTargets(handMode, side, bodyW - armW * 1.1, bodyTop, bodyH, upper, fore, swing, bend);
     const { sx, ex, ey, wx, wy } = t;
     const shoulderY = t.shoulderY;
+    // the sleeve stops short of the wrist so its round cap tucks under the palm instead of poking out below the
+    // hand as a second, blue shape
+    const ang = Math.atan2(wy - ey, wx - ex);
+    const px2 = wx - Math.cos(ang) * armW * 0.85, py2 = wy - Math.sin(ang) * armW * 0.85;
     const path = () => {
       ctx.beginPath();
       ctx.moveTo(sx, shoulderY);
       ctx.quadraticCurveTo((sx + ex) / 2 + side * armW * 0.05, (shoulderY + ey) / 2, ex, ey);
-      ctx.quadraticCurveTo(ex + (wx - ex) * 0.4, ey + (wy - ey) * 0.6, wx, wy);
+      ctx.quadraticCurveTo(ex + (px2 - ex) * 0.4, ey + (py2 - ey) * 0.6, px2, py2);
     };
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     path(); ctx.strokeStyle = PALETTE.ink; ctx.lineWidth = armW + OUTER * 0.9; ctx.stroke();
     path(); ctx.strokeStyle = d.shirt; ctx.lineWidth = armW; ctx.stroke();
     // a hand, not a cap: a mitten palm with a thumb, so the figure can point at a prop or hold a document
-    const hr = armW * 0.82;
+    // a hand, sized to the forearm it ends: a palm no wider than the sleeve, four fingers as one rounded mass,
+    // a thumb that touches the palm, and two short lines that say where the fingers fold. A palm wider than the
+    // arm reads as an oven mitt, which is what the first version looked like at film scale.
+    const hr = armW * 0.62;
     ctx.save(); ctx.translate(wx, wy); ctx.rotate(Math.atan2(wy - ey, wx - ex) + Math.PI / 2);
     ctx.beginPath();
     ctx.moveTo(-hr, 0);
-    ctx.quadraticCurveTo(-hr * 1.1, hr * 1.8, 0, hr * 2.0);
-    ctx.quadraticCurveTo(hr * 1.1, hr * 1.8, hr, 0);
-    ctx.closePath(); fillInk(ctx, d.skin, INNER + 1.5);
-    ctx.beginPath(); ctx.ellipse(-hr * 1.02, hr * 0.62, hr * 0.40, hr * 0.60, -0.5, 0, Math.PI * 2);
+    ctx.quadraticCurveTo(-hr * 1.02, hr * 1.5, -hr * 0.55, hr * 1.86);
+    ctx.quadraticCurveTo(0, hr * 2.06, hr * 0.55, hr * 1.86);
+    ctx.quadraticCurveTo(hr * 1.02, hr * 1.5, hr, 0);
+    ctx.closePath(); fillInk(ctx, d.skin, INNER + 1.2);
+    // the thumb sits on the palm edge and leans in, so it is part of the hand rather than a lump beside it
+    ctx.beginPath();
+    ctx.ellipse(-hr * 0.78, hr * 0.78, hr * 0.34, hr * 0.62, -0.62, 0, Math.PI * 2);
     fillInk(ctx, d.skin, INNER);
-    // a crease across the palm and a line under the thumb: without them a pale shape at film scale is a mitten,
-    // and the hand is the smallest thing a viewer still reads as a hand
-    ink(ctx, Math.max(1.6, hr * 0.18));
+    ink(ctx, Math.max(1.2, hr * 0.13));
+    // the fold of the fingers, low on the palm
     ctx.beginPath();
-    ctx.moveTo(-hr * 0.58, hr * 1.12);
-    ctx.quadraticCurveTo(0, hr * 1.46, hr * 0.58, hr * 1.08);
+    ctx.moveTo(-hr * 0.48, hr * 1.34);
+    ctx.quadraticCurveTo(0, hr * 1.58, hr * 0.48, hr * 1.30);
     ctx.stroke();
+    // the line where the thumb meets the palm
     ctx.beginPath();
-    ctx.moveTo(-hr * 0.62, hr * 0.05);
-    ctx.quadraticCurveTo(-hr * 0.86, hr * 0.72, -hr * 0.44, hr * 1.22);
+    ctx.moveTo(-hr * 0.46, hr * 0.10);
+    ctx.quadraticCurveTo(-hr * 0.66, hr * 0.60, -hr * 0.50, hr * 1.02);
     ctx.stroke();
     ctx.restore();
   }
@@ -231,7 +253,17 @@ export function drawFigure(ctx, x, groundY, h, desc, pose = {}) {
   }
 
   // head
-  ctx.beginPath(); ctx.ellipse(0, headCy, headR, headR * 1.06, 0, 0, Math.PI * 2);
+  const fc = FACES[d.face] || FACES.oval;
+  const hw = headR * fc.wide, hh = headR * fc.tall, cy = headCy + headR * fc.brow;
+  ctx.beginPath();
+  ctx.moveTo(-hw, cy);
+  ctx.bezierCurveTo(-hw, cy - hh * 0.66, -hw * 0.62, cy - hh * 0.98, 0, cy - hh * 0.98);
+  ctx.bezierCurveTo(hw * 0.62, cy - hh * 0.98, hw, cy - hh * 0.66, hw, cy);
+  ctx.bezierCurveTo(hw, cy + hh * (0.34 + 0.22 * fc.jaw), hw * (0.18 + 0.34 * fc.jaw), cy + hh,
+                    0, cy + hh);
+  ctx.bezierCurveTo(-hw * (0.18 + 0.34 * fc.jaw), cy + hh, -hw, cy + hh * (0.34 + 0.22 * fc.jaw),
+                    -hw, cy);
+  ctx.closePath();
   fillInk(ctx, d.skin, OUTER);
   // hair
   ctx.save();
@@ -297,9 +329,16 @@ export function drawFigure(ctx, x, groundY, h, desc, pose = {}) {
     ctx.beginPath(); ctx.arc(s * headR * 0.42, headCy - headR * 0.04, headR * 0.09, 0, Math.PI * 2);
     ctx.fillStyle = PALETTE.ink; ctx.fill();
   }
-  // mouth
+  // nose: the one feature that makes a face a face at film scale, and it follows the face's width
+  ink(ctx, Math.max(1.6, headR * 0.07));
   ctx.beginPath();
-  ctx.arc(0, headCy + headR * 0.42, headR * 0.34, 0.15 * Math.PI, 0.85 * Math.PI);
+  ctx.moveTo(0, headCy + headR * 0.02);
+  ctx.quadraticCurveTo(headR * 0.05 * fc.wide, headCy + headR * 0.16, -headR * 0.02, headCy + headR * 0.20);
+  ctx.stroke();
+  // mouth: wider on a wide jaw, narrower on a long face
+  const mw = headR * (0.24 + 0.16 * fc.jaw);
+  ctx.beginPath();
+  ctx.arc(0, headCy + headR * 0.42, mw, 0.15 * Math.PI, 0.85 * Math.PI);
   ctx.stroke();
   if (d.moustache) {
     ctx.beginPath(); ctx.ellipse(0, headCy + headR * 0.34, headR * 0.46, headR * 0.16, 0, 0, Math.PI * 2);
