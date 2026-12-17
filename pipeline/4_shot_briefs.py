@@ -371,10 +371,33 @@ def pick_set(text, room, prev, used, family=None, ban=()):
 # Five camera presets every set answers, so the same room reads as a new room in the next chapter.
 PRESETS = ["wide", "over_shoulder", "close", "low", "top"]
 # Three lighting moods, applied as a grade on the set's own practicals (the engine grades per shot).
-MOODS = {"warm_amber": {"warm": 0.075, "sat": 1.34, "lift": 0.0},
-         "cold_blue": {"warm": -0.025, "sat": 1.22, "lift": 0.005},
-         "crisis_red": {"warm": 0.11, "sat": 1.46, "lift": 0.012}}
+# A mood is a whole look, not a nudge: warmth, saturation, lift, gamma, contrast and vignette all move together,
+# so two moods are told apart at a glance and one mood holds a whole beat together.
+MOODS = {"warm_amber": {"warm": 0.075, "sat": 1.34, "lift": 0.0, "gam": 1.10, "con": 1.09, "vig": 0.32},
+         "cold_blue": {"warm": -0.035, "sat": 1.14, "lift": 0.006, "gam": 1.15, "con": 1.15, "vig": 0.44},
+         "crisis_red": {"warm": 0.10, "sat": 1.42, "lift": 0.030, "gam": 1.10, "con": 1.09, "vig": 0.40}}
 MOOD_ORDER = ["warm_amber", "cold_blue", "crisis_red"]
+# The grade follows the story, not the shot counter: the incumbent's scale is warm and lit, the small challenger
+# is cold and thin, the fall is red. A beat that says none of these words falls back to the rotation, so a topic
+# without this vocabulary still varies.
+MOOD_WORDS = [("crisis_red", ("bankrupt", "filed for", "collapse", "crisis", "shut down", "layoff", "debt", "crash")),
+              ("warm_amber", ("stores", "thousands", "said no", "refused", "dominat", "empire", "every town")),
+              ("cold_blue", ("website", "red envelope", "too small", "a few", "kept going", "streaming", "subscription", "threat", "rival"))]
+
+
+def mood_for(text, i, frac=0.0):
+    """The mood of the sentence this shot is playing, not of the beat as a whole.
+
+    A beat that sets two worlds against each other ("Blockbuster had thousands of stores. Netflix had a website and
+    a few red envelopes.") has to change grade at the sentence boundary, or the contrast is never on screen.
+    """
+    sents = [t for t in re.split(r"(?<=[.!?])\s+", (text or "").strip()) if t] or [text or ""]
+    pick = sents[min(len(sents) - 1, int(frac * len(sents)))] if len(sents) > 1 else sents[0]
+    low = pick.lower()
+    for mood, words in MOOD_WORDS:
+        if any(w in low for w in words):
+            return mood
+    return MOOD_ORDER[(i // 3) % len(MOOD_ORDER)]
 
 
 SPACE_SETS = ("orbit", "satellite", "rocket", "earth")
@@ -529,6 +552,15 @@ def main(argv=None):
     except Exception:
         pass
 
+    # how far into its beat's sentence each shot sits: a beat split across shots moves its grade with the words
+    _runs = {}
+    for _j, _s in enumerate(TL["shots"]):
+        _runs.setdefault(_s.get("subtitle") or "", []).append(_j)
+    sub_frac = {}
+    for _t, _idxs in _runs.items():
+        for _n, _j in enumerate(_idxs):
+            sub_frac[TL["shots"][_j]["id"]] = (_n + 0.5) / len(_idxs)
+
     for i, sh in enumerate(TL["shots"]):
         s0, s1 = sh["start_ms"] / 1000.0, sh["end_ms"] / 1000.0
         chap_i = sum(1 for (ct, _) in chap_at_list if ct <= s0)
@@ -587,7 +619,7 @@ def main(argv=None):
         cam["pos"][0] = round(cam["pos"][0] + OFFSET[i % len(OFFSET)], 2)
         cam["look"][0] = round(cam["look"][0] + OFFSET[i % len(OFFSET)] * 0.6, 2)
         cam["fov"] = max(30, min(58, cam["fov"] + (i % 3) - 1))
-        mood = MOOD_ORDER[(i // 3) % len(MOOD_ORDER)]
+        mood = mood_for(text, i, sub_frac.get(sh['id'], 0.0))
         # ---- data props: the reference's own vocabulary, drawn by the engine's brush-ink overlay
         props2d, overlays_out = [], []
         band = BAND["left"] if layout == "pair" else BAND["right"]
@@ -814,6 +846,21 @@ def main(argv=None):
         cards.append({"id": f"chap_{int(ct * 100)}", "text": title, "in": ct, "out": end, "kind": "chapter"})
     shots.sort(key=lambda s: s["start"])
 
+    # A film can pin a shot to a set it needs (a metaphor the narration calls for) and add sets of its own. That is
+    # film data, so it lives in the project folder as shot_fixes.json / set_patch.json, never in the engine.
+    fixp = os.path.join(proj, "shot_fixes.json")
+    patchp0 = os.path.join(proj, "set_patch.json")
+    patch0 = json.load(open(patchp0)) if os.path.exists(patchp0) else {}
+    if os.path.exists(fixp):
+        fixes = json.load(open(fixp))
+        for b in shots:
+            f_ = fixes.get(b.get("id")) or {}
+            name = f_.get("set")
+            if name and (name in SETS or name in patch0):
+                b["set"] = name
+                b["fg"] = [(SETS.get(name) or {}).get("fg") or "fg"]
+                b.pop("hide", None)
+
     # project.json: only the sets this film actually uses (build cost and memory), plus the size and grade
     w, h = a.size.split("x")
     project = {"title": TL["meta"]["topic"], "fps": TL["meta"]["fps"], "size": [int(w), int(h)],
@@ -841,6 +888,10 @@ def main(argv=None):
     placed = 0
     signs_out = {}
     for name in dict.fromkeys([s["set"] for s in shots if s.get("set")]):
+        if name not in SETS:
+            # a set the film pinned from the engine's own library (a metaphor template) brings its own cast and
+            # its own config through set_patch.json, so there is nothing to place here
+            continue
         cfg = {"cast": SETS[name]["cast"]} if SETS[name]["cast"] else {}
         if roles and name not in NO_CAST_SETS:
             here = set_roles.get(name, {})
@@ -963,6 +1014,10 @@ def main(argv=None):
     dodged = dodge_heads(shots, project["sets"])
     if dodged:
         print(f"[4] moved {dodged} overlay(s) off a face")
+    patchp = os.path.join(proj, "set_patch.json")
+    if os.path.exists(patchp):
+        for name, cfg in json.load(open(patchp)).items():
+            project["sets"][name] = cfg
     json.dump(project, open(os.path.join(proj, "project.json"), "w"), indent=1)
     json.dump({"acting": acting, "shots": shots, "end": round(dur, 3)},
               open(os.path.join(proj, "shots.json"), "w"), indent=1)

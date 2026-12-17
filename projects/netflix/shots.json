@@ -1,933 +1,978 @@
 {
-  "acting": {
-    "dotKeys": [
-      [
-        1.58,
-        "readScreen",
-        0.18,
-        "io"
-      ],
-      [
-        2.13,
-        "pointAt",
-        0.22,
-        "back"
-      ],
-      [
-        5.06,
-        "readScreen",
-        0.25,
-        "io"
-      ],
-      [
-        5.73,
-        "browUp",
-        0.22,
-        "back"
-      ],
-      [
-        7.62,
-        "readScreen",
-        0.25,
-        "io"
-      ],
-      [
-        8.775,
-        "readScreen",
-        0.18,
-        "io"
-      ],
-      [
-        9.202,
-        "pointAt",
-        0.22,
-        "back"
-      ],
-      [
-        9.875,
-        "readScreen",
-        0.25,
-        "io"
-      ],
-      [
-        16.44,
-        "readScreen",
-        0.18,
-        "io"
-      ],
-      [
-        16.99,
-        "facepalm",
-        0.22,
-        "back"
-      ],
-      [
-        18.38,
-        "readScreen",
-        0.25,
-        "io"
-      ],
-      [
-        20.86,
-        "readScreen",
-        0.18,
-        "io"
-      ],
-      [
-        21.332,
-        "pointAt",
-        0.22,
-        "back"
-      ],
-      [
-        22.09,
-        "readScreen",
-        0.25,
-        "io"
-      ],
-      [
-        26.38,
-        "readScreen",
-        0.18,
-        "io"
-      ],
-      [
-        26.765,
-        "doubleTake",
-        0.22,
-        "back"
-      ],
-      [
-        27.36,
-        "readScreen",
-        0.25,
-        "io"
-      ],
-      [
-        37.125,
-        "readScreen",
-        0.18,
-        "io"
-      ],
-      [
-        37.475,
-        "sparkle",
-        0.22,
-        "back"
-      ],
-      [
-        38.005,
-        "readScreen",
-        0.25,
-        "io"
-      ]
-    ],
-    "gusKeys": [
-      [
-        0.0,
-        "mugIdle",
-        0.18,
-        "io"
-      ],
-      [
-        0.55,
-        "pointAt",
-        0.22,
-        "back"
-      ],
-      [
-        1.46,
-        "mugIdle",
-        0.25,
-        "io"
-      ],
-      [
-        15.08,
-        "mugIdle",
-        0.18,
-        "io"
-      ],
-      [
-        15.556,
-        "browUp",
-        0.22,
-        "back"
-      ],
-      [
-        16.32,
-        "mugIdle",
-        0.25,
-        "io"
-      ],
-      [
-        22.21,
-        "mugIdle",
-        0.18,
-        "io"
-      ],
-      [
-        22.76,
-        "sweatDrop",
-        0.22,
-        "back"
-      ],
-      [
-        26.26,
-        "mugIdle",
-        0.25,
-        "io"
-      ],
-      [
-        35.3,
-        "mugIdle",
-        0.18,
-        "io"
-      ],
-      [
-        35.85,
-        "sparkle",
-        0.22,
-        "back"
-      ],
-      [
-        37.005,
-        "mugIdle",
-        0.25,
-        "io"
-      ]
-    ],
-    "techKeys": [
-      [
-        27.48,
-        "idle",
-        0.18,
-        "io"
-      ],
-      [
-        28.03,
-        "lookLeft",
-        0.22,
-        "back"
-      ],
-      [
-        30.32,
-        "idle",
-        0.25,
-        "io"
-      ],
-      [
-        30.881,
-        "browUp",
-        0.22,
-        "back"
-      ],
-      [
-        31.58,
-        "idle",
-        0.25,
-        "io"
-      ]
-    ]
-  },
-  "shots": [
-    {
-      "id": "s000",
-      "set": "boardroom",
-      "start": 0.0,
-      "beat": "act1",
-      "cam": {
-        "pos": [
-          0.0,
-          1.72,
-          4.38
-        ],
-        "look": [
-          0.0,
-          1.18,
-          0.6
-        ],
-        "fov": 51
-      },
-      "move": {
-        "push": 0.05
-      },
-      "fg": [
-        "boardFgWide"
-      ],
-      "armW": {
-        "gus": 2.7
-      },
-      "preset": "wide",
-      "mood": "warm_amber",
-      "grade": {
-        "warm": 0.075,
-        "sat": 1.34,
-        "lift": 0.0
-      },
-      "act": {
-        "gus": "gusKeys"
-      },
-      "hide": [
-        "dot",
-        "obj_netflix"
-      ],
-      "props2d": [
-        {
-          "kind": "counter",
-          "id": "yr0",
-          "in": 0.05,
-          "out": 1.53,
-          "x": 960,
-          "y": 235,
-          "size": 130,
-          "plain": true,
-          "from": 2000,
-          "to": 2000,
-          "prefix": "",
-          "suffix": "",
-          "text": "",
-          "color": "#ffd34a"
-        }
-      ],
-      "tag": {
-        "text": "NETFLIX",
-        "t0": 0.05,
-        "t1": 0.45,
-        "x": 110,
-        "y": 165,
-        "size": 62
-      }
-    },
-    {
-      "id": "s001",
-      "set": "boardroom",
-      "start": 1.58,
-      "beat": "act1",
-      "cam": {
-        "pos": [
-          0.9,
-          1.82,
-          2.71
-        ],
-        "look": [
-          -0.23,
-          1.18,
-          0.6
-        ],
-        "fov": 43
-      },
-      "move": {
-        "push": 0.05
-      },
-      "fg": [
-        "boardFgWide"
-      ],
-      "armW": {
-        "dot": 2.7
-      },
-      "preset": "over_shoulder",
-      "mood": "warm_amber",
-      "grade": {
-        "warm": 0.075,
-        "sat": 1.34,
-        "lift": 0.0
-      },
-      "act": {
-        "dot": "dotKeys"
-      },
-      "hide": [
-        "gus",
-        "obj_netflix"
-      ]
-    },
-    {
-      "id": "s002",
-      "set": "desk",
-      "start": 5.18,
-      "beat": "act1",
-      "cam": {
-        "pos": [
-          0.48,
-          1.52,
-          2.83
-        ],
-        "look": [
-          0.18,
-          1.12,
-          0.15
-        ],
-        "fov": 53
-      },
-      "move": {
-        "pan": [
-          0.35,
-          0,
-          0
-        ]
-      },
-      "fg": [
-        "deskFgWide"
-      ],
-      "armW": {
-        "dot": 2.7
-      },
-      "preset": "wide",
-      "mood": "warm_amber",
-      "grade": {
-        "warm": 0.075,
-        "sat": 1.34,
-        "lift": 0.0
-      },
-      "act": {
-        "dot": "dotKeys"
-      },
-      "hide": [
-        "obj_netflix"
-      ]
-    },
-    {
-      "id": "s003",
-      "type": "card",
-      "start": 7.74,
-      "end": 8.775,
-      "beat": "card",
-      "segs": [
-        [
-          "In 2000, a small DVD-by-mail company",
-          7.8,
-          8.175
-        ]
-      ],
-      "size": 108
-    },
-    {
-      "id": "s004",
-      "set": "desk",
-      "start": 8.775,
-      "beat": "act1",
-      "cam": {
-        "pos": [
-          0.85,
-          1.56,
-          1.51
-        ],
-        "look": [
-          -0.13,
-          1.12,
-          0.15
-        ],
-        "fov": 43
-      },
-      "move": {
-        "pan": [
-          0,
-          0.28,
-          0
-        ]
-      },
-      "fg": [
-        "deskFgWide"
-      ],
-      "armW": {
-        "dot": 2.7
-      },
-      "preset": "over_shoulder",
-      "mood": "cold_blue",
-      "grade": {
-        "warm": -0.025,
-        "sat": 1.22,
-        "lift": 0.005
-      },
-      "act": {
-        "dot": "dotKeys"
-      },
-      "hide": [
-        "obj_netflix"
-      ]
-    },
-    {
-      "id": "s005",
-      "set": "city",
-      "start": 9.995,
-      "beat": "act1",
-      "cam": {
-        "pos": [
-          1.99,
-          0.78,
-          18.16
-        ],
-        "look": [
-          0.1,
-          13.5,
-          -16.0
-        ],
-        "fov": 53
-      },
-      "move": {},
-      "fg": [
-        "cityFg"
-      ],
-      "armW": {},
-      "preset": "wide",
-      "mood": "cold_blue",
-      "grade": {
-        "warm": -0.025,
-        "sat": 1.22,
-        "lift": 0.005
-      }
-    },
-    {
-      "id": "s006",
-      "set": "city",
-      "start": 12.78,
-      "beat": "act1",
-      "cam": {
-        "pos": [
-          1.64,
-          0.82,
-          1.36
-        ],
-        "look": [
-          -0.29,
-          13.5,
-          -16.0
-        ],
-        "fov": 39
-      },
-      "move": {
-        "push": 0.05
-      },
-      "fg": [
-        "cityFg"
-      ],
-      "armW": {},
-      "preset": "over_shoulder",
-      "mood": "crisis_red",
-      "grade": {
-        "warm": 0.11,
-        "sat": 1.46,
-        "lift": 0.012
-      }
-    },
-    {
-      "id": "s007",
-      "set": "den",
-      "start": 15.08,
-      "beat": "act1",
-      "cam": {
-        "pos": [
-          0.4,
-          1.7,
-          3.8
-        ],
-        "look": [
-          0.2,
-          1.2,
-          -0.35
-        ],
-        "fov": 52
-      },
-      "move": {
-        "push": -0.035
-      },
-      "fg": [
-        "denFgTwo"
-      ],
-      "armW": {
-        "gus": 2.7
-      },
-      "preset": "wide",
-      "mood": "crisis_red",
-      "grade": {
-        "warm": 0.11,
-        "sat": 1.46,
-        "lift": 0.012
-      },
-      "act": {
-        "gus": "gusKeys"
-      },
-      "hide": [
-        "dot"
-      ]
-    },
-    {
-      "id": "s008",
-      "set": "den",
-      "start": 16.44,
-      "beat": "act1",
-      "cam": {
-        "pos": [
-          0.67,
-          1.74,
-          1.76
-        ],
-        "look": [
-          0.0,
-          1.2,
-          -0.35
-        ],
-        "fov": 41
-      },
-      "move": {
-        "push": 0.05
-      },
-      "fg": [
-        "denFgTwo"
-      ],
-      "armW": {
-        "dot": 2.7
-      },
-      "preset": "over_shoulder",
-      "mood": "crisis_red",
-      "grade": {
-        "warm": 0.11,
-        "sat": 1.46,
-        "lift": 0.012
-      },
-      "act": {
-        "dot": "dotKeys"
-      },
-      "hide": [
-        "gus"
-      ]
-    },
-    {
-      "id": "s009",
-      "type": "card",
-      "start": 18.5,
-      "end": 20.86,
-      "beat": "card",
-      "segs": [
-        [
-          "But Netflix kept going",
-          18.56,
-          19.491
-        ]
-      ],
-      "size": 108
-    },
-    {
-      "id": "s010",
-      "set": "desk",
-      "start": 20.86,
-      "beat": "act1",
-      "cam": {
-        "pos": [
-          0.48,
-          1.52,
-          2.83
-        ],
-        "look": [
-          0.18,
-          1.12,
-          0.15
-        ],
-        "fov": 52
-      },
-      "move": {
-        "push": 0.05
-      },
-      "fg": [
-        "deskFgWide"
-      ],
-      "armW": {
-        "dot": 2.7
-      },
-      "preset": "wide",
-      "mood": "warm_amber",
-      "grade": {
-        "warm": 0.075,
-        "sat": 1.34,
-        "lift": 0.0
-      },
-      "act": {
-        "dot": "dotKeys"
-      }
-    },
-    {
-      "id": "s011",
-      "set": "vault",
-      "start": 22.21,
-      "beat": "act1",
-      "cam": {
-        "pos": [
-          0.58,
-          1.68,
-          4.04
-        ],
-        "look": [
-          0.28,
-          1.14,
-          0.2
-        ],
-        "fov": 53
-      },
-      "move": {
-        "pan": [
-          0.35,
-          0,
-          0
-        ]
-      },
-      "fg": [
-        "vaultFgTable"
-      ],
-      "armW": {
-        "gus": 2.7
-      },
-      "preset": "wide",
-      "mood": "warm_amber",
-      "grade": {
-        "warm": 0.075,
-        "sat": 1.34,
-        "lift": 0.0
-      },
-      "act": {
-        "gus": "gusKeys"
-      },
-      "hide": [
-        "dot"
-      ],
-      "props2d": [
-        {
-          "kind": "counter",
-          "id": "int22",
-          "in": 22.26,
-          "out": 26.33,
-          "x": 346,
-          "y": 520,
-          "w": 760,
-          "h": 420,
-          "size": 96,
-          "plain": true,
-          "from": 2010.0,
-          "to": 2010.0,
-          "prefix": "",
-          "suffix": "",
-          "text": "",
-          "color": "#ffd34a"
-        }
-      ],
-      "interrupt": "counter"
-    },
-    {
-      "id": "s012",
-      "set": "vault",
-      "start": 26.38,
-      "beat": "act1",
-      "cam": {
-        "pos": [
-          0.5,
-          1.72,
-          2.15
-        ],
-        "look": [
-          -0.13,
-          1.14,
-          0.2
-        ],
-        "fov": 39
-      },
-      "move": {
-        "pan": [
-          0,
-          0.28,
-          0
-        ]
-      },
-      "fg": [
-        "vaultFgTable"
-      ],
-      "armW": {
-        "dot": 2.7
-      },
-      "preset": "over_shoulder",
-      "mood": "cold_blue",
-      "grade": {
-        "warm": -0.025,
-        "sat": 1.22,
-        "lift": 0.005
-      },
-      "act": {
-        "dot": "dotKeys"
-      },
-      "hide": [
-        "gus"
-      ]
-    },
-    {
-      "id": "s013",
-      "set": "metaphor_cabletrace",
-      "start": 27.48,
-      "beat": "act1",
-      "cam": {
-        "pos": [
-          0.71,
-          1.6,
-          3.28
-        ],
-        "look": [
-          0.1,
-          1.12,
-          -0.5
-        ],
-        "fov": 52
-      },
-      "move": {},
-      "fg": [
-        "srvFgTech"
-      ],
-      "armW": {
-        "tech": 2.7
-      },
-      "preset": "wide",
-      "mood": "cold_blue",
-      "grade": {
-        "warm": -0.025,
-        "sat": 1.22,
-        "lift": 0.005
-      },
-      "act": {
-        "tech": "techKeys"
-      }
-    },
-    {
-      "id": "s014",
-      "set": "server",
-      "start": 30.44,
-      "beat": "act1",
-      "cam": {
-        "pos": [
-          0.854,
-          1.796,
-          1.996
-        ],
-        "look": [
-          -0.29,
-          1.12,
-          -0.5
-        ],
-        "fov": 47
-      },
-      "move": {
-        "push": 0.04
-      },
-      "fg": [
-        "srvFgTech"
-      ],
-      "armW": {
-        "tech": 2.7
-      },
-      "preset": "over_shoulder",
-      "mood": "cold_blue",
-      "grade": {
-        "warm": -0.025,
-        "sat": 1.22,
-        "lift": 0.005
-      },
-      "act": {
-        "tech": "techKeys"
-      }
-    },
-    {
-      "id": "s015",
-      "type": "card",
-      "start": 31.7,
-      "end": 35.3,
-      "beat": "card",
-      "segs": [
-        [
-          "Too small to matter",
-          31.76,
-          33.212
-        ]
-      ],
-      "size": 108
-    },
-    {
-      "id": "s016",
-      "set": "restaurant",
-      "start": 35.3,
-      "beat": "act1",
-      "cam": {
-        "pos": [
-          0.0,
-          1.68,
-          3.92
-        ],
-        "look": [
-          0.0,
-          1.14,
-          0.2
-        ],
-        "fov": 52
-      },
-      "move": {
-        "push": 0.05
-      },
-      "fg": [
-        "restFgTwo"
-      ],
-      "armW": {
-        "gus": 2.7
-      },
-      "preset": "wide",
-      "mood": "crisis_red",
-      "grade": {
-        "warm": 0.11,
-        "sat": 1.46,
-        "lift": 0.012
-      },
-      "act": {
-        "gus": "gusKeys"
-      },
-      "hide": [
-        "dot",
-        "obj_netflix"
-      ]
-    },
-    {
-      "id": "s017",
-      "set": "restaurant",
-      "start": 37.125,
-      "beat": "act1",
-      "cam": {
-        "pos": [
-          0.24,
-          1.72,
-          2.09
-        ],
-        "look": [
-          -0.23,
-          1.14,
-          0.2
-        ],
-        "fov": 41
-      },
-      "move": {
-        "push": 0.05
-      },
-      "fg": [
-        "restFgTwo"
-      ],
-      "armW": {
-        "dot": 2.7
-      },
-      "preset": "over_shoulder",
-      "mood": "crisis_red",
-      "grade": {
-        "warm": 0.11,
-        "sat": 1.46,
-        "lift": 0.012
-      },
-      "act": {
-        "dot": "dotKeys"
-      },
-      "hide": [
-        "gus",
-        "obj_netflix"
-      ]
-    }
+ "acting": {
+  "dotKeys": [
+   [
+    1.58,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    2.13,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    5.06,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    5.73,
+    "browUp",
+    0.22,
+    "back"
+   ],
+   [
+    7.62,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    8.775,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    9.202,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    9.875,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    16.44,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    16.99,
+    "facepalm",
+    0.22,
+    "back"
+   ],
+   [
+    18.38,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    20.86,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    21.332,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    22.09,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    26.38,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    26.765,
+    "doubleTake",
+    0.22,
+    "back"
+   ],
+   [
+    27.36,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    37.125,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    37.475,
+    "sparkle",
+    0.22,
+    "back"
+   ],
+   [
+    38.005,
+    "readScreen",
+    0.25,
+    "io"
+   ]
   ],
-  "end": 38.345
+  "gusKeys": [
+   [
+    0.0,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    0.55,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    1.46,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    15.08,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    15.556,
+    "browUp",
+    0.22,
+    "back"
+   ],
+   [
+    16.32,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    22.21,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    22.76,
+    "sweatDrop",
+    0.22,
+    "back"
+   ],
+   [
+    26.26,
+    "mugIdle",
+    0.25,
+    "io"
+   ],
+   [
+    35.3,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    35.85,
+    "sparkle",
+    0.22,
+    "back"
+   ],
+   [
+    37.005,
+    "mugIdle",
+    0.25,
+    "io"
+   ]
+  ],
+  "techKeys": [
+   [
+    27.48,
+    "idle",
+    0.18,
+    "io"
+   ],
+   [
+    28.03,
+    "lookLeft",
+    0.22,
+    "back"
+   ],
+   [
+    30.32,
+    "idle",
+    0.25,
+    "io"
+   ],
+   [
+    30.881,
+    "browUp",
+    0.22,
+    "back"
+   ],
+   [
+    31.58,
+    "idle",
+    0.25,
+    "io"
+   ]
+  ]
+ },
+ "shots": [
+  {
+   "id": "s000",
+   "set": "boardroom",
+   "start": 0.0,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.0,
+     1.72,
+     4.38
+    ],
+    "look": [
+     0.0,
+     1.18,
+     0.6
+    ],
+    "fov": 51
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "boardFgWide"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "wide",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0,
+    "gam": 1.1,
+    "con": 1.09,
+    "vig": 0.32
+   },
+   "act": {
+    "gus": "gusKeys"
+   },
+   "hide": [
+    "dot",
+    "obj_netflix"
+   ],
+   "props2d": [
+    {
+     "kind": "counter",
+     "id": "yr0",
+     "in": 0.05,
+     "out": 1.53,
+     "x": 960,
+     "y": 235,
+     "size": 130,
+     "plain": true,
+     "from": 2000,
+     "to": 2000,
+     "prefix": "",
+     "suffix": "",
+     "text": "",
+     "color": "#ffd34a"
+    }
+   ],
+   "tag": {
+    "text": "NETFLIX",
+    "t0": 0.05,
+    "t1": 0.45,
+    "x": 110,
+    "y": 165,
+    "size": 62
+   }
+  },
+  {
+   "id": "s001",
+   "set": "boardroom",
+   "start": 1.58,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.9,
+     1.82,
+     2.71
+    ],
+    "look": [
+     -0.23,
+     1.18,
+     0.6
+    ],
+    "fov": 43
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "boardFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0,
+    "gam": 1.1,
+    "con": 1.09,
+    "vig": 0.32
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "gus",
+    "obj_netflix"
+   ]
+  },
+  {
+   "id": "s002",
+   "set": "desk",
+   "start": 5.18,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.48,
+     1.52,
+     2.83
+    ],
+    "look": [
+     0.18,
+     1.12,
+     0.15
+    ],
+    "fov": 53
+   },
+   "move": {
+    "pan": [
+     0.35,
+     0,
+     0
+    ]
+   },
+   "fg": [
+    "deskFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0,
+    "gam": 1.1,
+    "con": 1.09,
+    "vig": 0.32
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "obj_netflix"
+   ]
+  },
+  {
+   "id": "s003",
+   "type": "card",
+   "start": 7.74,
+   "end": 8.775,
+   "beat": "card",
+   "segs": [
+    [
+     "In 2000, a small DVD-by-mail company",
+     7.8,
+     8.175
+    ]
+   ],
+   "size": 108
+  },
+  {
+   "id": "s004",
+   "set": "desk",
+   "start": 8.775,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.85,
+     1.56,
+     1.51
+    ],
+    "look": [
+     -0.13,
+     1.12,
+     0.15
+    ],
+    "fov": 43
+   },
+   "move": {
+    "pan": [
+     0,
+     0.28,
+     0
+    ]
+   },
+   "fg": [
+    "deskFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.035,
+    "sat": 1.14,
+    "lift": 0.006,
+    "gam": 1.15,
+    "con": 1.15,
+    "vig": 0.44
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "obj_netflix"
+   ]
+  },
+  {
+   "id": "s005",
+   "set": "city",
+   "start": 9.995,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     1.99,
+     0.78,
+     18.16
+    ],
+    "look": [
+     0.1,
+     13.5,
+     -16.0
+    ],
+    "fov": 53
+   },
+   "move": {},
+   "fg": [
+    "cityFg"
+   ],
+   "armW": {},
+   "preset": "wide",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0,
+    "gam": 1.1,
+    "con": 1.09,
+    "vig": 0.32
+   }
+  },
+  {
+   "id": "s006",
+   "set": "city",
+   "start": 12.78,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     1.64,
+     0.82,
+     1.36
+    ],
+    "look": [
+     -0.29,
+     13.5,
+     -16.0
+    ],
+    "fov": 39
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "cityFg"
+   ],
+   "armW": {},
+   "preset": "over_shoulder",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.035,
+    "sat": 1.14,
+    "lift": 0.006,
+    "gam": 1.15,
+    "con": 1.15,
+    "vig": 0.44
+   }
+  },
+  {
+   "id": "s007",
+   "set": "den",
+   "start": 15.08,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.4,
+     1.7,
+     3.8
+    ],
+    "look": [
+     0.2,
+     1.2,
+     -0.35
+    ],
+    "fov": 52
+   },
+   "move": {
+    "push": -0.035
+   },
+   "fg": [
+    "denFgTwo"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "wide",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.035,
+    "sat": 1.14,
+    "lift": 0.006,
+    "gam": 1.15,
+    "con": 1.15,
+    "vig": 0.44
+   },
+   "act": {
+    "gus": "gusKeys"
+   },
+   "hide": [
+    "dot"
+   ]
+  },
+  {
+   "id": "s008",
+   "set": "den",
+   "start": 16.44,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.67,
+     1.74,
+     1.76
+    ],
+    "look": [
+     0.0,
+     1.2,
+     -0.35
+    ],
+    "fov": 41
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "denFgTwo"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.035,
+    "sat": 1.14,
+    "lift": 0.006,
+    "gam": 1.15,
+    "con": 1.15,
+    "vig": 0.44
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "gus"
+   ]
+  },
+  {
+   "id": "s009",
+   "type": "card",
+   "start": 18.5,
+   "end": 20.86,
+   "beat": "card",
+   "segs": [
+    [
+     "But Netflix kept going",
+     18.56,
+     19.491
+    ]
+   ],
+   "size": 108
+  },
+  {
+   "id": "s010",
+   "set": "desk",
+   "start": 20.86,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.48,
+     1.52,
+     2.83
+    ],
+    "look": [
+     0.18,
+     1.12,
+     0.15
+    ],
+    "fov": 52
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "deskFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.035,
+    "sat": 1.14,
+    "lift": 0.006,
+    "gam": 1.15,
+    "con": 1.15,
+    "vig": 0.44
+   },
+   "act": {
+    "dot": "dotKeys"
+   }
+  },
+  {
+   "id": "s011",
+   "set": "vault",
+   "start": 22.21,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.58,
+     1.68,
+     4.04
+    ],
+    "look": [
+     0.28,
+     1.14,
+     0.2
+    ],
+    "fov": 53
+   },
+   "move": {
+    "pan": [
+     0.35,
+     0,
+     0
+    ]
+   },
+   "fg": [
+    "vaultFgTable"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "wide",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.1,
+    "sat": 1.42,
+    "lift": 0.03,
+    "gam": 1.1,
+    "con": 1.09,
+    "vig": 0.4
+   },
+   "act": {
+    "gus": "gusKeys"
+   },
+   "hide": [
+    "dot"
+   ],
+   "props2d": [
+    {
+     "kind": "counter",
+     "id": "int22",
+     "in": 22.26,
+     "out": 26.33,
+     "x": 346,
+     "y": 520,
+     "w": 760,
+     "h": 420,
+     "size": 96,
+     "plain": true,
+     "from": 2010.0,
+     "to": 2010.0,
+     "prefix": "",
+     "suffix": "",
+     "text": "",
+     "color": "#ffd34a"
+    }
+   ],
+   "interrupt": "counter"
+  },
+  {
+   "id": "s012",
+   "set": "vault",
+   "start": 26.38,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.5,
+     1.72,
+     2.15
+    ],
+    "look": [
+     -0.13,
+     1.14,
+     0.2
+    ],
+    "fov": 39
+   },
+   "move": {
+    "pan": [
+     0,
+     0.28,
+     0
+    ]
+   },
+   "fg": [
+    "vaultFgTable"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.035,
+    "sat": 1.14,
+    "lift": 0.006,
+    "gam": 1.15,
+    "con": 1.15,
+    "vig": 0.44
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "gus"
+   ]
+  },
+  {
+   "id": "s013",
+   "set": "metaphor_cabletrace",
+   "start": 27.48,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.71,
+     1.6,
+     3.28
+    ],
+    "look": [
+     0.1,
+     1.12,
+     -0.5
+    ],
+    "fov": 52
+   },
+   "move": {},
+   "fg": [
+    "fg"
+   ],
+   "armW": {
+    "tech": 2.7
+   },
+   "preset": "wide",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.035,
+    "sat": 1.14,
+    "lift": 0.006,
+    "gam": 1.15,
+    "con": 1.15,
+    "vig": 0.44
+   },
+   "act": {
+    "tech": "techKeys"
+   }
+  },
+  {
+   "id": "s014",
+   "set": "server",
+   "start": 30.44,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.854,
+     1.796,
+     1.996
+    ],
+    "look": [
+     -0.29,
+     1.12,
+     -0.5
+    ],
+    "fov": 47
+   },
+   "move": {
+    "push": 0.04
+   },
+   "fg": [
+    "srvFgTech"
+   ],
+   "armW": {
+    "tech": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.035,
+    "sat": 1.14,
+    "lift": 0.006,
+    "gam": 1.15,
+    "con": 1.15,
+    "vig": 0.44
+   },
+   "act": {
+    "tech": "techKeys"
+   }
+  },
+  {
+   "id": "s015",
+   "type": "card",
+   "start": 31.7,
+   "end": 35.3,
+   "beat": "card",
+   "segs": [
+    [
+     "Too small to matter",
+     31.76,
+     33.212
+    ]
+   ],
+   "size": 108
+  },
+  {
+   "id": "s016",
+   "set": "restaurant",
+   "start": 35.3,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.0,
+     1.68,
+     3.92
+    ],
+    "look": [
+     0.0,
+     1.14,
+     0.2
+    ],
+    "fov": 52
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "restFgTwo"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "wide",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.035,
+    "sat": 1.14,
+    "lift": 0.006,
+    "gam": 1.15,
+    "con": 1.15,
+    "vig": 0.44
+   },
+   "act": {
+    "gus": "gusKeys"
+   },
+   "hide": [
+    "dot",
+    "obj_netflix"
+   ]
+  },
+  {
+   "id": "s017",
+   "set": "restaurant",
+   "start": 37.125,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.24,
+     1.72,
+     2.09
+    ],
+    "look": [
+     -0.23,
+     1.14,
+     0.2
+    ],
+    "fov": 41
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "restFgTwo"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.035,
+    "sat": 1.14,
+    "lift": 0.006,
+    "gam": 1.15,
+    "con": 1.15,
+    "vig": 0.44
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "gus",
+    "obj_netflix"
+   ]
+  }
+ ],
+ "end": 38.345
 }

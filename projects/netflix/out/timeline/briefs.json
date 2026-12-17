@@ -1,5 +1,5 @@
 {
- "source": "/tmp/pbpro/projects/netflix/out/timeline.json",
+ "source": "projects/netflix/out/timeline.json",
  "shots_in": 18,
  "briefs_out": 18,
  "sets": [
@@ -9,7 +9,8 @@
   "den",
   "vault",
   "server",
-  "restaurant"
+  "restaurant",
+  "metaphor_cabletrace"
  ],
  "cast": [
   "dot",

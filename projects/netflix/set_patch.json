@@ -1,0 +1,28 @@
+{
+ "metaphor_cabletrace": {
+  "cables": 9,
+  "traced": 3,
+  "tint": 16765514,
+  "sag": 0.35,
+  "cast": {
+   "obj_netflix": {
+    "pos": [
+     -0.8,
+     0,
+     0.3
+    ],
+    "rotY": 0.2,
+    "worldH": 1.62
+   },
+   "tech": {
+    "pos": [
+     0.95,
+     0,
+     0.3
+    ],
+    "rotY": -0.24,
+    "worldH": 1.72
+   }
+  }
+ }
+}

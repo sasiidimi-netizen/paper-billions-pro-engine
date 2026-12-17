@@ -303,8 +303,13 @@ async function main() {
       dof.uniforms.focus.value = focus; dof.uniforms.aperture.value = sh.dof.aperture; dof.uniforms.maxblur.value = sh.dof.maxblur;
     }
     const close = !!sh.dof?.target;
-    grade.uniforms.warm.value = sh.grade?.warm ?? G.warm; grade.uniforms.lift.value = sh.grade?.lift ?? G.lift;
-    grade.uniforms.sat.value = close ? G.satClose : G.sat; grade.uniforms.vig.value = close ? G.vigClose : G.vig;
+    // a shot's grade is a whole look (the project's mood table), so every grade term is per shot, and a close-up
+    // only lifts saturation and vignette relative to the shot's own values
+    const SG = sh.grade || {};
+    grade.uniforms.warm.value = SG.warm ?? G.warm; grade.uniforms.lift.value = SG.lift ?? G.lift;
+    grade.uniforms.sat.value = (SG.sat ?? G.sat) * (close ? G.satClose / G.sat : 1);
+    grade.uniforms.vig.value = SG.vig ?? (close ? G.vigClose : G.vig);
+    grade.uniforms.gam.value = SG.gam ?? G.gam ?? 1.12; grade.uniforms.con.value = SG.con ?? G.con ?? 1.08;
     composer.render();
     // ---- overlay
     if (sh.tag) {
