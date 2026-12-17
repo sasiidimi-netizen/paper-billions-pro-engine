@@ -17,7 +17,7 @@ generated head PNGs. Those are reported in out/timeline/briefs.json so the diffe
 usage: 4_shot_briefs.py --timeline out/timeline.json --project DIR [--size 960x540]
 """
 from __future__ import annotations
-import argparse, json, math, os, sys
+import argparse, json, math, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import beatnum as NUM
@@ -122,6 +122,29 @@ def topic_family(topic):
         if any(k in low for k in keys):
             return sets_
     return None
+
+
+# ---- caption fit: a caption may only name a place the shot actually is -------------------------
+PLACE_WORDS = {"GUJARAT", "ANAND", "BOMBAY", "INDIA", "AMUL"}   # KERALA stays: it is the man's origin, not a claim about the shot
+SET_PLACE = {"village_road": "GUJARAT", "village_morning": "GUJARAT", "milk_train": "GUJARAT",
+             "collection": "ANAND", "dairy": "ANAND", "bombay": "BOMBAY"}
+
+
+def caption_for_set(set_name, text, tag):
+    """A caption must fit the shot. A place word stays only on the shot that is that place, and a city
+    shot reads on the trade the beat describes, never on the village it is not."""
+    if not tag:
+        return tag
+    place = SET_PLACE.get(set_name)
+    kept = [w for w in tag.split() if w not in PLACE_WORDS or w == place]
+    if kept and kept != tag.split():
+        tag = " ".join(kept)
+    if set_name == "bombay":
+        m = re.search(r"\b(one company|company|sold|sells?|market|prices?)\b", text, re.I)
+        if m:
+            g = m.group(1).lower()
+            tag = "ONE COMPANY" if g == "one company" else ("SOLD" if g.startswith("s") else g.upper())
+    return tag
 
 
 def pick_set(text, room, prev, used, family=None, ban=()):
@@ -413,7 +436,7 @@ def main(argv=None):
                                 "suffix": "%" if nums[0].unit == "%" else "",
                                 "text": NUM.noun_tag(text or "", 1, 16), "color": "#ffd34a"})
             else:
-                tag = NUM.noun_tag(text or "", 2, 18)
+                tag = caption_for_set(setname, text or "", NUM.noun_tag(text or "", 2, 18))
                 if tag and tag in used_tags:      # the same caption twice is repetition, not a label
                     tag = ""
                 if tag:
