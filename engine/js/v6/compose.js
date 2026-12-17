@@ -283,15 +283,17 @@ export function drawDoc(ctx, doc) {
   ctx.restore();
 }
 
-function drawLightPass(ctx, R) {
-  for (const L of R.lights) {
-    if (L.emitter) lightEmitter(ctx, L.x, L.y, R.H * 0.11, L.tint, 0.55);
+function drawLightPass(ctx, R, mode = 'all') {
+  if (mode !== 'ambient') {
+    for (const L of R.lights) {
+      if (L.emitter) lightEmitter(ctx, L.x, L.y, R.H * 0.11, L.tint, 0.55);
+    }
   }
   if (R.lights.length) {
     const L = R.lights[0];
-    applyLight(ctx, R.W, R.H, L.rig, { x: L.x / R.W, y: L.y / R.H, strength: L.strength, coreTint: L.tint });
+    applyLight(ctx, R.W, R.H, L.rig, { x: L.x / R.W, y: L.y / R.H, strength: L.strength, coreTint: L.tint, mode });
     for (const L2 of R.lights.slice(1)) {
-      applyLight(ctx, R.W, R.H, L2.rig, { x: L2.x / R.W, y: L2.y / R.H, strength: L2.strength * 0.6, coreTint: L2.tint, coreSize: 0.06 });
+      applyLight(ctx, R.W, R.H, L2.rig, { x: L2.x / R.W, y: L2.y / R.H, strength: L2.strength * 0.6, coreTint: L2.tint, coreSize: 0.06, mode });
     }
   }
 }
@@ -304,6 +306,8 @@ export function drawSceneGraph(ctx, R) {
     picture: R.view.picture ?? false });
   // 2. furniture_back
   drawFurniture(ctx, R, 'furniture_back');
+  // 2b. the light pool lands on the room before anyone stands in it
+  drawLightPass(ctx, R, 'pool');
   // 3. characters
   for (const f of R.figures) drawFigure(ctx, f.x, f.groundY, f.h, f.design, { ...f.pose, bodyType: f.design.silhouette });
   // 4. furniture_front
@@ -311,8 +315,8 @@ export function drawSceneGraph(ctx, R) {
   // 5. props (on a surface or in a hand, both anchored) then documents on a surface
   drawProps(ctx, R);
   for (const d of R.docs) drawDoc(ctx, d);
-  // 6. light pass, then grain
-  drawLightPass(ctx, R);
+  // 6. ambient falloff over the cast too, then grain
+  drawLightPass(ctx, R, 'ambient');
   grainAndVignette(ctx, R.W, R.H, 0.035);
 }
 
@@ -335,13 +339,14 @@ export function drawPanelScene(ctx, panel, p, W, H) {
   drawRoom(ctx, PWp, PHp, { warm: m.warm, wall: m.wall, floor: m.floor, window: (panel.view.kind || 'none') !== 'none',
     windowX: panel.view.windowX ?? 0.08, skyline: panel.view.kind === 'skyline', reflect: !!panel.view.reflect, picture: false });
   drawFurniture(ctx, R, 'furniture_back');
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, PWp, PHp); ctx.clip(); drawLightPass(ctx, R, 'pool'); ctx.restore();
   for (const f of panel.figures) drawFigure(ctx, f.x, f.groundY, f.h, f.design, { ...f.pose, bodyType: f.design.silhouette });
   drawFurniture(ctx, R, 'furniture_front');
   drawProps(ctx, R);
   for (const d of panel.docs) drawDoc(ctx, d);
   ctx.save();
   ctx.beginPath(); ctx.rect(0, 0, PWp, PHp); ctx.clip();
-  drawLightPass(ctx, R);
+  drawLightPass(ctx, R, 'ambient');
   ctx.restore();
   ctx.restore();
 }

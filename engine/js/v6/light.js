@@ -65,7 +65,11 @@ export function applyLight(ctx, W, H, rigId = 'window-left', opts = {}) {
   const sx = (opts.x ?? rig.x) * W, sy = (opts.y ?? rig.y) * H;
   const [r, g, b] = rig.tint;
   const strength = opts.strength ?? 1.0;
-
+  // 'pool' draws only where the light lands (walls, furniture, floor) and is run BEFORE the cast, so a figure standing
+  // in front of the source occludes the pool instead of being painted by it. 'ambient' draws only the falloff and the
+  // vignette and is run AFTER the cast, so the figures are shaded by the same room without a lantern on the chest.
+  const mode = opts.mode || 'all';
+  if (mode !== 'ambient') {
   ctx.save();
   // 3. FALLOFF: darken away from the source, towards a cool shadow, never to black
   const radius = Math.hypot(W, H) * 0.78;
@@ -98,6 +102,8 @@ export function applyLight(ctx, W, H, rigId = 'window-left', opts = {}) {
   ctx.fillStyle = core;
   ctx.fillRect(0, 0, W, H);
   ctx.restore();
+  }
+  if (mode === 'pool') return rig;
 
   // 4. a light vignette in the shadow colour, so the corners sit down without going muddy
   ctx.save();
