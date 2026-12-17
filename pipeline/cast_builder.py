@@ -55,13 +55,17 @@ def head_box(cam, pos_xyz, world_h=1.66, head_r=205, head_y=560, W=1920, H=1080,
     return min(xs), min(ys), max(xs), max(ys)
 
 
-def body_box(cam, pos_xyz, world_h=1.66, W=1920, H=1080):
-    """The whole figure on screen: the card's ink plane, feet to head top. The engine measures a figure's
-    framing from this same plane, so a brief that fits here fits the picture the gate reads."""
+def body_box(cam, pos_xyz, world_h=1.66, W=1920, H=1080, head_r=205, head_y=560):
+    """The whole figure on screen: the drawn ink, feet to the top of the hair.
+
+    Measured against two rendered frames (one figure, known camera, empty-versus-figure diff): this box used to
+    be the card's PLANE, which carries 23% of empty canvas above the hair and 2% below the feet, and it
+    over-predicted the figure by 30% at both distances (52.8% of frame height measured, 68.7% predicted at
+    z=2.45; 37.3% against 48.7% at z=3.6). A fit solved against the plane opens the frame for air."""
     x, y, z = pos_xyz[0], pos_xyz[1] if len(pos_xyz) > 1 else 0.0, pos_xyz[2]
-    pad = world_h * (1 - FOOT / CH)              # the 2% of canvas below the feet
     hw = world_h * 1024 / CH / 2.0               # the card is 1024 px wide for 1536 tall
-    top, bot = y + world_h - pad, y - pad
+    top = y + world_h * (FOOT - (head_y - head_r)) / CH     # the top of the hair, canvas y 355
+    bot = y                                                  # the soles, canvas y 1500
     pts = [project(cam, [x - hw, top, z], W, H), project(cam, [x + hw, top, z], W, H),
            project(cam, [x - hw, bot, z], W, H), project(cam, [x + hw, bot, z], W, H)]
     if any(p is None for p in pts):

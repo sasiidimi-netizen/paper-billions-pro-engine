@@ -134,6 +134,7 @@ async function main() {
   document.getElementById('gl').appendChild(renderer.domElement);
   const gl = renderer.getContext(); const dbg = gl.getExtension('WEBGL_debug_renderer_info');
   window.__info = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : 'unknown';
+  const NOREFIT = new URLSearchParams(location.search).has('norefit');
   const ovc = document.getElementById('ov');
   ovc.width = W; ovc.height = H; ovc.style.width = W + 'px'; ovc.style.height = H + 'px';
   const glEl = document.getElementById('gl'); glEl.style.width = W + 'px'; glEl.style.height = H + 'px';
@@ -367,8 +368,21 @@ async function main() {
                  worldH: +(c.mesh.geometry.parameters.height).toFixed(3) };
       });
       if (!figs.length) continue;
+      // calibration switch: render the camera exactly as the shot wrote it, with no refit at all. The two-point
+      // measurement needs a KNOWN camera, and the fit otherwise moves the lens differently with the figure hidden
+      // than with it shown, which makes an empty-versus-figure diff two different cameras and worthless.
+      if (NOREFIT) {
+        window.PB_CAM = window.PB_CAM || {};
+        window.PB_CAM[sh.id] = { pos: sh.cam.pos.map((v) => +v.toFixed(3)), look: sh.cam.look.map((v) => +v.toFixed(3)),
+                                 fov: +sh.cam.fov.toFixed(2) };
+        continue;
+      }
       const measure = () => {
         // worst room to the nearest edge, plus the NDC offset of the figure that has the least of it
+        // the camera's world matrix has to be current before anything is projected through it: placeCamera moved
+        // it, and a projection through the previous pose measures a figure that is not where the lens is looking,
+        // which is how a centred figure read as 0.6 off centre and dragged the recentring step sideways.
+        camera.updateMatrixWorld(true);
         let worst = 1, cx = 0, cy = 0, d = 0, id = null, size = 0;
         for (const [cid, c] of figs) {
           c.face(camera);

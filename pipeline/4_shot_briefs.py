@@ -427,11 +427,11 @@ def fix_framing(shots, sets_cfg, W=1920, H=1080, designs=None, realpos=None):
         if worst >= FRAME_MARGIN and all(0.065 <= f <= cap for f in fracs):
             continue
         base = dict(cam)
-        best = None
-        # Before the lens moves at all, aim it: a camera that is framed for the room but pointing past the
-        # people is not a lens problem, it is a pan. Rotating the look at the same distance keeps the room's own
-        # camera (so the guard stays satisfied) and puts the figures in the frame, which is what a director does
-        # rather than backing the camera into the hall.
+        # ONE FITTER. The page's refit measures the real geometry - the card's head sphere, the figures the sets
+        # actually build - and it is the camera the film is rendered with, so it is the only thing that frames a
+        # shot. This stage now only aims the room's own camera at the people in it: a pan at the same distance,
+        # smallest pan first. It never moves the lens, because a lens fitted here is fitted against a projection
+        # and then overruled by the page, and two fitters that disagree are worse than one that measures.
         aim = [0.0, 0.0, 0.0]
         for cid, p in subjects:
             pp = p.get("pos") or [0, 0, 0]
@@ -439,55 +439,23 @@ def fix_framing(shots, sets_cfg, W=1920, H=1080, designs=None, realpos=None):
             aim[0] += pp[0]; aim[1] += pp[1] + wh * 0.62; aim[2] += pp[2]
         aim = [round(v / max(1, len(subjects)), 3) for v in aim]
         half = [round((base["look"][k] + aim[k]) / 2, 3) for k in range(3)]
-        for lk, extra in ((half, 0), (half, 4), (aim, 0), (aim, 3)):
-            c = {"pos": list(base["pos"]), "look": lk, "fov": base["fov"] + extra}
+        best = None
+        for lk in (half, aim):
+            c = {"pos": list(base["pos"]), "look": lk, "fov": base["fov"]}
             w2, f2 = measure(c)
             if w2 >= FRAME_MARGIN and all(0.065 <= f <= cap for f in f2):
                 best = c
                 break
-        fallback, fallback_score = None, worst
-        for pull in ([] if best else [0, 0.15, 0.3, 0.5, 0.8, 1.1]):
-            for extra in [0, 3, 6]:
-                for shift in [0.0, 0.15, -0.15, 0.3, -0.3]:
-                    c = {"pos": [round(base["pos"][0] + (base["pos"][0] - base["look"][0]) * pull + shift, 3),
-                                 round(base["pos"][1] + (base["pos"][1] - base["look"][1]) * pull, 3),
-                                 round(base["pos"][2] + (base["pos"][2] - base["look"][2]) * pull, 3)],
-                         "look": list(base["look"]), "fov": base["fov"] + extra}
-                    w2, f2 = measure(c)
-                    if w2 > fallback_score:            # keep the best room this search can buy, even short of the bar
-                        fallback, fallback_score = c, w2
-                    if w2 >= FRAME_MARGIN and all(0.065 <= f <= cap for f in f2):
-                        best = c
-                        break
-                if best:
-                    break
-            if best:
-                break
-        if not best:
-            # no camera this room answers can put every head inside the frame. The old code quietly kept the best
-            # room it could buy and said nothing, which is the same silent pass the pull-back used to get: the
-            # figure stands too close to the lens or off its axis, and that is a placement fault, not a lens one.
-            w3, _f3 = measure(fallback or cam)
+        if best:
+            sh["cam"] = best
+            moved += 1
+        else:
+            w3, _f3 = measure(cam)
             if w3 < FRAME_MARGIN:
                 sh.setdefault("framingFail", (
-                    f"{sh.get('id')}: no camera at this room's preset puts every head inside the frame "
+                    f"{sh.get('id')}: no pan of this room's own camera puts every head inside the frame "
                     f"(best margin {w3 * 100:.1f}% of frame width); the figures stand too close to the lens or "
-                    f"off its axis, which is a placement fault"))
-        if best or fallback:
-            sh["cam"] = best or fallback
-            moved += 1
-            # the guard: a fit that walks the lens a long way from the room's own tuned camera is not a fit, it is
-            # a room photographed from the back of a hall, and it used to happen silently. More than 15% further
-            # is a named failure, not a quiet adjustment.
-            tuned = sh.get("camTuned")
-            if tuned:
-                d0 = sum((tuned["pos"][k] - tuned["look"][k]) ** 2 for k in range(3)) ** 0.5
-                c = sh["cam"]
-                d1 = sum((c["pos"][k] - c["look"][k]) ** 2 for k in range(3)) ** 0.5
-                if d0 > 0 and d1 / d0 > 1.15:
-                    sh.setdefault("framingFail", (
-                        f"{sh.get('id')}: the fit moved the camera to {d1:.2f}m from a tuned {d0:.2f}m, "
-                        f"{round((d1 / d0 - 1) * 100)}% further than the room was framed for"))
+                    f"off its axis, which is a placement fault, not a lens one"))
     return moved
 
 

@@ -90,7 +90,7 @@ async function session(frames, type) {
   page.on('pageerror', (e) => console.error('[pageerror]', e.message));
   if (process.env.PBDEBUG) page.on('console', (m) => console.error('[page]', m.text()));
   const boot = ((Date.now() - t0) / 1000).toFixed(1);
-  await page.goto(`http://127.0.0.1:${srv.address().port}/index.html?w=${W}&h=${H}&nopre=1${process.env.PBDEBUG ? '&dbg=1' : ''}`, { waitUntil: 'load' });
+  await page.goto(`http://127.0.0.1:${srv.address().port}/index.html?w=${W}&h=${H}&nopre=1${process.env.PBDEBUG ? '&dbg=1' : ''}${process.env.PB_NO_REFIT ? '&norefit=1' : ''}`, { waitUntil: 'load' });
   await page.waitForFunction('window.__ready === true || !!window.__error', { timeout: 600000, polling: 500 });
   const err = await page.evaluate(() => window.__error);
   if (err) { console.error('engine failed:\n' + err); await browser.close(); srv.close(); process.exit(1); }
