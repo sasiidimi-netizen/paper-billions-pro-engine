@@ -63,12 +63,18 @@ def main():
     out = os.path.join(proj, "out")
     os.makedirs(os.path.join(out, "timeline"), exist_ok=True)
     os.makedirs(os.path.join(out, "audio"), exist_ok=True)
-    stages = ["research", "tts", "director", "briefs", "voice", "mouths", "mix", "render", "encode", "checks"] \
+    stages = ["research", "facts", "tts", "director", "briefs", "sectionqa", "voice", "mouths", "mix", "render", "encode", "checks"] \
         if a.stages == "all" else [s.strip() for s in a.stages.split(",")]
     py = lambda *x: [PY, *x]
 
     for st in stages:
-        if st == "research":
+        # the fact gate runs before the voice, because a wrong fact that reaches the voice has to be re-recorded
+        if st == "facts":
+            run(py(os.path.join(TOOLS, "factcheck.py"), "--project", proj))
+        elif st == "sectionqa":
+            # per-section still QA: every shot in every section gets one frame measured before the voice is cut
+            run(py(os.path.join(TOOLS, "section_qa.py"), "--project", proj, "--section", "all"), allow_fail=True)
+        elif st == "research":
             if a.script:
                 # authored script: validate it and skip research completely
                 run(py(os.path.join(PIPE, "1b_script_ingest.py"), "--script", os.path.abspath(a.script),

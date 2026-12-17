@@ -504,6 +504,11 @@ def main(argv=None):
     ap.add_argument("--timeline", required=True)
     ap.add_argument("--project", required=True)
     ap.add_argument("--size", default="960x540")
+    ap.add_argument("--split-sections", action="store_true",
+                    help="also write each section's shots to out/sections/sectionN/briefs.json, so a section can be "
+                         "built, rendered and judged on its own")
+    ap.add_argument("--merge-sections", action="store_true",
+                    help="assemble shots.json from the section files instead of from this pass")
     ap.add_argument("--cutouts", action="store_true",
                     help="place rembg cutout props (assets/props) in the film; off by default, see README section 5")
     a = ap.parse_args(argv)
@@ -626,6 +631,11 @@ def main(argv=None):
         cam["pos"][0] = round(cam["pos"][0] + OFFSET[i % len(OFFSET)], 2)
         cam["look"][0] = round(cam["look"][0] + OFFSET[i % len(OFFSET)] * 0.6, 2)
         cam["fov"] = max(30, min(58, cam["fov"] + (i % 3) - 1))
+        # a camera below a standing person's eye cannot show a room, only a slab of furniture in front of it: the
+        # preset tables produced 0.78m and 0.82m on the city beats. Every section's cameras are held at eye level
+        # and at a lens wide enough to carry the room, which is the framing rule, encoded once.
+        cam["pos"][1] = round(max(cam["pos"][1], 1.34), 2)
+        cam["fov"] = max(cam["fov"], 40)
         mood = mood_for(text, i, sub_frac.get(sh['id'], 0.0))
         # ---- data props: the reference's own vocabulary, drawn by the engine's brush-ink overlay
         props2d, overlays_out = [], []
@@ -1033,6 +1043,35 @@ def main(argv=None):
     json.dump(project, open(os.path.join(proj, "project.json"), "w"), indent=1)
     json.dump({"acting": acting, "shots": shots, "end": round(dur, 3)},
               open(os.path.join(proj, "shots.json"), "w"), indent=1)
+    # ---- sections: a run of shots between title cards is the film's own beat, and a beat is the unit a section
+    # builder, a section render and a section QA all work in. Splitting and merging round-trips to the same
+    # shots.json, so building a section at a time cannot silently drift from building the film at once.
+    if a.split_sections:
+        secs, cur = [], []
+        for b in shots:
+            cur.append(b)
+            if b.get("type") == "card":      # a title card closes its section, and belongs to it
+                secs.append(cur); cur = []
+        if cur: secs.append(cur)
+        for n, sec in enumerate(secs, 1):
+            d = os.path.join(proj, "out", "sections", f"section{n}")
+            os.makedirs(d, exist_ok=True)
+            json.dump({"section": n, "shots": sec, "acting": acting, "project": project},
+                      open(os.path.join(d, "briefs.json"), "w"), indent=1)
+        print(f"[4] wrote {len(secs)} section files under out/sections/")
+    if a.merge_sections:
+        sdir = os.path.join(proj, "out", "sections")
+        files = sorted((f for f in os.listdir(sdir) if f.startswith("section")),
+                       key=lambda f: int(f.replace("section", ""))) if os.path.isdir(sdir) else []
+        if not files:
+            sys.exit("error: --merge-sections needs section files (run the briefs stage with --split-sections first)")
+        merged, act = [], {}
+        for f in files:
+            part = json.load(open(os.path.join(sdir, f, "briefs.json")))
+            merged += part["shots"]; act.update(part.get("acting") or {})
+        json.dump({"acting": act, "shots": merged, "end": round(dur, 3)},
+                  open(os.path.join(proj, "shots.json"), "w"), indent=1)
+        print(f"[4] merged {len(files)} sections into {len(merged)} shots")
     from collections import Counter as _C
     print(f"[4] acting presets used: {dict(_C([p for p in acting_presets_used if p]))}")
     json.dump({"source": a.timeline, "shots_in": len(TL["shots"]), "briefs_out": len(shots),
