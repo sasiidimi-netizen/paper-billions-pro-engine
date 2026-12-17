@@ -27,7 +27,9 @@ import subprocess
 import sys
 
 import numpy as np
-from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import v6_measure as M
 
 W, H = 1920, 1080
 DARK = 0.08
@@ -55,59 +57,32 @@ def load_audio(video, sr=48000):
 
 
 def gate_light(video, proj, tmp):
-    os.makedirs(tmp, exist_ok=True)
-    for f in os.listdir(tmp):
-        if f.endswith(".png"):
-            os.remove(os.path.join(tmp, f))
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-vf", "fps=2",
-                    os.path.join(tmp, "f%04d.png")], check=True)
-    frames = sorted(f for f in os.listdir(tmp) if f.endswith(".png"))
-    if not frames:
-        return False, "no frames decoded", []
-    lum, dark = [], []
-    for f in frames:
-        a = np.asarray(Image.open(os.path.join(tmp, f)).convert("L"), dtype=np.float32) / 255.0
-        lum.append(float(a.mean()))
-        dark.append(float((a < DARK).mean()))
-    mean_luma, mean_dark = float(np.mean(lum)), float(np.mean(dark))
-    notes = [f"mean luma {mean_luma:.3f} (gate 0.28-0.65) over {len(frames)} frames",
-             f"dark pixels <{DARK}: {mean_dark * 100:.1f}% (gate <= 25%)"]
+    """Luma and dark share, measured by the same code the reference analyser uses (tools/v6_measure.py)."""
+    st = M.frame_stats(video, tmp)
+    if not st["frames"]:
+        return False, ["no frames decoded"], []
+    mean_luma, mean_dark = st["mean"], st["dark_share"]
+    notes = [f"mean luma {mean_luma:.3f} (gate 0.28-0.65) over {st['frames']} frames",
+             f"dark pixels <{M.DARK}: {mean_dark * 100:.1f}% (gate <= 25%)"]
     ok = 0.28 <= mean_luma <= 0.65 and mean_dark <= 0.25
     return ok, notes, [mean_luma, mean_dark]
 
 
 def gate_stereo(video):
-    a, sr = load_audio(video)
-    if a.shape[0] == 0:
+    au = M.audio_stats(video)
+    if au["side_share"] is None:
         return False, ["no audio decoded"], None
-    mid = (a[:, 0] + a[:, 1]) / 2.0
-    side = (a[:, 0] - a[:, 1]) / 2.0
-    e_mid = float(np.mean(mid ** 2))
-    e_side = float(np.mean(side ** 2))
-    share = e_side / max(1e-12, e_mid + e_side) * 100.0
-    notes = [f"stereo side energy {share:.2f}% of total (gate >= 5%)"]
-    return share >= 5.0, notes, share
+    notes = [f"stereo side energy {au['side_share']:.2f}% of total (gate >= 5%)"]
+    return au["side_share"] >= 5.0, notes, au["side_share"]
 
 
 def gate_spectrum(video):
-    a, sr = load_audio(video)
-    mono = a.mean(axis=1)
-    n = 1 << 16
-    if len(mono) < n:
+    au = M.audio_stats(video)
+    if au["hi_share"] is None:
         return False, ["audio too short to measure a spectrum"], None
-    # average the spectrum over the film in overlapping windows, weighted by window energy
-    spec = np.zeros(n // 2 + 1)
-    step = n // 2
-    for i in range(0, len(mono) - n, step):
-        w = mono[i:i + n] * np.hanning(n)
-        spec += np.abs(np.fft.rfft(w)) ** 2
-    freqs = np.fft.rfftfreq(n, 1.0 / sr)
-    band = freqs <= 16000
-    total = float(spec[band].sum()) or 1e-12
-    hi = float(spec[(freqs >= 8000) & (freqs <= 16000)].sum()) / total * 100.0
-    lo = float(spec[freqs < 300].sum()) / total * 100.0
-    notes = [f">8 kHz energy {hi:.2f}% (gate >= 2.5%)", f"<300 Hz energy {lo:.2f}% (gate <= 42%)"]
-    return (hi >= 2.5 and lo <= 42.0), notes, (hi, lo)
+    notes = [f">8 kHz energy {au['hi_share']:.2f}% (gate >= 2.5%)",
+             f"<300 Hz energy {au['lo_share']:.2f}% (gate <= 42%)"]
+    return (au["hi_share"] >= 2.5 and au["lo_share"] <= 42.0), notes, (au["hi_share"], au["lo_share"])
 
 
 def gate_sfx(proj, duration):
