@@ -310,7 +310,10 @@ export function drawObject(g, D, S) {
   const B = D.body || { top: 700, bot: 1320, w: 460, color: '#8a7f6a' };
   const r = D.headR || Math.round((B.w || 460) * 0.34);
   const lw = r * 0.06;
-  const top = B.top + bob, bot = B.bot;
+  // the body ends at the hip when the figure has legs: a bean drawn down to the feet buries the legs and
+  // leaves a person standing on nothing. Designs with no legs keep their own body length.
+  const hip = (D.legs && !S.noLegs) ? Math.min(B.bot, D.legs.top + Math.round(r * 0.45)) : B.bot;
+  const top = B.top + bob, bot = hip;
   const kind = D.object || 'box';
   g.save();
   g.translate(cx, 1500); g.rotate(S.lean || 0); g.translate(-cx, -1500);
@@ -333,8 +336,17 @@ export function drawObject(g, D, S) {
       g.fillStyle = (Math.floor(t * 2 + i) % 3 === 0) ? '#8ce07a' : '#4a6a3a'; g.fill();
     }
   } else if (kind === 'logo') {
-    // a shopfront sign as a body: a rounded slab with a word-plate space above the face
-    lit(() => { const x0 = cx - w / 2, y0 = top; g.moveTo(x0, y0 + h); g.lineTo(x0, y0 + h * 0.18); g.quadraticCurveTo(cx, y0 - h * 0.08, x0 + w, y0 + h * 0.18); g.lineTo(x0 + w, y0 + h); g.closePath(); }, D.body.color || '#5a4a6a');
+    // a shopfront sign as a body: a tapered slab standing on a plinth, with its own contact shadow. A slab
+    // that starts at the floor with straight sides reads as a headstone, not as an object.
+    const pw = w * 1.14, ph = h * 0.09, topW = w * 0.88;
+    g.beginPath(); g.ellipse(cx, bot + 2, pw * 0.56, ph * 0.75, 0, 0, Math.PI * 2); g.fillStyle = 'rgba(12,10,8,0.42)'; g.fill();
+    lit(() => { g.rect(cx - pw / 2, bot - ph, pw, ph); }, shade(D.body.color || '#5a4a6a', -0.34));
+    lit(() => {
+      const y0 = top, yb = bot - ph, x0b = cx - w / 2, x0t = cx - topW / 2;
+      g.moveTo(x0b, yb); g.lineTo(x0b + (x0t - x0b) * 0.7, y0 + (yb - y0) * 0.24);
+      g.quadraticCurveTo(cx, y0 - h * 0.07, x0b + w - (x0b + w - (x0t + topW)) * 0.7, y0 + (yb - y0) * 0.24);
+      g.lineTo(x0b + w, yb); g.closePath();
+    }, D.body.color || '#5a4a6a');
   } else {
     lit(() => { const x0 = cx - w / 2, y0 = top; g.rect(x0, y0, w, h); }, D.body.color || '#8a7f6a');
     g.beginPath(); g.moveTo(cx - w / 2, top + h * 0.22); g.lineTo(cx + w / 2, top + h * 0.22);
