@@ -81,35 +81,99 @@ export function contactShadow(ctx, x, groundY, h, spread = 1.0) {
   }
 }
 
+// ------------------------------------------------------------------ silhouettes and idle poses
+// The descriptor count was never the ceiling: one body with many heads is one person in many hats. A silhouette
+// is a shape of body - how wide the shoulders are, how much the torso tapers to the waist, how thick the legs are
+// - and a pose is what that body is doing while it waits. Both are DATA, like props: adding a silhouette is an
+// entry here, not a change to the renderer.
+export const BODY_TYPES = {
+  straight: { shoulder: 1.00, waist: 0.96, legW: 1.00, head: 1.00, label: 'straight' },
+  broad:    { shoulder: 1.34, waist: 1.20, legW: 1.34, head: 0.93, label: 'broad' },
+  slim:     { shoulder: 0.80, waist: 0.70, legW: 0.72, head: 1.09, label: 'slim' },
+};
+export const BODY_TYPE_IDS = Object.keys(BODY_TYPES);
+
+// An idle pose is mostly where the hands are. 'hang' follows the shoulder swing the way a relaxed arm does;
+// the others name the elbow and the wrist, and the same continuous path is drawn through them, so a folded arm
+// has no seam either.
+export const POSES = {
+  stand:   { arms: 0.10 },
+  relaxed: { arms: 0.02 },
+  weight:  { arms: 0.06, legs: 'weight', hipShift: 0.5 },
+  folded:  { hands: 'folded' },
+  pockets: { hands: 'pockets' },
+  hip:     { hands: 'hip' },
+};
+export const POSE_IDS = Object.keys(POSES);
+
+function handTargets(mode, side, bodyW, bodyTop, bodyH, upper, fore, swing, bend) {
+  const sx = side * (bodyW / 2);
+  const shoulderY = bodyTop + bodyH * 0.07;
+  if (mode === 'folded') {
+    // both forearms across the chest, one over the other: elbows out, wrists past the centre line
+    return { sx, shoulderY, ex: side * bodyW * 0.52, ey: bodyTop + bodyH * 0.54,
+             wx: -side * bodyW * 0.34, wy: bodyTop + bodyH * 0.44 };
+  }
+  if (mode === 'pockets') {
+    // hands at the pockets, elbows slightly back: the wrist sits at the hip line, not in front of the belly
+    return { sx, shoulderY, ex: side * bodyW * 0.52, ey: bodyTop + bodyH * 0.56,
+             wx: side * bodyW * 0.30, wy: bodyTop + bodyH * 0.94 };
+  }
+  if (mode === 'hip') {
+    // one hand on the hip: elbow out and up, wrist at the waist
+    return { sx, shoulderY, ex: side * bodyW * 0.86, ey: bodyTop + bodyH * 0.50,
+             wx: side * bodyW * 0.50, wy: bodyTop + bodyH * 0.70 };
+  }
+  // hanging: the whole arm near vertical with the hand just outside the hip, which is what a relaxed stand is
+  const swingA = (swing + bend) * -1;              // pose.arms is a small outward lean, not an elbow bend
+  const ex = sx + side * Math.sin(Math.abs(swingA)) * upper * 0.35;
+  const ey = shoulderY + Math.cos(swingA) * upper;
+  return { sx, shoulderY, ex, ey, wx: ex + side * Math.sin(Math.abs(swingA)) * fore * 0.35,
+           wy: ey + Math.cos(swingA) * fore };
+}
+
 export function drawFigure(ctx, x, groundY, h, desc, pose = {}) {
   const d = figureDescriptor(desc);
-  const headR = h * 0.115 * d.build;
+  const bt = BODY_TYPES[pose.bodyType || d.silhouette || 'straight'] || BODY_TYPES.straight;
+  const headR = h * 0.115 * d.build * bt.head;
   const bodyH = h * 0.44;
   const legH = h * 0.36;
   const bodyTop = groundY - legH - bodyH;
   const headCy = bodyTop - headR * 0.92;
-  const bodyW = h * 0.20 * d.build;
+  const bodyW = h * 0.20 * d.build * bt.shoulder;
+  const waistW = bodyW * bt.waist;
   const lean = pose.lean ?? 0;
   ctx.save();
   ctx.translate(x, 0);
   ctx.rotate(lean);
 
   // legs
-  const legW = h * 0.055;
-  rect(ctx, -bodyW * 0.42, groundY - legH, legW, legH, '#33302c', OUTER);
-  rect(ctx, bodyW * 0.42 - legW, groundY - legH, legW, legH, '#33302c', OUTER);
+  const legW = h * 0.055 * bt.legW;
+  const hipShift = (pose.hipShift ?? 0) * bodyW * 0.10;
+  rect(ctx, -bodyW * 0.42 + hipShift, groundY - legH, legW, legH, '#33302c', OUTER);
+  rect(ctx, bodyW * 0.42 - legW + hipShift, groundY - legH, legW, legH, '#33302c', OUTER);
   // shoes
-  rect(ctx, -bodyW * 0.42 - 4, groundY - h * 0.022, legW + 12, h * 0.024, '#241d19', 4);
-  rect(ctx, bodyW * 0.42 - legW - 8, groundY - h * 0.022, legW + 12, h * 0.024, '#241d19', 4);
+  rect(ctx, -bodyW * 0.42 - 4 + hipShift, groundY - h * 0.022, legW + 12, h * 0.024, '#241d19', 4);
+  rect(ctx, bodyW * 0.42 - legW - 8 + hipShift, groundY - h * 0.022, legW + 12, h * 0.024, '#241d19', 4);
+  if (pose.legs === 'weight') {
+    // weight on one leg: the other knee turns in and the foot crosses under the body
+    const crossX = -bodyW * 0.10;
+    ctx.beginPath();
+    ctx.moveTo(-bodyW * 0.40 + hipShift, groundY - legH);
+    ctx.quadraticCurveTo(-bodyW * 0.34 + hipShift, groundY - legH * 0.5, crossX, groundY - h * 0.02);
+    ctx.strokeStyle = PALETTE.ink; ctx.lineWidth = legW + OUTER * 0.9; ctx.lineCap = 'round'; ctx.stroke();
+    ctx.strokeStyle = '#33302c'; ctx.lineWidth = legW; ctx.stroke();
+    rect(ctx, crossX - legW * 0.7, groundY - h * 0.022, legW + 10, h * 0.024, '#241d19', 4);
+  }
 
   // body: a shirt with a collar and, for a suit, lapels
   contactShadow(ctx, 0, groundY, h, 1.0);
   ctx.beginPath();
-  ctx.moveTo(-bodyW / 2, bodyTop + bodyH);
-  ctx.lineTo(-bodyW / 2, bodyTop + bodyH * 0.12);
+  ctx.moveTo(-waistW / 2, bodyTop + bodyH);
+  ctx.quadraticCurveTo(-bodyW / 2, bodyTop + bodyH * 0.62, -bodyW / 2, bodyTop + bodyH * 0.12);
   ctx.quadraticCurveTo(-bodyW / 2, bodyTop, 0, bodyTop);
   ctx.quadraticCurveTo(bodyW / 2, bodyTop, bodyW / 2, bodyTop + bodyH * 0.12);
-  ctx.lineTo(bodyW / 2, bodyTop + bodyH);
+  ctx.quadraticCurveTo(bodyW / 2, bodyTop + bodyH * 0.62, waistW / 2, bodyTop + bodyH);
   ctx.closePath();
   fillInk(ctx, d.shirt, OUTER);
   // arms: ONE continuous limb, drawn as a stroked path with round joins and an ink outline under it. Two tubes
@@ -117,14 +181,13 @@ export function drawFigure(ctx, x, groundY, h, desc, pose = {}) {
   const armW = h * 0.048;
   const shoulderY = bodyTop + bodyH * 0.07;
   const upper = bodyH * 0.42, fore = bodyH * 0.38;
+  const handMode = pose.hands || null;
   for (const side of [-1, 1]) {
     const swing = (pose.arms ?? 0.10) * side * -1;
     const bend = (pose.elbow ?? 0.18) * side * -1;
-    const sx = side * (bodyW / 2 - armW * 0.55);
-    const ex = sx + Math.sin(swing) * upper;
-    const ey = shoulderY + Math.cos(swing) * upper;
-    const wx = ex + Math.sin(swing + bend) * fore;
-    const wy = ey + Math.cos(swing + bend) * fore;
+    const t = handTargets(handMode, side, bodyW - armW * 1.1, bodyTop, bodyH, upper, fore, swing, bend);
+    const { sx, ex, ey, wx, wy } = t;
+    const shoulderY = t.shoulderY;
     const path = () => {
       ctx.beginPath();
       ctx.moveTo(sx, shoulderY);
@@ -136,7 +199,7 @@ export function drawFigure(ctx, x, groundY, h, desc, pose = {}) {
     path(); ctx.strokeStyle = d.shirt; ctx.lineWidth = armW; ctx.stroke();
     // a hand, not a cap: a mitten palm with a thumb, so the figure can point at a prop or hold a document
     const hr = armW * 0.82;
-    ctx.save(); ctx.translate(wx, wy); ctx.rotate(swing + bend);
+    ctx.save(); ctx.translate(wx, wy); ctx.rotate(Math.atan2(wy - ey, wx - ex) + Math.PI / 2);
     ctx.beginPath();
     ctx.moveTo(-hr, 0);
     ctx.quadraticCurveTo(-hr * 1.1, hr * 1.8, 0, hr * 2.0);

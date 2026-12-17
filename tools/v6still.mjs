@@ -46,7 +46,7 @@ const BUILD_SHEET = [
   { skin: '#c88a58', hair: '#6d4a2a', hairStyle: 'short',    glasses: false, shirt: '#3d4a5a', shirtStyle: 'tie',   build: 1.04, hat: null,      moustache: true  },
   { skin: '#a86a3c', hair: '#8a7a68', hairStyle: 'flat',     glasses: false, shirt: '#7a4a5a', shirtStyle: 'shirt', build: 0.96, hat: null,      moustache: false },
 ];
-const html = sheetArg === 'props' ? `<!doctype html><html><body style="margin:0;background:#000">
+const PROPS_HTML = `<!doctype html><html><body style="margin:0;background:#000">
 <canvas id="c" width="${W}" height="${H}"></canvas>
 <script type="module">
 import { PALETTE, grainAndVignette } from '/engine/js/v6/scene2d.js';
@@ -68,7 +68,8 @@ ctx.textAlign = 'left'; ctx.font = '22px Arial'; ctx.fillStyle = PALETTE.ink;
 ctx.fillText('v6 prop library: ' + PROP_IDS.length + ' props, drawn from data', 24, ${H} - 22);
 grainAndVignette(ctx, ${W}, ${H}, 0.06);
 window.__ready = true;
-</script></body></html>` : `<!doctype html><html><body style="margin:0;background:#000">
+</script></body></html>`;
+const BUILDS_HTML = `<!doctype html><html><body style="margin:0;background:#000">
 <canvas id="c" width="${W}" height="${H}"></canvas>
 <script type="module">
 import { PALETTE, drawFigure, grainAndVignette } from '/engine/js/v6/scene2d.js';
@@ -88,6 +89,36 @@ ctx.fillText('v6 character builds: ' + builds.length + ' chosen for maximum diff
 grainAndVignette(ctx, ${W}, ${H}, 0.06);
 window.__ready = true;
 </script></body></html>`;
+const BODIES_HTML = `<!doctype html><html><body style="margin:0;background:#000">
+<canvas id="c" width="${W}" height="${H}"></canvas>
+<script type="module">
+import { PALETTE, drawFigure, grainAndVignette, BODY_TYPES, BODY_TYPE_IDS, POSES, POSE_IDS } from '/engine/js/v6/scene2d.js';
+const c = document.getElementById('c'); const ctx = c.getContext('2d');
+ctx.fillStyle = PALETTE.paper; ctx.fillRect(0, 0, ${W}, ${H});
+// one descriptor, so nothing in this sheet differs except the silhouette and the pose
+const d = { skin: '#d9a06a', hair: '#2a2018', hairStyle: 'short', glasses: false, shirt: '#5f7d8c',
+            shirtStyle: 'shirt', build: 1.0, hat: null, moustache: false };
+const cols = POSE_IDS.length, rows = BODY_TYPE_IDS.length;
+const left = 150, top = 120, cw = (${W} - left - 40) / cols, ch = (${H} - top - 90) / rows;
+ctx.fillStyle = PALETTE.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = 'bold 24px Arial';
+POSE_IDS.forEach((pid, j) => ctx.fillText(pid, left + j * cw + cw / 2, top - 60));
+BODY_TYPE_IDS.forEach((bid, i) => {
+  ctx.save(); ctx.translate(70, top + i * ch + ch / 2); ctx.rotate(-Math.PI / 2);
+  ctx.fillStyle = PALETTE.ink; ctx.font = 'bold 24px Arial'; ctx.textAlign = 'center';
+  ctx.fillText(BODY_TYPES[bid].label, 0, 0); ctx.restore();
+  POSE_IDS.forEach((pid, j) => {
+    const x = left + j * cw + cw / 2, gy = top + i * ch + ch * 0.93;
+    ctx.strokeStyle = 'rgba(60,40,20,0.18)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x - cw * 0.42, gy); ctx.lineTo(x + cw * 0.42, gy); ctx.stroke();
+    drawFigure(ctx, x, gy, ch * 0.82, d, { ...POSES[pid], bodyType: bid });
+  });
+});
+ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.font = '22px Arial'; ctx.fillStyle = PALETTE.ink;
+ctx.fillText('v6 silhouettes x idle poses: ' + BODY_TYPE_IDS.length + ' bodies, ' + POSE_IDS.length + ' poses, one descriptor', 24, ${H} - 22);
+grainAndVignette(ctx, ${W}, ${H}, 0.06);
+window.__ready = true;
+</script></body></html>`;
+const html = sheetArg === 'props' ? PROPS_HTML : sheetArg === 'bodies' ? BODIES_HTML : BUILDS_HTML;
 const srv = http.createServer((req, rsp) => {
   const url = req.url.split('?')[0];
   if (url === '/' || url === '/index.html') { rsp.writeHead(200, { 'Content-Type': 'text/html' }); return rsp.end(html); }

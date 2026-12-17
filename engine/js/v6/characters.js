@@ -7,7 +7,7 @@
 // Two rules are enforced here rather than gated afterwards:
 //   - a hat is drawn only when a role names one (no default hard hat)
 //   - a role resolves to a descriptor, and two roles in one shot are never allowed to resolve to the same one
-import { PALETTE } from './scene2d.js';
+import { PALETTE, BODY_TYPE_IDS, POSE_IDS } from './scene2d.js';
 
 export const SKINS = PALETTE.skin;
 export const HAIRS = PALETTE.hair;
@@ -40,6 +40,8 @@ export function buildFor(roleName, family = 'office', avoid = []) {
       shirt: pick(SHIRTS, h >>> 13),
       shirtStyle: pick(rule.shirtStyles, h >>> 17),
       build: 0.92 + ((h >>> 19) % 5) * 0.04,
+      silhouette: pick(BODY_TYPE_IDS, h >>> 21),
+      pose: pick(POSE_IDS, h >>> 25),
       hat: pick(rule.hats, h >>> 23),
       hatColor: PALETTE.accent[(h >>> 27) % PALETTE.accent.length],
       moustache: ((h >>> 29) % 4) === 0,
@@ -52,7 +54,7 @@ export function buildFor(roleName, family = 'office', avoid = []) {
 }
 
 export function descriptorKey(d) {
-  return [d.skin, d.hair, d.hairStyle, d.glasses ? 1 : 0, d.shirt, d.shirtStyle, d.build, d.hat, d.hatColor].join('|');
+  return [d.skin, d.hair, d.hairStyle, d.glasses ? 1 : 0, d.shirt, d.shirtStyle, d.build, d.silhouette, d.hat, d.hatColor].join('|');
 }
 
 // how many distinct builds the library can produce, counted rather than estimated
@@ -61,7 +63,7 @@ export function distinctBuilds() {
   for (const family of Object.keys(ROLE_RULES)) {
     const rule = ROLE_RULES[family];
     n += SKINS.length * HAIRS.length * rule.hairStyles.length * 2 * SHIRTS.length * rule.shirtStyles.length
-       * 5 * rule.hats.length;
+       * 5 * BODY_TYPE_IDS.length * rule.hats.length;
   }
   return n;
 }
