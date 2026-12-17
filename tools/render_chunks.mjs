@@ -67,6 +67,7 @@ function serve() {
       if (data[url]) { rsp.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); return rsp.end(JSON.stringify(data[url])); }
       let p;
       if (url.startsWith('/node_modules/')) p = path.join(ROOT, url);
+      else if (url.startsWith('/img/')) p = path.join(ROOT, url.slice(4));   // cutout props under assets/
       else p = path.join(ENGINE, url);
       if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) { rsp.writeHead(404); return rsp.end(); }
       rsp.writeHead(200, { 'Content-Type': MIME[path.extname(p).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });

@@ -161,6 +161,30 @@ async function main() {
       if (miss.length) throw new Error(`shot ${sh.id}: the brush title alphabet has no ${miss.map((c) => JSON.stringify(c)).join(' ')} (it has ${OV.BRUSH_CHARS}); reword, or set "style": "marker" on the title`);
     }
   }
+  // ---- cutout props (rembg + ink outline): textures preloaded, one plane per set, shown only on the shots that name them
+  const cutTex = {};
+  for (const c of (P.cutouts || [])) {
+    await new Promise((res) => new THREE.TextureLoader().load(`/img/${c.file}`, (t) => { t.colorSpace = THREE.SRGBColorSpace; cutTex[c.id] = t; res(); }, undefined, () => res()));
+  }
+  const cutPlane = {};
+  const showCutout = (setName, S, sh) => {
+    const id = sh.cutout && sh.cutout.id;
+    const key = setName + '|' + (id || '');
+    for (const k of Object.keys(cutPlane)) if (k.startsWith(setName + '|') && k !== key) cutPlane[k].visible = false;
+    if (!id || !cutTex[id]) return;
+    let m = cutPlane[key];
+    if (!m) {
+      const t = cutTex[id], ar = (t.image.width || 1) / (t.image.height || 1);
+      m = new THREE.Mesh(new THREE.PlaneGeometry(ar, 1), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false }));
+      m.userData.noInk = true; m.renderOrder = 3; S.scene.add(m); cutPlane[key] = m;
+    }
+    const c = sh.cutout, sc = (c.scale || 1.6);
+    m.scale.set(sc, sc, 1);
+    m.position.set(...(c.pos || [0.9, 0.85, -1.2]));
+    if (c.rotY) m.rotation.y = c.rotY;
+    m.visible = true;
+  };
+
   const first = Object.values(sets)[0];
   const camera = new THREE.PerspectiveCamera(45, W / H, 0.05, 300);
   const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 0 }));
@@ -259,6 +283,7 @@ async function main() {
       if (C.breath) st.bob = (Pz.bob || 0) + Math.round(Math.sin(T * C.breath.rate + (C.breath.phase || 0)) * C.breath.amp);
       c.set(st, C.tint ?? 1);
     }
+    showCutout(sh.set, S, sh);
     renderPass.scene = S.scene; dof.scene = S.scene; ink.scene = S.scene;
     const IK = P.sets?.[sh.set]?.ink, kind = kindOf[sh.set];
     ink.enabled = IK !== false;

@@ -148,6 +148,8 @@ def main(argv=None):
     ap.add_argument("--timeline", required=True)
     ap.add_argument("--project", required=True)
     ap.add_argument("--size", default="960x540")
+    ap.add_argument("--cutouts", action="store_true",
+                    help="place rembg cutout props (assets/props) in the film; off by default, see README section 5")
     a = ap.parse_args(argv)
     TL = json.load(open(a.timeline))
     proj = os.path.abspath(a.project)
@@ -345,9 +347,24 @@ def main(argv=None):
     project = {"title": TL["meta"]["topic"], "fps": TL["meta"]["fps"], "size": [int(w), int(h)],
                "output": "film.mp4", "cast": "default", "grade": {"sat": 1.34, "satClose": 1.44, "vig": 0.38, "warm": 0.04},
                "sets": {}}
+    # cutout props (rembg + ink outline) for the chapters that have one
+    man_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "props", "manifest.json")
+    cutouts = []
+    # OPT-IN, and off by default: a photographic cutout reads as a grey mass at frame size in this flat-ink style
+    # (checked at 960x540 on a real chapter), so the engine ships drawn props and the rembg path is opt-in.
+    if a.cutouts and os.path.exists(man_path):
+        man = json.load(open(man_path)).get("props", {})
+        for cid, c in man.items():
+            cutouts.append({"id": cid, "file": f"assets/props/{c['file']}"})
+        for i, b in enumerate(shots):
+            if b.get("set") and i % 9 == 2 and "cutout" not in b:
+                b["cutout"] = {"id": sorted(man)[0], "scale": man[sorted(man)[0]].get("scale", 1.9),
+                               "pos": [0.95, 1.0, -1.1], "rotY": -0.18}
     for name in dict.fromkeys([s["set"] for s in shots if s.get("set")]):
         cfg = {"cast": SETS[name]["cast"]} if SETS[name]["cast"] else {}
         project["sets"][name] = cfg
+    if cutouts:
+        project["cutouts"] = cutouts
     json.dump(project, open(os.path.join(proj, "project.json"), "w"), indent=1)
     json.dump({"acting": acting, "shots": shots, "end": round(dur, 3)},
               open(os.path.join(proj, "shots.json"), "w"), indent=1)

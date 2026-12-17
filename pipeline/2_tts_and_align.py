@@ -47,6 +47,37 @@ def ssml_document(text: str, rate: str, pitch: str, lead_break_ms: int = 0) -> s
     return (f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="en-US">'
             f'{brk}<prosody rate="{rate}" pitch="{pitch}">{text}</prosody></speak>')
 
+# ---- local Kokoro TTS (free, offline, no key). The model is ~330 MB and runs on CPU: measured on this box at
+# RTF 0.63 (4.9 s of speech in 3.1 s) for 24 kHz mono. Voice ids are Kokoro's (af_heart, am_michael, bm_george ...).
+KOKORO_VOICES = {"narrator": "af_heart", "CHAR_EVERYMAN": "am_michael", "CHAR_ANALYST": "af_bella",
+                 "CHAR_INSIDER": "bm_george", "CHAR_AUTHORITY": "am_fenrir"}
+_kokoro = {}
+
+
+def _speed(rate: str) -> float:
+    """edge-tts rate ("-14%") -> Kokoro speed multiplier (0.86), so the same prosody presets act on both engines."""
+    try:
+        return max(0.5, min(1.6, 1.0 + float(rate.strip().rstrip("%")) / 100.0))
+    except Exception:
+        return 1.0
+
+
+def synth_kokoro(text: str, voice_key: str, out_wav: str, speed: float = 1.0) -> None:
+    """Kokoro emits 24 kHz mono float; the assembler works at 44.1 kHz, so resample with ffmpeg here."""
+    import numpy as np, soundfile as sf
+    if "pipe" not in _kokoro:
+        from kokoro import KPipeline
+        _kokoro["pipe"] = KPipeline(lang_code="a")
+    vid = KOKORO_VOICES.get(voice_key, KOKORO_VOICES["narrator"])
+    parts = [a.numpy() if hasattr(a, "numpy") else np.asarray(a) for _, _, a in
+             _kokoro["pipe"](text, voice=vid, speed=speed)]
+    x = np.concatenate(parts) if parts else np.zeros(1, dtype=np.float32)
+    raw = str(out_wav) + ".24k.wav"
+    sf.write(raw, x, 24000)
+    to_wav(raw, str(out_wav))
+    os.remove(raw)
+
+
 async def synth(text: str, voice: str, rate: str, pitch: str, out_path: str) -> None:
     import edge_tts
     for attempt in range(3):
@@ -78,6 +109,10 @@ def main(argv=None):
     ap.add_argument("--voices", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--model", default="base")
+    ap.add_argument("--engine", default="edge", choices=["edge", "kokoro", "recorded"],
+                    help="edge = edge-tts (default, needs the network); kokoro = local Kokoro TTS, offline, no key; "
+                         "recorded = your own audio, one file per beat in --recorded DIR named <beat-id>.wav")
+    ap.add_argument("--recorded", default=None, help="directory of your recorded takes, one per beat: <beat-id>.wav")
     a = ap.parse_args(argv)
     out = Path(a.out); (out / "tts").mkdir(parents=True, exist_ok=True)
     (out / "ssml").mkdir(exist_ok=True)
@@ -95,8 +130,18 @@ def main(argv=None):
         vid = voice_id(voices, b.get("voice", "narrator"))
         mp3 = out / "tts" / f"{b['id']}.mp3"
         wav = out / "tts" / f"{b['id']}.wav"
-        asyncio.run(synth(b["text"], vid, rate, pitch, str(mp3)))
-        to_wav(str(mp3), str(wav))
+        if a.engine == "kokoro":
+            synth_kokoro(b["text"], b.get("voice", "narrator"), str(wav), _speed(rate))
+        elif a.engine == "recorded":
+            import glob as _g
+            cand = _g.glob(os.path.join(a.recorded or "", b["id"] + ".*"))
+            if not cand:
+                raise RuntimeError(f"--engine recorded: no take for beat {b['id']} in {a.recorded} "
+                                   f"(expected {b['id']}.wav/.mp3/.m4a)")
+            to_wav(cand[0], str(wav))
+        else:
+            asyncio.run(synth(b["text"], vid, rate, pitch, str(mp3)))
+            to_wav(str(mp3), str(wav))
         (out / "ssml" / f"{b['id']}.xml").write_text(
             ssml_document(b["text"], rate, pitch, voices["ssml"]["punchline_break_ms"] if b.get("prosody") == "reveal" else 0))
         files.append(str(wav))

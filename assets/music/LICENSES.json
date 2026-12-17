@@ -39,5 +39,27 @@
    "download": "https://cdn.freesound.org/previews/649/649933_8698658-hq.mp3",
    "bytes": 128160
   }
+ },
+ "generated": {
+  "bed": {
+   "file": "bed.mp3",
+   "license": "generated, no third-party rights",
+   "note": "generated in-repo: low synthesised bed for scene undersides"
+  },
+  "investigative_pulse": {
+   "file": "investigative_pulse.wav",
+   "license": "generated, no third-party rights",
+   "note": "generated in-repo: pulse bed for the evidence beats"
+  },
+  "tension_riser": {
+   "file": "tension_riser.wav",
+   "license": "generated, no third-party rights",
+   "note": "generated in-repo: riser into the reveal"
+  },
+  "upbeat_ironic": {
+   "file": "upbeat_ironic.wav",
+   "license": "generated, no third-party rights",
+   "note": "generated in-repo: ironic sting"
+  }
  }
 }

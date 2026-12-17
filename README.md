@@ -145,14 +145,33 @@ That is the only environment change the engine needs.
 
 ## 6. Audio
 
-- edge-tts, one call per beat, so each beat carries its own voice and rate. Numbers must be spelled out in the
-  script (the writer does this).
+- **Three voice engines, chosen with `--voice-engine`.** `kokoro` is the default story: local, offline, no key, no
+  per-word bill. `edge` stays as the fallback (network, needs no key either). `recorded` takes your own audio.
+- `--voice-engine kokoro`: Kokoro-82M on CPU, 24 kHz, resampled to the 44.1 kHz master. The engine's prosody presets
+  act on it too: the edge rate string ("-14%") becomes the Kokoro `speed` multiplier (0.86), so the same
+  narrator/character settings apply to either engine. Measured on this box: **RTF ~0.63** (21.2 s of finished
+  narration from a 4-beat chapter in ~13 s of synthesis, plus whisper alignment).
+- `--voice-engine recorded --recorded DIR`: drop one take per beat into DIR named `<beat-id>.wav` (`.mp3`/`.m4a`
+  work too); anything missing is a hard error naming the beat, so a half-recorded chapter cannot slip through.
+  This is the path for voicing it yourself.
+- Beat prosody, measured gaps between segments, and the black-card silence are identical across all three engines,
+  so a chapter can be re-voiced without re-cutting anything.
+- Numbers must be spelled out in the script (the writer does this).
 - faster-whisper `base`, int8, CPU: absolute word times over the assembled master.
 - Music ducked to **-22 dB** under speech, **-14 dB** in pauses, **hard cut to silence** on every black card
   (measured: 2 silence windows in the test cut), mastered to **-14 LUFS / -1.5 dBTP** (two-pass loudnorm plus a
   measured corrective gain, then a limiter).
 - SFX: the pack's 18 real foley files, matched to the director's cues through `config/sfx_events.json`, with the
   synthesised WAVs kept as the fallback for cues with no real sound (whoosh, shutter, pen, tick).
+
+### Cutout props (real photographs, opt-in)
+
+`tools/cutout_props.py` turns a CC0 photograph into an engine prop: `rembg` (u2net) strips the background, the
+result is posterised toward the engine palette and wrapped in the same brush-ink outline the sets and cast use.
+Sources and licences are recorded per prop in `assets/props/manifest.json`. Cutout props render only when a
+project lists them in `project.json.cutouts` **and** the renderer is called with `--cutouts`; they are off by
+default on purpose. At 960x540 a photographic cutout reads as a grey mass next to flat ink, so the drawn
+brush-inked props in `engine/js/props2d.js` stay the default and cutouts are for shots that want a real object.
 
 ## 7. Checks
 

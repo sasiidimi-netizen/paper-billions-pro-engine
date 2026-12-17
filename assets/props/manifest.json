@@ -1,0 +1,17 @@
+{
+ "_meta": {
+  "note": "Cutout props: a real CC0 photograph, background stripped with rembg (u2net), posterised toward the engine palette and wrapped in the same ink outline the sets and cast use. Fetched from Openverse filtered to license=cc0; the source page and creator are recorded per prop.",
+  "how": "python tools/cutout_props.py assets/props/_src_bank.jpg bank --scale 1.9 --ink 9 (rembg u2net -> posterise -> brush ink outline)"
+ },
+ "props": {
+  "bank": {
+   "file": "bank_cutout.png",
+   "title": "St Ethelburga",
+   "creator": "Simon Knott",
+   "license": "CC0",
+   "source": "https://live.staticflickr.com/5751/23769149490_69020d9aa9_b.jpg",
+   "scale": 1.9,
+   "ink": 9
+  }
+ }
+}

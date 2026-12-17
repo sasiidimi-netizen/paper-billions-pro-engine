@@ -50,6 +50,8 @@ def main():
     ap.add_argument("--budget", type=float, default=90.0)
     ap.add_argument("--chunk", type=int, default=55, help="frames per browser session")
     ap.add_argument("--fps", type=int, default=30)
+    ap.add_argument("--voice-engine", default="edge", choices=["edge", "kokoro", "recorded"])
+    ap.add_argument("--recorded", default=None)
     a = ap.parse_args()
     proj = os.path.abspath(a.project)
     out = os.path.join(proj, "out")
@@ -71,8 +73,13 @@ def main():
                 run(py(os.path.join(PIPE, "1_research_and_script.py"), "--topic", a.topic,
                        "--chapters", str(a.chapters), "--out", out))
         elif st == "tts":
-            run(py(os.path.join(PIPE, "2_tts_and_align.py"), "--script", os.path.join(out, "script.json"),
-                   "--voices", os.path.join(ROOT, "config", "voices.json"), "--out", out, "--model", "base"))
+            tts = [py(os.path.join(PIPE, "2_tts_and_align.py"), "--script", os.path.join(out, "script.json"),
+                      "--voices", os.path.join(ROOT, "config", "voices.json"), "--out", out, "--model", "base")]
+            if a.voice_engine != "edge":
+                tts[0] += ["--engine", a.voice_engine]
+            if a.recorded:
+                tts[0] += ["--recorded", os.path.abspath(a.recorded)]
+            run(tts[0])
         elif st == "director":
             run(py(os.path.join(PIPE, "3_director_compiler.py"), "--script", os.path.join(out, "script.json"),
                    "--spans", os.path.join(out, "beat_spans.json"), "--words", os.path.join(out, "words.json"),
