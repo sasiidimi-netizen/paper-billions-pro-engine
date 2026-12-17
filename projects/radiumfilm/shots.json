@@ -536,7 +536,24 @@
     "gus",
     "obj_four"
    ],
-   "props2d": []
+   "props2d": [
+    {
+     "kind": "counter",
+     "id": "c2b1_CounterBoard_6",
+     "in": 16.716,
+     "out": 18.62,
+     "x": 960,
+     "y": 235,
+     "text": "WOMEN",
+     "from": 0,
+     "to": 46.0,
+     "prefix": "",
+     "suffix": "",
+     "size": 130,
+     "color": "#ffd34a",
+     "anim": 0.2
+    }
+   ]
   },
   {
    "id": "s007",

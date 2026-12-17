@@ -2,8 +2,8 @@
  "title": "The Radium Girls",
  "fps": 30,
  "size": [
-  1920,
-  1080
+  960,
+  540
  ],
  "output": "film.mp4",
  "cast": "cast.json",
