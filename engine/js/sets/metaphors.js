@@ -32,18 +32,64 @@ function plate(text, o = {}) {
   return t;
 }
 
-function room(scene, seed = 3) {
-  // painted, unlit surfaces: the engine's look is flat ink and flat colour, not a lit render
-  scene.add(plane(18, 11, basic(0xffffff, { map: WALL(seed).tex }), [0, 3.0, -4.6]));
-  scene.add(plane(18, 14, basic(0x2b2d34), [0, 0, -1], [-Math.PI / 2, 0, 0]));
-  scene.add(pointLight(0xffe0b0, 6, 12, [2.4, 3.4, 2.6]));
+// the floor: painted boards, light enough that a floor reads as a floor and not as void
+const FLOOR = (seed) => canvasTex(512, 512, (g, w, h) => {
+  paint(g, w, h, '#453d34', { top: '#4e453b', bottom: '#372f28', seed, strokes: 6 });
+  g.strokeStyle = 'rgba(28,22,18,0.5)'; g.lineWidth = 3;
+  for (let i = 0; i < 8; i++) { const y = (i + 0.5) * (h / 8); g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+}, { repeat: [3, 3] });
+
+// a soft pool of light on the floor, so the light source and the room agree with each other
+const POOL = () => canvasTex(256, 256, (g, w, h) => {
+  const rad = g.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, w / 2);
+  rad.addColorStop(0, 'rgba(255,226,170,0.55)'); rad.addColorStop(0.55, 'rgba(255,210,150,0.18)'); rad.addColorStop(1, 'rgba(255,200,140,0)');
+  g.fillStyle = rad; g.fillRect(0, 0, w, h);
+});
+
+// A room every template stands in: floor, wall with a skirting, one practical light with its glow and its
+// pool, and a few motes drifting in the air. Without this a template reads as a model on a shelf.
+function room(scene, seed = 3, o = {}) {
+  const w = o.width ?? 20;
+  scene.add(plane(w, 11, basic(0xffffff, { map: WALL(seed).tex }), [0, 3.0, -4.6]));
+  scene.add(plane(w, 16, basic(0xffffff, { map: FLOOR(seed + 1).tex }), [0, 0, -1], [-Math.PI / 2, 0, 0]));
+  scene.add(box(w, 0.22, 0.1, basic(0x24262c), [0, 0.11, -4.5], { outline: 0.006 }));   // skirting
+  scene.add(box(w, 0.12, 0.12, basic(0x1d1f24), [0, 3.05, -4.5], { outline: 0.006 }));  // picture rail
+  // the practical: a wall lamp on the right, its pool on the floor, its glow in the air
+  const lx = o.lampX ?? 2.6, ly = o.lampY ?? 2.4;
+  scene.add(box(0.1, 0.16, 0.12, basic(0x2b2f36), [lx, ly, -4.42], { outline: 0.006 }));
+  scene.add(cyl(0.22, 0.34, 0.26, basic(0xf3e6c4, { transparent: true, opacity: 0.9 }), [lx, ly - 0.24, -4.3], { outline: 0.008 }));
+  scene.add(glow(0xffd9a0, 0.9, [lx, ly - 0.2, -4.28], 0.7));
+  scene.add(plane(6.4, 6.4, new THREE.MeshBasicMaterial({ map: POOL().tex, transparent: true, depthWrite: false, toneMapped: false }), [lx - 0.6, 0.012, -1.6], [-Math.PI / 2, 0, 0]));
+  scene.add(pointLight(0xffe0b0, 7, 14, [lx, ly, -2.0]));
+  scene.add(pointLight(0x9fb4d8, 2.2, 12, [-3.0, 2.6, 1.4]));   // cool fill from the camera side
+  // motes: the air is not empty
+  const R = rng(seed * 7 + 3), motes = [];
+  for (let i = 0; i < 26; i++) {
+    const m = new THREE.Mesh(new THREE.CircleGeometry(0.012 + R() * 0.014, 6),
+      new THREE.MeshBasicMaterial({ color: 0xffe6c0, transparent: true, opacity: 0.18 + R() * 0.22, depthWrite: false, toneMapped: false }));
+    m.position.set((R() - 0.5) * 7, 0.4 + R() * 2.6, -3.6 + R() * 4.2);
+    scene.add(m);
+    motes.push({ m, ph: R() * 6.28, sp: 0.06 + R() * 0.1 });
+  }
+  scene.userData.motes = motes;
+  return motes;
+}
+
+// drift the air and the lamp's shimmer; every template calls this from its own update
+export function ambientDrift(scene, t) {
+  const motes = scene.userData.motes || [];
+  for (const p of motes) {
+    p.m.position.y += Math.sin(t * 0.5 + p.ph) * p.sp * 0.01;
+    p.m.position.x += Math.cos(t * 0.33 + p.ph) * p.sp * 0.008;
+    p.m.material.opacity = 0.14 + 0.16 * (0.5 + 0.5 * Math.sin(t * 0.8 + p.ph));
+  }
 }
 
 // ------------------------------------------------------------------ TankFlow
 export function makeTankFlow(cfg = {}, ctx) {
   const P = { level: 0.55, tint: 0x4a90c8, inflow: true, drain: false, label: '', ...cfg };
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x14161c, 0.05);
+  scene.fog = new THREE.FogExp2(0x1b1c22, 0.028);
   room(scene, 11);
   const tx = 0, tw = 2.4, th = 3.0, td = 1.5;
   // the tank: a glass box with an ink frame, standing on the floor
@@ -78,6 +124,7 @@ export function makeTankFlow(cfg = {}, ctx) {
   const cards = placeCast(scene, ctx, P.cast || {});
   function update(st) {
     const t = st.t || 0;
+    ambientDrift(scene, t);
     const lv = Math.max(0.02, Math.min(1, P.level));
     const h = (th - 0.1) * lv;
     liquid.scale.y = h; liquid.position.y = 0.02;
@@ -95,20 +142,30 @@ export function makeTankFlow(cfg = {}, ctx) {
 
 // ------------------------------------------------------- PaperStackTower
 export function makePaperStackTower(cfg = {}, ctx) {
-  const P = { sheets: 24, tint: 0xe6dfcc, wobble: 0.02, label: '', ...cfg };
+  const P = { sheets: 16, tint: 0xe6dfcc, wobble: 0.012, label: '', ...cfg };
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x15161c, 0.045);
+  scene.fog = new THREE.FogExp2(0x1b1c22, 0.028);
   room(scene, 21);
-  // a table to stack on: a tower standing on nothing reads as a mistake, not as a metaphor
-  scene.add(box(3.4, 0.1, 1.8, basic(0x6b4a33), [0, 0.72, 0], { outline: 0.014 }));
-  for (const sx of [-1.4, 1.4]) scene.add(box(0.14, 0.72, 0.14, basic(0x4f3625), [sx, 0, 0], { outline: 0.01 }));
+  // a desk to stack on: top, four legs, a modesty panel, two drawers with handles. A tower standing on
+  // nothing reads as a mistake; a tower on a table with two legs reads as a model on a shelf.
   const TABLE = 0.82;
+  scene.add(box(3.0, 0.08, 1.6, basic(0x6b4a33), [0, TABLE - 0.04, 0], { outline: 0.014 }));
+  scene.add(box(2.94, 0.03, 1.54, basic(0x7d5a3f), [0, TABLE - 0.085, 0], { outline: 0.008 }));
+  for (const sx of [-1.4, 1.4]) for (const sz of [-0.7, 0.7]) scene.add(box(0.11, 0.74, 0.11, basic(0x4f3625), [sx, 0, sz], { outline: 0.01 }));
+  scene.add(box(2.8, 0.5, 0.06, basic(0x5c4030), [0, 0.44, -0.68], { outline: 0.01 }));      // modesty panel
+  for (const dx of [-0.75, 0.75]) {                                                          // drawers
+    scene.add(box(1.2, 0.26, 0.06, basic(0x5c4030), [dx, 0.6, 0.72], { outline: 0.008 }));
+    scene.add(box(0.34, 0.045, 0.05, basic(0xb8a888), [dx, 0.6, 0.76], { outline: 0.005 }));
+  }
+  scene.add(cyl(0.09, 0.11, 0.14, basic(0x8a8f99), [-1.05, TABLE + 0.07, 0.42], { outline: 0.008 }));  // a mug on the desk
+  scene.add(box(0.34, 0.05, 0.26, basic(0xd8cfb8), [1.12, TABLE + 0.025, 0.3], { outline: 0.006 }));   // a pad of paper
+  scene.add(plane(0.5, 0.5, basic(0xffffff, { map: POOL().tex }), [-0.6, TABLE + 0.002, 0.1], [-Math.PI / 2, 0, 0]));
   // printed page: ruled lines of unequal length, a heading rule and a paragraph block, so a sheet reads as a
   // page of print at a glance. Lines only - the module writes no word of its own.
   const pageTex = (seed) => canvasTex(512, 384, (g, w, h) => {
     const R = rng(seed);
     g.fillStyle = '#efe8d6'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = 'rgba(40,36,30,0.62)'; g.lineWidth = 5; g.lineCap = 'round';
+    g.strokeStyle = 'rgba(30,26,20,0.8)'; g.lineWidth = 7; g.lineCap = 'round';
     g.fillStyle = 'rgba(40,36,30,0.75)'; g.fillRect(52, 34, 190, 13);
     for (let i = 0; i < 17; i++) {
       const y = 78 + i * 17.5;
@@ -119,11 +176,11 @@ export function makePaperStackTower(cfg = {}, ctx) {
   const sheets = [];
   const R = rng(7);
   for (let i = 0; i < P.sheets; i++) {
-    const m = box(1.5, 0.055, 1.1, basic(P.tint), [0, 0, 0], { outline: 0.01 });
+    const m = box(1.35, 0.075, 0.95, basic(P.tint), [0, 0, 0], { outline: 0.012 });
     scene.add(m);
-    const pg = plane(1.42, 1.02, basic(0xffffff, { map: pageTex(11 + i).tex }), [0, 0.029, 0], [-Math.PI / 2, 0, 0]);
+    const pg = plane(1.28, 0.88, basic(0xffffff, { map: pageTex(11 + i).tex }), [0, 0.039, 0], [-Math.PI / 2, 0, 0]);
     m.add(pg);
-    sheets.push({ m, pg, rot: (R() - 0.5) * P.wobble, dx: (R() - 0.5) * 0.05, ph: R() * 6.28 });
+    sheets.push({ m, pg, rot: (R() - 0.5) * P.wobble * 3, dx: (R() - 0.5) * 0.16, dz: (R() - 0.5) * 0.12, ph: R() * 6.28 });
   }
   if (P.label) {
     const t = plate(P.label);
@@ -132,23 +189,24 @@ export function makePaperStackTower(cfg = {}, ctx) {
   const cards = placeCast(scene, ctx, P.cast || {});
   function update(st) {
     const t = st.t || 0;
+    ambientDrift(scene, t);
     const shown = Math.max(1, Math.min(sheets.length, Math.round(P.sheets * Math.min(1, (st.progress ?? 1)))));
     sheets.forEach((s, i) => {
       s.m.visible = i < shown;
-      s.m.position.set(s.dx, TABLE + i * 0.055, 0);
+      s.m.position.set(s.dx, TABLE + i * 0.075, s.dz || 0);
       s.m.rotation.y = s.rot + Math.sin(t * 0.7 + s.ph) * 0.004;
       if (s.pg) s.pg.rotation.z = s.m.rotation.y;
     });
     for (const c of cards.list || []) c.update && c.update(st);
   }
-  return { scene, cards, update, anchors: { stackTop: [0, TABLE + P.sheets * 0.055, 0] } };
+  return { scene, cards, update, anchors: { stackTop: [0, TABLE + P.sheets * 0.075, 0] } };
 }
 
 // ----------------------------------------------------- ClubDoorBlacklist
 export function makeClubDoorBlacklist(cfg = {}, ctx) {
   const P = { names: [], admitted: 0, tint: 0x8a2f3a, label: '', ...cfg };
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x101218, 0.05);
+  scene.fog = new THREE.FogExp2(0x1b1c22, 0.028);
   room(scene, 33);
   // the door: a tall panel with a lit sign over it and a velvet rope across the step
   scene.add(box(1.8, 2.9, 0.16, basic(P.tint), [0, 0, -1.2], { outline: 0.02 }));
@@ -168,6 +226,27 @@ export function makeClubDoorBlacklist(cfg = {}, ctx) {
   for (const s of [-1, 1]) scene.add(cyl(0.06, 0.06, 0.9, basic(0xc8a34a), [s * 0.95, 0.9, -0.7], { outline: 0.01 }));
   const rope = box(1.9, 0.05, 0.05, basic(0x7a1f2a), [0, 1.3, -0.7], { outline: 0.008 });
   scene.add(rope);
+  // shut, said in shape: two handles, a chain across them and a padlock hanging from the chain
+  for (const sx of [-1, 1]) {
+    scene.add(box(0.1, 0.1, 0.12, basic(0x8c929c), [sx * 0.52, 1.14, -1.06], { outline: 0.006 }));
+    scene.add(cyl(0.035, 0.035, 0.3, basic(0x8c929c), [sx * 0.52, 1.14, -1.1], { outline: 0.005 }));
+  }
+  const chain = new THREE.Group(); scene.add(chain);
+  const links = 15;
+  for (let i = 0; i < links; i++) {
+    const f = i / (links - 1), x = -0.52 + f * 1.04;
+    const y = 1.14 - Math.sin(f * Math.PI) * 0.16;
+    const lk = new THREE.Mesh(new THREE.TorusGeometry(0.042, 0.014, 8, 12), basic(0x9aa0aa));
+    lk.position.set(x, y, -1.02);
+    lk.rotation.y = i % 2 ? Math.PI / 2 : 0;
+    lk.rotation.z = i % 2 ? 0.35 : -0.35;
+    chain.add(lk);
+  }
+  const lock = new THREE.Group(); lock.position.set(0.16, 1.14 - 0.16, -1.0); scene.add(lock);
+  lock.add(box(0.17, 0.2, 0.08, basic(0xc8a34a), [0, -0.1, 0], { outline: 0.008 }));
+  const shackle = new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.016, 8, 14, Math.PI), basic(0x8c929c));
+  shackle.position.set(0, 0.0, 0); lock.add(shackle);
+  lock.add(box(0.022, 0.05, 0.02, basic(0x2b2f36), [0, -0.1, 0.045], { outline: 0.002 }));
   // the list: a clipboard the door keeps, one line per name, struck through when refused
   const listTex = canvasTex(320, 420, null);
   const drawList = () => listTex.draw((g, w, h) => {
@@ -197,6 +276,7 @@ export function makeClubDoorBlacklist(cfg = {}, ctx) {
   const cards = placeCast(scene, ctx, P.cast || {});
   function update(st) {
     const t = st.t || 0;
+    ambientDrift(scene, t);
     rope.position.y = 1.3 + Math.sin(t * 1.2) * 0.01;
     for (const c of cards.list || []) c.update && c.update(st);
   }
@@ -274,6 +354,7 @@ export function makeTornPaperSplit(cfg = {}, ctx) {
   const cards = placeCast(scene, ctx, P.cast || {});
   function update(st) {
     const t = st.t || 0;
+    ambientDrift(scene, t);
     const g2 = P.gap * (0.6 + 0.4 * Math.sin(t * 0.8));
     left.position.x = -0.55 - g2 / 2; right.position.x = 0.55 + g2 / 2;
     left.rotation.z = P.tilt + Math.sin(t * 0.5) * 0.004;
@@ -287,11 +368,24 @@ export function makeTornPaperSplit(cfg = {}, ctx) {
 export function makeCableTrace(cfg = {}, ctx) {
   const P = { cables: 9, traced: 3, tint: 0xffd24a, sag: 0.35, label: '', ...cfg };
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x0e1016, 0.05);
+  scene.fog = new THREE.FogExp2(0x1b1c22, 0.028);
   room(scene, 55);
   // a patch panel on the left, a machine on the right, and a bundle of cables between them
+  // a steel backboard on the wall: the cables run along a surface, and each end is something they enter
+  scene.add(box(5.6, 2.4, 0.08, basic(0x3b414c), [0, 1.35, -1.16], { outline: 0.014 }));
+  for (const [x, y] of [[-2.6, 2.5], [2.6, 2.5], [-2.6, 0.2], [2.6, 0.2]]) scene.add(box(0.1, 0.1, 0.14, basic(0x6a7078), [x, y, -1.1], { outline: 0.006 }));
+  // the tray the run lies in, with rungs, and a drop of cable to each end
+  scene.add(box(4.9, 0.05, 0.34, basic(0x565d68), [0, 0.62, -0.92], { outline: 0.008 }));
+  for (const sx of [-2.45, 2.45]) scene.add(box(0.05, 0.16, 0.34, basic(0x565d68), [sx, 0.7, -0.92], { outline: 0.006 }));
+  for (let i = 0; i < 14; i++) scene.add(box(0.05, 0.04, 0.3, basic(0x454b55), [-2.3 + i * 0.36, 0.66, -0.92], { outline: 0.003 }));
   scene.add(box(0.12, 1.6, 1.4, basic(0x2b303a), [-2.2, 1.1, -0.6], { outline: 0.014 }));
   scene.add(box(0.9, 1.5, 0.8, basic(0x30353f), [2.3, 0.75, -0.6], { outline: 0.016 }));
+  // a gland plate on the machine and a door on its face, so the cables end somewhere real
+  scene.add(box(0.6, 0.5, 0.06, basic(0x1f232a), [2.3, 1.32, -0.19], { outline: 0.008 }));
+  for (let i = 0; i < 6; i++) scene.add(cyl(0.035, 0.035, 0.05, basic(0x0e1014), [2.06 + (i % 3) * 0.24, 1.42 - Math.floor(i / 3) * 0.2, -0.16], { outline: 0.003 }));
+  scene.add(box(0.66, 1.0, 0.04, basic(0x262b33), [2.3, 0.55, -0.19], { outline: 0.008 }));
+  scene.add(box(0.1, 0.26, 0.03, basic(0x8c929c), [2.6, 0.9, -0.17], { outline: 0.004 }));
+  scene.add(box(0.5, 0.34, 0.05, basic(0x1f232a), [-2.2, 1.72, -0.6], { outline: 0.008 }));
   const cables = [];
   let dot = null, dotCurve = null;
   const cols = [0x3a6fb0, 0xd0a02f, 0xc03a3a, 0x3aa060, 0x7a7a8a, 0x8a4ac0];
@@ -340,6 +434,7 @@ export function makeCableTrace(cfg = {}, ctx) {
   const cards = placeCast(scene, ctx, P.cast || {});
   function update(st) {
     const t = st.t || 0;
+    ambientDrift(scene, t);
     if (dot) {
       const traced = cables.find((c) => c.isTraced);
       const f = (st.progress ?? 1) >= 1 ? ((t * 0.34) % 1) : Math.min(1, (st.progress ?? 0) * 1.4);

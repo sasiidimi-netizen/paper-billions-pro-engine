@@ -1,136 +1,162 @@
 {
- "title": "Netflix",
- "fps": 30,
- "size": [
-  1280,
-  720
- ],
- "output": "film.mp4",
- "cast": "cast.json",
- "grade": {
-  "sat": 1.34,
-  "satClose": 1.44,
-  "vig": 0.38,
-  "warm": 0.04
- },
- "sets": {
-  "boardroom": {
-   "cast": {
-    "obj_netflix": {
-     "pos": [
-      -1.75,
-      0,
-      1.15
-     ],
-     "rotY": 0.14,
-     "worldH": 1.62
-    },
-    "gus": {
-     "pos": [
-      1.0,
-      0,
-      1.0
-     ],
-     "worldH": 1.78
-    }
-   }
+  "title": "Netflix",
+  "fps": 30,
+  "size": [
+    1280,
+    720
+  ],
+  "output": "film.mp4",
+  "cast": "cast.json",
+  "grade": {
+    "sat": 1.34,
+    "satClose": 1.44,
+    "vig": 0.38,
+    "warm": 0.04
   },
-  "desk": {
-   "cast": {
-    "obj_netflix": {
-     "pos": [
-      0.7,
-      0,
-      0.3
-     ],
-     "rotY": -0.14,
-     "worldH": 1.52
+  "sets": {
+    "boardroom": {
+      "cast": {
+        "obj_netflix": {
+          "pos": [
+            -1.75,
+            0,
+            1.15
+          ],
+          "rotY": 0.14,
+          "worldH": 1.62
+        },
+        "gus": {
+          "pos": [
+            1.0,
+            0,
+            1.0
+          ],
+          "worldH": 1.78
+        }
+      }
     },
-    "dot": {
-     "pos": [
-      -0.2,
-      0,
-      0.3
-     ],
-     "worldH": 1.52
-    }
-   }
-  },
-  "city": {},
-  "den": {
-   "cast": {
-    "obj_netflix": {
-     "pos": [
-      -1.4,
-      0,
-      -0.55
-     ],
-     "rotY": 0.14,
-     "worldH": 1.62
+    "desk": {
+      "cast": {
+        "obj_netflix": {
+          "pos": [
+            0.7,
+            0,
+            0.3
+          ],
+          "rotY": -0.14,
+          "worldH": 1.52
+        },
+        "dot": {
+          "pos": [
+            -0.2,
+            0,
+            0.3
+          ],
+          "worldH": 1.52
+        }
+      }
     },
-    "gus": {
-     "pos": [
-      0.62,
-      0,
-      -0.75
-     ],
-     "worldH": 1.78
-    }
-   }
-  },
-  "vault": {
-   "cast": {
-    "gus": {
-     "pos": [
-      0.55,
-      0,
-      0.85
-     ],
-     "worldH": 1.78
-    }
-   }
-  },
-  "server": {
-   "cast": {
-    "obj_netflix": {
-     "pos": [
-      0.9,
-      0,
-      0
-     ],
-     "rotY": -0.14,
-     "worldH": 1.7
+    "city": {},
+    "den": {
+      "cast": {
+        "obj_netflix": {
+          "pos": [
+            -1.4,
+            0,
+            -0.55
+          ],
+          "rotY": 0.14,
+          "worldH": 1.62
+        },
+        "gus": {
+          "pos": [
+            0.62,
+            0,
+            -0.75
+          ],
+          "worldH": 1.78
+        }
+      }
     },
-    "tech": {
-     "pos": [
-      0,
-      0,
-      0
-     ],
-     "worldH": 1.7
-    }
-   }
-  },
-  "restaurant": {
-   "cast": {
-    "obj_netflix": {
-     "pos": [
-      -1.47,
-      0,
-      0.42
-     ],
-     "rotY": 0.14,
-     "worldH": 1.62
+    "vault": {
+      "cast": {
+        "gus": {
+          "pos": [
+            0.55,
+            0,
+            0.85
+          ],
+          "worldH": 1.78
+        }
+      }
     },
-    "gus": {
-     "pos": [
-      0.7,
-      0,
-      0.38
-     ],
-     "worldH": 1.78
+    "server": {
+      "cast": {
+        "obj_netflix": {
+          "pos": [
+            0.9,
+            0,
+            0
+          ],
+          "rotY": -0.14,
+          "worldH": 1.7
+        },
+        "tech": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "worldH": 1.7
+        }
+      }
+    },
+    "restaurant": {
+      "cast": {
+        "obj_netflix": {
+          "pos": [
+            -1.47,
+            0,
+            0.42
+          ],
+          "rotY": 0.14,
+          "worldH": 1.62
+        },
+        "gus": {
+          "pos": [
+            0.7,
+            0,
+            0.38
+          ],
+          "worldH": 1.78
+        }
+      }
+    },
+    "metaphor_cabletrace": {
+      "cables": 9,
+      "traced": 3,
+      "tint": 16765514,
+      "sag": 0.35,
+      "cast": {
+        "obj_netflix": {
+          "pos": [
+            -0.8,
+            0,
+            0.3
+          ],
+          "rotY": 0.2,
+          "worldH": 1.62
+        },
+        "tech": {
+          "pos": [
+            0.95,
+            0,
+            0.3
+          ],
+          "rotY": -0.24,
+          "worldH": 1.72
+        }
+      }
     }
-   }
   }
- }
 }
