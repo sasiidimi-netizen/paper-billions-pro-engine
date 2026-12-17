@@ -41,9 +41,15 @@ for (const b of briefs) {
     cards++;
     const typed = Math.max(...b.segs.map((s) => s[2]));
     if (end == null) { console.log(`FAIL ${b.id}: no shot end to compare the typing against`); bad++; continue; }
-    const margin = end - typed;
-    if (margin < 0.25) { console.log(`FAIL ${b.id}: typing ends ${margin.toFixed(2)}s before the shot ends`); bad++; }
-    else console.log(`ok   ${b.id} card finished typing ${margin.toFixed(2)}s before the shot ends (${end.toFixed(2)}s)`);
+    const life = end - (b.start ?? 0);
+    const typedAt = typed - (b.start ?? 0);
+    const held = end - typed;
+    const typedFrac = life > 0 ? typedAt / life : 1, heldFrac = life > 0 ? held / life : 0;
+    // being written before the cut is not the same as being readable: typing must be done inside the first
+    // 45% of the card's own time, so the whole line holds, fully written, for the rest of it
+    if (typedFrac > 0.45) { console.log(`FAIL ${b.id}: typing is still running at ${(typedFrac * 100).toFixed(0)}% of the card (limit 45%)`); bad++; }
+    else if (heldFrac < 0.5) { console.log(`FAIL ${b.id}: card holds written for only ${(heldFrac * 100).toFixed(0)}% of its ${life.toFixed(2)}s`); bad++; }
+    else console.log(`ok   ${b.id} card ${String(b.segs.map((s2) => s2[0]).join('').trim().length).padStart(2)} chars typed by ${(typedFrac * 100).toFixed(0)}% (${typedAt.toFixed(2)}s of ${life.toFixed(2)}s), held ${(heldFrac * 100).toFixed(0)}% (${held.toFixed(2)}s)`);
   }
 }
 console.log(bad ? `FAIL: ${bad} prop problem(s)` : `PASS: ${years} year prop(s) hold one value on every frame, ${cards} card(s) finish typing before their shot ends`);

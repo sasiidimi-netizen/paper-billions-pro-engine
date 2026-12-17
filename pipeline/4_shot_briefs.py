@@ -457,8 +457,12 @@ def main(argv=None):
         if sh["stage"] == "BlackTitleCard":
             # a declared card line is the author's words: it is typed as written, never re-trimmed
             txt = (sh.get("subtitle") or "") if sh.get("card_declared") else hook_words(sh.get("subtitle") or "")
-            shots.append({"id": sh["id"], "type": "card", "start": round(s0, 3), "beat": "card",
-                          "segs": [[txt, round(s0 + 0.1, 3), round(max(s0 + 0.5, s1 - 0.35), 3)]],
+            # A card that is still typing when it cuts has not been read. The per-character interval comes from
+            # this card's own length and its own time on screen: typing fills the first 45% and the rest holds.
+            t_in = s0 + 0.06
+            t_typed = min(s1 - 0.10, s0 + 0.42 * (s1 - s0))   # inside the 45% the gate allows, with margin for rounding
+            shots.append({"id": sh["id"], "type": "card", "start": round(s0, 3), "end": round(s1, 3),
+                          "beat": "card", "segs": [[txt, round(t_in, 3), round(t_typed, 3)]],
                           "size": 108})
             cards.append({"id": sh["id"], "text": txt, "in": s0, "out": s1})
             audit.append({"shot": sh["id"], "kind": "card", "from": sh["stage"], "to": "typing card"})
