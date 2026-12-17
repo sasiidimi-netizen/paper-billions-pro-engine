@@ -55,7 +55,7 @@ async function main() {
   const dark = desc.dark === true || String(desc.mood || '').toLowerCase() === 'night' ||
                (desc.grade && desc.grade.night === true);
   const G = { lift: dark ? 0.0 : 0.02, warm: 0.0, sat: 1.0, gam: 1.05, con: 1.1,
-              vig: dark ? 0.46 : 0.34, scurve: dark ? 0.62 : 0.35, flrMin: dark ? 0.0 : 0.02,
+              vig: dark ? 0.46 : 0.34, scurve: dark ? 0.50 : 0.35, flrMin: dark ? 0.0 : 0.02,
               ...(desc.grade || {}) };
   const grade = new ShaderPass({
     uniforms: { tDiffuse: { value: null }, lift: { value: G.lift }, warm: { value: G.warm }, sat: { value: G.sat }, gam: { value: G.gam },

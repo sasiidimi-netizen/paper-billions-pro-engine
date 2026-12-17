@@ -165,7 +165,7 @@ async function main() {
       // the shot loop asks a set for the same handful of things whatever built it: its scene, its cast cards (a
       // description's figures are already in the scene, so the card table is empty), an update hook and its anchors
       sets[name] = { scene: built.scene, camera: built.camera, figures: built.figures, fgGroups: [], cards: {}, anchors: {},
-                     update: () => {}, fromDescription: true };
+                     update: built.update || (() => {}), fromDescription: true };
       continue;
     }
     if (!SETS[kind]) throw new Error(`project.json: unknown set "${kind}" (sets: ${Object.keys(SETS).join(', ')})`);
@@ -358,7 +358,13 @@ async function main() {
   function placeCamera(sh, t, f) {
     const c = sh.cam, dur = sh.end - sh.start, m = sh.move || {};
     const pos = new THREE.Vector3(...c.pos), look = new THREE.Vector3(...c.look);
-    if (m.pan) { const u = t / dur - 0.5; for (const k of [0, 1, 2]) { pos.setComponent(k, pos.getComponent(k) + m.pan[k] * u); look.setComponent(k, look.getComponent(k) + m.pan[k] * u); } }
+    // a move is a duration and a shape: push in, pull out, pan, drift, whip, each with its own ease. The ease decides
+    // where the motion accelerates and where it settles, which is most of what makes a move feel shot rather than slid.
+    const easeOf = (u, kind) => kind === 'in' ? u * u : kind === 'out' ? 1 - (1 - u) * (1 - u) : u * u * (3 - 2 * u);
+    const u0 = Math.max(0, Math.min(1, t / dur)), ue = easeOf(u0, m.ease || 'inOut');
+    if (m.pan) { const u = ue - 0.5; for (const k of [0, 1, 2]) { pos.setComponent(k, pos.getComponent(k) + m.pan[k] * u); look.setComponent(k, look.getComponent(k) + m.pan[k] * u); } }
+    if (m.drift) { const u = ue; for (const k of [0, 1, 2]) { pos.setComponent(k, pos.getComponent(k) + m.drift[k] * u); look.setComponent(k, look.getComponent(k) + m.drift[k] * 0.35 * u); } }
+    if (m.whip) { const u = easeOf(u0, m.ease || 'in'); for (const k of [0, 1, 2]) { pos.setComponent(k, pos.getComponent(k) + m.whip[k] * u); look.setComponent(k, look.getComponent(k) + m.whip[k] * u); } }
     const shaking = sh.cue?.shake && (sh.cue.awake || (sh.cue.wakeAt != null && sh.start + t > sh.cue.wakeAt));
     if (shaking) { look.x += noise1(t * 40, 1) * 0.007; look.y += noise1(t * 40, 2) * 0.007; }
     // the camera jolts while the loss board rolls (cue.rollShake: false keeps a wide shot steady while the board rolls in it)
@@ -370,7 +376,9 @@ async function main() {
     const nx = TL.shots[TL.shots.indexOf(sh) + 1];
     if (nx && nx.whipIn && sh.f1 - f <= 3) { const u = (4 - (sh.f1 - f)) / 4; camera.rotateY(u * u * 0.45); wamt = u * 0.12; }
     whip.uniforms.amt.value = wamt;
-    camera.zoom = m.push ? Math.pow(1 + m.push, t) : 1;
+    // push in and pull out are the same move with opposite signs, both eased: a linear zoom reads as a machine
+    camera.zoom = m.push ? Math.pow(1 + m.push, m.ease ? easeOf(u0, m.ease) * dur : t) : 1;
+    if (m.pull) camera.zoom = Math.pow(1 - m.pull, m.ease ? easeOf(u0, m.ease) * dur : t);
     camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   }
 
@@ -467,7 +475,11 @@ async function main() {
     const S = sets[sh.set];
     placeCamera(sh, t, f);
     if (S.setFg) S.setFg(sh.fg || []);
-    S.update({ T, t, shot: sh, cue: sh.cue || {}, camera });
+    // SPEED. "step": 2 animates on twos (a held drawing every second frame), 3 on threes. The camera stays smooth
+    // and the animation steps, which is how hand-drawn film moves; 1 is every frame.
+    const stepN = Math.max(1, Math.round(P.step || 1));
+    const tAnim = stepN > 1 ? Math.floor((t * (P.fps || 24)) / stepN) * stepN / (P.fps || 24) : t;
+    S.update({ T, t: tAnim, shot: sh, cue: sh.cue || {}, camera });
     const tq = Math.floor(T * 15) / 15;
     for (const [name, c] of Object.entries(S.cards)) {
       c.face(camera);
@@ -514,15 +526,25 @@ async function main() {
     const close = !!sh.dof?.target;
     // a shot's grade is a whole look (the project's mood table), so every grade term is per shot, and a close-up
     // only lifts saturation and vignette relative to the shot's own values
-    const SG = sh.grade || {};
+    // a shot is dark if the shot says so OR the scene description behind it says so: a night room is a night room
+    // whatever the shot list calls it
+    const setDesc = (P.sets?.[sh.set] || {}).desc || {};
+    const shotDark = sh.dark === true || String(sh.mood || '').toLowerCase() === 'night' ||
+                     setDesc.dark === true || String(setDesc.mood || '').toLowerCase() === 'night' ||
+                     (setDesc.grade && setDesc.grade.night === true);
+    // A described scene renders through the same grade in both paths, or the still you approve is not the film you
+    // get: the film's old v5 defaults (sat 1.35, con 1.08, gam 1.12) were tuned for the template look, so a
+    // description set starts from the still path's own defaults and the description's grade overrides them.
+    const descDefaults = setDesc && Object.keys(setDesc).length
+      ? { sat: 1.0, warm: 0.0, gam: 1.05, con: 1.1 } : {};
+    const SG = { ...descDefaults, ...(setDesc.grade || {}), ...(sh.grade || {}) };
     const lb = sh.letterbox ?? LB;
     grade.uniforms.bar.value = lb; setOvTransform(lb);
     // a shot that declares night or a dark interior is graded for it: no lift, no black floor, a closer vignette and a
     // harder S. Everything else keeps the band, and framegate still fails an undeclared dark frame.
-    const shotDark = sh.dark === true || String(sh.mood || '').toLowerCase() === 'night';
     grade.uniforms.warm.value = SG.warm ?? G.warm;
     grade.uniforms.lift.value = SG.lift ?? (shotDark ? 0.0 : G.lift);
-    grade.uniforms.scurve.value = SG.scurve ?? (shotDark ? 0.62 : G.scurve);
+    grade.uniforms.scurve.value = SG.scurve ?? (shotDark ? 0.50 : G.scurve);
     grade.uniforms.sat.value = (SG.sat ?? G.sat) * (close ? G.satClose / G.sat : 1);
     grade.uniforms.vig.value = SG.vig ?? (shotDark ? Math.max(0.46, close ? G.vigClose : G.vig) : (close ? G.vigClose : G.vig));
     grade.uniforms.gam.value = SG.gam ?? G.gam ?? 1.12; grade.uniforms.con.value = SG.con ?? G.con ?? 1.08;

@@ -40,7 +40,7 @@
    "skirt_tone": "skirting:3"
   }
  ],
- "ambient": 0.13,
+ "ambient": 0.17,
  "key": 0.07,
  "fill": 0.03,
  "bounce": 0.02,
@@ -120,6 +120,18 @@
    "h": 0.9,
    "d": 0.3,
    "tone": "wood:0"
+  },
+  {
+   "type": "slab",
+   "at": [
+    1.42,
+    0,
+    -2.28
+   ],
+   "w": 0.46,
+   "h": 0.46,
+   "d": 0.46,
+   "tone": "wood:0"
   }
  ],
  "lights": [
@@ -130,7 +142,7 @@
     -2.85
    ],
    "tone": "practical:1",
-   "intensity": 6.4,
+   "intensity": 6.9,
    "range": 4.0,
    "decay": 2.1,
    "glow": 0.4,
@@ -167,21 +179,65 @@
     -2.2
    ],
    "h": 1.75,
-   "facing": "camera"
+   "facing": "camera",
+   "pose": {
+    "arms": "down",
+    "hand": "open"
+   },
+   "face": {
+    "brows": "up",
+    "mouth": "flat"
+   },
+   "design": {
+    "hair": {
+     "style": "crop"
+    },
+    "body": {
+     "style": "shirt"
+    }
+   }
+  },
+  {
+   "at": [
+    1.42,
+    0,
+    -2.15
+   ],
+   "h": 1.72,
+   "facing": "camera",
+   "pose": {
+    "arms": "rest",
+    "hand": "open",
+    "sit": {
+     "seat": 0.46
+    }
+   },
+   "face": {
+    "brows": "worried",
+    "mouth": "smile"
+   },
+   "design": {
+    "hair": {
+     "style": "bob"
+    },
+    "body": {
+     "style": "cardigan"
+    }
+   }
   }
  ],
  "camera": {
   "pos": [
-   0.75,
-   1.42,
-   1.15
+   0.9,
+   1.45,
+   1.9
   ],
   "look": [
    0.0,
-   1.02,
-   -3.4
+   1.0,
+   -3.2
   ],
-  "fov": 42
+  "fov": 40
  },
  "grade": {
   "sat": 1.05

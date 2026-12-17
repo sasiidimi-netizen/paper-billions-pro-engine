@@ -207,7 +207,7 @@ function buildSign(it, C, fonts) {
   return g;
 }
 
-function buildFigure(f, C, camera) {
+function buildFigure(f, C, camera, opt) {
   const def = bgPerson(f.variant ?? 0, f.front !== false);
   // a design descriptor adjusts the cast construction - hair style and colour, the body colour, the skin - so a figure
   // can read as a particular kind of person (a plain jacket, short dark hair) without a new drawing path or a portrait
@@ -235,9 +235,62 @@ function buildFigure(f, C, camera) {
   // how far the lit disc slides off the form before the far side falls away
   for (const k of ['dark', 'rim', 'split']) if (f.light?.[k] !== undefined) light[k] = f.light[k];
   if (f.light?.tone) light.color = '#' + C(f.light.tone, 'figure light').toString(16).padStart(6, '0');
-  const state = { t: 0, mouth: f.mouth || 'flat', look: f.look || [0, 0], browRaise: f.browRaise || 0,
+  // ---- POSE. The rig has always had arms (elbow + hand + a hand kind + a prop) but a description could not reach
+  // them, so every figure came out armless. `pose.arms` is now a documented field with a default, and the default is
+  // arms down: a person with no arms is a diagram, not a person.
+  const PO = f.pose || {};
+  const B = def.body, cx = 512, legTop = (def.legs && def.legs.top) || 1300, legFoot = (def.legs && def.legs.foot) || 1488;
+  // sitting: the hips go to the seat height, which in card pixels is seat metres against the figure's world height.
+  // The legs then run from the hip forward and down to the floor, so the shin's length follows the seat rather than
+  // the standing leg, and a figure can sit on a chair of any height.
+  const seatM = PO.sit && typeof PO.sit === 'object' ? (PO.sit.seat ?? 0.45) : 0.45;
+  const sitD = PO.sit ? Math.round((legFoot - legTop) - (seatM * 1536) / (f.h || 1.65)) : 0;
+  const shY = B.top + (B.bot - B.top) * 0.2 + sitD,
+        waist = B.bot - (B.bot - B.top) * 0.16 + sitD, midY = (shY + waist) / 2;
+  const shL = [cx - B.w * 0.36, shY], shR = [cx + B.w * 0.36, shY];
+  const handKind = PO.hand || 'open';
+  const armsFor = (pose) => {
+    switch (pose) {
+      case 'rest':    // a forearm forward, the hand on a surface at waist height
+        return { armL: { e: [shL[0] - B.w * 0.10, midY + 20], h: [cx - B.w * 0.62, waist], hand: handKind, dir: 'forward' },
+                 armR: { e: [shR[0] + B.w * 0.10, midY + 20], h: [cx + B.w * 0.62, waist], hand: handKind, dir: 'forward' } };
+      case 'crossed':
+        return { armL: { e: [shL[0] + B.w * 0.16, waist - 30], h: [cx + B.w * 0.20, waist - 46], hand: handKind },
+                 armR: { e: [shR[0] - B.w * 0.16, waist - 18], h: [cx - B.w * 0.22, waist - 34], hand: handKind } };
+      case 'point':
+        return { armL: null,
+                 armR: { e: [shR[0] + B.w * 0.16, shY + 40], h: [shR[0] + B.w * 0.92, shY + 6], hand: 'point' } };
+      case 'raise':
+        return { armL: null, armR: { e: [shR[0] + B.w * 0.2, shY - 70], h: [shR[0] + B.w * 0.1, shY - 190], hand: handKind } };
+      case 'none':
+        return { armL: null, armR: null };
+      default:        // 'down'
+        return { armL: { e: [shL[0] - B.w * 0.22, midY], h: [cx - B.w * 0.50, legTop + 40 + sitD], hand: handKind },
+                 armR: { e: [shR[0] + B.w * 0.22, midY], h: [cx + B.w * 0.50, legTop + 40 + sitD], hand: handKind } };
+    }
+  };
+  const A = armsFor(PO.arms || 'down');
+  // a prop in the posed hand (the rig draws mugs, pens and papers through drawProp)
+  if (PO.prop && A.armR) { A.armR.prop = PO.prop; A.armR.hand = 'grip'; }
+  const FA = f.face || {};
+  const MOUTH = { flat: 'flat', smile: 'smile', big: 'bigSmile', frown: 'frown', open: 'A', shock: 'E', talk: 'F' };
+  const state = { t: 0, mouth: MOUTH[FA.mouth] || f.mouth || 'flat', look: f.look || [0, 0],
+                  browRaise: FA.browRaise ?? f.browRaise ?? 0, brows: FA.brows || 'neutral',
                   lean: f.lean || 0, tilt: f.tilt || 0, light,
-                  armL: f.armL, armR: f.armR, armsFront: f.armsFront, walk: f.walk };
+                  armL: A.armL, armR: A.armR, armsFront: PO.front ?? f.armsFront, walk: f.walk,
+                  sit: !!PO.sit, sitDrop: sitD, inkScale: 1 };
+  // line weight follows the framing: headPixels() is how tall the head lands in output pixels for this camera
+  if (opt && opt.h) {
+    try {
+      const hp = Math.max(20, card.headPixels(camera, opt.h));
+      state.inkScale = Math.min(1.9, Math.max(0.72, Math.pow(200 / hp, 0.35)));
+    } catch (e) { state.inkScale = 1; }
+  }
+  // motion and secondary motion live on the card so a described scene can animate itself from update(t)
+  card.armsFor = armsFor;
+  card.baseState = state;
+  card.motion = f.motion || null;
+  card.tint = f.tint ?? 1;
   card.set(state, f.tint ?? 1);
   if (f.facing === 'camera' || f.facing === undefined) card.face(camera);
   else card.group.rotation.y = f.facing;
@@ -329,6 +382,7 @@ export function buildScene(desc, opt = {}) {
     }
   }
   // ---- lights: every one has a place, a colour and a direction, and a lamp you can see in frame
+  const lightRefs = [];     // the practical lights, in declaration order, so atmosphere can flicker one by index
   for (const L of desc.lights || []) {
     meta.lights++;
     const col = C(L.tone, 'light');
@@ -340,11 +394,11 @@ export function buildScene(desc, opt = {}) {
     }
     // a light may be off frame: it still throws, and its glow says where it is without a fitting you cannot see
     if (L.glow) scene.add(glow(col, L.glow, [L.at[0], L.at[1], L.at[2]], L.glow_opacity ?? 0.5, 0.4));
-    if (L.range) scene.add(pointLight(col, L.intensity ?? 2, L.range, L.at, L.decay ?? 1.5));
+    if (L.range) { const pl = pointLight(col, L.intensity ?? 2, L.range, L.at, L.decay ?? 1.5); scene.add(pl); lightRefs.push(pl); }
     if (L.direction) {
       const d = new THREE.DirectionalLight(col, L.intensity ?? 2);
       d.position.set(...L.at); if (L.direction === 'target') d.target.position.set(...(L.target || [0, 0, 0]));
-      scene.add(d); if (L.target) scene.add(d.target);
+      scene.add(d); if (L.target) scene.add(d.target); lightRefs.push(d);
     }
   }
   // ---- the room's base of light: the same rig the style layer uses everywhere, so a scene is lit like the film
@@ -383,8 +437,68 @@ export function buildScene(desc, opt = {}) {
   camera.updateMatrixWorld(true);
   // ---- figures last, because a figure faces the camera it is in
   const figures = [];
-  for (const f of desc.figures || []) { const card = buildFigure(f, C, camera); scene.add(card.group); figures.push(card); }
+  for (const f of desc.figures || []) { const card = buildFigure(f, C, camera, opt); scene.add(card.group); figures.push(card); }
+  // ---- MOTION. A description can animate itself: keys are snapshots of a figure's state, interpolated between, and
+  // blink is periodic. Nothing here knows about a topic: any figure in any room can carry motion.
+  const easeIO = (u) => u * u * (3 - 2 * u);
+  const clamp01 = (u) => Math.max(0, Math.min(1, u));
+  const stateAt = (card, t) => {
+    const base = card.baseState, m = card.motion || {};
+    const keys = (m.keys || []).slice().sort((a, b) => a.t - b.t);
+    let st = { ...base };
+    if (keys.length) {
+      let cur = { ...base }, seq = [];
+      for (const k of keys) { const { t: kt, ...rest } = k; cur = { ...cur, ...rest }; seq.push({ t: kt, s: cur }); }
+      let i = 0; while (i + 1 < seq.length && seq[i + 1].t <= t) i++;
+      const a = seq[i], b = seq[i + 1];
+      const u = b ? clamp01((t - a.t) / Math.max(0.001, b.t - a.t)) : 1, e = easeIO(u);
+      st = { ...a.s };
+      for (const f of ['lean', 'tilt', 'browRaise', 'dx', 'dy']) {
+        if (typeof a.s[f] === 'number' && typeof (b && b.s[f]) === 'number') st[f] = a.s[f] + (b.s[f] - a.s[f]) * e;
+      }
+      if (Array.isArray(a.s.look) && b && Array.isArray(b.s.look)) st.look = [a.s.look[0] + (b.s.look[0] - a.s.look[0]) * e, a.s.look[1] + (b.s.look[1] - a.s.look[1]) * e];
+      if (b && b.s.arm && u >= 1) { const A = card.armsFor(b.s.arm); st.armL = A.armL; st.armR = A.armR; }
+    }
+    if (m.blink) { const every = m.blink.every ?? 2.6, dur = m.blink.dur ?? 0.13, ph = t % every; if (ph < dur) st.blink = true; }
+    return st;
+  };
+
+  // ---- SECONDARY MOTION: a flickering practical, and dust hanging in its light. Both are cheap and both are what
+  // makes a locked-off shot feel photographed rather than posed.
+  const ATM = desc.atmosphere || {};
+  const flick = [];
+  if (ATM.flicker) {
+    const f = ATM.flicker, idx = f.light ?? 0, lights = desc.lights || [];
+    const L = lightRefs[idx];
+    if (L) flick.push({ light: L, base: L.intensity, amount: f.amount ?? 0.18, rate: f.rate ?? 6.5 });
+  }
+  const dust = [];
+  if (ATM.dust) {
+    const D = ATM.dust, n = D.count ?? 40, size = D.size ?? 0.02;
+    const box = D.box || [-2.2, 0.2, -3.4, 2.2, 2.2, -1.0];
+    const col = D.tone ? C(D.tone, 'dust') : 0xfff2d0;
+    for (let i = 0; i < n; i++) {
+      const sp = glow(col, size * (0.6 + rand() * 0.9), [box[0] + rand() * (box[3] - box[0]), box[1] + rand() * (box[4] - box[1]), box[2] + rand() * (box[5] - box[2])], 0.35 + rand() * 0.35, 0.6);
+      sp.userData.rise = (D.rise ?? 0.045) * (0.5 + rand());
+      sp.userData.sway = 0.2 + rand() * 0.5;
+      sp.userData.box = box; sp.userData.y0 = sp.position.y;
+      scene.add(sp); dust.push(sp);
+    }
+  }
+  let lastT = 0;
+  const update = ({ t = 0 } = {}) => {
+    const dt = Math.max(0, t - lastT); lastT = t;
+    for (const card of figures) if (card.motion || card.baseState) card.set(stateAt(card, t), card.tint);
+    for (const F of flick) F.light.intensity = F.base * (1 + F.amount * (Math.sin(t * F.rate * 6.2832) * 0.6 + Math.sin(t * F.rate * 2.37 + 1.7) * 0.4));
+    for (const sp of dust) {
+      sp.position.y += sp.userData.rise * dt;
+      sp.position.x += Math.sin(t * sp.userData.sway * 6.2832) * 0.0015;
+      const b = sp.userData.box;
+      if (sp.position.y > b[4]) { sp.position.y = b[1]; }
+    }
+  };
+
   meta.palette_roles = [...new Set([...JSON.stringify(desc).matchAll(/"([a-z_]+):?\d*"/g)].map((m) => m[1]))].sort();
   meta.figures = figures.length;
-  return { scene, camera, meta, figures };
+  return { scene, camera, meta, figures, update };
 }

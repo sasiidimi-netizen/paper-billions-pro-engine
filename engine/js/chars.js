@@ -427,14 +427,31 @@ export function drawObject(g, D, S) {
 
 export function drawPerson(g, D, S) {
   const L = S.light || {};
-  const cx = 512 + (S.dx || 0), r = D.headR, lw = r * 0.066; // bold brush line
+  // The brush line's weight follows the framing, not the design: the same figure at 60 px of head and at 400 px is
+  // drawn with a different weight, or a wide two-shot is inked like a close-up and reads as a diagram. S.inkScale is
+  // set from Card.headPixels() in scene.js; 1 is a medium shot.
+  const cx = 512 + (S.dx || 0), r = D.headR, lw = r * 0.066 * (S.inkScale ?? 1); // bold brush line
   const B = D.body, bob = S.bob || 0, t = S.t || 0;
   const sx = S.sx || 1, sy = S.sy || 1;
   g.save();
   // lean pivots at the feet; squash/stretch scales about the feet
   g.translate(cx, 1500); g.rotate(S.lean || 0); g.scale(sx, sy); g.translate(-cx, -1500);
+  // a seated figure: the hips drop and the knees come forward, so a person at a desk is sitting rather than standing
+  // behind it. The author puts a seat under the hips; this only changes the pose.
+  const sitDrop = S.sit ? (S.sitDrop ?? 0) : 0;   // px; scene.js computes it from the seat height
   // legs (walk cycle when S.walk is a phase)
-  if (D.legs && !S.noLegs) {
+  if (D.legs && !S.noLegs && S.sit) {
+    for (const s of [-1, 1]) {
+      const hipX = cx + s * B.w * 0.16, hipY = D.legs.top + sitDrop, kneeX = hipX + s * 60 + 26, kneeY = hipY + 66, footX = kneeX + 34, footY2 = D.legs.foot;
+      const halfW = Math.max(lw * 0.9, B.w * 0.072), trouser = D.legs.color || shade(B.color, -0.42);
+      g.beginPath();
+      g.moveTo(hipX - halfW, hipY); g.lineTo(hipX + halfW, hipY);
+      g.lineTo(kneeX + halfW * 0.9, kneeY); g.lineTo(footX + halfW * 0.72, footY2);
+      g.lineTo(footX - halfW * 0.72, footY2); g.lineTo(kneeX - halfW * 0.9, kneeY); g.closePath();
+      g.fillStyle = trouser; g.fill(); inkStroke(g, lw * 0.6);
+      g.beginPath(); g.ellipse(footX + 14, footY2 + 2, r * 0.17, r * 0.075, 0, 0, Math.PI * 2); g.fillStyle = D.legs.shoe; g.fill(); inkStroke(g, lw * 0.7);
+    }
+  } else if (D.legs && !S.noLegs) {
     for (const s of [-1, 1]) {
       const x = cx + s * B.w * 0.16;
       // a figure only walks when the shot sets a walk phase: an absent phase must leave the feet planted, and
@@ -455,7 +472,7 @@ export function drawPerson(g, D, S) {
       g.beginPath(); g.ellipse(fx + s * 18, fy + 2, r * 0.17, r * 0.075, 0, 0, Math.PI * 2); g.fillStyle = D.legs.shoe; g.fill(); inkStroke(g, lw * 0.7);
     }
   }
-  const top = B.top + bob, bot = B.bot;
+  const top = B.top + bob + sitDrop, bot = B.bot + sitDrop;
   const shL = [cx - B.w * 0.36, top + (bot - top) * 0.2 + (S.shrug || 0) * -40], shR = [cx + B.w * 0.36, top + (bot - top) * 0.2 + (S.shrug || 0) * -40];
   const front = S.armsFront;
   // arms are thick brush strokes (full at the shoulder, thinning toward the wrist), weight S.armW (per shot) or D.armW (design);
@@ -463,7 +480,12 @@ export function drawPerson(g, D, S) {
   const hu = r * 0.052;
   const fullArm = (A, sh) => {
     if (!A) return;
-    g.taper = [0.0, 0.42]; strokeLine(g, [sh, A.e, A.h], lw * (S.armW ?? D.armW ?? 2.3));
+    // an arm is a form, not a line: an ink stroke a hair wider than the sleeve, then the sleeve colour over it, so the
+    // limb reads at a wide framing instead of looking like a dark stripe painted on the body
+    const aw = lw * (S.armW ?? D.armW ?? 2.3);
+    g.taper = [0.0, 0.42];
+    strokeLine(g, [sh, A.e, A.h], aw + lw * 0.55);
+    strokeLine(g, [sh, A.e, A.h], Math.max(lw * 0.5, aw - lw * 0.35), B.color || '#888');
     if (A.prop) { drawProp(g, A.prop, A.h[0], A.h[1], r, L, t, lw, A.label ?? D.propLabel ?? ''); hand(g, A.e, A.h, hu, 'grip', A.dir ?? null); }
     else hand(g, A.e, A.h, hu, A.hand || 'open', A.dir ?? null);
   };
@@ -503,7 +525,7 @@ export function drawPerson(g, D, S) {
   g.restore();
   if (!front && S.armBehind !== 'L') fullArm(S.armL, shL);
   // head
-  const hx = cx + (S.headDx || 0), hy = D.headY + bob + (S.headDy || 0);
+  const hx = cx + (S.headDx || 0), hy = D.headY + bob + sitDrop + (S.headDy || 0);
   g.save(); g.translate(hx, hy); g.rotate(S.tilt || 0);
   // D.face.sy stretches the head vertically (a long face) and keeps every feature on the skull: the whole head group
   // scales about the head centre, so hair, eyes and mouth move with it rather than drifting off it

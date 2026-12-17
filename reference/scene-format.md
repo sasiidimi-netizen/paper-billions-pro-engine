@@ -38,6 +38,7 @@ its light and its camera, not its look.
 | `shadow` | object | on | `{ on, mapSize, extent, bias, normalBias, radius }`: the key light's shadow map. `extent` is the half-width of the shadow camera in metres (14), `mapSize` 2048 |
 | `dark` | bool | false | this beat is night or a dark interior: the grade drops the black floor to zero and framegate lets the frame go under the band, down to 0.06 mean |
 | `mood` | string | none | `"night"` does the same as `dark: true`; a shot in a film can declare it too |
+| `atmosphere` | object | none | secondary motion: a flickering light and dust in it; see Atmosphere |
 | `letterbox` | 0..0.2 | 0.128 | bar height per side as a share of the frame; 0.128 leaves 2.39:1 inside a 16:9 render, 0 turns the bars off |
 | `fill` | number | 1.95 | cool directional fill from front-top-right |
 | `bounce` | number | 0.55 | warm bounce from below |
@@ -183,6 +184,63 @@ box), `hair.style` (`short`, `crop`, `bob`, `bald`, `back`), `hair.sweep` (which
 in for the torso; leave it out for a plain body), `noBlush`. A hat exists in the rig but is not reachable from a
 description yet, so a scene that needs one is a scene with a missing field. Likeness in this style comes from silhouette and two or three recognisable things, not
 from a portrait: a face at 110 px cannot carry one, and a close shot is the only place a face is big enough to try.
+
+## Character: pose, face, motion
+
+A figure is a card, drawn once per distinct state. The rig always had arms, hands, brows and a mouth; until now a
+description could not reach them, so every figure came out armless. These are the documented fields.
+
+    { "at": [0.6, 0, -2.3], "h": 1.75, "facing": "camera",
+      "design": { "hair": { "style": "crop" }, "body": { "style": "shirt", "tone": "wall:1" }, "skin": "skin:2" },
+      "pose": { "arms": "rest", "hand": "open", "prop": "mug", "sit": { "seat": 0.46 }, "front": false },
+      "face": { "brows": "up", "browRaise": 0.2, "mouth": "smile" },
+      "motion": { "keys": [ { "t": 0.0, "look": [0, 0], "brows": "up", "mouth": "flat" },
+                            { "t": 1.2, "look": [0.7, -0.1], "brows": "neutral", "mouth": "smile", "arm": "rest" } ],
+                  "blink": { "every": 2.2, "dur": 0.12 } } }
+
+`pose.arms` is one of `down` (the default: a figure is never armless), `rest` (both forearms forward, hands on a
+surface at waist height), `crossed`, `point` (one arm out), `raise` (one hand up) or `none`. `pose.hand` is `open`,
+`grip` or `point`; `pose.prop` puts `mug`, `papers` or `drive` in the posed hand. `pose.sit` is `{ "seat": metres }`:
+the hips go to the seat height and the legs run forward and down to the floor, so any seat height works. `pose.front`
+draws the arms over the body instead of behind it.
+
+`face.brows` is `neutral`, `up`, `worried` or `angry`, with `browRaise` a 0..1 extra lift. `face.mouth` is `flat`,
+`smile`, `big`, `frown`, `open`, `shock` or `talk`.
+
+`motion.keys` is a list of snapshots, each `{ "t": seconds, ...state }`, interpolated between with a smooth ease.
+A key may set `look` (`[x, y]`, -1..1), `brows`, `mouth`, `arm` (a `pose.arms` value), `lean` (radians), `tilt`,
+`dx`/`dy` (card pixels) or `browRaise`. Numbers interpolate; `brows`, `mouth` and `arm` switch at the key.
+`motion.blink` is `{ "every": seconds, "dur": seconds }` and runs for as long as the figure is on screen.
+
+Line weight follows the framing: the same figure is inked more lightly in a close shot than in a wide one, computed
+from the head's size in output pixels (`Card.headPixels`), so a two-shot is not drawn with close-up weight.
+
+## Atmosphere: secondary motion
+
+    "atmosphere": { "flicker": { "light": 0, "amount": 0.16, "rate": 6.0 },
+                    "dust": { "count": 46, "size": 0.018, "tone": "practical:2", "rise": 0.05,
+                              "box": [-2.2, 0.3, -3.2, 2.4, 2.3, -1.2] } }
+
+`flicker.light` is the index of a light in `lights` (0 is the first), `amount` how far its intensity swings and
+`rate` how fast, in cycles per second. `dust` scatters `count` soft motes in `box` (`[x0, y0, z0, x1, y1, z1]`), each
+rising at `rise` metres per second and wrapping at the top. Both are driven by the scene's own `update(t)`, so a
+described scene animates in the film path with no extra code.
+
+## Camera motion and speed (shot list)
+
+A shot's `move` is a duration and a shape:
+
+    "move": { "push": 0.10, "ease": "inOut" }        push in: zoom 1 + push over the shot
+    "move": { "pull": 0.08, "ease": "out" }          pull out
+    "move": { "pan": [0.3, 0.05, 0], "ease": "inOut" }
+    "move": { "drift": [0.12, 0.02, 0], "ease": "inOut" }   slow lateral travel, the camera and the look together
+    "move": { "whip": [0.9, 0, 0], "ease": "in" }    a fast travel that starts hard and settles
+
+`ease` is `in`, `out` or `inOut` (the default) and decides where the move accelerates and where it settles. `push`
+and `pull` are the same move with opposite signs and both are eased.
+
+Speed as a field: `"step": 1` in `project.json` animates every frame, `2` animates on twos and `3` on threes. The
+camera stays smooth and the figures and atmosphere step, which is how hand-drawn film moves.
 
 ## Cards
 
