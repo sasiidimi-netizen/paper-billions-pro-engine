@@ -3,3 +3,12 @@ edge-tts>=7.0
 faster-whisper>=1.0
 numpy>=2.0
 soundfile>=0.12
+
+# local voice, offline and keyless: run.py --voice-engine kokoro
+kokoro>=0.9
+torch>=2.2          # CPU wheel is enough: pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+# cutout props only (tools/cutout_props.py); rembg fetches its u2net model on first use
+rembg>=2.0
+pillow>=10.0
+scipy>=1.11
