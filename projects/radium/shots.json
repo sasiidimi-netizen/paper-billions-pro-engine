@@ -555,7 +555,6 @@
  "shots": [
   {
    "id": "s000",
-   "set": "city",
    "start": 0.0,
    "beat": "act1",
    "cam": {
@@ -574,9 +573,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "cityFg"
-   ],
    "armW": {},
    "preset": "wide",
    "mood": "warm_amber",
@@ -605,7 +601,6 @@
   },
   {
    "id": "s001",
-   "set": "city",
    "start": 1.4,
    "beat": "act1",
    "cam": {
@@ -624,9 +619,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "cityFg"
-   ],
    "armW": {},
    "preset": "over_shoulder",
    "mood": "warm_amber",
@@ -648,7 +640,6 @@
   },
   {
    "id": "s002",
-   "set": "desk",
    "start": 5.0,
    "beat": "act1",
    "cam": {
@@ -671,9 +662,6 @@
      0
     ]
    },
-   "fg": [
-    "deskFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -714,7 +702,6 @@
   },
   {
    "id": "s004",
-   "set": "desk",
    "start": 8.276,
    "beat": "act1",
    "cam": {
@@ -737,9 +724,6 @@
      0
     ]
    },
-   "fg": [
-    "deskFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -768,7 +752,6 @@
   },
   {
    "id": "s005",
-   "set": "metaphor_papertower",
    "start": 10.408,
    "beat": "act1",
    "cam": {
@@ -785,7 +768,6 @@
     "fov": 56
    },
    "move": {},
-   "fg": [],
    "armW": {},
    "preset": "wide",
    "mood": "cold_blue",
@@ -825,7 +807,6 @@
   },
   {
    "id": "s007",
-   "set": "metaphor_papertower",
    "start": 15.528,
    "beat": "act1",
    "cam": {
@@ -844,7 +825,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [],
    "armW": {},
    "preset": "over_shoulder",
    "mood": "cold_blue",
@@ -868,7 +848,6 @@
   },
   {
    "id": "s008",
-   "set": "city",
    "start": 16.728,
    "beat": "act1",
    "cam": {
@@ -887,9 +866,6 @@
    "move": {
     "push": -0.035
    },
-   "fg": [
-    "cityFg"
-   ],
    "armW": {},
    "preset": "wide",
    "mood": "crisis_red",
@@ -911,7 +887,6 @@
   },
   {
    "id": "s009",
-   "set": "city",
    "start": 18.98,
    "beat": "act2",
    "cam": {
@@ -930,9 +905,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "cityFg"
-   ],
    "armW": {},
    "preset": "over_shoulder",
    "mood": "historical_sepia",
@@ -962,7 +934,6 @@
   },
   {
    "id": "s010",
-   "set": "desk",
    "start": 22.244,
    "beat": "act2",
    "cam": {
@@ -981,9 +952,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "deskFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -1006,32 +974,11 @@
    "act": {
     "dot": "dotKeys"
    },
-   "props2d": [
-    {
-     "kind": "counter",
-     "id": "int22",
-     "in": 22.294,
-     "out": 25.794,
-     "x": 346,
-     "y": 520,
-     "w": 760,
-     "h": 420,
-     "size": 96,
-     "plain": true,
-     "from": 1926.0,
-     "to": 1926.0,
-     "prefix": "",
-     "suffix": "",
-     "text": "",
-     "color": "#ffd34a"
-    }
-   ],
    "hide": [],
    "interrupt": "counter"
   },
   {
    "id": "s011",
-   "set": "desk",
    "start": 25.844,
    "beat": "act2",
    "cam": {
@@ -1054,9 +1001,6 @@
      0
     ]
    },
-   "fg": [
-    "deskFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -1083,7 +1027,6 @@
   },
   {
    "id": "s012",
-   "set": "boardroom",
    "start": 29.444,
    "beat": "act2",
    "cam": {
@@ -1106,9 +1049,6 @@
      0
     ]
    },
-   "fg": [
-    "boardFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -1138,7 +1078,6 @@
   },
   {
    "id": "s013",
-   "set": "boardroom",
    "start": 32.164,
    "beat": "act2",
    "cam": {
@@ -1155,9 +1094,6 @@
     "fov": 47
    },
    "move": {},
-   "fg": [
-    "boardFgWide"
-   ],
    "armW": {
     "gus": 2.7
    },
@@ -1186,7 +1122,6 @@
   },
   {
    "id": "s014",
-   "set": "city",
    "start": 33.344,
    "beat": "act2",
    "cam": {
@@ -1205,9 +1140,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "cityFg"
-   ],
    "armW": {},
    "preset": "wide",
    "mood": "warm_amber",
@@ -1229,7 +1161,6 @@
   },
   {
    "id": "s015",
-   "set": "city",
    "start": 35.596,
    "beat": "act2",
    "cam": {
@@ -1248,9 +1179,6 @@
    "move": {
     "push": 0.04
    },
-   "fg": [
-    "cityFg"
-   ],
    "armW": {},
    "preset": "over_shoulder",
    "mood": "cold_blue",
@@ -1286,7 +1214,6 @@
   },
   {
    "id": "s017",
-   "set": "desk",
    "start": 41.28,
    "beat": "act2",
    "cam": {
@@ -1305,9 +1232,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "deskFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -1336,7 +1260,6 @@
   },
   {
    "id": "s018",
-   "set": "desk",
    "start": 43.38,
    "beat": "act2",
    "cam": {
@@ -1355,9 +1278,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "deskFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -1402,7 +1322,6 @@
   },
   {
    "id": "s020",
-   "set": "city",
    "start": 46.226,
    "beat": "act3",
    "cam": {
@@ -1425,9 +1344,6 @@
      0
     ]
    },
-   "fg": [
-    "cityFg"
-   ],
    "armW": {},
    "preset": "wide",
    "mood": "crisis_red",
@@ -1446,20 +1362,6 @@
     ]
    },
    "whipIn": true,
-   "props2d": [
-    {
-     "kind": "receipt",
-     "id": "a3b0_ReceiptMachine_20",
-     "in": 46.286,
-     "out": 48.42,
-     "x": 1490,
-     "y": 560,
-     "text": "",
-     "lines": [
-      "3"
-     ]
-    }
-   ],
    "tag": {
     "text": "MECHANISM",
     "t0": 46.28,
@@ -1471,7 +1373,6 @@
   },
   {
    "id": "s021",
-   "set": "city",
    "start": 48.46,
    "beat": "act3",
    "cam": {
@@ -1494,9 +1395,6 @@
      0
     ]
    },
-   "fg": [
-    "cityFg"
-   ],
    "armW": {},
    "preset": "over_shoulder",
    "mood": "historical_sepia",
@@ -1517,7 +1415,6 @@
   },
   {
    "id": "s022",
-   "set": "desk",
    "start": 50.86,
    "beat": "act3",
    "cam": {
@@ -1534,9 +1431,6 @@
     "fov": 52
    },
    "move": {},
-   "fg": [
-    "deskFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -1566,7 +1460,6 @@
   },
   {
    "id": "s023",
-   "set": "desk",
    "start": 53.418,
    "beat": "act3",
    "cam": {
@@ -1585,9 +1478,6 @@
    "move": {
     "push": -0.035
    },
-   "fg": [
-    "deskFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -1609,29 +1499,10 @@
    },
    "act": {
     "dot": "dotKeys"
-   },
-   "props2d": [
-    {
-     "kind": "chart",
-     "id": "a3b1_ChartTrack_23",
-     "in": 53.478,
-     "out": 54.7,
-     "x": 430,
-     "y": 560,
-     "text": "",
-     "series": [
-      23.0,
-      2015.0,
-      104.0
-     ],
-     "w": 470,
-     "h": 250
-    }
-   ]
+   }
   },
   {
    "id": "s024",
-   "set": "boardroom",
    "start": 54.74,
    "beat": "act3",
    "cam": {
@@ -1650,9 +1521,6 @@
    "move": {
     "push": 0.04
    },
-   "fg": [
-    "boardFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -1682,7 +1550,6 @@
   },
   {
    "id": "s025",
-   "set": "boardroom",
    "start": 56.8,
    "beat": "act3",
    "cam": {
@@ -1701,9 +1568,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "boardFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -1728,29 +1592,10 @@
    },
    "hide": [
     "gus"
-   ],
-   "props2d": [
-    {
-     "kind": "counter",
-     "id": "yr9",
-     "in": 56.85,
-     "out": 59.75,
-     "x": 960,
-     "y": 235,
-     "size": 130,
-     "plain": true,
-     "from": 2015,
-     "to": 2015,
-     "prefix": "",
-     "suffix": "",
-     "text": "",
-     "color": "#ffd34a"
-    }
    ]
   },
   {
    "id": "s026",
-   "set": "city",
    "start": 59.8,
    "beat": "act3",
    "cam": {
@@ -1769,9 +1614,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "cityFg"
-   ],
    "armW": {},
    "preset": "wide",
    "mood": "crisis_red",
@@ -1808,7 +1650,6 @@
   },
   {
    "id": "s028",
-   "set": "map_room",
    "start": 64.25,
    "beat": "act3",
    "cam": {
@@ -1831,9 +1672,6 @@
      0
     ]
    },
-   "fg": [
-    "mapFgTable"
-   ],
    "armW": {
     "gus": 2.7
    },
@@ -1862,7 +1700,6 @@
   },
   {
    "id": "s029",
-   "set": "map_room",
    "start": 65.43,
    "beat": "act3",
    "cam": {
@@ -1885,9 +1722,6 @@
      0
     ]
    },
-   "fg": [
-    "mapFgTable"
-   ],
    "armW": {
     "gus": 2.7
    },
@@ -1918,7 +1752,6 @@
   },
   {
    "id": "s030",
-   "set": "den",
    "start": 67.658,
    "beat": "act3",
    "cam": {
@@ -1937,9 +1770,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "denFgTwo"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -1969,7 +1799,6 @@
   },
   {
    "id": "s031",
-   "set": "den",
    "start": 70.52,
    "beat": "act3",
    "cam": {
@@ -1986,9 +1815,6 @@
     "fov": 40
    },
    "move": {},
-   "fg": [
-    "denFgTwo"
-   ],
    "armW": {
     "gus": 2.7
    },
@@ -2019,7 +1845,6 @@
   },
   {
    "id": "s032",
-   "set": "stage",
    "start": 72.774,
    "beat": "act4",
    "cam": {
@@ -2038,9 +1863,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "stageFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -2078,7 +1900,6 @@
   },
   {
    "id": "s033",
-   "set": "stage",
    "start": 75.64,
    "beat": "act4",
    "cam": {
@@ -2097,9 +1918,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "stageFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -2130,7 +1948,6 @@
   },
   {
    "id": "s034",
-   "set": "map_room",
    "start": 76.66,
    "beat": "act4",
    "cam": {
@@ -2149,9 +1966,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "mapFgTable"
-   ],
    "armW": {
     "gus": 2.7
    },
@@ -2182,7 +1996,6 @@
   },
   {
    "id": "s035",
-   "set": "map_room",
    "start": 80.22,
    "beat": "act4",
    "cam": {
@@ -2201,9 +2014,6 @@
    "move": {
     "push": -0.035
    },
-   "fg": [
-    "mapFgTable"
-   ],
    "armW": {
     "gus": 2.7
    },
@@ -2233,7 +2043,6 @@
   },
   {
    "id": "s036",
-   "set": "stage",
    "start": 81.622,
    "beat": "act4",
    "cam": {
@@ -2256,9 +2065,6 @@
      0
     ]
    },
-   "fg": [
-    "stageFgWide"
-   ],
    "armW": {
     "dot": 1.9
    },
@@ -2286,26 +2092,6 @@
     "gus",
     "obj_radium"
    ],
-   "props2d": [
-    {
-     "kind": "counter",
-     "id": "int81",
-     "in": 81.672,
-     "out": 85.172,
-     "x": 960,
-     "y": 520,
-     "w": 760,
-     "h": 420,
-     "size": 96,
-     "plain": true,
-     "from": 1941.0,
-     "to": 1941.0,
-     "prefix": "",
-     "suffix": "",
-     "text": "",
-     "color": "#ffd34a"
-    }
-   ],
    "interrupt": "counter"
   },
   {
@@ -2325,7 +2111,6 @@
   },
   {
    "id": "s038",
-   "set": "stage",
    "start": 88.6,
    "beat": "act4",
    "cam": {
@@ -2348,9 +2133,6 @@
      0
     ]
    },
-   "fg": [
-    "stageFgWide"
-   ],
    "armW": {
     "gus": 2.7
    },
@@ -2381,7 +2163,6 @@
   },
   {
    "id": "s039",
-   "set": "den",
    "start": 91.1,
    "beat": "act4",
    "cam": {
@@ -2398,9 +2179,6 @@
     "fov": 51
    },
    "move": {},
-   "fg": [
-    "denFgTwo"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -2430,7 +2208,6 @@
   },
   {
    "id": "s040",
-   "set": "den",
    "start": 93.538,
    "beat": "act4",
    "cam": {
@@ -2449,9 +2226,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "denFgTwo"
-   ],
    "armW": {
     "gus": 2.7
    },
@@ -2482,7 +2256,6 @@
   },
   {
    "id": "s041",
-   "set": "map_room",
    "start": 95.79,
    "beat": "act4",
    "cam": {
@@ -2501,9 +2274,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "mapFgTable"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -2534,7 +2304,6 @@
   },
   {
    "id": "s042",
-   "set": "map_room",
    "start": 97.1,
    "beat": "act4",
    "cam": {
@@ -2553,9 +2322,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "mapFgTable"
-   ],
    "armW": {
     "gus": 2.7
    },
@@ -2585,7 +2351,6 @@
   },
   {
    "id": "s043",
-   "set": "boardroom",
    "start": 98.92,
    "beat": "act4",
    "cam": {
@@ -2604,9 +2369,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "boardFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -2637,7 +2399,6 @@
   },
   {
    "id": "s044",
-   "set": "boardroom",
    "start": 100.838,
    "beat": "act4",
    "cam": {
@@ -2660,9 +2421,6 @@
      0
     ]
    },
-   "fg": [
-    "boardFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -2692,7 +2450,6 @@
   },
   {
    "id": "s045",
-   "set": "den",
    "start": 102.078,
    "beat": "act5",
    "cam": {
@@ -2715,9 +2472,6 @@
      0
     ]
    },
-   "fg": [
-    "denFgTwo"
-   ],
    "armW": {
     "gus": 2.7
    },
@@ -2756,7 +2510,6 @@
   },
   {
    "id": "s046",
-   "set": "den",
    "start": 105.598,
    "beat": "act5",
    "cam": {
@@ -2773,9 +2526,6 @@
     "fov": 40
    },
    "move": {},
-   "fg": [
-    "denFgTwo"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -2802,25 +2552,6 @@
     "gus",
     "obj_one",
     "obj_radium"
-   ],
-   "props2d": [
-    {
-     "kind": "counter",
-     "id": "a5b1_ScaleProp_46",
-     "in": 105.658,
-     "out": 107.5,
-     "x": 430,
-     "y": 560,
-     "text": "",
-     "tilt": 0.26,
-     "left": "1927",
-     "right": "50",
-     "plain": true,
-     "from": 1927.0,
-     "to": 1927.0,
-     "prefix": "",
-     "suffix": ""
-    }
    ]
   },
   {
@@ -2840,7 +2571,6 @@
   },
   {
    "id": "s048",
-   "set": "stage",
    "start": 111.14,
    "beat": "act5",
    "cam": {
@@ -2859,9 +2589,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "stageFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -2908,7 +2635,6 @@
   },
   {
    "id": "s050",
-   "set": "stage",
    "start": 115.418,
    "beat": "act5",
    "cam": {
@@ -2927,9 +2653,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "stageFgWide"
-   ],
    "armW": {
     "gus": 2.7
    },
@@ -2958,7 +2681,6 @@
   },
   {
    "id": "s051",
-   "set": "map_room",
    "start": 118.64,
    "beat": "act5",
    "cam": {
@@ -2977,9 +2699,6 @@
    "move": {
     "push": -0.035
    },
-   "fg": [
-    "mapFgTable"
-   ],
    "armW": {
     "gus": 2.7
    },
@@ -3009,7 +2728,6 @@
   },
   {
    "id": "s052",
-   "set": "map_room",
    "start": 120.494,
    "beat": "act5",
    "cam": {
@@ -3028,9 +2746,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "mapFgTable"
-   ],
    "armW": {
     "dot": 2.7
    },

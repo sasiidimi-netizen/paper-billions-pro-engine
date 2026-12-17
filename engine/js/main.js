@@ -9,13 +9,13 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { Pass, FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
-import { SETS } from './sets/index.js';
+// THE SET LIBRARY IS DELETED. A scene is generated per beat, so there is nothing to look up: a project that names a
+// set now fails here, loudly, instead of being quietly pointed at the nearest room.
+const SETS = {};
 import { interp } from './anim.js';
 import { bgPerson, GLASS_MIN_HEAD_PX } from './chars.js';
-import { placeSigns } from './signs.js';
 import { FPS, clamp, easeOut, fmtInt, noise1 } from './util.js';
 import * as OV from './overlay.js';
-import { drawProps } from './props2d.js';
 
 // render size: ?w=&h= (tools/render_chunks.mjs passes the project's size). The overlay keeps its documented
 // 1920x1080 space and is scaled to the buffer, so every tag/counter/prop coordinate means the same at any size.
@@ -151,8 +151,6 @@ async function main() {
     if (!SETS[kind]) throw new Error(`project.json: unknown set "${kind}" (sets: ${Object.keys(SETS).join(', ')})`);
     sets[name] = SETS[kind](cfg, ctx);
     // the labels a script declared are painted onto the room, not floated over the picture
-    if (cfg.signs && cfg.signs.length) sets[name].scene.add(placeSigns(cfg.signs));
-    else console.error(`[signs] ${name}: none`);
   }
   const kindOf = {}; for (const [name, cfg] of Object.entries(P.sets || {})) kindOf[name] = cfg.kind || name;
   // AMBIENT FILL, every set. A set places its own practicals, which left the room around them nearly black - a lit
@@ -520,7 +518,6 @@ async function main() {
       const p = new THREE.Vector3(...a).project(camera);
       OV.ringLines(ov, (p.x + 1) / 2 * W, (1 - p.y) / 2 * H, 230, clamp((T - sh.ring.at) / 0.9), 9, sh.ring.text ?? 'RIIING!');
     }
-    if (sh.props2d) drawProps(ov, sh.props2d, T);
     if (sh.title) OV.titleCard(ov, t, sh.title);
     if (sh.flashIn) { const fi = f - sh.f0; OV.flash(ov, fi === 0 ? 1 : fi === 1 ? 0.55 : 0); }
     return { shot: sh.id };

@@ -159,7 +159,6 @@
  "shots": [
   {
    "id": "s000",
-   "set": "city",
    "text": "Orange, New Jersey, nineteen seventeen.",
    "start": 0.0,
    "beat": "act1",
@@ -179,9 +178,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "cityFg"
-   ],
    "armW": {},
    "preset": "wide",
    "mood": "warm_amber",
@@ -199,7 +195,6 @@
      0.066
     ]
    },
-   "props2d": [],
    "tag": {
     "text": "THE DIAL",
     "t0": 0.05,
@@ -211,7 +206,6 @@
   },
   {
    "id": "s000_2",
-   "set": "city",
    "text": "Orange, New Jersey, nineteen seventeen.",
    "start": 1.752,
    "beat": "act1",
@@ -231,9 +225,6 @@
    "move": {
     "push": -0.045
    },
-   "fg": [
-    "cityFg"
-   ],
    "armW": {},
    "preset": "wide",
    "mood": "warm_amber",
@@ -251,7 +242,6 @@
      0.066
     ]
    },
-   "props2d": [],
    "tag": {
     "text": "THE DIAL",
     "t0": 0.05,
@@ -264,7 +254,6 @@
   },
   {
    "id": "s001",
-   "set": "workshop",
    "text": "A factory paints watch dials with a paint that glows in the dark.",
    "start": 3.504,
    "beat": "act1",
@@ -284,7 +273,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [],
    "armW": {
     "worker": 2.7
    },
@@ -313,7 +301,6 @@
   },
   {
    "id": "s001_2",
-   "set": "workshop",
    "text": "A factory paints watch dials with a paint that glows in the dark.",
    "start": 5.152,
    "beat": "act1",
@@ -333,7 +320,6 @@
    "move": {
     "push": -0.045
    },
-   "fg": [],
    "armW": {
     "worker": 2.7
    },
@@ -363,7 +349,6 @@
   },
   {
    "id": "s003",
-   "set": "desk",
    "text": "The women are taught to point the brush with their lips, and told the paint is safe.",
    "start": 7.992,
    "beat": "act1",
@@ -387,9 +372,6 @@
      0
     ]
    },
-   "fg": [
-    "deskFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -415,7 +397,6 @@
   },
   {
    "id": "s003_2",
-   "set": "desk",
    "text": "The women are taught to point the brush with their lips, and told the paint is safe.",
    "start": 9.786,
    "beat": "act1",
@@ -435,9 +416,6 @@
    "move": {
     "push": -0.04
    },
-   "fg": [
-    "deskFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -464,7 +442,6 @@
   },
   {
    "id": "s005",
-   "set": "den",
    "text": "By nineteen twenty three, the first of them is dead.",
    "start": 12.768,
    "beat": "act2",
@@ -482,9 +459,6 @@
     "fov": 41
    },
    "move": {},
-   "fg": [
-    "denFgTwo"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -511,7 +485,6 @@
     "gus",
     "obj_four"
    ],
-   "props2d": [],
    "tag": {
     "text": "THE TURN",
     "t0": 12.82,
@@ -523,7 +496,6 @@
   },
   {
    "id": "s005_2",
-   "set": "den",
    "text": "By nineteen twenty three, the first of them is dead.",
    "start": 14.712,
    "beat": "act2",
@@ -543,9 +515,6 @@
    "move": {
     "push": -0.04
    },
-   "fg": [
-    "denFgTwo"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -572,7 +541,6 @@
     "gus",
     "obj_four"
    ],
-   "props2d": [],
    "tag": {
     "text": "THE TURN",
     "t0": 12.82,
@@ -585,7 +553,6 @@
   },
   {
    "id": "s006",
-   "set": "boardroom",
    "text": "By nineteen twenty seven, more than fifty of the women who painted those dials are dead",
    "start": 16.656,
    "beat": "act2",
@@ -605,9 +572,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "boardFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -634,12 +598,10 @@
    "hide": [
     "gus",
     "obj_four"
-   ],
-   "props2d": []
+   ]
   },
   {
    "id": "s007",
-   "set": "desk",
    "text": "By nineteen twenty seven, more than fifty of the women who painted those dials are dead",
    "start": 18.66,
    "beat": "act2",
@@ -659,9 +621,6 @@
    "move": {
     "push": -0.035
    },
-   "fg": [
-    "deskFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -687,7 +646,6 @@
   },
   {
    "id": "s007_2",
-   "set": "desk",
    "text": "By nineteen twenty seven, more than fifty of the women who painted those dials are dead",
    "start": 20.46,
    "beat": "act2",
@@ -707,9 +665,6 @@
    "move": {
     "push": -0.045
    },
-   "fg": [
-    "deskFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -735,7 +690,6 @@
    "split_of": "s007"
   },
   {
-   "set": "desk",
    "text": "By nineteen twenty seven, more than fifty of the women who painted those dials are dead",
    "cam": {
     "pos": [
@@ -753,9 +707,6 @@
    "move": {
     "push": -0.035
    },
-   "fg": [
-    "deskFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -794,7 +745,6 @@
   },
   {
    "id": "s009",
-   "set": "map_room",
    "text": "The company's own chemists had known for years what radium does.",
    "start": 24.792,
    "beat": "act2",
@@ -814,9 +764,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "mapFgTable"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -846,7 +793,6 @@
   },
   {
    "id": "s009_2",
-   "set": "map_room",
    "text": "The company's own chemists had known for years what radium does.",
    "start": 26.38,
    "beat": "act2",
@@ -866,9 +812,6 @@
    "move": {
     "push": -0.045
    },
-   "fg": [
-    "mapFgTable"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -899,7 +842,6 @@
   },
   {
    "id": "s011",
-   "set": "den",
    "text": "The women sued, and they won.",
    "start": 29.088,
    "beat": "act3",
@@ -923,9 +865,6 @@
      0
     ]
    },
-   "fg": [
-    "denFgTwo"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -964,7 +903,6 @@
   },
   {
    "id": "s012",
-   "set": "workshop",
    "text": "What the hearings changed is what a factory owes the people inside it.",
    "start": 31.488,
    "beat": "act3",
@@ -988,7 +926,6 @@
      0
     ]
    },
-   "fg": [],
    "armW": {
     "worker": 2.7
    },
@@ -1016,7 +953,6 @@
   },
   {
    "id": "s012_2",
-   "set": "workshop",
    "text": "What the hearings changed is what a factory owes the people inside it.",
    "start": 33.004,
    "beat": "act3",
@@ -1036,7 +972,6 @@
    "move": {
     "push": -0.04
    },
-   "fg": [],
    "armW": {
     "worker": 2.7
    },
@@ -1064,7 +999,6 @@
    "split_of": "s012"
   },
   {
-   "set": "workshop",
    "text": "What the hearings changed is what a factory owes the people inside it.",
    "cam": {
     "pos": [
@@ -1080,7 +1014,6 @@
     "fov": 48
    },
    "move": {},
-   "fg": [],
    "armW": {
     "worker": 2.7
    },
@@ -1117,7 +1050,6 @@
    "size": 108
   },
   {
-   "set": "workshop",
    "text": "What the hearings changed is what a factory owes the people inside it.",
    "cam": {
     "pos": [
@@ -1135,7 +1067,6 @@
    "move": {
     "push": -0.04
    },
-   "fg": [],
    "armW": {
     "worker": 2.7
    },
@@ -1177,7 +1108,6 @@
   },
   {
    "id": "s015",
-   "set": "stage",
    "text": "Four thousand workers had been hired to paint with radium. The paint was sold until the nineteen sixties.",
    "start": 39.288,
    "beat": "act3",
@@ -1197,9 +1127,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "stageFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -1228,30 +1155,10 @@
     "obj_four",
     "obj_what"
    ],
-   "props2d": [
-    {
-     "kind": "counter",
-     "id": "int39",
-     "in": 39.338,
-     "out": 40.93,
-     "x": 960,
-     "y": 520,
-     "w": 760,
-     "h": 420,
-     "size": 96,
-     "from": 0,
-     "to": 4000.0,
-     "prefix": "",
-     "suffix": "",
-     "text": "WORKERS",
-     "color": "#ffd34a"
-    }
-   ],
    "interrupt": "counter"
   },
   {
    "id": "s016",
-   "set": "boardroom",
    "text": "Four thousand workers had been hired to paint with radium. The paint was sold until the nineteen sixties.",
    "start": 40.98,
    "beat": "act3",
@@ -1271,9 +1178,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "boardFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },

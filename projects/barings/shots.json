@@ -352,7 +352,6 @@
  "shots": [
   {
    "id": "s000",
-   "set": "vault",
    "start": 0.0,
    "beat": "act1",
    "cam": {
@@ -371,9 +370,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "vaultFgTable"
-   ],
    "armW": {
     "gus": 2.7
    },
@@ -390,23 +386,6 @@
    "hide": [
     "dot"
    ],
-   "props2d": [
-    {
-     "kind": "counter",
-     "id": "c1b0_CounterBoard_0",
-     "in": 0.06,
-     "out": 1.08,
-     "x": 960,
-     "y": 235,
-     "text": "LONDON",
-     "from": 0,
-     "to": 79.0,
-     "prefix": "",
-     "suffix": "",
-     "size": 130,
-     "color": "#ffd34a"
-    }
-   ],
    "tag": {
     "text": "COLD OPEN",
     "t0": 0.05,
@@ -418,7 +397,6 @@
   },
   {
    "id": "s001",
-   "set": "vault",
    "start": 1.12,
    "beat": "act1",
    "cam": {
@@ -437,9 +415,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "vaultFgTable"
-   ],
    "armW": {
     "gus": 2.7
    },
@@ -459,7 +434,6 @@
   },
   {
    "id": "s002",
-   "set": "map_room",
    "start": 4.72,
    "beat": "act1",
    "cam": {
@@ -482,9 +456,6 @@
      0
     ]
    },
-   "fg": [
-    "mapFgTable"
-   ],
    "armW": {
     "gus": 2.7
    },
@@ -500,23 +471,10 @@
    },
    "hide": [
     "dot"
-   ],
-   "props2d": [
-    {
-     "kind": "lowerthird",
-     "id": "lt2",
-     "in": 4.84,
-     "out": 6.92,
-     "x": 60,
-     "y": 858,
-     "name": "COLD OPEN",
-     "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDES"
-    }
    ]
   },
   {
    "id": "s003",
-   "set": "vault",
    "start": 8.26,
    "beat": "act1",
    "cam": {
@@ -539,9 +497,6 @@
      0
     ]
    },
-   "fg": [
-    "vaultFgTable"
-   ],
    "armW": {
     "dot": 1.9
    },
@@ -561,7 +516,6 @@
   },
   {
    "id": "s004",
-   "set": "vault",
    "start": 8.912,
    "beat": "act1",
    "cam": {
@@ -578,9 +532,6 @@
     "fov": 52
    },
    "move": {},
-   "fg": [
-    "vaultFgTable"
-   ],
    "armW": {
     "gus": 2.7
    },
@@ -628,7 +579,6 @@
   },
   {
    "id": "s007",
-   "set": "boardroom",
    "start": 13.724,
    "beat": "act1",
    "cam": {
@@ -647,9 +597,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "boardFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -665,28 +612,10 @@
    },
    "hide": [
     "gus"
-   ],
-   "props2d": [
-    {
-     "kind": "chart",
-     "id": "c1b3_ChartTrack_7",
-     "in": 13.784,
-     "out": 15.74,
-     "x": 1490,
-     "y": 560,
-     "text": "EIGHTS",
-     "series": [
-      5.0,
-      40.0
-     ],
-     "w": 470,
-     "h": 250
-    }
    ]
   },
   {
    "id": "s008",
-   "set": "boardroom",
    "start": 15.78,
    "beat": "act1",
    "cam": {
@@ -705,9 +634,6 @@
    "move": {
     "push": -0.035
    },
-   "fg": [
-    "boardFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -723,23 +649,10 @@
    },
    "hide": [
     "gus"
-   ],
-   "props2d": [
-    {
-     "kind": "lowerthird",
-     "id": "lt8",
-     "in": 15.9,
-     "out": 17.98,
-     "x": 60,
-     "y": 858,
-     "name": "COLD OPEN",
-     "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDES"
-    }
    ]
   },
   {
    "id": "s009",
-   "set": "desk",
    "start": 18.28,
    "beat": "act1",
    "cam": {
@@ -758,9 +671,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "deskFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -777,7 +687,6 @@
   },
   {
    "id": "s010",
-   "set": "desk",
    "start": 19.78,
    "beat": "act1",
    "cam": {
@@ -796,9 +705,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "deskFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -815,7 +721,6 @@
   },
   {
    "id": "s011",
-   "set": "city",
    "start": 21.112,
    "beat": "act2",
    "cam": {
@@ -838,9 +743,6 @@
      0
     ]
    },
-   "fg": [
-    "cityFg"
-   ],
    "armW": {},
    "preset": "wide",
    "mood": "warm_amber",
@@ -849,25 +751,6 @@
     "sat": 1.34,
     "lift": 0.0
    },
-   "props2d": [
-    {
-     "kind": "counter",
-     "id": "int21",
-     "in": 21.162,
-     "out": 24.51,
-     "x": 960,
-     "y": 520,
-     "w": 760,
-     "h": 420,
-     "size": 96,
-     "from": 0,
-     "to": 25.0,
-     "prefix": "",
-     "suffix": "",
-     "text": "25",
-     "color": "#ffd34a"
-    }
-   ],
    "hide": [],
    "interrupt": "counter",
    "tag": {
@@ -881,7 +764,6 @@
   },
   {
    "id": "s012",
-   "set": "city",
    "start": 24.56,
    "beat": "act2",
    "cam": {
@@ -904,9 +786,6 @@
      0
     ]
    },
-   "fg": [
-    "cityFg"
-   ],
    "armW": {},
    "preset": "over_shoulder",
    "mood": "cold_blue",
@@ -914,23 +793,10 @@
     "warm": -0.025,
     "sat": 1.22,
     "lift": 0.005
-   },
-   "props2d": [
-    {
-     "kind": "tagcaption",
-     "id": "fill0",
-     "in": 24.61,
-     "out": 26.51,
-     "x": 1470,
-     "y": 300,
-     "text": "NICK LEESON",
-     "size": 64
-    }
-   ]
+   }
   },
   {
    "id": "s013",
-   "set": "map_room",
    "start": 26.56,
    "beat": "act2",
    "cam": {
@@ -947,9 +813,6 @@
     "fov": 52
    },
    "move": {},
-   "fg": [
-    "mapFgTable"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -965,23 +828,10 @@
    },
    "hide": [
     "gus"
-   ],
-   "props2d": [
-    {
-     "kind": "lowerthird",
-     "id": "lt13",
-     "in": 26.68,
-     "out": 28.08,
-     "x": 60,
-     "y": 858,
-     "name": "THE ERROR ACCOUNT",
-     "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDES"
-    }
    ]
   },
   {
    "id": "s014",
-   "set": "map_room",
    "start": 28.08,
    "beat": "act2",
    "cam": {
@@ -1000,9 +850,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "mapFgTable"
-   ],
    "armW": {
     "gus": 2.7
    },
@@ -1022,7 +869,6 @@
   },
   {
    "id": "s015",
-   "set": "boardroom",
    "start": 29.44,
    "beat": "act2",
    "cam": {
@@ -1041,9 +887,6 @@
    "move": {
     "push": 0.04
    },
-   "fg": [
-    "boardFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -1077,7 +920,6 @@
   },
   {
    "id": "s017",
-   "set": "boardroom",
    "start": 32.784,
    "beat": "act2",
    "cam": {
@@ -1096,9 +938,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "boardFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -1114,28 +953,10 @@
    },
    "hide": [
     "gus"
-   ],
-   "props2d": [
-    {
-     "kind": "counter",
-     "id": "c2b1_CounterBoard_17",
-     "in": 32.844,
-     "out": 33.82,
-     "x": 960,
-     "y": 235,
-     "text": "END",
-     "from": 0,
-     "to": 827000000.0,
-     "prefix": "",
-     "suffix": "",
-     "size": 130,
-     "color": "#ffd34a"
-    }
    ]
   },
   {
    "id": "s018",
-   "set": "restaurant",
    "start": 33.86,
    "beat": "act2",
    "cam": {
@@ -1154,9 +975,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "restFgTwo"
-   ],
    "armW": {
     "gus": 2.7
    },
@@ -1172,23 +990,10 @@
    },
    "hide": [
     "dot"
-   ],
-   "props2d": [
-    {
-     "kind": "lowerthird",
-     "id": "lt18",
-     "in": 33.98,
-     "out": 36.06,
-     "x": 60,
-     "y": 858,
-     "name": "THE ERROR ACCOUNT",
-     "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDES"
-    }
    ]
   },
   {
    "id": "s019",
-   "set": "restaurant",
    "start": 37.34,
    "beat": "act2",
    "cam": {
@@ -1211,9 +1016,6 @@
      0
     ]
    },
-   "fg": [
-    "restFgTwo"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -1233,7 +1035,6 @@
   },
   {
    "id": "s020",
-   "set": "den",
    "start": 39.46,
    "beat": "act2",
    "cam": {
@@ -1256,9 +1057,6 @@
      0
     ]
    },
-   "fg": [
-    "denFgTwo"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -1278,7 +1076,6 @@
   },
   {
    "id": "s021",
-   "set": "den",
    "start": 40.756,
    "beat": "act2",
    "cam": {
@@ -1295,9 +1092,6 @@
     "fov": 39
    },
    "move": {},
-   "fg": [
-    "denFgTwo"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -1317,7 +1111,6 @@
   },
   {
    "id": "s022",
-   "set": "vault",
    "start": 42.94,
    "beat": "act3",
    "cam": {
@@ -1336,9 +1129,6 @@
    "move": {
     "push": -0.035
    },
-   "fg": [
-    "vaultFgTable"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -1355,23 +1145,6 @@
    "hide": [
     "gus"
    ],
-   "props2d": [
-    {
-     "kind": "counter",
-     "id": "c3b0_GaugeProp_22",
-     "in": 43.0,
-     "out": 45.66,
-     "x": 960,
-     "y": 235,
-     "text": "FEBRUARY",
-     "from": 0,
-     "to": 114.0,
-     "prefix": "",
-     "suffix": "",
-     "size": 130,
-     "color": "#ffd34a"
-    }
-   ],
    "tag": {
     "text": "ONE POUND",
     "t0": 42.99,
@@ -1383,7 +1156,6 @@
   },
   {
    "id": "s023",
-   "set": "vault",
    "start": 45.7,
    "beat": "act3",
    "cam": {
@@ -1402,9 +1174,6 @@
    "move": {
     "push": 0.04
    },
-   "fg": [
-    "vaultFgTable"
-   ],
    "armW": {
     "gus": 2.7
    },
@@ -1420,23 +1189,10 @@
    },
    "hide": [
     "dot"
-   ],
-   "props2d": [
-    {
-     "kind": "lowerthird",
-     "id": "lt23",
-     "in": 45.82,
-     "out": 47.9,
-     "x": 60,
-     "y": 858,
-     "name": "ONE POUND",
-     "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDES"
-    }
    ]
   },
   {
    "id": "s024",
-   "set": "map_room",
    "start": 48.52,
    "beat": "act3",
    "cam": {
@@ -1455,9 +1211,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "mapFgTable"
-   ],
    "armW": {
     "gus": 2.7
    },
@@ -1477,7 +1230,6 @@
   },
   {
    "id": "s025",
-   "set": "server",
    "start": 50.0,
    "beat": "act3",
    "cam": {
@@ -1496,9 +1248,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "srvFgTech"
-   ],
    "armW": {
     "tech": 2.7
    },
@@ -1529,7 +1278,6 @@
   },
   {
    "id": "s027",
-   "set": "court",
    "start": 55.228,
    "beat": "act3",
    "cam": {
@@ -1552,9 +1300,6 @@
      0
     ]
    },
-   "fg": [
-    "courtFgTable"
-   ],
    "armW": {},
    "preset": "wide",
    "mood": "warm_amber",
@@ -1562,28 +1307,10 @@
     "warm": 0.075,
     "sat": 1.34,
     "lift": 0.0
-   },
-   "props2d": [
-    {
-     "kind": "counter",
-     "id": "c3b1_GaugeProp_27",
-     "in": 55.288,
-     "out": 58.02,
-     "x": 960,
-     "y": 235,
-     "text": "LEESON",
-     "from": 0,
-     "to": 4.0,
-     "prefix": "",
-     "suffix": "",
-     "size": 130,
-     "color": "#ffd34a"
-    }
-   ]
+   }
   },
   {
    "id": "s028",
-   "set": "court",
    "start": 58.06,
    "beat": "act3",
    "cam": {
@@ -1606,9 +1333,6 @@
      0
     ]
    },
-   "fg": [
-    "courtFgTable"
-   ],
    "armW": {},
    "preset": "over_shoulder",
    "mood": "warm_amber",
@@ -1616,23 +1340,10 @@
     "warm": 0.075,
     "sat": 1.34,
     "lift": 0.0
-   },
-   "props2d": [
-    {
-     "kind": "lowerthird",
-     "id": "lt28",
-     "in": 58.18,
-     "out": 60.26,
-     "x": 60,
-     "y": 858,
-     "name": "ONE POUND",
-     "sub": "HOW ONE TRADER DESTROYED BRITAIN'S OLDES"
-    }
-   ]
+   }
   },
   {
    "id": "s029",
-   "set": "boardroom",
    "start": 61.28,
    "beat": "act3",
    "cam": {
@@ -1651,9 +1362,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "boardFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -1673,7 +1381,6 @@
   },
   {
    "id": "s030",
-   "set": "court",
    "start": 63.58,
    "beat": "act3",
    "cam": {
@@ -1690,9 +1397,6 @@
     "fov": 35
    },
    "move": {},
-   "fg": [
-    "courtFgTable"
-   ],
    "armW": {},
    "preset": "close",
    "mood": "cold_blue",
@@ -1700,23 +1404,10 @@
     "warm": -0.025,
     "sat": 1.22,
     "lift": 0.005
-   },
-   "props2d": [
-    {
-     "kind": "tagcaption",
-     "id": "fill1",
-     "in": 63.63,
-     "out": 65.31,
-     "x": 1470,
-     "y": 300,
-     "text": "LEESON SINGAPORE",
-     "size": 64
-    }
-   ]
+   }
   },
   {
    "id": "s031",
-   "set": "court",
    "start": 65.36,
    "beat": "act3",
    "cam": {
@@ -1735,9 +1426,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "courtFgTable"
-   ],
    "armW": {},
    "preset": "wide",
    "mood": "cold_blue",
@@ -1745,19 +1433,7 @@
     "warm": -0.025,
     "sat": 1.22,
     "lift": 0.005
-   },
-   "props2d": [
-    {
-     "kind": "tagcaption",
-     "id": "fill2",
-     "in": 65.41,
-     "out": 66.734,
-     "x": 1470,
-     "y": 300,
-     "text": "LEESON SINGAPORE",
-     "size": 64
-    }
-   ]
+   }
   },
   {
    "id": "s032",

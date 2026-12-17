@@ -56,7 +56,6 @@
  "shots": [
   {
    "id": "s000",
-   "set": "orbit",
    "start": 0.0,
    "beat": "act1",
    "cam": {
@@ -75,9 +74,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "orbitFgLimb"
-   ],
    "armW": {},
    "preset": "wide",
    "mood": "warm_amber",
@@ -86,23 +82,6 @@
     "sat": 1.34,
     "lift": 0.0
    },
-   "props2d": [
-    {
-     "kind": "counter",
-     "id": "c1b0_CounterBoard_0",
-     "in": 0.06,
-     "out": 3.56,
-     "x": 960,
-     "y": 235,
-     "text": "SATELLITES",
-     "from": 0,
-     "to": 11153.0,
-     "prefix": "",
-     "suffix": "",
-     "size": 130,
-     "color": "#ffd34a"
-    }
-   ],
    "tag": {
     "text": "COLD OPEN",
     "t0": 0.05,
@@ -114,7 +93,6 @@
   },
   {
    "id": "s001",
-   "set": "orbit",
    "start": 3.6,
    "beat": "act1",
    "cam": {
@@ -133,9 +111,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "orbitFgLimb"
-   ],
    "armW": {},
    "preset": "over_shoulder",
    "mood": "warm_amber",
@@ -143,23 +118,10 @@
     "warm": 0.075,
     "sat": 1.34,
     "lift": 0.0
-   },
-   "props2d": [
-    {
-     "kind": "tagcaption",
-     "id": "fill0",
-     "in": 3.65,
-     "out": 5.91,
-     "x": 1470,
-     "y": 300,
-     "text": "EARTH SATELLITES",
-     "size": 64
-    }
-   ]
+   }
   },
   {
    "id": "s002",
-   "set": "satellite",
    "start": 5.96,
    "beat": "act1",
    "cam": {
@@ -182,9 +144,6 @@
      0
     ]
    },
-   "fg": [
-    "satPanelFg"
-   ],
    "armW": {},
    "preset": "wide",
    "mood": "warm_amber",
@@ -192,23 +151,10 @@
     "warm": 0.075,
     "sat": 1.34,
     "lift": 0.0
-   },
-   "props2d": [
-    {
-     "kind": "lowerthird",
-     "id": "lt2",
-     "in": 6.08,
-     "out": 7.98,
-     "x": 60,
-     "y": 858,
-     "name": "COLD OPEN",
-     "sub": "ELON MUSK'S STARLINK IS EATING THE SKY"
-    }
-   ]
+   }
   },
   {
    "id": "s003",
-   "set": "satellite",
    "start": 7.98,
    "beat": "act1",
    "cam": {
@@ -231,9 +177,6 @@
      0
     ]
    },
-   "fg": [
-    "satPanelFg"
-   ],
    "armW": {},
    "preset": "over_shoulder",
    "mood": "cold_blue",
@@ -259,7 +202,6 @@
   },
   {
    "id": "s005",
-   "set": "rocket",
    "start": 10.52,
    "beat": "act1",
    "cam": {
@@ -276,9 +218,6 @@
     "fov": 47
    },
    "move": {},
-   "fg": [
-    "rocketFgPad"
-   ],
    "armW": {},
    "preset": "wide",
    "mood": "cold_blue",
@@ -286,23 +225,10 @@
     "warm": -0.025,
     "sat": 1.22,
     "lift": 0.005
-   },
-   "props2d": [
-    {
-     "kind": "tagcaption",
-     "id": "fill2",
-     "in": 10.57,
-     "out": 13.67,
-     "x": 1470,
-     "y": 300,
-     "text": "STARLINK COMPANY",
-     "size": 64
-    }
-   ]
+   }
   },
   {
    "id": "s006",
-   "set": "rocket",
    "start": 13.72,
    "beat": "act2",
    "cam": {
@@ -321,9 +247,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "rocketFgPad"
-   ],
    "armW": {},
    "preset": "over_shoulder",
    "mood": "crisis_red",
@@ -332,23 +255,6 @@
     "sat": 1.46,
     "lift": 0.012
    },
-   "props2d": [
-    {
-     "kind": "counter",
-     "id": "c2b0_CounterBoard_6",
-     "in": 13.78,
-     "out": 17.02,
-     "x": 960,
-     "y": 235,
-     "text": "STARLINK",
-     "from": 0,
-     "to": 5200000000.0,
-     "prefix": "$",
-     "suffix": "",
-     "size": 130,
-     "color": "#ffd34a"
-    }
-   ],
    "tag": {
     "text": "THE BUSINESS",
     "t0": 13.77,
@@ -360,7 +266,6 @@
   },
   {
    "id": "s007",
-   "set": "orbit",
    "start": 17.06,
    "beat": "act2",
    "cam": {
@@ -379,9 +284,6 @@
    "move": {
     "push": -0.035
    },
-   "fg": [
-    "orbitFgLimb"
-   ],
    "armW": {},
    "preset": "wide",
    "mood": "crisis_red",
@@ -389,23 +291,10 @@
     "warm": 0.11,
     "sat": 1.46,
     "lift": 0.012
-   },
-   "props2d": [
-    {
-     "kind": "tagcaption",
-     "id": "fill3",
-     "in": 17.11,
-     "out": 18.07,
-     "x": 1470,
-     "y": 300,
-     "text": "STARLINK DOLLARS",
-     "size": 64
-    }
-   ]
+   }
   },
   {
    "id": "s008",
-   "set": "earth",
    "start": 18.12,
    "beat": "act2",
    "cam": {
@@ -424,9 +313,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "earthFgArc"
-   ],
    "armW": {},
    "preset": "wide",
    "mood": "crisis_red",
@@ -434,19 +320,7 @@
     "warm": 0.11,
     "sat": 1.46,
     "lift": 0.012
-   },
-   "props2d": [
-    {
-     "kind": "lowerthird",
-     "id": "lt8",
-     "in": 18.24,
-     "out": 20.32,
-     "x": 60,
-     "y": 858,
-     "name": "THE BUSINESS",
-     "sub": "ELON MUSK'S STARLINK IS EATING THE SKY"
-    }
-   ]
+   }
   },
   {
    "id": "s009",
@@ -464,7 +338,6 @@
   },
   {
    "id": "s010",
-   "set": "earth",
    "start": 21.87,
    "beat": "act2",
    "cam": {
@@ -483,9 +356,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "earthFgArc"
-   ],
    "armW": {},
    "preset": "over_shoulder",
    "mood": "warm_amber",
@@ -494,31 +364,11 @@
     "sat": 1.34,
     "lift": 0.0
    },
-   "props2d": [
-    {
-     "kind": "counter",
-     "id": "int21",
-     "in": 21.92,
-     "out": 25.15,
-     "x": 960,
-     "y": 520,
-     "w": 760,
-     "h": 420,
-     "size": 96,
-     "from": 0,
-     "to": 13600000.0,
-     "prefix": "",
-     "suffix": "",
-     "text": "PEOPLE",
-     "color": "#ffd34a"
-    }
-   ],
    "hide": [],
    "interrupt": "counter"
   },
   {
    "id": "s011",
-   "set": "satellite",
    "start": 25.2,
    "beat": "act2",
    "cam": {
@@ -541,9 +391,6 @@
      0
     ]
    },
-   "fg": [
-    "satPanelFg"
-   ],
    "armW": {},
    "preset": "wide",
    "mood": "warm_amber",
@@ -551,23 +398,10 @@
     "warm": 0.075,
     "sat": 1.34,
     "lift": 0.0
-   },
-   "props2d": [
-    {
-     "kind": "tagcaption",
-     "id": "fill4",
-     "in": 25.25,
-     "out": 27.82,
-     "x": 1470,
-     "y": 300,
-     "text": "PEOPLE COUNTRIES",
-     "size": 64
-    }
-   ]
+   }
   },
   {
    "id": "s012",
-   "set": "desk",
    "start": 27.87,
    "beat": "act3",
    "cam": {
@@ -590,9 +424,6 @@
      0
     ]
    },
-   "fg": [
-    "deskFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -606,23 +437,6 @@
    "act": {
     "dot": "dotKeys"
    },
-   "props2d": [
-    {
-     "kind": "counter",
-     "id": "c3b0_GaugeProp_12",
-     "in": 27.93,
-     "out": 31.43,
-     "x": 960,
-     "y": 235,
-     "text": "SATELLITES",
-     "from": 0,
-     "to": 13182.0,
-     "prefix": "",
-     "suffix": "",
-     "size": 130,
-     "color": "#ffd34a"
-    }
-   ],
    "tag": {
     "text": "THE COST",
     "t0": 27.92,
@@ -634,7 +448,6 @@
   },
   {
    "id": "s013",
-   "set": "desk",
    "start": 31.47,
    "beat": "act3",
    "cam": {
@@ -651,9 +464,6 @@
     "fov": 40
    },
    "move": {},
-   "fg": [
-    "deskFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -666,23 +476,10 @@
    },
    "act": {
     "dot": "dotKeys"
-   },
-   "props2d": [
-    {
-     "kind": "lowerthird",
-     "id": "lt13",
-     "in": 31.59,
-     "out": 33.3,
-     "x": 60,
-     "y": 858,
-     "name": "THE COST",
-     "sub": "ELON MUSK'S STARLINK IS EATING THE SKY"
-    }
-   ]
+   }
   },
   {
    "id": "s014",
-   "set": "earth",
    "start": 33.3,
    "beat": "act3",
    "cam": {
@@ -701,9 +498,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "earthFgArc"
-   ],
    "armW": {},
    "preset": "wide",
    "mood": "cold_blue",
@@ -711,23 +505,10 @@
     "warm": -0.025,
     "sat": 1.22,
     "lift": 0.005
-   },
-   "props2d": [
-    {
-     "kind": "tagcaption",
-     "id": "fill5",
-     "in": 33.35,
-     "out": 35.83,
-     "x": 1470,
-     "y": 300,
-     "text": "SPACEX SATELLITES",
-     "size": 64
-    }
-   ]
+   }
   },
   {
    "id": "s015",
-   "set": "satellite",
    "start": 35.88,
    "beat": "act3",
    "cam": {
@@ -746,9 +527,6 @@
    "move": {
     "push": 0.04
    },
-   "fg": [
-    "satPanelFg"
-   ],
    "armW": {},
    "preset": "wide",
    "mood": "crisis_red",
@@ -760,7 +538,6 @@
   },
   {
    "id": "s016",
-   "set": "den",
    "start": 37.045,
    "beat": "act3",
    "cam": {
@@ -779,9 +556,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "denFgTwo"
-   ],
    "armW": {
     "dot": 2.7
    },

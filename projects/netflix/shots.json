@@ -232,7 +232,6 @@
  "shots": [
   {
    "id": "s000",
-   "set": "boardroom",
    "start": 0.0,
    "beat": "act1",
    "cam": {
@@ -251,9 +250,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "boardFgWide"
-   ],
    "armW": {
     "gus": 2.7
    },
@@ -280,24 +276,6 @@
     "dot",
     "obj_netflix"
    ],
-   "props2d": [
-    {
-     "kind": "counter",
-     "id": "yr0",
-     "in": 0.05,
-     "out": 1.53,
-     "x": 960,
-     "y": 235,
-     "size": 130,
-     "plain": true,
-     "from": 2000,
-     "to": 2000,
-     "prefix": "",
-     "suffix": "",
-     "text": "",
-     "color": "#ffd34a"
-    }
-   ],
    "tag": {
     "text": "NETFLIX",
     "t0": 0.05,
@@ -309,7 +287,6 @@
   },
   {
    "id": "s001",
-   "set": "boardroom",
    "start": 1.58,
    "beat": "act1",
    "cam": {
@@ -328,9 +305,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "boardFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -361,7 +335,6 @@
   },
   {
    "id": "s002",
-   "set": "desk",
    "start": 5.18,
    "beat": "act1",
    "cam": {
@@ -384,9 +357,6 @@
      0
     ]
    },
-   "fg": [
-    "deskFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -430,7 +400,6 @@
   },
   {
    "id": "s004",
-   "set": "desk",
    "start": 8.775,
    "beat": "act1",
    "cam": {
@@ -453,9 +422,6 @@
      0
     ]
    },
-   "fg": [
-    "deskFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -485,7 +451,6 @@
   },
   {
    "id": "s005",
-   "set": "city",
    "start": 9.995,
    "beat": "act1",
    "cam": {
@@ -502,9 +467,6 @@
     "fov": 53
    },
    "move": {},
-   "fg": [
-    "cityFg"
-   ],
    "armW": {},
    "preset": "wide",
    "mood": "warm_amber",
@@ -525,7 +487,6 @@
   },
   {
    "id": "s006",
-   "set": "city",
    "start": 12.78,
    "beat": "act1",
    "cam": {
@@ -544,9 +505,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "cityFg"
-   ],
    "armW": {},
    "preset": "over_shoulder",
    "mood": "cold_blue",
@@ -567,7 +525,6 @@
   },
   {
    "id": "s007",
-   "set": "den",
    "start": 15.08,
    "beat": "act1",
    "cam": {
@@ -586,9 +543,6 @@
    "move": {
     "push": -0.035
    },
-   "fg": [
-    "denFgTwo"
-   ],
    "armW": {
     "gus": 2.7
    },
@@ -618,7 +572,6 @@
   },
   {
    "id": "s008",
-   "set": "den",
    "start": 16.44,
    "beat": "act1",
    "cam": {
@@ -637,9 +590,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "denFgTwo"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -683,7 +633,6 @@
   },
   {
    "id": "s010",
-   "set": "desk",
    "start": 20.86,
    "beat": "act1",
    "cam": {
@@ -702,9 +651,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "deskFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -731,7 +677,6 @@
   },
   {
    "id": "s011",
-   "set": "vault",
    "start": 22.21,
    "beat": "act1",
    "cam": {
@@ -754,9 +699,6 @@
      0
     ]
    },
-   "fg": [
-    "vaultFgTable"
-   ],
    "armW": {
     "gus": 2.7
    },
@@ -782,31 +724,10 @@
    "hide": [
     "dot"
    ],
-   "props2d": [
-    {
-     "kind": "counter",
-     "id": "int22",
-     "in": 22.26,
-     "out": 26.33,
-     "x": 346,
-     "y": 520,
-     "w": 760,
-     "h": 420,
-     "size": 96,
-     "plain": true,
-     "from": 2010.0,
-     "to": 2010.0,
-     "prefix": "",
-     "suffix": "",
-     "text": "",
-     "color": "#ffd34a"
-    }
-   ],
    "interrupt": "counter"
   },
   {
    "id": "s012",
-   "set": "vault",
    "start": 26.38,
    "beat": "act1",
    "cam": {
@@ -829,9 +750,6 @@
      0
     ]
    },
-   "fg": [
-    "vaultFgTable"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -860,7 +778,6 @@
   },
   {
    "id": "s013",
-   "set": "metaphor_cabletrace",
    "start": 27.48,
    "beat": "act1",
    "cam": {
@@ -877,9 +794,6 @@
     "fov": 52
    },
    "move": {},
-   "fg": [
-    "fg"
-   ],
    "armW": {
     "tech": 2.7
    },
@@ -906,7 +820,6 @@
   },
   {
    "id": "s014",
-   "set": "server",
    "start": 30.44,
    "beat": "act1",
    "cam": {
@@ -925,9 +838,6 @@
    "move": {
     "push": 0.04
    },
-   "fg": [
-    "srvFgTech"
-   ],
    "armW": {
     "tech": 2.7
    },
@@ -968,7 +878,6 @@
   },
   {
    "id": "s016",
-   "set": "restaurant",
    "start": 35.3,
    "beat": "act1",
    "cam": {
@@ -987,9 +896,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "restFgTwo"
-   ],
    "armW": {
     "gus": 2.7
    },
@@ -1020,7 +926,6 @@
   },
   {
    "id": "s017",
-   "set": "restaurant",
    "start": 37.125,
    "beat": "act1",
    "cam": {
@@ -1039,9 +944,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "restFgTwo"
-   ],
    "armW": {
     "dot": 2.7
    },

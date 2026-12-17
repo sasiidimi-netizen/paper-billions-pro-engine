@@ -2,7 +2,6 @@
  "shots": [
   {
    "id": "s000",
-   "set": "boardroom",
    "start": 0.0,
    "beat": "act1",
    "cam": {
@@ -21,7 +20,6 @@
    "move": {
     "push": 0.06
    },
-   "fg": [],
    "armW": {},
    "preset": "wide",
    "mood": "warm_amber",

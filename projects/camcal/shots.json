@@ -141,7 +141,6 @@
  "shots": [
   {
    "id": "cal1",
-   "set": "workshop",
    "text": "a bench",
    "start": 0.0,
    "beat": "act1",
@@ -159,7 +158,6 @@
     "fov": 50
    },
    "move": {},
-   "fg": [],
    "armW": {
     "worker": 2.7
    },
@@ -184,7 +182,6 @@
    "hide": [
     "engineer1"
    ],
-   "props2d": [],
    "end": 3.0,
    "type": "pic"
   }

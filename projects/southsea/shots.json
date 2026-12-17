@@ -220,7 +220,6 @@
  "shots": [
   {
    "id": "s000",
-   "set": "restaurant",
    "start": 0.0,
    "beat": "act1",
    "cam": {
@@ -239,9 +238,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "restFgTwo"
-   ],
    "armW": {
     "gus": 2.7
    },
@@ -269,7 +265,6 @@
   },
   {
    "id": "s001",
-   "set": "restaurant",
    "start": 1.0,
    "beat": "act1",
    "cam": {
@@ -288,9 +283,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "restFgTwo"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -310,7 +302,6 @@
   },
   {
    "id": "s002",
-   "set": "den",
    "start": 4.6,
    "beat": "act1",
    "cam": {
@@ -333,9 +324,6 @@
      0
     ]
    },
-   "fg": [
-    "denFgTwo"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -351,18 +339,6 @@
    },
    "hide": [
     "gus"
-   ],
-   "props2d": [
-    {
-     "kind": "lowerthird",
-     "id": "lt2",
-     "in": 4.72,
-     "out": 6.048,
-     "x": 60,
-     "y": 858,
-     "name": "COLD OPEN",
-     "sub": "HOW THE SOUTH SEA BUBBLE BURST"
-    }
    ]
   },
   {
@@ -381,7 +357,6 @@
   },
   {
    "id": "s004",
-   "set": "den",
    "start": 7.988,
    "beat": "act1",
    "cam": {
@@ -404,9 +379,6 @@
      0
     ]
    },
-   "fg": [
-    "denFgTwo"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -426,7 +398,6 @@
   },
   {
    "id": "s005",
-   "set": "city",
    "start": 10.216,
    "beat": "act1",
    "cam": {
@@ -443,9 +414,6 @@
     "fov": 53
    },
    "move": {},
-   "fg": [
-    "cityFg"
-   ],
    "armW": {},
    "preset": "wide",
    "mood": "cold_blue",
@@ -453,23 +421,10 @@
     "warm": -0.025,
     "sat": 1.22,
     "lift": 0.005
-   },
-   "props2d": [
-    {
-     "kind": "tagcaption",
-     "id": "fill0",
-     "in": 10.266,
-     "out": 12.69,
-     "x": 1470,
-     "y": 300,
-     "text": "STORY ABOUT",
-     "size": 64
-    }
-   ]
+   }
   },
   {
    "id": "s006",
-   "set": "city",
    "start": 12.74,
    "beat": "act1",
    "cam": {
@@ -488,9 +443,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "cityFg"
-   ],
    "armW": {},
    "preset": "over_shoulder",
    "mood": "crisis_red",
@@ -498,23 +450,10 @@
     "warm": 0.11,
     "sat": 1.46,
     "lift": 0.012
-   },
-   "props2d": [
-    {
-     "kind": "tagcaption",
-     "id": "fill1",
-     "in": 12.79,
-     "out": 15.286,
-     "x": 1470,
-     "y": 300,
-     "text": "STORY ABOUT",
-     "size": 64
-    }
-   ]
+   }
   },
   {
    "id": "s007",
-   "set": "stage",
    "start": 15.336,
    "beat": "act1",
    "cam": {
@@ -533,9 +472,6 @@
    "move": {
     "push": -0.035
    },
-   "fg": [
-    "stageFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -555,7 +491,6 @@
   },
   {
    "id": "s008",
-   "set": "stage",
    "start": 16.536,
    "beat": "act1",
    "cam": {
@@ -574,9 +509,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "stageFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -592,33 +524,6 @@
    },
    "hide": [
     "gus"
-   ],
-   "props2d": [
-    {
-     "kind": "counter",
-     "id": "a1b4_GaugeProp_8",
-     "in": 16.596,
-     "out": 18.44,
-     "x": 960,
-     "y": 235,
-     "text": "DAYS",
-     "from": 0,
-     "to": 30.0,
-     "prefix": "",
-     "suffix": "",
-     "size": 130,
-     "color": "#ffd34a"
-    },
-    {
-     "kind": "lowerthird",
-     "id": "lt8",
-     "in": 16.656,
-     "out": 18.48,
-     "x": 60,
-     "y": 858,
-     "name": "COLD OPEN",
-     "sub": "HOW THE SOUTH SEA BUBBLE BURST"
-    }
    ]
   },
   {
@@ -637,7 +542,6 @@
   },
   {
    "id": "s010",
-   "set": "boardroom",
    "start": 22.26,
    "beat": "act5",
    "cam": {
@@ -656,9 +560,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "boardFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -676,30 +577,10 @@
     "dot",
     "gus"
    ],
-   "props2d": [
-    {
-     "kind": "counter",
-     "id": "int22",
-     "in": 22.31,
-     "out": 25.57,
-     "x": 960,
-     "y": 520,
-     "w": 760,
-     "h": 420,
-     "size": 96,
-     "from": 0,
-     "to": 200000.0,
-     "prefix": "",
-     "suffix": "",
-     "text": "200,000",
-     "color": "#ffd34a"
-    }
-   ],
    "interrupt": "counter"
   },
   {
    "id": "s011",
-   "set": "boardroom",
    "start": 25.62,
    "beat": "act5",
    "cam": {
@@ -722,9 +603,6 @@
      0
     ]
    },
-   "fg": [
-    "boardFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -744,7 +622,6 @@
   },
   {
    "id": "s012",
-   "set": "desk",
    "start": 29.22,
    "beat": "act5",
    "cam": {
@@ -767,9 +644,6 @@
      0
     ]
    },
-   "fg": [
-    "deskFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -786,7 +660,6 @@
   },
   {
    "id": "s013",
-   "set": "desk",
    "start": 32.24,
    "beat": "act5",
    "cam": {
@@ -803,9 +676,6 @@
     "fov": 40
    },
    "move": {},
-   "fg": [
-    "deskFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -818,23 +688,10 @@
    },
    "act": {
     "dot": "dotKeys"
-   },
-   "props2d": [
-    {
-     "kind": "lowerthird",
-     "id": "lt13",
-     "in": 32.36,
-     "out": 34.44,
-     "x": 60,
-     "y": 858,
-     "name": "PAYOFF",
-     "sub": "HOW THE SOUTH SEA BUBBLE BURST"
-    }
-   ]
+   }
   },
   {
    "id": "s014",
-   "set": "boardroom",
    "start": 34.748,
    "beat": "act5",
    "cam": {
@@ -853,9 +710,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "boardFgWide"
-   ],
    "armW": {
     "dot": 2.7
    },
@@ -889,7 +743,6 @@
   },
   {
    "id": "s016",
-   "set": "server",
    "start": 37.528,
    "beat": "act5",
    "cam": {
@@ -908,9 +761,6 @@
    "move": {
     "push": 0.04
    },
-   "fg": [
-    "srvFgTech"
-   ],
    "armW": {
     "tech": 2.7
    },
@@ -927,7 +777,6 @@
   },
   {
    "id": "s017",
-   "set": "server",
    "start": 40.72,
    "beat": "act5",
    "cam": {
@@ -946,9 +795,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "srvFgTech"
-   ],
    "armW": {
     "tech": 2.7
    },
@@ -965,7 +811,6 @@
   },
   {
    "id": "s018",
-   "set": "restaurant",
    "start": 42.604,
    "beat": "act5",
    "cam": {
@@ -984,9 +829,6 @@
    "move": {
     "push": 0.05
    },
-   "fg": [
-    "restFgTwo"
-   ],
    "armW": {
     "dot": 2.7
    },
