@@ -1,0 +1,566 @@
+{
+ "section": 3,
+ "shots": [
+  {
+   "id": "s009",
+   "set": "map_room",
+   "start": 24.792,
+   "beat": "act2",
+   "cam": {
+    "pos": [
+     1.588,
+     1.876,
+     2.712
+    ],
+    "look": [
+     0.07,
+     1.14,
+     0.4
+    ],
+    "fov": 52
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "mapFgTable"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "historical_sepia",
+   "grade": {
+    "warm": 0.055,
+    "sat": 0.72,
+    "lift": 0.018,
+    "gam": 1.06,
+    "con": 1.12,
+    "vig": 0.4,
+    "flrMin": 0.085,
+    "flrTint": [
+     0.105,
+     0.088,
+     0.066
+    ]
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "gus",
+    "obj_four"
+   ]
+  },
+  {
+   "id": "s010",
+   "set": "city",
+   "start": 27.968,
+   "beat": "act2",
+   "cam": {
+    "pos": [
+     2.13,
+     1.34,
+     18.16
+    ],
+    "look": [
+     0.18,
+     13.5,
+     -16.0
+    ],
+    "fov": 52
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "cityFg"
+   ],
+   "armW": {},
+   "preset": "wide",
+   "mood": "historical_sepia",
+   "grade": {
+    "warm": 0.055,
+    "sat": 0.72,
+    "lift": 0.018,
+    "gam": 1.06,
+    "con": 1.12,
+    "vig": 0.4,
+    "flrMin": 0.085,
+    "flrTint": [
+     0.105,
+     0.088,
+     0.066
+    ]
+   },
+   "whipIn": true
+  },
+  {
+   "id": "s011",
+   "set": "den",
+   "start": 29.088,
+   "beat": "act3",
+   "cam": {
+    "pos": [
+     0.52,
+     1.7,
+     3.8
+    ],
+    "look": [
+     0.28,
+     1.2,
+     -0.35
+    ],
+    "fov": 53
+   },
+   "move": {
+    "pan": [
+     0.35,
+     0,
+     0
+    ]
+   },
+   "fg": [
+    "denFgTwo"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.1,
+    "sat": 1.42,
+    "lift": 0.03,
+    "gam": 1.1,
+    "con": 1.09,
+    "vig": 0.4,
+    "flrMin": 0.105,
+    "flrTint": [
+     0.105,
+     0.082,
+     0.07
+    ]
+   },
+   "whipIn": true,
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "gus",
+    "obj_four"
+   ],
+   "tag": {
+    "text": "THE PAYOFF",
+    "t0": 29.14,
+    "t1": 29.54,
+    "x": 110,
+    "y": 165,
+    "size": 62
+   }
+  },
+  {
+   "id": "s012",
+   "set": "metaphor_papertower",
+   "start": 31.488,
+   "beat": "act3",
+   "cam": {
+    "pos": [
+     -0.22,
+     1.48,
+     2.99
+    ],
+    "look": [
+     -0.13,
+     1.3,
+     0.0
+    ],
+    "fov": 51
+   },
+   "move": {
+    "pan": [
+     0,
+     0.28,
+     0
+    ]
+   },
+   "fg": [],
+   "armW": {},
+   "preset": "wide",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0,
+    "gam": 1.1,
+    "con": 1.09,
+    "vig": 0.32,
+    "flrMin": 0.105,
+    "flrTint": [
+     0.09,
+     0.078,
+     0.066
+    ]
+   }
+  },
+  {
+   "id": "s013",
+   "set": "metaphor_papertower",
+   "start": 34.52,
+   "beat": "act3",
+   "cam": {
+    "pos": [
+     0.78,
+     1.52,
+     1.52
+    ],
+    "look": [
+     0.1,
+     1.3,
+     0.0
+    ],
+    "fov": 40
+   },
+   "move": {},
+   "fg": [],
+   "armW": {},
+   "preset": "over_shoulder",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0,
+    "gam": 1.1,
+    "con": 1.09,
+    "vig": 0.32,
+    "flrMin": 0.105,
+    "flrTint": [
+     0.09,
+     0.078,
+     0.066
+    ]
+   },
+   "whipIn": true
+  },
+  {
+   "set": "metaphor_papertower",
+   "cam": {
+    "pos": [
+     0.78,
+     1.52,
+     1.52
+    ],
+    "look": [
+     0.1,
+     1.3,
+     0.0
+    ],
+    "fov": 40
+   },
+   "move": {},
+   "fg": [],
+   "armW": {},
+   "preset": "over_shoulder",
+   "mood": "warm_amber",
+   "grade": {
+    "warm": 0.075,
+    "sat": 1.34,
+    "lift": 0.0,
+    "gam": 1.1,
+    "con": 1.09,
+    "vig": 0.32,
+    "flrMin": 0.105,
+    "flrTint": [
+     0.09,
+     0.078,
+     0.066
+    ]
+   },
+   "whipIn": true,
+   "id": "s014",
+   "type": "card",
+   "start": 35.688,
+   "end": 39.288,
+   "beat": "card",
+   "segs": [
+    [
+     "Four thousand workers had been hired",
+     35.748,
+     37.2
+    ]
+   ],
+   "size": 108
+  }
+ ],
+ "acting": {
+  "dotKeys": [
+   [
+    7.992,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    8.542,
+    "browWorried",
+    0.22,
+    "back"
+   ],
+   [
+    11.46,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    11.996,
+    "browUp",
+    0.22,
+    "back"
+   ],
+   [
+    12.648,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    13.318,
+    "sweatDrop",
+    0.22,
+    "back"
+   ],
+   [
+    16.536,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    17.206,
+    "browUp",
+    0.22,
+    "back"
+   ],
+   [
+    18.54,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    24.792,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    25.342,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    27.848,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    29.088,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    29.638,
+    "doubleTake",
+    0.22,
+    "back"
+   ],
+   [
+    31.368,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    39.288,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    39.838,
+    "holdProp",
+    0.22,
+    "back"
+   ],
+   [
+    40.86,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    41.53,
+    "shakeNo",
+    0.22,
+    "back"
+   ],
+   [
+    42.552,
+    "readScreen",
+    0.25,
+    "io"
+   ]
+  ],
+  "gusKeys": [
+   [
+    18.66,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    19.21,
+    "browUp",
+    0.22,
+    "back"
+   ],
+   [
+    22.14,
+    "mugIdle",
+    0.25,
+    "io"
+   ]
+  ],
+  "techKeys": []
+ },
+ "project": {
+  "title": "The Radium Girls",
+  "fps": 30,
+  "size": [
+   1920,
+   1080
+  ],
+  "output": "film.mp4",
+  "cast": "cast.json",
+  "grade": {
+   "sat": 1.34,
+   "satClose": 1.44,
+   "vig": 0.38,
+   "warm": 0.04
+  },
+  "sets": {
+   "city": {},
+   "desk": {
+    "cast": {
+     "obj_four": {
+      "pos": [
+       0.7,
+       0,
+       0.3
+      ],
+      "rotY": -0.14,
+      "worldH": 1.52
+     },
+     "worker1": {
+      "pos": [
+       -0.54,
+       0.0,
+       -4.12
+      ],
+      "rotY": -0.14,
+      "worldH": 1.76
+     }
+    }
+   },
+   "boardroom": {
+    "cast": {
+     "obj_four": {
+      "pos": [
+       -1.75,
+       0,
+       1.15
+      ],
+      "rotY": 0.14,
+      "worldH": 1.62
+     },
+     "gus": {
+      "pos": [
+       1.0,
+       0,
+       1.0
+      ],
+      "worldH": 1.78
+     }
+    }
+   },
+   "map_room": {
+    "cast": {
+     "obj_four": {
+      "pos": [
+       -1.35,
+       0,
+       0.7
+      ],
+      "rotY": 0.14,
+      "worldH": 1.78
+     },
+     "dot": {
+      "pos": [
+       1.5,
+       0,
+       0.5
+      ],
+      "worldH": 1.62
+     }
+    }
+   },
+   "den": {
+    "cast": {
+     "obj_four": {
+      "pos": [
+       -1.4,
+       0,
+       -0.55
+      ],
+      "rotY": 0.14,
+      "worldH": 1.62
+     },
+     "gus": {
+      "pos": [
+       0.62,
+       0,
+       -0.75
+      ],
+      "worldH": 1.78
+     }
+    }
+   },
+   "metaphor_papertower": {},
+   "stage": {
+    "cast": {
+     "obj_four": {
+      "pos": [
+       -1.6,
+       0,
+       -0.4
+      ],
+      "rotY": 0.14,
+      "worldH": 1.62
+     },
+     "gus": {
+      "pos": [
+       0.95,
+       0,
+       -0.6
+      ],
+      "worldH": 1.78
+     }
+    }
+   }
+  }
+ }
+}

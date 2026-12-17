@@ -204,6 +204,33 @@ def caption_for_set(set_name, text, tag, place_map=None, place_words=None):
     return tag
 
 
+COUNT_WORD = (r"(?:\d[\d,.]*|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|"
+              r"fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|"
+              r"eighty|ninety|hundred|thousand|million|billion)")
+COUNT_STOP = {"of", "the", "a", "an", "and", "who", "that", "which", "in", "on", "at", "to", "for", "from",
+              "years", "year", "times", "per", "more", "than", "about", "over", "under"}
+
+
+def count_label(text):
+    """The noun a number in this sentence counts, or None.
+
+    A counter is labelled with the word the number counts ("four thousand workers" -> WORKERS). If the beat has
+    no such noun there is no label, and an unlabelled number is not drawn: a counter that says "ORANGE 36" is a
+    dummy label, which is worse than no counter.
+    """
+    for m in re.finditer(r"\b" + COUNT_WORD + r"\b[\s,]*((?:[a-z][a-z-]*\s+){0,3})", text or "", re.I):
+        for w in m.group(1).split():
+            lw = w.lower().strip(",.")
+            if lw in COUNT_STOP or len(lw) < 3:
+                continue
+            if lw.endswith("s") and not lw.endswith("ss"):
+                return lw.upper()[:14]
+            if lw in ("people", "staff", "police"):
+                return lw.upper()[:14]
+            return None            # the first real word is not a count noun: this number counts something else
+    return None
+
+
 def structured_label(sh, nums):
     """The label a shot may show: a field the script declares, never a slice of its sentence.
 
@@ -276,15 +303,16 @@ def fix_framing(shots, sets_cfg, W=1920, H=1080, designs=None):
         cap = 0.62 if sh.get("preset") in ("close", "over_shoulder") else 0.40
 
         def measure(c):
+            # the whole figure has to be in frame, not just its head: a body sliced by a side edge or with its
+            # feet off the bottom is a cropped person, which is what the framing gate reads on the picture
             worst, fracs = 1.0, []
             for cid, p in people:
                 wh = p.get("worldH") or 1.66
-                b = cast_builder.head_box(c, p.get("pos") or [0, 0, 0], wh, W=W, H=H,
-                                          design=(designs or {}).get(cid))
+                b = cast_builder.body_box(c, p.get("pos") or [0, 0, 0], wh, W=W, H=H)
                 if not b:
                     return -1.0, []
                 l, t, r, bo = b
-                if l < 0 or r > W or t < 0:
+                if l < 0 or r > W or t < 0 or bo > H:
                     return -1.0, []
                 m = min(l, W - r, t, H - bo) / W
                 worst = min(worst, m)
@@ -636,6 +664,9 @@ def main(argv=None):
         for _n, _j in enumerate(_idxs):
             sub_frac[TL["shots"][_j]["id"]] = (_n + 0.5) / len(_idxs)
 
+    # the last picture shot is the film's last word: it lands on a wide of the room that carries the closing
+    # sentence, never on a push into an empty prop
+    last_pic = max((j for j, q in enumerate(TL["shots"]) if not q.get("type")), default=-1)
     for i, sh in enumerate(TL["shots"]):
         s0, s1 = sh["start_ms"] / 1000.0, sh["end_ms"] / 1000.0
         chap_i = sum(1 for (ct, _) in chap_at_list if ct <= s0)
@@ -705,6 +736,8 @@ def main(argv=None):
         look_shift = -0.55 if layout == "pair" else 0.0
         recent = {(b.get("set"), b.get("preset")) for b in shots[-4:]}
         preset = next((p for p in PRESETS if (setname, p) not in recent), PRESETS[i % len(PRESETS)])
+        if i == last_pic:
+            preset = "wide"          # the film ends on the room, not on a close-up of a prop
         framing = preset
         cam = cam_for(setname, preset, look_shift)
         cam["pos"][0] = round(cam["pos"][0] + OFFSET[i % len(OFFSET)], 2)
@@ -928,11 +961,10 @@ def main(argv=None):
             kept = []
             for p in brief["props2d"]:
                 if p.get("kind") == "counter" and not str(p.get("text") or "").strip():
-                    lab = NUM.noun_tag(text or "", 1, 14)
-                    if lab:
-                        p["text"] = lab
-                    else:
-                        continue
+                    lab = count_label(text or "")
+                    if not lab:
+                        continue          # no explicit count in the beat: no counter. Never a first word.
+                    p["text"] = lab
                 kept.append(p)
             brief["props2d"] = kept
         shots.append(brief)
@@ -1120,6 +1152,19 @@ def main(argv=None):
                 hide.add(cid)
         if hide:
             sh["hide"] = sorted(hide)
+    # a closing shot that hides every person in its room ends the film on empty furniture. The last picture
+    # shot keeps one of the room's people, so the film lands on someone rather than on a prop.
+    if shots:
+        last = shots[-1]
+        cfg = project["sets"].get(last.get("set")) or {}
+        people = [cid for cid in (cfg.get("cast") or {}) if not cid.startswith("obj_")]
+        hide = set(last.get("hide") or [])
+        if people and all(p in hide for p in people):
+            hide.discard(people[0])
+            last["hide"] = sorted(hide) if hide else None
+            if last["hide"] is None:
+                del last["hide"]
+            print(f"[4] closing shot {last['id']}: kept {people[0]} so the film does not end on an empty room")
     framed = fix_framing(shots, project["sets"], designs=cast_all)
     # a room whose camera cannot hold the thing does not show it: the person carries the beat instead
     dropped = 0

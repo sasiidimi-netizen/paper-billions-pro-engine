@@ -1,0 +1,64 @@
+{
+ "topic": "The Radium Girls",
+ "notes": "Three-act test cut, 40-60s. Every figure here is carried in FACTS.md with its source.",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Radium_Girls",
+  "https://en.wikipedia.org/wiki/United_States_Radium_Corporation"
+ ],
+ "chapters": [
+  {
+   "title": "The dial",
+   "beats": [
+    {
+     "kind": "narration",
+     "text": "Orange, New Jersey, nineteen seventeen.",
+     "prosody": "cold_open"
+    },
+    {
+     "kind": "narration",
+     "text": "A factory paints watch dials with a paint that glows in the dark."
+    },
+    {
+     "kind": "narration",
+     "text": "The women are taught to point the brush with their lips, and told the paint is safe."
+    }
+   ]
+  },
+  {
+   "title": "The turn",
+   "beats": [
+    {
+     "kind": "narration",
+     "text": "By nineteen twenty three, the first of them is dead."
+    },
+    {
+     "kind": "narration",
+     "text": "By nineteen twenty seven, more than fifty of the women who painted those dials are dead, and their jaws came apart first.",
+     "prosody": "reveal"
+    },
+    {
+     "kind": "narration",
+     "text": "The company's own chemists had known for years what radium does."
+    }
+   ]
+  },
+  {
+   "title": "The payoff",
+   "beats": [
+    {
+     "kind": "narration",
+     "text": "The women sued, and they won."
+    },
+    {
+     "kind": "narration",
+     "text": "What the hearings changed is what a factory owes the people inside it."
+    },
+    {
+     "kind": "narration",
+     "text": "Four thousand workers had been hired to paint with radium. The paint was sold until the nineteen sixties.",
+     "prosody": "reveal"
+    }
+   ]
+  }
+ ]
+}

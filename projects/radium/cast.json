@@ -1,0 +1,1927 @@
+{
+ "dot": {
+  "about": "Recurring skit character. Small analyst with round red glasses, a dark bob and a mustard cardigan. Eager, quick to panic, quick to relax. Not a real person.",
+  "design": {
+   "headR": 205,
+   "headY": 560,
+   "skin": "#f1c7a1",
+   "body": {
+    "top": 705,
+    "bot": 1318,
+    "w": 400,
+    "color": "#e0a12e",
+    "style": "cardigan"
+   },
+   "hair": {
+    "style": "bob",
+    "color": "#2e211d"
+   },
+   "glasses": "#d8342c",
+   "legs": {
+    "top": 1290,
+    "foot": 1488,
+    "shoe": "#3a2a26"
+   },
+   "eyeX": 0.31,
+   "browY": 0.36,
+   "armW": 2.9
+  },
+  "worldH": 1.62,
+  "light": {
+   "x": 0.75,
+   "y": 0.15,
+   "color": "#ffd27a",
+   "rim": 0.75,
+   "dark": 0.26
+  },
+  "talks": true,
+  "blink": {
+   "offset": 0
+  },
+  "breath": {
+   "rate": 2.4,
+   "amp": 4,
+   "phase": 0
+  },
+  "tint": 1,
+  "rest": "readScreen",
+  "voice": {
+   "name": "Jessica",
+   "id": "cgSgspJ2msm6clMCkdW9",
+   "premade": true,
+   "target": "a guide: about 1.6-1.9x the narrator",
+   "bandRatio": [
+    1.6,
+    1.9
+   ],
+   "measured": "233.3 Hz on an exclaimed line (1.93x Roger, kept: natural), 214.6 Hz on a flat one (1.78x)",
+   "settings": {
+    "stability": 0.5
+   },
+   "pyinRange": [
+    150,
+    500
+   ],
+   "notes": "Measure her with a 150-500 Hz pyin range: a 65 Hz floor locks onto her vocal fry. Higher stability (0.95) gives a flatter, lower read. A take a little outside the guide that sounds natural is kept as is."
+  },
+  "poses": {
+   "readScreen": {
+    "armL": {
+     "e": [
+      330,
+      1000
+     ],
+     "h": [
+      372,
+      1150
+     ],
+     "hand": "open"
+    },
+    "armR": {
+     "e": [
+      694,
+      1000
+     ],
+     "h": [
+      652,
+      1150
+     ],
+     "hand": "open"
+    },
+    "look": [
+     0.8,
+     0.2
+    ],
+    "lean": 0.03,
+    "eyes": "open",
+    "brows": "neutral",
+    "sx": 1,
+    "sy": 1,
+    "bob": 0,
+    "tilt": 0.04,
+    "eyeScale": 1,
+    "browRaise": 0,
+    "shock": 0,
+    "headDx": 0,
+    "blush": 0,
+    "armsFront": false
+   },
+   "antic": {
+    "armL": {
+     "e": [
+      340,
+      980
+     ],
+     "h": [
+      400,
+      1100
+     ],
+     "hand": "open"
+    },
+    "armR": {
+     "e": [
+      684,
+      980
+     ],
+     "h": [
+      624,
+      1100
+     ],
+     "hand": "open"
+    },
+    "sx": 1.07,
+    "sy": 0.9,
+    "bob": 30,
+    "eyes": "closed",
+    "brows": "angry",
+    "look": [
+     0.3,
+     0.2
+    ],
+    "tilt": 0,
+    "lean": 0,
+    "restMouth": "X"
+   },
+   "shock": {
+    "armsFront": true,
+    "armL": {
+     "e": [
+      150,
+      690
+     ],
+     "h": [
+      300,
+      590
+     ],
+     "hand": "flat",
+     "dir": -0.95
+    },
+    "armR": {
+     "e": [
+      874,
+      690
+     ],
+     "h": [
+      724,
+      590
+     ],
+     "hand": "flat",
+     "dir": -2.19
+    },
+    "sx": 0.94,
+    "sy": 1.1,
+    "bob": -48,
+    "eyes": "pin",
+    "eyeScale": 1.55,
+    "brows": "up",
+    "browRaise": 1.2,
+    "shock": 1,
+    "look": [
+     0,
+     0
+    ],
+    "tilt": 0,
+    "lean": 0,
+    "glassesUp": 1,
+    "hairUp": 0,
+    "mouthScale": 1.45,
+    "restMouth": "OO"
+   },
+   "shockLean": {
+    "use": "shock",
+    "lean": 0.07,
+    "headDx": 16,
+    "look": [
+     1,
+     0
+    ],
+    "sx": 1,
+    "sy": 1.03,
+    "bob": -24,
+    "shock": 0.7,
+    "eyeScale": 1.35,
+    "glassesUp": 0.55,
+    "hairUp": 0,
+    "mouthScale": 1.3
+   },
+   "shockHold": {
+    "use": "shock",
+    "lean": 0.06,
+    "headDx": 14,
+    "look": [
+     1,
+     -0.2
+    ],
+    "eyes": "wide",
+    "eyeScale": 1.15,
+    "sx": 1,
+    "sy": 1,
+    "bob": -12,
+    "shock": 0,
+    "glassesUp": 0,
+    "hairUp": 0,
+    "mouthScale": 1.1,
+    "restMouth": "O"
+   },
+   "deflate": {
+    "armL": {
+     "e": [
+      330,
+      1000
+     ],
+     "h": [
+      372,
+      1150
+     ],
+     "hand": "open"
+    },
+    "armR": {
+     "e": [
+      694,
+      1000
+     ],
+     "h": [
+      652,
+      1150
+     ],
+     "hand": "open"
+    },
+    "armsFront": false,
+    "sx": 1.04,
+    "sy": 0.95,
+    "bob": 14,
+    "eyes": "half",
+    "brows": "worried",
+    "browRaise": 0,
+    "eyeScale": 1,
+    "lean": 0,
+    "headDx": 0,
+    "look": [
+     0.6,
+     0.2
+    ],
+    "shock": 0,
+    "tilt": 0.04,
+    "glassesUp": 0,
+    "hairUp": 0,
+    "mouthScale": 1,
+    "restMouth": "frown"
+   },
+   "relief": {
+    "armL": {
+     "e": [
+      330,
+      1000
+     ],
+     "h": [
+      372,
+      1150
+     ],
+     "hand": "open"
+    },
+    "armR": {
+     "e": [
+      720,
+      1070
+     ],
+     "h": [
+      560,
+      930
+     ],
+     "hand": "flat",
+     "dir": -2.7
+    },
+    "eyes": "happy",
+    "brows": "up",
+    "browRaise": 0.35,
+    "tilt": -0.1,
+    "lean": -0.04,
+    "sx": 1.02,
+    "sy": 0.98,
+    "bob": 4,
+    "blush": 0.9,
+    "look": [
+     0,
+     0
+    ],
+    "headDx": 0,
+    "mouthScale": 1.2,
+    "restMouth": "bigSmile",
+    "sparkle": 1
+   },
+   "reliefSmile": {
+    "use": "relief",
+    "tilt": -0.05,
+    "bob": 0,
+    "sparkle": 0.7
+   },
+   "worried": {
+    "armL": {
+     "e": [
+      330,
+      1000
+     ],
+     "h": [
+      372,
+      1150
+     ],
+     "hand": "open"
+    },
+    "armR": {
+     "e": [
+      700,
+      1000
+     ],
+     "h": [
+      600,
+      860
+     ],
+     "hand": "fist"
+    },
+    "eyes": "open",
+    "brows": "worried",
+    "browRaise": 0.2,
+    "look": [
+     0.7,
+     0.1
+    ],
+    "tilt": 0.05,
+    "lean": 0.02,
+    "sx": 1,
+    "sy": 1,
+    "bob": 0,
+    "shock": 0,
+    "headDx": 6,
+    "blush": 0,
+    "armsFront": false
+   },
+   "point": {
+    "armL": {
+     "e": [
+      330,
+      1000
+     ],
+     "h": [
+      372,
+      1150
+     ],
+     "hand": "open"
+    },
+    "armR": {
+     "e": [
+      780,
+      880
+     ],
+     "h": [
+      880,
+      760
+     ],
+     "hand": "point",
+     "dir": -0.7
+    },
+    "eyes": "wide",
+    "eyeScale": 1.1,
+    "brows": "up",
+    "browRaise": 0.6,
+    "look": [
+     1,
+     -0.1
+    ],
+    "tilt": -0.03,
+    "lean": 0.03,
+    "sx": 1,
+    "sy": 1,
+    "bob": -8,
+    "shock": 0.3,
+    "headDx": 8,
+    "blush": 0,
+    "armsFront": false
+   },
+   "lookLeft": {
+    "use": "readScreen",
+    "eyes": "side",
+    "look": [
+     -1,
+     0.1
+    ],
+    "browL": 0.25
+   },
+   "lookRight": {
+    "use": "readScreen",
+    "eyes": "side",
+    "look": [
+     1,
+     0.1
+    ],
+    "browL": 0.25
+   },
+   "browUp": {
+    "use": "readScreen",
+    "browL": 1.0,
+    "eyes": "open",
+    "look": [
+     0.2,
+     0
+    ],
+    "tilt": 0.05
+   },
+   "browWorried": {
+    "use": "readScreen",
+    "brows": "worried",
+    "restMouth": "frown",
+    "tilt": -0.04
+   },
+   "sweatDrop": {
+    "use": "readScreen",
+    "sweat": 1,
+    "brows": "worried",
+    "eyes": "half",
+    "restMouth": "frown",
+    "tilt": -0.06
+   },
+   "deadpanShrug": {
+    "use": "readScreen",
+    "shrug": 1,
+    "eyes": "half",
+    "restMouth": "flat",
+    "browL": 0.35,
+    "tilt": 0.06
+   },
+   "facepalm": {
+    "use": "readScreen",
+    "armsFront": true,
+    "armR": {
+     "e": [
+      700,
+      640
+     ],
+     "h": [
+      430,
+      540
+     ],
+     "hand": "flat",
+     "dir": -2.5
+    },
+    "eyes": "closed",
+    "brows": "worried",
+    "restMouth": "frown",
+    "lean": 0.05,
+    "bob": 8
+   },
+   "leanIn": {
+    "use": "readScreen",
+    "lean": 0.09,
+    "headDx": 18,
+    "eyes": "open",
+    "browL": 0.5,
+    "tilt": 0.03
+   },
+   "pointAt": {
+    "use": "readScreen",
+    "armR": {
+     "e": [
+      850,
+      800
+     ],
+     "h": [
+      930,
+      660
+     ],
+     "hand": "point",
+     "dir": -0.7
+    },
+    "eyes": "half",
+    "look": [
+     0.7,
+     -0.1
+    ],
+    "browL": 0.8,
+    "restMouth": "flat"
+   },
+   "holdProp": {
+    "use": "readScreen",
+    "armL": {
+     "e": [
+      300,
+      980
+     ],
+     "h": [
+      380,
+      900
+     ],
+     "hand": "grip",
+     "prop": "papers",
+     "dir": 0.1
+    },
+    "eyes": "open",
+    "look": [
+     0.3,
+     -0.2
+    ]
+   },
+   "doubleTake": {
+    "use": "readScreen",
+    "sx": 1.08,
+    "sy": 0.92,
+    "eyes": "wide",
+    "brows": "up",
+    "browRaise": 0.9,
+    "headDx": -22,
+    "bob": -10
+   },
+   "sigh": {
+    "use": "readScreen",
+    "eyes": "closed",
+    "sy": 0.96,
+    "bob": 16,
+    "restMouth": "frown",
+    "brows": "worried"
+   },
+   "frozen": {
+    "use": "readScreen",
+    "eyes": "pin",
+    "eyeScale": 1.4,
+    "shock": 0.6,
+    "restMouth": "O",
+    "browRaise": 0.7
+   },
+   "nodYes": {
+    "use": "readScreen",
+    "tilt": 0.06,
+    "bob": -6,
+    "eyes": "happy",
+    "restMouth": "smile"
+   },
+   "shakeNo": {
+    "use": "readScreen",
+    "tilt": -0.07,
+    "headDx": -12,
+    "brows": "worried",
+    "restMouth": "flat"
+   },
+   "glare": {
+    "use": "readScreen",
+    "eyes": "half",
+    "brows": "angry",
+    "restMouth": "flat",
+    "lean": 0.04,
+    "tilt": -0.02
+   },
+   "sparkle": {
+    "use": "readScreen",
+    "sparkle": 1,
+    "eyes": "happy",
+    "restMouth": "bigSmile",
+    "blush": 0.5
+   },
+   "stepBack": {
+    "use": "readScreen",
+    "lean": -0.07,
+    "bob": -12,
+    "eyes": "wide",
+    "browRaise": 0.6,
+    "sx": 0.98,
+    "sy": 1.03
+   }
+  }
+ },
+ "gus": {
+  "about": "Recurring skit character. Big, bald, deadpan floor trader with a grey walrus moustache, braces and a coffee mug. Never hurries. Not a real person.",
+  "design": {
+   "headR": 228,
+   "headY": 452,
+   "skin": "#e3a47e",
+   "body": {
+    "top": 615,
+    "bot": 1352,
+    "w": 520,
+    "color": "#8eb0d8",
+    "style": "braces"
+   },
+   "hair": {
+    "style": "bald",
+    "color": "#b8b2a8"
+   },
+   "moustache": "#c4bdb2",
+   "legs": {
+    "top": 1320,
+    "foot": 1488,
+    "shoe": "#231c1a"
+   },
+   "eyeX": 0.3,
+   "eyeRx": 0.045,
+   "eyeRy": 0.055,
+   "browY": 0.2,
+   "browW": 0.055,
+   "armW": 2.7
+  },
+  "worldH": 1.78,
+  "light": {
+   "x": -0.75,
+   "y": 0.15,
+   "color": "#ffd27a",
+   "rim": 0.75,
+   "dark": 0.28
+  },
+  "talks": true,
+  "blink": {
+   "offset": 31
+  },
+  "breath": {
+   "rate": 2.4,
+   "amp": 4,
+   "phase": 1
+  },
+  "tint": 1,
+  "rest": "mugIdle",
+  "voice": {
+   "name": "Brian",
+   "id": "nPczCjzI2devNBz1zQrb",
+   "premade": true,
+   "tag": "[deadpan]",
+   "target": "a guide: about 0.65-0.86x the narrator",
+   "bandRatio": [
+    0.65,
+    0.86
+   ],
+   "measured": "100.8 Hz = 0.84x Roger with [deadpan], stability 0.6, untouched",
+   "settings": {
+    "stability": 0.6
+   },
+   "notes": "Deadpan. Short lines. Start his line with [deadpan]; without it he often reads ~120 Hz and brighter. If a take sounds wrong, re-roll the seed; never pitch-shift."
+  },
+  "poses": {
+   "mugIdle": {
+    "armL": {
+     "e": [
+      270,
+      1000
+     ],
+     "h": [
+      360,
+      930
+     ],
+     "prop": "mug",
+     "dir": 0.1
+    },
+    "armR": {
+     "e": [
+      790,
+      1000
+     ],
+     "h": [
+      740,
+      1180
+     ],
+     "hand": "open"
+    },
+    "eyes": "half",
+    "look": [
+     -0.4,
+     0.1
+    ],
+    "brows": "neutral",
+    "tilt": 0,
+    "shrug": 0,
+    "browRaise": 0,
+    "browL": 0,
+    "browR": 0,
+    "armsFront": false,
+    "sx": 1,
+    "sy": 1,
+    "bob": 0,
+    "restMouth": "X"
+   },
+   "mugLook": {
+    "use": "mugIdle",
+    "eyes": "side",
+    "look": [
+     -1,
+     0
+    ],
+    "tilt": 0.05,
+    "browR": 0.35
+   },
+   "mugUp": {
+    "use": "mugIdle",
+    "armL": {
+     "e": [
+      250,
+      940
+     ],
+     "h": [
+      350,
+      840
+     ],
+     "prop": "mug",
+     "dir": 0
+    },
+    "look": [
+     -0.8,
+     0
+    ],
+    "tilt": 0.03
+   },
+   "point": {
+    "use": "mugUp",
+    "armR": {
+     "e": [
+      860,
+      820
+     ],
+     "h": [
+      945,
+      690
+     ],
+     "hand": "point",
+     "dir": -0.75
+    },
+    "eyes": "half",
+    "look": [
+     0.6,
+     -0.2
+    ],
+    "tilt": -0.04,
+    "bob": -8,
+    "browL": 0.9,
+    "restMouth": "flat"
+   },
+   "shrug": {
+    "use": "mugUp",
+    "shrug": 1,
+    "armR": {
+     "e": [
+      890,
+      870
+     ],
+     "h": [
+      960,
+      760
+     ],
+     "hand": "open",
+     "dir": -0.9
+    },
+    "brows": "up",
+    "browRaise": 0.45,
+    "browL": 0.45,
+    "browR": 0,
+    "eyes": "half",
+    "look": [
+     -0.7,
+     0
+    ],
+    "tilt": 0.08,
+    "bob": -12,
+    "restMouth": "flat",
+    "mouthScale": 1.1
+   },
+   "sipStart": {
+    "use": "mugIdle",
+    "armsFront": true,
+    "armL": {
+     "e": [
+      240,
+      860
+     ],
+     "h": [
+      400,
+      700
+     ],
+     "prop": "mug",
+     "dir": -0.3
+    },
+    "look": [
+     0,
+     0
+    ],
+    "tilt": 0,
+    "browL": 0.2
+   },
+   "sip": {
+    "use": "mugIdle",
+    "armsFront": true,
+    "armL": {
+     "e": [
+      225,
+      800
+     ],
+     "h": [
+      430,
+      605
+     ],
+     "prop": "mug",
+     "dir": -0.5
+    },
+    "eyes": "closed",
+    "tilt": -0.08,
+    "look": [
+     0,
+     0
+    ],
+    "browL": 0,
+    "brows": "up",
+    "browRaise": 0.3
+   },
+   "mugDown": {
+    "use": "mugIdle",
+    "armL": {
+     "e": [
+      270,
+      1010
+     ],
+     "h": [
+      380,
+      1000
+     ],
+     "prop": "mug",
+     "dir": 0.2
+    },
+    "look": [
+     -0.9,
+     0.05
+    ],
+    "brows": "neutral",
+    "eyes": "open",
+    "tilt": 0.02
+   },
+   "lean": {
+    "use": "mugIdle",
+    "look": [
+     -1,
+     0.1
+    ],
+    "tilt": 0.07,
+    "brows": "up",
+    "browRaise": 0.3,
+    "eyes": "open"
+   },
+   "lookLeft": {
+    "use": "mugIdle",
+    "eyes": "side",
+    "look": [
+     -1,
+     0.1
+    ],
+    "browL": 0.3
+   },
+   "lookRight": {
+    "use": "mugIdle",
+    "eyes": "side",
+    "look": [
+     1,
+     0.1
+    ],
+    "browL": 0.3
+   },
+   "browUp": {
+    "use": "mugIdle",
+    "browR": 1.0,
+    "eyes": "open",
+    "look": [
+     -0.2,
+     0
+    ],
+    "tilt": 0.05
+   },
+   "browWorried": {
+    "use": "mugIdle",
+    "brows": "worried",
+    "restMouth": "frown",
+    "tilt": -0.04
+   },
+   "sweatDrop": {
+    "use": "mugIdle",
+    "sweat": 1,
+    "brows": "worried",
+    "eyes": "half",
+    "restMouth": "frown",
+    "tilt": -0.06
+   },
+   "deadpanShrug": {
+    "use": "mugIdle",
+    "shrug": 1,
+    "eyes": "half",
+    "restMouth": "flat",
+    "browL": 0.4,
+    "tilt": 0.07
+   },
+   "facepalm": {
+    "use": "mugIdle",
+    "armsFront": true,
+    "armR": {
+     "e": [
+      720,
+      650
+     ],
+     "h": [
+      440,
+      560
+     ],
+     "hand": "flat",
+     "dir": -2.4
+    },
+    "eyes": "closed",
+    "brows": "worried",
+    "restMouth": "frown",
+    "lean": 0.05,
+    "bob": 8
+   },
+   "leanIn": {
+    "use": "mugIdle",
+    "lean": 0.09,
+    "headDx": 16,
+    "eyes": "open",
+    "browL": 0.5,
+    "tilt": 0.03
+   },
+   "pointAt": {
+    "use": "mugIdle",
+    "armR": {
+     "e": [
+      870,
+      800
+     ],
+     "h": [
+      950,
+      660
+     ],
+     "hand": "point",
+     "dir": -0.7
+    },
+    "eyes": "half",
+    "look": [
+     0.7,
+     -0.1
+    ],
+    "browL": 0.85,
+    "restMouth": "flat"
+   },
+   "holdProp": {
+    "use": "mugIdle",
+    "armL": {
+     "e": [
+      260,
+      940
+     ],
+     "h": [
+      350,
+      860
+     ],
+     "hand": "grip",
+     "prop": "mug",
+     "dir": 0.05
+    },
+    "eyes": "open",
+    "look": [
+     -0.3,
+     -0.2
+    ]
+   },
+   "doubleTake": {
+    "use": "mugIdle",
+    "sx": 1.08,
+    "sy": 0.92,
+    "eyes": "wide",
+    "brows": "up",
+    "browRaise": 0.9,
+    "headDx": -20,
+    "bob": -10
+   },
+   "sigh": {
+    "use": "mugIdle",
+    "eyes": "closed",
+    "sy": 0.96,
+    "bob": 16,
+    "restMouth": "frown",
+    "brows": "worried"
+   },
+   "frozen": {
+    "use": "mugIdle",
+    "eyes": "pin",
+    "eyeScale": 1.35,
+    "shock": 0.6,
+    "restMouth": "O",
+    "browRaise": 0.7
+   },
+   "nodYes": {
+    "use": "mugIdle",
+    "tilt": 0.06,
+    "bob": -6,
+    "eyes": "happy",
+    "restMouth": "smile"
+   },
+   "shakeNo": {
+    "use": "mugIdle",
+    "tilt": -0.07,
+    "headDx": -12,
+    "brows": "worried",
+    "restMouth": "flat"
+   },
+   "glare": {
+    "use": "mugIdle",
+    "eyes": "half",
+    "brows": "angry",
+    "restMouth": "flat",
+    "lean": 0.04,
+    "tilt": -0.02
+   },
+   "sparkle": {
+    "use": "mugIdle",
+    "sparkle": 1,
+    "eyes": "happy",
+    "restMouth": "bigSmile",
+    "blush": 0.4
+   },
+   "stepBack": {
+    "use": "mugIdle",
+    "lean": -0.07,
+    "bob": -12,
+    "eyes": "wide",
+    "browRaise": 0.6,
+    "sx": 0.98,
+    "sy": 1.03
+   }
+  }
+ },
+ "tech": {
+  "about": "Anonymous worker seen only from behind (hoodie). Use for any unnamed real person whose actions matter: no face, no likeness.",
+  "design": {
+   "headR": 200,
+   "headY": 575,
+   "skin": "#e8b48c",
+   "body": {
+    "top": 715,
+    "bot": 1330,
+    "w": 430,
+    "color": "#5f6b4a",
+    "style": "hoodie"
+   },
+   "hair": {
+    "style": "back",
+    "color": "#3a2b22"
+   },
+   "back": true,
+   "legs": {
+    "top": 1300,
+    "foot": 1488,
+    "shoe": "#2a2524"
+   }
+  },
+  "worldH": 1.85,
+  "light": {
+   "x": -0.85,
+   "y": -0.3,
+   "color": "#ffb468",
+   "rim": 0.65,
+   "dark": 0.32
+  },
+  "breath": {
+   "rate": 2.2,
+   "amp": 3,
+   "phase": 0
+  },
+  "tint": 0.85,
+  "rest": "idle",
+  "poses": {
+   "idle": {
+    "armL": {
+     "e": [
+      330,
+      1020
+     ],
+     "h": [
+      370,
+      1180
+     ],
+     "hand": "open"
+    },
+    "armR": {
+     "e": [
+      700,
+      1020
+     ],
+     "h": [
+      660,
+      1180
+     ],
+     "hand": "open"
+    },
+    "tilt": 0,
+    "lean": 0,
+    "headDy": 0,
+    "bob": 0
+   },
+   "walk": {
+    "armL": {
+     "e": [
+      330,
+      1020
+     ],
+     "h": [
+      370,
+      1180
+     ],
+     "hand": "open"
+    },
+    "armR": {
+     "e": [
+      700,
+      1020
+     ],
+     "h": [
+      690,
+      1170
+     ],
+     "prop": "drive"
+    },
+    "tilt": 0,
+    "lean": 0,
+    "headDy": 0,
+    "bob": 0
+   },
+   "raise": {
+    "use": "walk",
+    "armR": {
+     "e": [
+      760,
+      900
+     ],
+     "h": [
+      790,
+      720
+     ],
+     "prop": "drive"
+    },
+    "tilt": -0.04,
+    "headDy": -8
+   },
+   "insert": {
+    "use": "walk",
+    "armR": {
+     "e": [
+      775,
+      840
+     ],
+     "h": [
+      835,
+      600
+     ],
+     "hand": "fist"
+    },
+    "tilt": -0.07,
+    "lean": 0.03,
+    "headDy": -10
+   },
+   "done": {
+    "use": "walk",
+    "armR": {
+     "e": [
+      720,
+      960
+     ],
+     "h": [
+      700,
+      1080
+     ],
+     "hand": "open"
+    },
+    "armL": {
+     "e": [
+      255,
+      1000
+     ],
+     "h": [
+      340,
+      1085
+     ],
+     "hand": "fist"
+    },
+    "tilt": 0.03,
+    "headDy": 0
+   },
+   "lookLeft": {
+    "use": "idle",
+    "eyes": "side",
+    "look": [
+     -1,
+     0.1
+    ],
+    "browL": 0.25
+   },
+   "lookRight": {
+    "use": "idle",
+    "eyes": "side",
+    "look": [
+     1,
+     0.1
+    ],
+    "browL": 0.25
+   },
+   "browUp": {
+    "use": "idle",
+    "browL": 1.0,
+    "eyes": "open",
+    "look": [
+     0.2,
+     0
+    ],
+    "tilt": 0.05
+   },
+   "browWorried": {
+    "use": "idle",
+    "brows": "worried",
+    "restMouth": "frown",
+    "tilt": -0.04
+   },
+   "sweatDrop": {
+    "use": "idle",
+    "sweat": 1,
+    "brows": "worried",
+    "eyes": "half",
+    "restMouth": "frown",
+    "tilt": -0.06
+   },
+   "deadpanShrug": {
+    "use": "idle",
+    "shrug": 1,
+    "eyes": "half",
+    "restMouth": "flat",
+    "browL": 0.35,
+    "tilt": 0.06
+   },
+   "facepalm": {
+    "use": "idle",
+    "armsFront": true,
+    "armR": {
+     "e": [
+      700,
+      640
+     ],
+     "h": [
+      430,
+      540
+     ],
+     "hand": "flat",
+     "dir": -2.5
+    },
+    "eyes": "closed",
+    "brows": "worried",
+    "restMouth": "frown"
+   },
+   "leanIn": {
+    "use": "idle",
+    "lean": 0.09,
+    "headDx": 18,
+    "eyes": "open",
+    "browL": 0.5,
+    "tilt": 0.03
+   },
+   "pointAt": {
+    "use": "idle",
+    "armR": {
+     "e": [
+      850,
+      800
+     ],
+     "h": [
+      930,
+      660
+     ],
+     "hand": "point",
+     "dir": -0.7
+    },
+    "eyes": "half",
+    "look": [
+     0.7,
+     -0.1
+    ]
+   },
+   "holdProp": {
+    "use": "idle",
+    "armL": {
+     "e": [
+      300,
+      980
+     ],
+     "h": [
+      380,
+      900
+     ],
+     "hand": "grip",
+     "prop": "drive",
+     "dir": 0.1
+    },
+    "eyes": "open"
+   },
+   "doubleTake": {
+    "use": "idle",
+    "sx": 1.08,
+    "sy": 0.92,
+    "eyes": "wide",
+    "brows": "up",
+    "browRaise": 0.9,
+    "headDx": -22,
+    "bob": -10
+   },
+   "sigh": {
+    "use": "idle",
+    "eyes": "closed",
+    "sy": 0.96,
+    "bob": 16,
+    "restMouth": "frown",
+    "brows": "worried"
+   },
+   "frozen": {
+    "use": "idle",
+    "eyes": "pin",
+    "eyeScale": 1.4,
+    "shock": 0.6,
+    "restMouth": "O",
+    "browRaise": 0.7
+   },
+   "nodYes": {
+    "use": "idle",
+    "tilt": 0.06,
+    "bob": -6,
+    "eyes": "happy",
+    "restMouth": "smile"
+   },
+   "shakeNo": {
+    "use": "idle",
+    "tilt": -0.07,
+    "headDx": -12,
+    "brows": "worried",
+    "restMouth": "flat"
+   },
+   "glare": {
+    "use": "idle",
+    "eyes": "half",
+    "brows": "angry",
+    "restMouth": "flat",
+    "lean": 0.04,
+    "tilt": -0.02
+   },
+   "sparkle": {
+    "use": "idle",
+    "sparkle": 1,
+    "eyes": "happy",
+    "restMouth": "bigSmile",
+    "blush": 0.5
+   },
+   "stepBack": {
+    "use": "idle",
+    "lean": -0.07,
+    "bob": -12,
+    "eyes": "wide",
+    "browRaise": 0.6,
+    "sx": 0.98,
+    "sy": 1.03
+   }
+  }
+ },
+ "bellGuy": {
+  "about": "Generic background trader facing camera (generated extra), used for crowd reactions such as the opening bell cheer.",
+  "design": {
+   "bgPerson": [
+    3,
+    true
+   ]
+  },
+  "worldH": 1.6,
+  "light": {
+   "x": 0.0,
+   "y": -1.0,
+   "color": "#ffd090",
+   "rim": 0.5,
+   "dark": 0.3
+  },
+  "happyMouth": "D",
+  "tint": 0.9,
+  "rest": "bgIdle",
+  "poses": {
+   "bgIdle": {
+    "armL": {
+     "e": [
+      330,
+      1000
+     ],
+     "h": [
+      370,
+      1150
+     ],
+     "hand": "open"
+    },
+    "armR": {
+     "e": [
+      694,
+      1000
+     ],
+     "h": [
+      654,
+      1150
+     ],
+     "hand": "open"
+    },
+    "eyes": "open",
+    "look": [
+     1,
+     -0.6
+    ],
+    "sy": 1,
+    "sx": 1,
+    "bob": 0,
+    "armsFront": false,
+    "tilt": 0.05
+   },
+   "bgAntic": {
+    "use": "bgIdle",
+    "sy": 0.93,
+    "sx": 1.04,
+    "bob": 18
+   },
+   "bgCheer": {
+    "use": "bgIdle",
+    "sy": 1.07,
+    "sx": 0.96,
+    "bob": -70,
+    "armsFront": true,
+    "armL": {
+     "e": [
+      280,
+      640
+     ],
+     "h": [
+      240,
+      390
+     ],
+     "hand": "open"
+    },
+    "armR": {
+     "e": [
+      744,
+      640
+     ],
+     "h": [
+      784,
+      390
+     ],
+     "hand": "open"
+    },
+    "eyes": "happy",
+    "tilt": 0
+   }
+  }
+ },
+ "narrator": {
+  "about": "Never on screen. One male American narrator, conversational.",
+  "offscreen": true,
+  "voice": {
+   "name": "Roger",
+   "id": "CwhRBWXzGAHq8TQ4Fs17",
+   "premade": true,
+   "target": "a guide: Roger's own natural range on statements, about 112-130 Hz (questions rise to ~160 Hz)",
+   "band": [
+    112,
+    130
+   ],
+   "measured": "124.8 / 117.8 / 113.2 Hz on statements, 161 Hz on the title question, 120.6 Hz over the assembled Knight open; pitch spread 5.0 st on the audition line (the liveliest of Liam 4.0, Eric 4.7, Will 4.4)",
+   "settings": {
+    "stability": 0.45
+   },
+   "notes": "Untagged: no delivery tag. Picked from one-line auditions by how natural he sounds (pitch movement and an ear check), not by a pitch target; he reads about 130-145 wpm, so cut words to fit. Stitch his lines in order (tts.py does it). The reference narrators measured 125-136 Hz; Roger sits a little lower and that is fine. Never pitch-shift or time-stretch him."
+  }
+ },
+ "_acting_presets": {
+  "count": 18,
+  "names": [
+   "browUp",
+   "browWorried",
+   "deadpanShrug",
+   "doubleTake",
+   "facepalm",
+   "frozen",
+   "glare",
+   "holdProp",
+   "leanIn",
+   "lookLeft",
+   "lookRight",
+   "nodYes",
+   "pointAt",
+   "shakeNo",
+   "sigh",
+   "sparkle",
+   "stepBack",
+   "sweatDrop"
+  ],
+  "note": "18 reusable acting presets per character, composable via 'use'; the director picks one per beat from the beat's own words (pipeline/4_shot_briefs.py ACT_CUES)."
+ },
+ "obj_radium": {
+  "about": "Radium, cast as an object: a logo with the rig's face. Not a likeness.",
+  "design": {
+   "object": "logo",
+   "headR": 165,
+   "headY": 560,
+   "body": {
+    "top": 355,
+    "bot": 1500,
+    "w": 360,
+    "color": "#8c8579"
+   },
+   "sign": "Radium"
+  },
+  "worldH": 1.66,
+  "light": {
+   "x": 0.75,
+   "y": 0.15,
+   "color": "#ffd9a0",
+   "rim": 0.9,
+   "dark": 0.14
+  },
+  "talks": false,
+  "blink": {
+   "offset": 0
+  },
+  "breath": {
+   "rate": 2.0,
+   "amp": 3,
+   "phase": 0
+  },
+  "tint": 1,
+  "rest": "idle",
+  "poses": {
+   "idle": {
+    "eyes": "wide",
+    "brows": "neutral",
+    "mouth": "X"
+   },
+   "listen": {
+    "eyes": "wide",
+    "brows": "up",
+    "mouth": "X"
+   },
+   "pleased": {
+    "eyes": "happy",
+    "brows": "up",
+    "mouth": "bigSmile"
+   },
+   "worried": {
+    "eyes": "wide",
+    "brows": "worried",
+    "mouth": "frown"
+   },
+   "angry": {
+    "eyes": "wide",
+    "brows": "angry",
+    "mouth": "flat"
+   },
+   "shocked": {
+    "eyes": "pin",
+    "brows": "up",
+    "mouth": "OO"
+   }
+  }
+ },
+ "obj_one": {
+  "about": "One, cast as an object: a coin with the rig's face. Not a likeness.",
+  "design": {
+   "object": "coin",
+   "headR": 165,
+   "headY": 974,
+   "body": {
+    "top": 355,
+    "bot": 1500,
+    "w": 360,
+    "color": "#8c8579"
+   },
+   "sign": "One"
+  },
+  "worldH": 1.66,
+  "light": {
+   "x": 0.75,
+   "y": 0.15,
+   "color": "#ffd9a0",
+   "rim": 0.9,
+   "dark": 0.14
+  },
+  "talks": false,
+  "blink": {
+   "offset": 17
+  },
+  "breath": {
+   "rate": 2.0,
+   "amp": 3,
+   "phase": 5
+  },
+  "tint": 1,
+  "rest": "idle",
+  "poses": {
+   "idle": {
+    "eyes": "wide",
+    "brows": "neutral",
+    "mouth": "X"
+   },
+   "listen": {
+    "eyes": "wide",
+    "brows": "up",
+    "mouth": "X"
+   },
+   "pleased": {
+    "eyes": "happy",
+    "brows": "up",
+    "mouth": "bigSmile"
+   },
+   "worried": {
+    "eyes": "wide",
+    "brows": "worried",
+    "mouth": "frown"
+   },
+   "angry": {
+    "eyes": "wide",
+    "brows": "angry",
+    "mouth": "flat"
+   },
+   "shocked": {
+    "eyes": "pin",
+    "brows": "up",
+    "mouth": "OO"
+   }
+  }
+ },
+ "worker1": {
+  "about": "A worker the engine generated for this topic from the narration's own words. No likeness of a real person.",
+  "design": {
+   "headR": 210,
+   "headY": 560,
+   "skin": "#c98f60",
+   "body": {
+    "top": 705,
+    "bot": 1318,
+    "w": 424,
+    "color": "#5e6949",
+    "style": "hoodie"
+   },
+   "hair": {
+    "style": "short",
+    "color": "#33261f"
+   },
+   "legs": {
+    "top": 1290,
+    "foot": 1488,
+    "shoe": "#3a2a26"
+   },
+   "eyeX": 0.31,
+   "browY": 0.36,
+   "armW": 2.7,
+   "hat": {
+    "style": "hardhat",
+    "color": "#e0a92e"
+   },
+   "moustache": "#2b221c"
+  },
+  "worldH": 1.76,
+  "light": {
+   "x": 0.75,
+   "y": 0.15,
+   "color": "#ffd9a0",
+   "rim": 0.9,
+   "dark": 0.14
+  },
+  "talks": false,
+  "blink": {
+   "offset": 18
+  },
+  "breath": {
+   "rate": 2.4000000000000004,
+   "amp": 4,
+   "phase": 2
+  },
+  "tint": 1,
+  "rest": "idle",
+  "poses": {
+   "idle": {
+    "armL": {
+     "e": [
+      330,
+      1020
+     ],
+     "h": [
+      372,
+      1180
+     ],
+     "hand": "open"
+    },
+    "armR": {
+     "e": [
+      700,
+      1020
+     ],
+     "h": [
+      658,
+      1180
+     ],
+     "hand": "open"
+    },
+    "tilt": 0.0,
+    "lean": 0.0,
+    "headDy": 0,
+    "bob": 0,
+    "eyes": "open"
+   },
+   "listen": {
+    "use": "idle",
+    "tilt": -0.05,
+    "headDx": 26,
+    "eyes": "open"
+   },
+   "lookUp": {
+    "use": "idle",
+    "tilt": -0.08,
+    "headDy": -10,
+    "look": [
+     0.3,
+     -1
+    ]
+   },
+   "point": {
+    "use": "idle",
+    "armR": {
+     "e": [
+      735,
+      900
+     ],
+     "h": [
+      830,
+      690
+     ],
+     "hand": "open"
+    },
+    "tilt": -0.05
+   },
+   "work": {
+    "use": "idle",
+    "lean": 0.07,
+    "armL": {
+     "e": [
+      345,
+      900
+     ],
+     "h": [
+      430,
+      1000
+     ],
+     "hand": "grip"
+    },
+    "armR": {
+     "e": [
+      690,
+      900
+     ],
+     "h": [
+      600,
+      1000
+     ],
+     "hand": "grip"
+    },
+    "tilt": 0.06
+   }
+  }
+ },
+ "worker2": {
+  "about": "A worker the engine generated for this topic from the narration's own words. No likeness of a real person.",
+  "design": {
+   "headR": 200,
+   "headY": 572,
+   "skin": "#b07a4c",
+   "body": {
+    "top": 705,
+    "bot": 1318,
+    "w": 434,
+    "color": "#5f6b4a",
+    "style": "hoodie"
+   },
+   "hair": {
+    "style": "short",
+    "color": "#33261f"
+   },
+   "legs": {
+    "top": 1290,
+    "foot": 1488,
+    "shoe": "#3a2a26"
+   },
+   "eyeX": 0.31,
+   "browY": 0.36,
+   "armW": 2.7,
+   "hat": {
+    "style": "hardhat",
+    "color": "#e0a92e"
+   }
+  },
+  "worldH": 1.72,
+  "light": {
+   "x": 0.75,
+   "y": 0.15,
+   "color": "#ffd9a0",
+   "rim": 0.9,
+   "dark": 0.14
+  },
+  "talks": false,
+  "blink": {
+   "offset": 27
+  },
+  "breath": {
+   "rate": 2.3000000000000003,
+   "amp": 4,
+   "phase": 3
+  },
+  "tint": 1,
+  "rest": "idle",
+  "poses": {
+   "idle": {
+    "armL": {
+     "e": [
+      330,
+      1020
+     ],
+     "h": [
+      372,
+      1180
+     ],
+     "hand": "open"
+    },
+    "armR": {
+     "e": [
+      700,
+      1020
+     ],
+     "h": [
+      658,
+      1180
+     ],
+     "hand": "open"
+    },
+    "tilt": 0.0,
+    "lean": 0.0,
+    "headDy": 0,
+    "bob": 0,
+    "eyes": "open"
+   },
+   "listen": {
+    "use": "idle",
+    "tilt": -0.05,
+    "headDx": 26,
+    "eyes": "open"
+   },
+   "lookUp": {
+    "use": "idle",
+    "tilt": -0.08,
+    "headDy": -10,
+    "look": [
+     0.3,
+     -1
+    ]
+   },
+   "point": {
+    "use": "idle",
+    "armR": {
+     "e": [
+      735,
+      900
+     ],
+     "h": [
+      830,
+      690
+     ],
+     "hand": "open"
+    },
+    "tilt": -0.05
+   },
+   "work": {
+    "use": "idle",
+    "lean": 0.07,
+    "armL": {
+     "e": [
+      345,
+      900
+     ],
+     "h": [
+      430,
+      1000
+     ],
+     "hand": "grip"
+    },
+    "armR": {
+     "e": [
+      690,
+      900
+     ],
+     "h": [
+      600,
+      1000
+     ],
+     "hand": "grip"
+    },
+    "tilt": 0.06
+   }
+  }
+ }
+}

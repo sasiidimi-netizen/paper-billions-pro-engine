@@ -1,0 +1,150 @@
+{
+ "title": "The Radium Girls",
+ "fps": 30,
+ "size": [
+  1280,
+  720
+ ],
+ "output": "film.mp4",
+ "cast": "cast.json",
+ "grade": {
+  "sat": 1.34,
+  "satClose": 1.44,
+  "vig": 0.38,
+  "warm": 0.04
+ },
+ "sets": {
+  "city": {},
+  "desk": {
+   "cast": {
+    "obj_radium": {
+     "pos": [
+      0.7,
+      0,
+      0.3
+     ],
+     "rotY": -0.14,
+     "worldH": 1.52
+    },
+    "worker1": {
+     "pos": [
+      -0.54,
+      0.0,
+      -4.12
+     ],
+     "rotY": -0.14,
+     "worldH": 1.76
+    }
+   }
+  },
+  "metaphor_papertower": {
+   "cast": {
+    "obj_radium": {
+     "pos": [
+      -2.6,
+      0.0,
+      3.23
+     ],
+     "rotY": 0.22
+    },
+    "worker1": {
+     "pos": [
+      -4.16,
+      0.0,
+      2.83
+     ],
+     "rotY": 0.14,
+     "worldH": 1.76
+    }
+   }
+  },
+  "boardroom": {
+   "cast": {
+    "obj_radium": {
+     "pos": [
+      -1.75,
+      0,
+      1.15
+     ],
+     "rotY": 0.14,
+     "worldH": 1.62
+    },
+    "worker1": {
+     "pos": [
+      1.0,
+      0.0,
+      -0.3
+     ],
+     "rotY": 0.14,
+     "worldH": 1.76
+    }
+   }
+  },
+  "map_room": {
+   "cast": {
+    "obj_radium": {
+     "pos": [
+      -1.35,
+      0,
+      0.7
+     ],
+     "rotY": 0.14,
+     "worldH": 1.78
+    },
+    "worker1": {
+     "pos": [
+      -0.47,
+      0.0,
+      -0.64
+     ],
+     "rotY": -0.14,
+     "worldH": 1.76
+    }
+   }
+  },
+  "den": {
+   "cast": {
+    "obj_radium": {
+     "pos": [
+      -1.4,
+      0,
+      -0.55
+     ],
+     "rotY": 0.14,
+     "worldH": 1.62
+    },
+    "worker1": {
+     "pos": [
+      0.98,
+      0.0,
+      -1.46
+     ],
+     "rotY": 0.14,
+     "worldH": 1.76
+    }
+   }
+  },
+  "stage": {
+   "cast": {
+    "obj_radium": {
+     "pos": [
+      -1.6,
+      0,
+      -0.4
+     ],
+     "rotY": 0.14,
+     "worldH": 1.62
+    },
+    "worker1": {
+     "pos": [
+      -1.25,
+      0.0,
+      -1.55
+     ],
+     "rotY": -0.14,
+     "worldH": 1.76
+    }
+   }
+  }
+ }
+}

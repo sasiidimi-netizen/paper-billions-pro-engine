@@ -1,0 +1,547 @@
+[
+ {
+  "id": "a1b0",
+  "kind": "narration",
+  "voice": "narrator",
+  "start_ms": 0,
+  "end_ms": 6336,
+  "text": "In Radium Dial, the radium girls is about to become the most expensive thing anyone has ever held.",
+  "prosody": "cold_open",
+  "on_screen": {
+   "stage": "Stage25D",
+   "props": [
+    {
+     "kind": "ScaleProp",
+     "position": "center"
+    }
+   ],
+   "overlay": null,
+   "camera": "push_in",
+   "transition": "cut"
+  },
+  "card": ""
+ },
+ {
+  "id": "a1b1",
+  "kind": "black_card",
+  "start_ms": 6476,
+  "end_ms": 7376,
+  "text": "the number stopped being real"
+ },
+ {
+  "id": "a1b2",
+  "kind": "dialogue",
+  "voice": "CHAR_EVERYMAN",
+  "start_ms": 8276,
+  "end_ms": 10148,
+  "text": "And then what?",
+  "prosody": "standard",
+  "on_screen": {
+   "stage": "Stage25D",
+   "props": [
+    {
+     "kind": "ChartTrack",
+     "position": "center",
+     "series": [
+      3,
+      5,
+      8,
+      12,
+      19,
+      28,
+      41,
+      63,
+      88,
+      71,
+      44,
+      22
+     ]
+    }
+   ],
+   "overlay": null,
+   "camera": "pull_back",
+   "transition": "cut"
+  },
+  "card": ""
+ },
+ {
+  "id": "a1b3",
+  "kind": "narration",
+  "voice": "narrator",
+  "start_ms": 10408,
+  "end_ms": 16528,
+  "text": "This is not a story about greed. It is a story about a number everyone agreed to believe.",
+  "prosody": "cold_open",
+  "on_screen": {
+   "stage": "Stage25D",
+   "props": [
+    {
+     "kind": "ScaleProp",
+     "position": "center"
+    }
+   ],
+   "overlay": null,
+   "camera": "push_in",
+   "transition": "cut"
+  },
+  "card": ""
+ },
+ {
+  "id": "a1b4",
+  "kind": "dialogue",
+  "voice": "CHAR_AUTHORITY",
+  "start_ms": 16728,
+  "end_ms": 18720,
+  "text": "Then we hold.",
+  "prosody": "standard",
+  "on_screen": {
+   "stage": "Stage25D",
+   "props": [
+    {
+     "kind": "GaugeProp",
+     "position": "right"
+    }
+   ],
+   "overlay": null,
+   "camera": "static",
+   "transition": "cut"
+  },
+  "card": ""
+ },
+ {
+  "id": "a2b0",
+  "kind": "narration",
+  "voice": "narrator",
+  "start_ms": 18980,
+  "end_ms": 22124,
+  "text": "Start with what the radium girls actually was.",
+  "prosody": "standard",
+  "on_screen": {
+   "stage": "Stage25D",
+   "props": [
+    {
+     "kind": "GaugeProp",
+     "position": "right"
+    }
+   ],
+   "overlay": null,
+   "camera": "push_in",
+   "transition": "cut"
+  },
+  "card": ""
+ },
+ {
+  "id": "a2b1",
+  "kind": "narration",
+  "voice": "narrator",
+  "start_ms": 22244,
+  "end_ms": 33164,
+  "text": "Employees at Radium Dial began showing signs of radium poisoning in 1926 and 1927 and were unaware of the hearings and trials in New Jersey.",
+  "prosody": "standard",
+  "on_screen": {
+   "stage": "Stage25D",
+   "props": [
+    {
+     "kind": "ReceiptMachine",
+     "position": "right"
+    }
+   ],
+   "overlay": null,
+   "camera": "static",
+   "transition": "cut"
+  },
+  "card": ""
+ },
+ {
+  "id": "a2b2",
+  "kind": "dialogue",
+  "voice": "CHAR_AUTHORITY",
+  "start_ms": 33344,
+  "end_ms": 35336,
+  "text": "Then we hold.",
+  "prosody": "standard",
+  "on_screen": {
+   "stage": "Stage25D",
+   "props": [
+    {
+     "kind": "ChartTrack",
+     "position": "center",
+     "series": [
+      3,
+      5,
+      8,
+      12,
+      19,
+      28,
+      41,
+      63,
+      88,
+      71,
+      44,
+      22
+     ]
+    }
+   ],
+   "overlay": null,
+   "camera": "pull_back",
+   "transition": "cut"
+  },
+  "card": ""
+ },
+ {
+  "id": "a2b3",
+  "kind": "narration",
+  "voice": "narrator",
+  "start_ms": 35596,
+  "end_ms": 44476,
+  "text": "A company is a machine that turns confidence into payroll. When the confidence stops, the machine does not slow down. It stops.",
+  "prosody": "standard",
+  "on_screen": {
+   "stage": "Stage25D",
+   "props": [
+    {
+     "kind": "ScaleProp",
+     "position": "center"
+    }
+   ],
+   "overlay": null,
+   "camera": "push_in",
+   "transition": "cut"
+  },
+  "card": ""
+ },
+ {
+  "id": "a2b4",
+  "kind": "black_card",
+  "start_ms": 44676,
+  "end_ms": 45576,
+  "text": "the price stopped describing the thing"
+ },
+ {
+  "id": "a3b0",
+  "kind": "narration",
+  "voice": "narrator",
+  "start_ms": 46226,
+  "end_ms": 53258,
+  "text": "Then three things happened at once. Money got cheap. Stories got better. And nobody asked to see the thing itself.",
+  "prosody": "fast_list",
+  "on_screen": {
+   "stage": "Stage25D",
+   "props": [
+    {
+     "kind": "ReceiptMachine",
+     "position": "right"
+    }
+   ],
+   "overlay": null,
+   "camera": "push_in",
+   "transition": "cut"
+  },
+  "card": ""
+ },
+ {
+  "id": "a3b1",
+  "kind": "narration",
+  "voice": "narrator",
+  "start_ms": 53418,
+  "end_ms": 65250,
+  "text": "Mabel Williams, who died on July 23, 2015 at age 104, was among the last surviving Radium Girls, having worked as a painter at Radium Dial.",
+  "prosody": "standard",
+  "on_screen": {
+   "stage": "Stage25D",
+   "props": [
+    {
+     "kind": "ReceiptMachine",
+     "position": "right"
+    }
+   ],
+   "overlay": null,
+   "camera": "static",
+   "transition": "cut"
+  },
+  "card": ""
+ },
+ {
+  "id": "a3b2",
+  "kind": "dialogue",
+  "voice": "CHAR_AUTHORITY",
+  "start_ms": 65430,
+  "end_ms": 67398,
+  "text": "Not possible.",
+  "prosody": "standard",
+  "on_screen": {
+   "stage": "Stage25D",
+   "props": [
+    {
+     "kind": "ChartTrack",
+     "position": "center",
+     "series": [
+      3,
+      5,
+      8,
+      12,
+      19,
+      28,
+      41,
+      63,
+      88,
+      71,
+      44,
+      22
+     ]
+    }
+   ],
+   "overlay": null,
+   "camera": "pull_back",
+   "transition": "cut"
+  },
+  "card": ""
+ },
+ {
+  "id": "a3b3",
+  "kind": "narration",
+  "voice": "narrator",
+  "start_ms": 67658,
+  "end_ms": 72554,
+  "text": "The price stopped describing the object. It started describing the queue.",
+  "prosody": "reveal",
+  "on_screen": {
+   "stage": "Stage25D",
+   "props": [
+    {
+     "kind": "ChartTrack",
+     "position": "center",
+     "series": [
+      4,
+      6,
+      9,
+      14,
+      22,
+      35,
+      58,
+      91,
+      120,
+      96,
+      61,
+      33
+     ]
+    }
+   ],
+   "overlay": null,
+   "camera": "push_in",
+   "transition": "cut"
+  },
+  "card": ""
+ },
+ {
+  "id": "a4b0",
+  "kind": "narration",
+  "voice": "narrator",
+  "start_ms": 72774,
+  "end_ms": 81462,
+  "text": "Escalation looks calm from the outside. Inside, every single person is doing the same arithmetic and hoping someone else is wrong.",
+  "prosody": "standard",
+  "on_screen": {
+   "stage": "Stage25D",
+   "props": [
+    {
+     "kind": "GaugeProp",
+     "position": "right"
+    }
+   ],
+   "overlay": null,
+   "camera": "push_in",
+   "transition": "cut"
+  },
+  "card": ""
+ },
+ {
+  "id": "a4b1",
+  "kind": "narration",
+  "voice": "narrator",
+  "start_ms": 81622,
+  "end_ms": 93358,
+  "text": "This information was used in 1941 by the National Bureau of Standards to establish a tolerance level for radium at 0.1 \u03bcCi (3.7 kBq).",
+  "prosody": "standard",
+  "on_screen": {
+   "stage": "Stage25D",
+   "props": [
+    {
+     "kind": "ReceiptMachine",
+     "position": "right"
+    }
+   ],
+   "overlay": null,
+   "camera": "static",
+   "transition": "cut"
+  },
+  "card": ""
+ },
+ {
+  "id": "a4b2",
+  "kind": "dialogue",
+  "voice": "CHAR_AUTHORITY",
+  "start_ms": 93538,
+  "end_ms": 95530,
+  "text": "Then we hold.",
+  "prosody": "standard",
+  "on_screen": {
+   "stage": "Stage25D",
+   "props": [
+    {
+     "kind": "ChartTrack",
+     "position": "center",
+     "series": [
+      3,
+      5,
+      8,
+      12,
+      19,
+      28,
+      41,
+      63,
+      88,
+      71,
+      44,
+      22
+     ]
+    }
+   ],
+   "overlay": null,
+   "camera": "pull_back",
+   "transition": "cut"
+  },
+  "card": ""
+ },
+ {
+  "id": "a4b3",
+  "kind": "narration",
+  "voice": "narrator",
+  "start_ms": 95790,
+  "end_ms": 101838,
+  "text": "One seller. That is all it takes. One seller who wants money more than the story.",
+  "prosody": "reveal",
+  "on_screen": {
+   "stage": "Stage25D",
+   "props": [
+    {
+     "kind": "ScaleProp",
+     "position": "center"
+    }
+   ],
+   "overlay": null,
+   "camera": "push_in",
+   "transition": "cut"
+  },
+  "card": ""
+ },
+ {
+  "id": "a5b0",
+  "kind": "narration",
+  "voice": "narrator",
+  "start_ms": 102078,
+  "end_ms": 105438,
+  "text": "And when it broke, it did not break slowly.",
+  "prosody": "payoff",
+  "on_screen": {
+   "stage": "Stage25D",
+   "props": [
+    {
+     "kind": "DestructibleBeam",
+     "position": "center"
+    }
+   ],
+   "overlay": null,
+   "camera": "push_in",
+   "transition": "cut"
+  },
+  "card": ""
+ },
+ {
+  "id": "a5b1",
+  "kind": "narration",
+  "voice": "narrator",
+  "start_ms": 105598,
+  "end_ms": 113638,
+  "text": "By 1927, more than 50 of the female factory workers had died from radium poisoning caused by the paint used.",
+  "prosody": "standard",
+  "on_screen": {
+   "stage": "Stage25D",
+   "props": [
+    {
+     "kind": "ScaleProp",
+     "position": "center"
+    }
+   ],
+   "overlay": null,
+   "camera": "static",
+   "transition": "cut"
+  },
+  "card": ""
+ },
+ {
+  "id": "a5b2",
+  "kind": "black_card",
+  "start_ms": 113818,
+  "end_ms": 114718,
+  "text": "the number was never real"
+ },
+ {
+  "id": "a5b3",
+  "kind": "narration",
+  "voice": "narrator",
+  "start_ms": 115418,
+  "end_ms": 120194,
+  "text": "the radium girls did not disappear. Only the price did.",
+  "prosody": "payoff",
+  "on_screen": {
+   "stage": "Stage25D",
+   "props": [
+    {
+     "kind": "ChartTrack",
+     "position": "center",
+     "series": [
+      4,
+      6,
+      9,
+      14,
+      22,
+      35,
+      58,
+      91,
+      120,
+      96,
+      61,
+      33
+     ]
+    }
+   ],
+   "overlay": null,
+   "camera": "push_in",
+   "transition": "cut"
+  },
+  "card": ""
+ },
+ {
+  "id": "a5b4",
+  "kind": "dialogue",
+  "voice": "CHAR_EVERYMAN",
+  "start_ms": 120494,
+  "end_ms": 122462,
+  "text": "Wait. Say that again.",
+  "prosody": "standard",
+  "on_screen": {
+   "stage": "Stage3DTrack",
+   "props": [
+    {
+     "kind": "GaugeProp",
+     "position": "right"
+    }
+   ],
+   "overlay": null,
+   "camera": "static",
+   "transition": "cut"
+  },
+  "card": ""
+ }
+]

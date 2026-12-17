@@ -195,7 +195,7 @@ async function main() {
       }
       const xs = cs.map((v) => v.x);
       const insideX = (Math.min(Math.max(...xs), 1) - Math.max(Math.min(...xs), -1)) / Math.max(1e-6, Math.max(...xs) - Math.min(...xs));
-      return insideX < 0.6;
+      return insideX < 0.92;      // the same rule the framing check uses: the whole body in frame
     };
     const buried = (card, at) => {
       if (mostlyOut(card, at)) return true;
@@ -327,6 +327,86 @@ async function main() {
     whip.uniforms.amt.value = wamt;
     camera.zoom = m.push ? Math.pow(1 + m.push, t) : 1;
     camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  }
+
+  // ---- the framing repair, where the truth is. The brief solver fits a body from a model of the card; the
+  // picture measures the card itself. A set that offsets or scales its cast makes the two disagree, and the
+  // figure lands half out of frame with every check upstream still green. The repair slides the shot's camera
+  // toward the body first, because a slide keeps the room's painted width, and only opens the lens when a slide
+  // cannot do it: pulling back on a room whose backdrop is one window reveals its edge as a black wedge.
+  {
+    const fixed = [];
+    for (const sh of TL.shots) {
+      if (sh.type || !sh.cam) continue;
+      const S = sets[sh.set]; if (!S || !S.cards) continue;
+      const hide = new Set(sh.hide || []);
+      const figs = Object.entries(S.cards).filter(([cid, c]) => !hide.has(cid) && c.mesh);
+      if (!figs.length) continue;
+      const measure = () => {
+        // worst room to the nearest edge, plus the NDC offset of the figure that has the least of it
+        let worst = 1, cx = 0, cy = 0, d = 0, id = null;
+        for (const [cid, c] of figs) {
+          c.face(camera);
+          // the billboard turn is a rotation on the mesh: without refreshing the world matrix the box below is
+          // measured from the previous camera's angle, and the fit is solved against a figure that is not there
+          c.group.updateMatrixWorld(true);
+          const bb = new THREE.Box3().setFromObject(c.mesh);
+          const xs = [], ys = [];
+          for (let i = 0; i < 8; i++) {
+            const v = new THREE.Vector3(i & 1 ? bb.max.x : bb.min.x, i & 2 ? bb.max.y : bb.min.y,
+                                        i & 4 ? bb.max.z : bb.min.z).project(camera);
+            xs.push(v.x); ys.push(v.y);
+          }
+          const m = Math.min(Math.min(...xs) + 1, 1 - Math.max(...xs), Math.min(...ys) + 1, 1 - Math.max(...ys));
+          if (m < worst) {
+            worst = m; id = cid;
+            cx = (Math.min(...xs) + Math.max(...xs)) / 2; cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+            const p = new THREE.Vector3(); c.group.getWorldPosition(p);
+            d = p.distanceTo(camera.position);
+          }
+        }
+        return { worst, cx, cy, d, id };
+      };
+      const sample = () => {
+        let worst = 1, best = null;
+        for (const u of [0, 0.5, 1]) {
+          placeCamera(sh, (sh.end - sh.start) * u, Math.round(sh.f0 + (sh.f1 - sh.f0) * u));
+          const r = measure();
+          if (r.worst < worst) { worst = r.worst; best = r; }
+        }
+        return { ...(best || {}), worst };
+      };
+      const right = new THREE.Vector3(), up = new THREE.Vector3(), fwd = new THREE.Vector3();
+      let steps = 0, opened = 0;
+      // phase one: give the lens room, a little back and a little wider each step, until every body is whole
+      for (; steps < 18; steps++) {
+        const r = sample();
+        if (r.worst >= 0.055) break;
+        const c = sh.cam, pull = 0.10;
+        c.pos = [c.pos[0] + (c.pos[0] - c.look[0]) * pull, c.pos[1] + (c.pos[1] - c.look[1]) * pull,
+                 c.pos[2] + (c.pos[2] - c.look[2]) * pull];
+        c.fov = Math.min(74, c.fov + 1.5);
+        opened++;
+      }
+      // phase two: with the body whole, slide the lens back toward it so the room keeps its centre, never at the
+      // cost of the fit it just bought
+      for (let k = 0; k < 5; k++) {
+        const r = sample();
+        if (Math.abs(r.cx) < 0.05) break;
+        const c = sh.cam, tanY = Math.tan(c.fov * Math.PI / 360), aspect = W / H;
+        camera.matrixWorld.extractBasis(right, up, fwd);
+        const sx = r.cx * r.d * tanY * aspect * 0.5;
+        const move = right.clone().multiplyScalar(sx);
+        const tryPos = [c.pos[0] + move.x, c.pos[1], c.pos[2] + move.z];
+        const tryLook = [c.look[0] + move.x, c.look[1], c.look[2] + move.z];
+        const keep = [c.pos, c.look];
+        c.pos = tryPos; c.look = tryLook;
+        if (sample().worst < 0.055) { c.pos = keep[0]; c.look = keep[1]; break; }
+        steps++;
+      }
+      if (steps) fixed.push(`${sh.id} ${steps} step(s)${opened ? `, fov +${opened * 2}` : ''}`);
+    }
+    if (fixed.length) console.log(`[framing] refit ${fixed.length} shot camera(s): ${fixed.join(', ')}`);
   }
 
   function renderFrame(f) {
@@ -461,7 +541,9 @@ async function main() {
       // framing: the body box projected through this shot's camera must sit inside the frame. A close-up may
       // crop below the hips, but a head cut by the top edge, a body cut by a side edge, or a figure mostly out
       // of frame is a fault.
-      const bbw = _b3(g);
+      // the figure's own card, not the group: the group also carries the soft ground shadow, a horizontal
+      // plane whose near corner projects below the frame and made a perfectly framed figure read as cut
+      const bbw = _b3(card.mesh || g);
       let cut = null;
       {
         const cs = [];
@@ -476,9 +558,11 @@ async function main() {
         const insideX = (Math.min(maxX, 1) - Math.max(minX, -1)) / Math.max(1e-6, maxX - minX);
         // a close-up may crop the side of a body the way it crops the bottom; a figure with most of itself
         // outside the frame is the fault
-        if (insideX < 0.6) cut = 'side';
-        else if (maxY > 1.02) cut = 'head';
-        else if (below > 0.55) cut = 'mostly_out';
+        // a character cut by any edge is a cropped character: a close-up may be tight, but the body has to be
+        // whole in frame
+        if (insideX < 0.92) cut = 'side';
+        else if (maxY > 1.0) cut = 'head';
+        else if (below > 0.10) cut = 'feet';
       }
       const bb = _b3(g).expandByScalar(-0.03);
       const figVol = Math.max(1e-6, (bb.max.x - bb.min.x) * (bb.max.y - bb.min.y) * (bb.max.z - bb.min.z));

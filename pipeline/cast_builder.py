@@ -55,6 +55,21 @@ def head_box(cam, pos_xyz, world_h=1.66, head_r=205, head_y=560, W=1920, H=1080,
     return min(xs), min(ys), max(xs), max(ys)
 
 
+def body_box(cam, pos_xyz, world_h=1.66, W=1920, H=1080):
+    """The whole figure on screen: the card's ink plane, feet to head top. The engine measures a figure's
+    framing from this same plane, so a brief that fits here fits the picture the gate reads."""
+    x, y, z = pos_xyz[0], pos_xyz[1] if len(pos_xyz) > 1 else 0.0, pos_xyz[2]
+    pad = world_h * (1 - FOOT / CH)              # the 2% of canvas below the feet
+    hw = world_h * 1024 / CH / 2.0               # the card is 1024 px wide for 1536 tall
+    top, bot = y + world_h - pad, y - pad
+    pts = [project(cam, [x - hw, top, z], W, H), project(cam, [x + hw, top, z], W, H),
+           project(cam, [x - hw, bot, z], W, H), project(cam, [x + hw, bot, z], W, H)]
+    if any(p is None for p in pts):
+        return None
+    xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
 # ---------------------------------------------------------------- the role library
 # One entry per role: the words that name it, the clothes that read as that job, and the palette.
 # Colours are the engine's flat brush palette (muted, inkable), never pure primaries.

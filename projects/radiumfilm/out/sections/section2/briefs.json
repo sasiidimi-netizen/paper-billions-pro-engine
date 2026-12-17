@@ -1,0 +1,607 @@
+{
+ "section": 2,
+ "shots": [
+  {
+   "id": "s003",
+   "set": "desk",
+   "start": 7.992,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.64,
+     1.52,
+     2.83
+    ],
+    "look": [
+     0.28,
+     1.12,
+     0.15
+    ],
+    "fov": 51
+   },
+   "move": {
+    "pan": [
+     0.35,
+     0,
+     0
+    ]
+   },
+   "fg": [
+    "deskFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.035,
+    "sat": 1.14,
+    "lift": 0.006,
+    "gam": 1.15,
+    "con": 1.15,
+    "vig": 0.44,
+    "flrMin": 0.08,
+    "flrTint": [
+     0.06,
+     0.072,
+     0.092
+    ]
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "obj_four"
+   ]
+  },
+  {
+   "id": "s004",
+   "set": "desk",
+   "start": 11.58,
+   "beat": "act1",
+   "cam": {
+    "pos": [
+     0.55,
+     1.56,
+     1.51
+    ],
+    "look": [
+     -0.13,
+     1.12,
+     0.15
+    ],
+    "fov": 40
+   },
+   "move": {
+    "pan": [
+     0,
+     0.28,
+     0
+    ]
+   },
+   "fg": [
+    "deskFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "cold_blue",
+   "grade": {
+    "warm": -0.035,
+    "sat": 1.14,
+    "lift": 0.006,
+    "gam": 1.15,
+    "con": 1.15,
+    "vig": 0.44,
+    "flrMin": 0.08,
+    "flrTint": [
+     0.06,
+     0.072,
+     0.092
+    ]
+   },
+   "whipIn": true,
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "obj_four"
+   ]
+  },
+  {
+   "id": "s005",
+   "set": "boardroom",
+   "start": 12.768,
+   "beat": "act2",
+   "cam": {
+    "pos": [
+     0.16,
+     1.72,
+     4.38
+    ],
+    "look": [
+     0.1,
+     1.18,
+     0.6
+    ],
+    "fov": 53
+   },
+   "move": {},
+   "fg": [
+    "boardFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "wide",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.1,
+    "sat": 1.42,
+    "lift": 0.03,
+    "gam": 1.1,
+    "con": 1.09,
+    "vig": 0.4,
+    "flrMin": 0.105,
+    "flrTint": [
+     0.105,
+     0.082,
+     0.07
+    ]
+   },
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "gus",
+    "obj_four"
+   ],
+   "props2d": [],
+   "tag": {
+    "text": "THE TURN",
+    "t0": 12.82,
+    "t1": 13.22,
+    "x": 110,
+    "y": 165,
+    "size": 62
+   }
+  },
+  {
+   "id": "s006",
+   "set": "boardroom",
+   "start": 16.656,
+   "beat": "act2",
+   "cam": {
+    "pos": [
+     0.8,
+     1.82,
+     2.71
+    ],
+    "look": [
+     -0.29,
+     1.18,
+     0.6
+    ],
+    "fov": 42
+   },
+   "move": {
+    "push": 0.05
+   },
+   "fg": [
+    "boardFgWide"
+   ],
+   "armW": {
+    "dot": 2.7
+   },
+   "preset": "over_shoulder",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.1,
+    "sat": 1.42,
+    "lift": 0.03,
+    "gam": 1.1,
+    "con": 1.09,
+    "vig": 0.4,
+    "flrMin": 0.105,
+    "flrTint": [
+     0.105,
+     0.082,
+     0.07
+    ]
+   },
+   "whipIn": true,
+   "act": {
+    "dot": "dotKeys"
+   },
+   "hide": [
+    "gus",
+    "obj_four"
+   ],
+   "props2d": []
+  },
+  {
+   "id": "s007",
+   "set": "map_room",
+   "start": 18.66,
+   "beat": "act2",
+   "cam": {
+    "pos": [
+     0.7,
+     1.68,
+     4.0
+    ],
+    "look": [
+     0.5,
+     1.14,
+     0.4
+    ],
+    "fov": 52
+   },
+   "move": {
+    "push": -0.035
+   },
+   "fg": [
+    "mapFgTable"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "wide",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.1,
+    "sat": 1.42,
+    "lift": 0.03,
+    "gam": 1.1,
+    "con": 1.09,
+    "vig": 0.4,
+    "flrMin": 0.105,
+    "flrTint": [
+     0.105,
+     0.082,
+     0.07
+    ]
+   },
+   "act": {
+    "gus": "gusKeys"
+   },
+   "hide": [
+    "dot",
+    "obj_four"
+   ]
+  },
+  {
+   "set": "map_room",
+   "cam": {
+    "pos": [
+     0.7,
+     1.68,
+     4.0
+    ],
+    "look": [
+     0.5,
+     1.14,
+     0.4
+    ],
+    "fov": 52
+   },
+   "move": {
+    "push": -0.035
+   },
+   "fg": [
+    "mapFgTable"
+   ],
+   "armW": {
+    "gus": 2.7
+   },
+   "preset": "wide",
+   "mood": "crisis_red",
+   "grade": {
+    "warm": 0.1,
+    "sat": 1.42,
+    "lift": 0.03,
+    "gam": 1.1,
+    "con": 1.09,
+    "vig": 0.4,
+    "flrMin": 0.105,
+    "flrTint": [
+     0.105,
+     0.082,
+     0.07
+    ]
+   },
+   "act": {
+    "gus": "gusKeys"
+   },
+   "id": "s008",
+   "type": "card",
+   "start": 22.26,
+   "end": 24.792,
+   "beat": "card",
+   "segs": [
+    [
+     "By nineteen twenty seven",
+     22.32,
+     23.323
+    ]
+   ],
+   "size": 108,
+   "hide": [
+    "obj_four"
+   ]
+  }
+ ],
+ "acting": {
+  "dotKeys": [
+   [
+    7.992,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    8.542,
+    "browWorried",
+    0.22,
+    "back"
+   ],
+   [
+    11.46,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    11.996,
+    "browUp",
+    0.22,
+    "back"
+   ],
+   [
+    12.648,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    13.318,
+    "sweatDrop",
+    0.22,
+    "back"
+   ],
+   [
+    16.536,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    17.206,
+    "browUp",
+    0.22,
+    "back"
+   ],
+   [
+    18.54,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    24.792,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    25.342,
+    "pointAt",
+    0.22,
+    "back"
+   ],
+   [
+    27.848,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    29.088,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    29.638,
+    "doubleTake",
+    0.22,
+    "back"
+   ],
+   [
+    31.368,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    39.288,
+    "readScreen",
+    0.18,
+    "io"
+   ],
+   [
+    39.838,
+    "holdProp",
+    0.22,
+    "back"
+   ],
+   [
+    40.86,
+    "readScreen",
+    0.25,
+    "io"
+   ],
+   [
+    41.53,
+    "shakeNo",
+    0.22,
+    "back"
+   ],
+   [
+    42.552,
+    "readScreen",
+    0.25,
+    "io"
+   ]
+  ],
+  "gusKeys": [
+   [
+    18.66,
+    "mugIdle",
+    0.18,
+    "io"
+   ],
+   [
+    19.21,
+    "browUp",
+    0.22,
+    "back"
+   ],
+   [
+    22.14,
+    "mugIdle",
+    0.25,
+    "io"
+   ]
+  ],
+  "techKeys": []
+ },
+ "project": {
+  "title": "The Radium Girls",
+  "fps": 30,
+  "size": [
+   1920,
+   1080
+  ],
+  "output": "film.mp4",
+  "cast": "cast.json",
+  "grade": {
+   "sat": 1.34,
+   "satClose": 1.44,
+   "vig": 0.38,
+   "warm": 0.04
+  },
+  "sets": {
+   "city": {},
+   "desk": {
+    "cast": {
+     "obj_four": {
+      "pos": [
+       0.7,
+       0,
+       0.3
+      ],
+      "rotY": -0.14,
+      "worldH": 1.52
+     },
+     "worker1": {
+      "pos": [
+       -0.54,
+       0.0,
+       -4.12
+      ],
+      "rotY": -0.14,
+      "worldH": 1.76
+     }
+    }
+   },
+   "boardroom": {
+    "cast": {
+     "obj_four": {
+      "pos": [
+       -1.75,
+       0,
+       1.15
+      ],
+      "rotY": 0.14,
+      "worldH": 1.62
+     },
+     "gus": {
+      "pos": [
+       1.0,
+       0,
+       1.0
+      ],
+      "worldH": 1.78
+     }
+    }
+   },
+   "map_room": {
+    "cast": {
+     "obj_four": {
+      "pos": [
+       -1.35,
+       0,
+       0.7
+      ],
+      "rotY": 0.14,
+      "worldH": 1.78
+     },
+     "dot": {
+      "pos": [
+       1.5,
+       0,
+       0.5
+      ],
+      "worldH": 1.62
+     }
+    }
+   },
+   "den": {
+    "cast": {
+     "obj_four": {
+      "pos": [
+       -1.4,
+       0,
+       -0.55
+      ],
+      "rotY": 0.14,
+      "worldH": 1.62
+     },
+     "gus": {
+      "pos": [
+       0.62,
+       0,
+       -0.75
+      ],
+      "worldH": 1.78
+     }
+    }
+   },
+   "metaphor_papertower": {},
+   "stage": {
+    "cast": {
+     "obj_four": {
+      "pos": [
+       -1.6,
+       0,
+       -0.4
+      ],
+      "rotY": 0.14,
+      "worldH": 1.62
+     },
+     "gus": {
+      "pos": [
+       0.95,
+       0,
+       -0.6
+      ],
+      "worldH": 1.78
+     }
+    }
+   }
+  }
+ }
+}
