@@ -299,6 +299,67 @@ function drawHat(g, hx, hy, r, H, L, lw) {
   g.restore();
 }
 
+// ------------------------------------------------------------------ object with limbs
+// A company, a coin, a server, a concept: the same big-face rig on a body that is not a person. It gets the
+// rig's own eyes and mouth and two 3 px stick arms, so it can point, shrug and react beside the humans, and a
+// story beat never plays with nothing on screen that can act.
+export function drawObject(g, D, S) {
+  const L = S.light || {};
+  const t = S.t || 0, bob = S.bob || 0;
+  const cx = 512 + (S.dx || 0);
+  const B = D.body || { top: 700, bot: 1320, w: 460, color: '#8a7f6a' };
+  const r = D.headR || Math.round((B.w || 460) * 0.34);
+  const lw = r * 0.06;
+  const top = B.top + bob, bot = B.bot;
+  const kind = D.object || 'box';
+  g.save();
+  g.translate(cx, 1500); g.rotate(S.lean || 0); g.translate(-cx, -1500);
+  const w = B.w, h = bot - top, cy = top + h / 2;
+  const lit = (fn, fill) => { g.beginPath(); fn(); g.fillStyle = fill; g.fill(); inkStroke(g, lw); };
+  if (kind === 'coin') {
+    lit(() => g.ellipse(cx, cy, w * 0.42, h * 0.44, 0, 0, Math.PI * 2), D.body.color || '#d8b03a');
+    g.beginPath(); g.ellipse(cx, cy, w * 0.32, h * 0.34, 0, 0, Math.PI * 2); g.lineWidth = lw * 1.4; g.strokeStyle = shade(D.body.color || '#d8b03a', -0.3); g.stroke();
+  } else if (kind === 'server') {
+    lit(() => { const x0 = cx - w / 2, y0 = top; g.rect(x0, y0, w, h); }, D.body.color || '#2f3a44');
+    for (let i = 0; i < 5; i++) {
+      const y = top + h * (0.12 + i * 0.17);
+      g.beginPath(); g.rect(cx - w * 0.42, y, w * 0.84, h * 0.09); g.fillStyle = shade(D.body.color || '#2f3a44', -0.25); g.fill();
+      g.beginPath(); g.arc(cx + w * 0.36, y + h * 0.045, r * 0.035, 0, Math.PI * 2);
+      g.fillStyle = (Math.floor(t * 2 + i) % 3 === 0) ? '#8ce07a' : '#4a6a3a'; g.fill();
+    }
+  } else if (kind === 'logo') {
+    // a shopfront sign as a body: a rounded slab with a word-plate space above the face
+    lit(() => { const x0 = cx - w / 2, y0 = top; g.moveTo(x0, y0 + h); g.lineTo(x0, y0 + h * 0.18); g.quadraticCurveTo(cx, y0 - h * 0.08, x0 + w, y0 + h * 0.18); g.lineTo(x0 + w, y0 + h); g.closePath(); }, D.body.color || '#5a4a6a');
+  } else {
+    lit(() => { const x0 = cx - w / 2, y0 = top; g.rect(x0, y0, w, h); }, D.body.color || '#8a7f6a');
+    g.beginPath(); g.moveTo(cx - w / 2, top + h * 0.22); g.lineTo(cx + w / 2, top + h * 0.22);
+    g.lineWidth = lw * 0.8; g.strokeStyle = shade(D.body.color || '#8a7f6a', -0.35); g.stroke();
+  }
+  // the face: the rig's own eyes and mouth, at the head position the design gives
+  // the face is drawn at faceScale so it reads on a body that is not a head: an object carries a bigger face
+  // than a person does, the same way a mascot does
+  const fr = r * (D.faceScale ?? 1.55);
+  const hy = D.headY || (top + h * 0.34);
+  const eyeD = { ...D, eyeX: D.eyeX ?? 0.30 };
+  eyes(g, cx, hy, fr, S, eyeD);
+  mouth(g, cx, hy + fr * 0.52, fr, S.mouth || 'X', D, S.mouthScale || 1);
+  // 3 px stick arms: full at the shoulder, thin at the wrist, hands at the ends
+  const restArm = (side) => {
+    const sx2 = cx + (side === 'L' ? -w / 2 : w / 2), sy2 = top + h * 0.34;
+    return { e: [sx2 + (side === 'L' ? -w * 0.16 : w * 0.16), sy2 + h * 0.16],
+             h: [sx2 + (side === 'L' ? -w * 0.1 : w * 0.1), sy2 + h * 0.36], hand: 'open' };
+  };
+  const A = { L: S.armL || D.armL || restArm('L'), R: S.armR || D.armR || restArm('R') };
+  for (const side of ['L', 'R']) {
+    const a = A[side]; if (!a) continue;
+    const sh = [cx + (side === 'L' ? -w / 2 : w / 2), top + h * 0.30];
+    g.taper = [0.0, 0.5];
+    strokeLine(g, [sh, a.e, a.h], lw * 0.9);
+    hand(g, a.e, a.h, r * 0.05, a.hand || 'open', a.dir ?? null);
+  }
+  g.restore();
+}
+
 export function drawPerson(g, D, S) {
   const L = S.light || {};
   const cx = 512 + (S.dx || 0), r = D.headR, lw = r * 0.066; // bold brush line

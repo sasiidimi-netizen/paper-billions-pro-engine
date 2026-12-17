@@ -1,7 +1,7 @@
 // Shared painting helpers for the sets (references/06-sets-and-colour.md).
 import * as THREE from 'three';
 import { canvasTex, INK } from '../toon.js';
-import { Card, drawPerson } from '../chars.js';
+import { Card, drawPerson, drawObject } from '../chars.js';
 import { rng, clamp } from '../util.js';
 
 export const INKC = '#141014';
@@ -74,7 +74,8 @@ export function placeCast(scene, ctx, list, cards = {}) {
   for (const [id, p] of Object.entries(list || {})) {
     const def = ctx.cast[id];
     if (!def) throw new Error(`set cast: "${id}" is not in the cast (cast ids: ${Object.keys(ctx.cast).join(', ')})`);
-    const c = new Card(drawPerson, ctx.design(id), { worldH: p.worldH ?? def.worldH ?? 1.6 });
+    const design = ctx.design(id);
+    const c = new Card(design.object ? drawObject : drawPerson, design, { worldH: p.worldH ?? def.worldH ?? 1.6 });
     c.group.position.set(...(p.pos || [0, 0, 0]));
     if (p.rotY) c.group.rotation.y = p.rotY;
     scene.add(c.group); c.castId = id; cards[id] = c;
