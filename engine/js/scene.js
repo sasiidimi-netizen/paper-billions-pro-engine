@@ -249,6 +249,11 @@ function buildFigure(f, C, camera, opt) {
     if (D.hair) { if (D.hair.style) def.hair = { ...def.hair, style: D.hair.style }; if (D.hair.sweep !== undefined) def.hair = { ...def.hair, sweep: D.hair.sweep }; if (D.hair.tone) def.hair = { ...def.hair, color: '#' + C(D.hair.tone, 'figure hair').toString(16).padStart(6, '0') }; }
     if (D.body) { if (D.body.tone) def.body = { ...def.body, color: '#' + C(D.body.tone, 'figure body').toString(16).padStart(6, '0') }; if (D.body.style) def.body = { ...def.body, style: D.body.style }; }
     if (D.skin) def.skin = '#' + C(D.skin, 'figure skin').toString(16).padStart(6, '0');
+    // spectacles are a feature a description can ask for, not something only a cast design has
+    if (D.glasses === false || D.glasses === 'none') def.glasses = null;
+    else if (D.glasses) def.glasses = typeof D.glasses === 'string' ? '#' + C(D.glasses, 'figure glasses').toString(16).padStart(6, '0') : def.glasses || '#3a3128';
+    if (D.restMouth) def.restMouth = D.restMouth;
+    if (D.jaw !== undefined) def.face = { ...(def.face || {}), jaw: D.jaw };
     if (D.legs) def.legs = { ...(def.legs || { top: 1300, foot: 1488, shoe: '#2a2220' }), color: '#' + C(D.legs, 'figure legs').toString(16).padStart(6, '0') };
   }
   const card = new Card((g, D, S) => drawPerson(g, D, S), def, { worldH: f.h || 1.65 });
@@ -302,8 +307,8 @@ function buildFigure(f, C, camera, opt) {
   // a prop in the posed hand (the rig draws mugs, pens and papers through drawProp)
   if (PO.prop && A.armR) { A.armR.prop = PO.prop; A.armR.hand = 'grip'; }
   const FA = f.face || {};
-  const MOUTH = { flat: 'flat', smile: 'smile', big: 'bigSmile', frown: 'frown', open: 'A', shock: 'E', talk: 'F' };
-  const state = { t: 0, mouth: MOUTH[FA.mouth] || f.mouth || 'flat', look: f.look || [0, 0],
+  const MOUTH = { flat: 'flat', smile: 'smile', big: 'bigSmile', frown: 'frown', open: 'A', shock: 'E', talk: 'F', lip: 'lip' };
+  const state = { t: 0, mouth: MOUTH[FA.mouth] || f.mouth || def.restMouth || 'lip', look: f.look || [0, 0],
                   browRaise: FA.browRaise ?? f.browRaise ?? 0, brows: FA.brows || 'neutral',
                   lean: f.lean || 0, tilt: f.tilt || 0, light,
                   armL: A.armL, armR: A.armR, armsFront: PO.front ?? f.armsFront, walk: f.walk,

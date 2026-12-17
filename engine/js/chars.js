@@ -188,6 +188,16 @@ function mouth(g, cx, my, r0, kind, D, sc = 1) {
     g.beginPath(); g.ellipse(cx, my + h * 0.85, w * 0.55, h * 0.38, 0, 0, Math.PI * 2); g.fillStyle = tongue; g.fill(); g.restore(); p(); inkStroke(g, lw);
   } else if (k === 'X' || k === 'smile') strokeLine(g, [[cx - r * 0.13, my - r * 0.01], [cx, my + r * (k === 'smile' ? 0.09 : 0.035)], [cx + r * 0.13, my - r * 0.01]], lw);
   else if (k === 'frown') strokeLine(g, [[cx - r * 0.12, my + r * 0.04], [cx, my - r * 0.03], [cx + r * 0.12, my + r * 0.04]], lw);
+  else if (k === 'lip') {
+    // THE REST MOUTH. Closed, but with an inside: a dark band between the lips and a lower lip line under it. A single
+    // stroke reads as a line printed on an oval; this reads as a mouth, and it is what the reference's people have when
+    // they are not talking.
+    const w = r * 0.15, h = r * 0.055;
+    const p = () => { g.beginPath(); g.moveTo(cx - w, my - h * 0.15); g.quadraticCurveTo(cx, my - h * 1.0, cx + w, my - h * 0.15); g.quadraticCurveTo(cx, my + h * 1.45, cx - w, my - h * 0.15); g.closePath(); };
+    p(); g.fillStyle = dark; g.fill(); p(); inkStroke(g, lw * 0.85);
+    g.taper = [0.18, 0.18];
+    strokeLine(g, [[cx - w * 0.72, my + h * 2.0], [cx, my + h * 2.2], [cx + w * 0.72, my + h * 2.0]], lw * 0.7);
+  }
   else if (k === 'A') {
     g.beginPath(); g.ellipse(cx, my + r * 0.02, r * 0.1, r * 0.07, 0, 0, Math.PI * 2); g.fillStyle = dark; g.fill();
     g.save(); g.clip(); g.beginPath(); g.ellipse(cx, my + r * 0.09, r * 0.07, r * 0.04, 0, 0, Math.PI * 2); g.fillStyle = tongue; g.fill(); g.restore();
@@ -217,7 +227,13 @@ function mouth(g, cx, my, r0, kind, D, sc = 1) {
 // background extras (traders, passers-by): a design generated from an index. front = facing camera with legs and a tie.
 export function bgPerson(i, front = false) {
   const shirts = ['#7a8fb8', '#b85c4a', '#e0d6c2', '#5d7f6a', '#9a7ab0', '#c9a24a', '#d8d2c4', '#4f6d9a'], hairs = ['#2b201b', '#6b4a2f', '#1d1a1a', '#a98c5c', '#3d2b1f', '#8a8a8a'], skins = ['#f0c4a0', '#c98e66', '#8d5a3b', '#f3d0b0', '#e2a77f', '#b97a55'];
-  return { headR: 205, headY: 560, skin: skins[i % 6], body: { top: 705, bot: 1330, w: 430, color: shirts[i % 8], style: front ? 'tie' : 'shirt' }, hair: { style: front ? (i % 3 === 2 ? 'bald' : 'short') : (i % 3 === 2 ? 'bald' : 'back'), color: hairs[i % 6] }, back: !front, legs: front ? { top: 1300, foot: 1488, shoe: '#2a2220' } : null, eyeX: 0.3, browY: 0.26 };
+  // THE FALLBACK IS NOT A BLANK. Most described figures get this design by accident - a scene that names no cast - so it
+  // has to carry the features that make a face read: spectacles, a jaw that turns into a chin, a mouth with an inside
+  // and brows. Without them a figure at 200 px of head is an oval with two dots, which is what a whole film shipped as.
+  return { headR: 205, headY: 560, skin: skins[i % 6], body: { top: 705, bot: 1330, w: 430, color: shirts[i % 8], style: front ? 'tie' : 'shirt' },
+    hair: { style: front ? (i % 3 === 2 ? 'bald' : 'crop') : (i % 3 === 2 ? 'bald' : 'back'), color: hairs[i % 6] },
+    face: { jaw: 0.34 }, glasses: front ? '#3a3128' : null, restMouth: 'lip', browY: 0.40, eyeScale: 1.25,
+    back: !front, legs: front ? { top: 1300, foot: 1488, shoe: '#2a2220' } : null, eyeX: 0.3 };
 }
 
 function drawHairBack(g, cx, cy, r, H, skin) {
@@ -540,7 +556,8 @@ export function drawPerson(g, D, S) {
       for (const s of [-1, 1]) {
         const x = hx + s * r * (D.eyeX ?? 0.3) + (S.look?.[0] || 0) * r * 0.03, y = hy - r * 0.02 - (S.glassesUp || 0) * r * 0.2;
         g.beginPath(); g.arc(x, y, r * 0.25, 0, Math.PI * 2); g.fillStyle = 'rgba(255,255,255,0.10)'; g.fill();
-        g.lineWidth = r * 0.085; g.strokeStyle = INK; g.stroke(); g.lineWidth = r * 0.055; g.strokeStyle = D.glasses; g.stroke();
+        const rim = (D.glassRim ?? 1);
+        g.lineWidth = r * 0.085 * rim; g.strokeStyle = INK; g.stroke(); g.lineWidth = r * 0.055 * rim; g.strokeStyle = D.glasses; g.stroke();
         g.save(); g.globalAlpha = 0.6; strokeLine(g, [[x - r * 0.12, y - r * 0.08], [x - r * 0.05, y - r * 0.15]], r * 0.025, '#ffffff'); g.restore();
       }
       { const gy = -(S.glassesUp || 0) * r * 0.2; strokeLine(g, [[hx - r * 0.06, hy - r * 0.05 + gy], [hx, hy - r * 0.08 + gy], [hx + r * 0.06, hy - r * 0.05 + gy]], r * 0.05, D.glasses); }
