@@ -131,8 +131,10 @@ crescent, about 1.8 splits the face in two). `tint` is how much room light reach
 
 `design` adjusts the cast construction rather than replacing it: `headR` (card pixels, default 205), `face.sy` (stretch
 the head vertically, 1.0 is the house head), `face.jaw` (0 is an ellipse, about 0.55 gives a defined chin, 0.9 is a
-box), `hair.style` (`short`, `crop`, `long`, `bun`, `bald`), `hair.sweep` (which way the hairline lifts), `body.style`
-(`shirt` has no tie), `noBlush`. Likeness in this style comes from silhouette and two or three recognisable things, not
+box), `hair.style` (`short`, `crop`, `bob`, `bald`, `back`), `hair.sweep` (which way the hairline lifts),
+`hair.tone`/`body.tone`/`skin`/`legs` (palette roles), `body.style` (`coin` and `logo` stand a disc or a shopfront sign
+in for the torso; leave it out for a plain body), `noBlush`. A hat exists in the rig but is not reachable from a
+description yet, so a scene that needs one is a scene with a missing field. Likeness in this style comes from silhouette and two or three recognisable things, not
 from a portrait: a face at 110 px cannot carry one, and a close shot is the only place a face is big enough to try.
 
 ## Text
