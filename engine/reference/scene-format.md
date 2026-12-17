@@ -1,0 +1,154 @@
+# Scene description format
+
+A scene description is a JSON object. It is the whole contract between whoever writes a scene and the engine: the
+engine reads it and builds the frame, and it chooses nothing on its own. If the description does not say something, it
+is not in the picture.
+
+The builder is `engine/js/scene.js` (`buildScene(desc, { palette, w, h })`). Two paths drive it:
+
+    node tools/render_scene.mjs --scene projects/<name>/scene.json --out /downloads/x.png --size 1920x1080   # one still
+    a project.json set of kind "scene" carries the same object into the film runtime (engine/js/main.js)      # timed shots
+
+Worked examples, all three built from this one format with no library:
+`projects/toysrus/scene.json` (shop interior, 3 figures), `projects/spacex/scene.json` (launch pad at dusk, 11 items,
+5 lights), `projects/spacex/close_musk.json` (head-and-shoulders close shot).
+
+## The one refusal
+
+**Colour may only be a harvested palette role.** `"tone": "wood:2"` means role `wood`, colour 2 of 6, from
+`config/style_tokens.json` `scene_palette`. A literal hex such as `"#884422"` throws. So does a role the palette does
+not have, and an index past the end of the role. Style is locked at the engine; a scene chooses its subject, its place,
+its light and its camera, not its look.
+
+## Top level
+
+| field | unit | default | meaning |
+| --- | --- | --- | --- |
+| `seed` | int | 7 | seeds the scatter inside racks and bins, so a scene re-renders identically |
+| `ground` | object | 30 x 30, `floor:4` | the floor plane; see below |
+| `walls` | array | none | wall segments; a room with no walls is a plain |
+| `ceiling` | object | none | a plane overhead, and the panels in it are the light you can see |
+| `items` | array | none | furniture and props; see below |
+| `lights` | array | none | practicals and their fittings; see below |
+| `figures` | array | none | people, in metres; see below |
+| `camera` | object | `pos [0,1.4,5]`, `look [0,1.2,0]`, `fov 40` | `pos`, `look`, `fov` (degrees), optional `roll` (radians) |
+| `ambient` | number | 1.55 | the hemisphere fill every scene starts with |
+| `key` | number | 2.7 | warm directional key from front-top-left |
+| `fill` | number | 1.95 | cool directional fill from front-top-right |
+| `bounce` | number | 0.55 | warm bounce from below |
+| `fog` | object | none | `{ tone, near, far }` in metres |
+| `background` | role | none | a flat colour behind everything, for a sky or a void |
+| `grade` | object | none | still path only: `{ lift, sat, warm, vig, ... }` |
+| `ink_far` | metres | 20 | still path: how far the brush ink reaches |
+| `ink_width` | px | 1.4 | still path: the ink line's width |
+| `ink_strength` | 0..1 | 0.92 | still path: 0 turns the brush ink off and keeps the hull outlines |
+| `text` | array | none | hand-lettered text drawn over the frame; see Text |
+
+A scene lit to his band sits at mean luma 0.28 to 0.45. Go darker only when the beat is genuinely night or a
+genuinely dark interior, and say so.
+
+## ground
+
+    "ground": { "w": 30, "d": 30, "y": 0, "tone": "floor:4",
+                "walkway": { "w": 2.4, "d": 9, "at": [0, -1.5], "tone": "fabric:1" },
+                "pattern": { "kind": "joints", "step": 0.9, "tone": "skirting:3", "width": 0.06 } }
+
+`w`/`d` are metres and default to 30, `y` is the floor's height (default 0), `tone` is the floor colour. `walkway` is a
+plane laid on top, `at` being `[x, z]`; it takes the ground's pattern at its own size, so a patterned floor still reads
+where the camera is looking. `pattern.kind` is `joints`, `tiles` or `stripes`; `step` is metres between lines; `width` is
+the line as a fraction of a tile. A ground with no pattern is one flat tone and will read as paper.
+
+## walls
+
+    { "from": [-3, -6], "to": [3, -6], "h": 2.6, "thick": 0.2, "tone": "wall:2", "skirt_tone": "skirting:3" }
+
+`from`/`to` are `[x, z]`, so a wall is a segment. `h` is metres, `thick` metres (default 0.2). A skirting board is
+always drawn where the wall meets the floor, 0.14 m tall, in `skirt_tone` (default `skirting:3`), because that line is
+what makes a wall a room.
+
+## ceiling
+
+    { "w": 6, "d": 12, "y": 3.1, "at": [0, -2], "tone": "wall:1" }
+
+`at` is `[x, z]` and defaults to `[0, 0]`.
+
+## items
+
+Every item has `at` `[x, y, z]`, an optional `rot` (radians about Y) and an optional `face` (same, for a prop that has
+a front). A box item stands ON its `at` point; a cylinder, cone or lathe also declares its height, so its base sits there
+and it rises from it. `shape` and `beam` place themselves differently and say so below.
+
+| type | fields |
+| --- | --- |
+| `slab` | `w`, `h`, `d`, `tone`; a plain block, base at `at` |
+| `cyl` | `rt` (top radius) or `r`, `rb` (bottom radius) or `r`, `h`, `tone`, `seg` (default 40) |
+| `cone` | `r`, `h`, `tone`, `seg`; a taper to a near-point |
+| `lathe` | `profile`: `[[radius, y], ...]` in metres from the base, `tone`, `seg`, `outline`; a body whose taper changes partway |
+| `shape` | `points`: `[[x, y], ...]` in a unit square with y up, `w`, `h`, `d`, `tone`, `bands`, `outline`; a prop whose outline IS the object |
+| `beam` | `from` `[x, y, z]`, `to` `[x, y, z]`, `w`, `h`, `tone`; a connector oriented between two points |
+| `rack` | `len`, `dep`, `h`, `tone`, `board_tone`, `back_side`, `boards` `[y, ...]`, `goods` |
+| `bin` | `w`, `d`, `h`, `tone`, `goods` |
+| `sign` | `w`, `h`, `t`, `tone`, `ink`, `text`, `text_fill`, `underline`; a board with hand lettering painted on its face |
+
+`goods` is `{ size, tones: [role, ...], step, deep, gap, jitter, count, shape: ["ball", "box-lie", ...] }`: `size` is
+metres, `tones` are the only colours the goods may take (colour is legitimately large-area here), `step` the spacing
+along the board, `deep` how many rows front to back, `gap` the chance of an empty slot, `jitter` the size variation.
+
+`shape.bands` is `[{ "y0": 0.3, "y1": 0.52, "tone": "paper:0" }]` as fractions of the silhouette's height, each cut to
+the silhouette's own width at that height so a band cannot stick out past the outline. `outline` is the ink hull's
+thickness in metres.
+
+A prop that the format cannot express is a missing field, not a workaround: say which field is missing rather than
+standing a box in for it.
+
+## lights
+
+    { "at": [-1.0, 1.45, 1.25], "tone": "practical:1", "intensity": 6.5, "range": 10, "decay": 1.5,
+      "panel": [0.6, 1.2], "panel_rot": [0, 3.14, 0], "glow": 2.4, "glow_opacity": 0.3 }
+
+`at` is `[x, y, z]`. `panel` `[w, h]` draws the fitting itself as an emissive face you can see in frame, and
+`panel_rot` `[x, y, z]` faces it any way. `glow` draws a glow of that radius at `at` for a light off frame. `intensity`
+and `range` make a point light with `decay`; a `direction` (a vector, or `"target"` with a `target` `[x, y, z]`) makes it
+directional instead. Every declared light is a practical: the room's base of light is `ambient`, `key`, `fill` and
+`bounce` at the top level, so a beat that wants one dominant source lowers those and raises this one.
+
+## figures
+
+    { "at": [0, 0, 0], "h": 1.82, "variant": 0, "front": true, "facing": "camera", "mouth": "flat",
+      "look": [0, 0], "lean": 0, "tilt": 0, "armL": 0.1, "armR": 0.1, "armsFront": false, "walk": 0, "tint": 1,
+      "light": { "x": -0.92, "y": -0.06, "tone": "practical:1", "dark": 0.74, "rim": 0.70, "split": 1.80 },
+      "design": { "headR": 176, "browY": 0.19, "noBlush": true,
+                  "face": { "sy": 1.34, "jaw": 0.55, "eyeX": 0.26, "eyeY": 0.0, "browY": 0.19, "browW": 0.050,
+                            "eyeRx": 0.055, "eyeRy": 0.075, "mouthW": 1.3 },
+                  "hair": { "style": "crop", "tone": "ink:3", "sweep": 0.55 },
+                  "body": { "tone": "wall:1", "style": "shirt" },
+                  "skin": "skin:2", "legs": "fabric:0" } }
+
+`at` is `[x, y, z]`, `h` is the person's height **in metres**, and that is what sets their scale against the room.
+`facing` is a yaw in radians or `"camera"`. `light.x`/`light.y` say which side of the figure the highlight falls on;
+`dark` how far the far side falls, `rim` how hard the edge is, `split` how far the lit disc slides off the form (1 is a
+crescent, about 1.8 splits the face in two). `tint` is how much room light reaches them.
+
+`design` adjusts the cast construction rather than replacing it: `headR` (card pixels, default 205), `face.sy` (stretch
+the head vertically, 1.0 is the house head), `face.jaw` (0 is an ellipse, about 0.55 gives a defined chin, 0.9 is a
+box), `hair.style` (`short`, `crop`, `long`, `bun`, `bald`), `hair.sweep` (which way the hairline lifts), `body.style`
+(`shirt` has no tie), `noBlush`. Likeness in this style comes from silhouette and two or three recognisable things, not
+from a portrait: a face at 110 px cannot carry one, and a close shot is the only place a face is big enough to try.
+
+## Text
+
+    "text": [ { "text": "2002", "at": [0.04, 0.10], "size": 0.055, "tone": "paper:0", "tilt": -0.04,
+                "underline": true, "style": "brush" } ]
+
+`at` is the top-left corner as a fraction of the frame, `size` the cap height as a fraction of frame height. Lettering
+uses the film's brush alphabet, with a hand-drawn underline and a slight tilt. Text on a sign board is painted on the
+board instead, through the `sign` item.
+
+## Refusals you will meet
+
+- a literal hex anywhere a colour goes;
+- a palette role or index the palette does not have;
+- an item `type` the builder cannot draw;
+- a `shape` with points outside 0..1, or a `lathe` profile with a radius at or below zero;
+- a figure with no `at` or no `h`;
+- a film shot whose set is not declared in `project.json`.

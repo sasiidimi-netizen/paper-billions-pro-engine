@@ -1,0 +1,46 @@
+# The engine, for whoever writes the scenes
+
+This engine draws a film from data. It is not a scene library and it has no sets: every room, prop, light and person in
+a frame is declared by a scene description, and the engine builds it. What is locked at the engine is the **style**:
+the harvested palette, the stroke weight, the brush ink pass, the cel shading, the lighting rules and the character
+construction. What is yours is **everything the frame is about**: the place, what is in it, where the light comes from,
+where the camera stands, who is in the shot.
+
+`engine/reference/scene-format.md` is the complete field reference: every field, its unit, its default and what throws.
+Read it before writing a scene. The three worked examples are `projects/toysrus/scene.json`,
+`projects/spacex/scene.json` and `projects/spacex/close_musk.json`.
+
+## The five rules
+
+1. **A scene is data.** If the description cannot say something, say which field is missing. Never stand a box in for a
+   prop, never special-case a scene in code, and never add a "room" that the engine can look up by name.
+2. **Colour is a palette role, never a hex.** `"tone": "wood:2"`. A literal colour throws, because a hand-picked colour
+   is a style decision and style belongs to the engine. The one place a wide range of colour is legitimate is goods on a
+   shelf: they take roles from `goods.tones`, several of them.
+3. **Style is locked; the frame is not.** Choose the subject, the place, the light and the camera. Do not try to change
+   the look: no new stroke weights, no gradients, no photoreal shading, no fonts (lettering uses the brush alphabet).
+4. **A figure is cast, not drawn.** A person is a height in metres, a place, a facing, and a `design` that adjusts the
+   cast construction. Likeness comes from silhouette and two or three recognisable things, and a face is only big enough
+   to carry one in a close shot.
+5. **Light like the reference: one dominant source.** A room's base of light is `ambient`/`key`/`fill`/`bounce`; a beat
+   with a real source declares it as a practical with an intensity, a range and a falloff, and lets the far side of the
+   frame go dark. Aim a scene at mean luma 0.28 to 0.45. Go darker only for a genuinely night beat, and say so.
+
+## Running it
+
+One still, at any size:
+
+    node tools/render_scene.mjs --scene projects/<name>/scene.json --out /downloads/<name>.png --size 1920x1080
+
+A film, from descriptions: a `project.json` declares each set as `{ "kind": "scene", "desc": <the scene object> }`, a
+`shots.json` gives the cut (`start`, `set`, `cam`, `move`, `mood`), then
+
+    node tools/render_chunks.mjs --project projects/<name> --out projects/<name>/out/frames --size 1920x1080 --fmt jpg
+    python3 tools/encode.py projects/<name> --fps 24
+
+`projects/bridge` is the smallest complete example: three shots, three descriptions, seven seconds, encoded with sound.
+
+## What the engine will refuse, on purpose
+
+A hex colour, an unknown palette role, an unknown item type, a figure with no height, a shot whose set is not declared.
+A refusal is the engine protecting the look. Read the message: it names the field.
