@@ -100,6 +100,7 @@ for (const s of pick) {
       faults.push({ kind: 'standing_behind_table', figure: fig.id, blockerTop: fig.hipBlockerTop });
     else if (fig.hidden.length) faults.push({ kind: 'occluded', figure: fig.id, parts: fig.hidden });
     if (fig.overlap > 0.3) faults.push({ kind: 'inside_furniture', figure: fig.id, share: fig.overlap });
+    if (fig.cut) faults.push({ kind: 'cut_by_frame', figure: fig.id, edge: fig.cut });
   }
   for (const sg of r.signs || []) {
     if (sg.outside) faults.push({ kind: 'text_outside_frame', text: sg.text, corners: sg.outside, over: sg.worst });
@@ -115,7 +116,7 @@ if (asJson) {
   for (const r of report) {
     if (!r.faults.length) continue;
     console.log(`  ${r.shot} (${r.set || 'no set'}, frame ${r.frame}) ${r.figures} figure(s):`);
-    for (const f of r.faults) console.log(`      ${f.kind}${f.figure ? ' ' + f.figure : ''}${f.parts ? ' [' + f.parts.join(',') + ' hidden]' : ''}${f.share ? ' [' + f.share + ' of the body volume]' : ''}${f.blockerTop ? ' [blocked by a box topping at ' + f.blockerTop + 'm]' : ''}${f.text ? ' "' + f.text + '" ' + f.corners + ' corner(s) outside' : ''}${f.detail ? ' ' + f.detail : ''}`);
+    for (const f of r.faults) console.log(`      ${f.kind}${f.figure ? ' ' + f.figure : ''}${f.parts ? ' [' + f.parts.join(',') + ' hidden]' : ''}${f.share ? ' [' + f.share + ' of the body volume]' : ''}${f.blockerTop ? ' [blocked by a box topping at ' + f.blockerTop + 'm]' : ''}${f.edge ? ' [' + f.edge + ']' : ''}${f.text ? ' "' + f.text + '" ' + f.corners + ' corner(s) outside' : ''}${f.detail ? ' ' + f.detail : ''}`);
   }
   const withFigures = report.filter((r) => r.figures > 0).length;
   console.log(`figcheck: ${report.length} shots, ${withFigures} with a figure, ${bad.length} flagged`);

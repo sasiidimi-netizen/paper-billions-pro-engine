@@ -15,8 +15,6 @@ Every rule here is generic: it names no film, no company and no topic.
      "women", "the factory", "the plant", the shot it plays on must have a figure in it (and for a workplace
      word, a set that is a workplace rather than a skyline). The subject words are read from the beat text.
 
-  3. FRAMING.  No character may be cut by the frame edge: the projected body box of every figure in every
-     shot must sit inside the frame with a margin.
 
   4. UNLABELLED NUMBER.  A number on screen is labelled from its first frame. A counter with no label is a
      defect, not texture.
@@ -165,31 +163,6 @@ def main():
                 if not any(v in setname for v in vocab) and not figures:
                     errors.append(f"{s['id']}: the beat names a {word!r} and the shot is {setname!r} with nobody in it")
                 break
-
-    # ---- 3. framing: no character cut by the frame edge
-    for s in shots:
-        if s.get("type") == "card":
-            continue
-        cam = s.get("cam") or {}
-        to_px = project_cam(cam, W, H)
-        cast = ((sets.get(s.get("set")) or {}).get("cast")) or {}
-        if not to_px:
-            continue
-        for cid, c in cast.items():
-            if str(cid).startswith("obj_"):
-                continue
-            pos = c.get("pos") or [0, 0, 0]
-            hgt = float(c.get("worldH") or 1.65)
-            top = to_px([pos[0], hgt, pos[2]])
-            bot = to_px([pos[0], 0.0, pos[2]])
-            if not top or not bot:
-                continue
-            half = 0.30 * abs(bot[1] - top[1])
-            x0, x1 = top[0] - half, top[0] + half
-            y0, y1 = top[1], bot[1]
-            if x0 < 0 or x1 > W or y0 < 0 or y1 > H:
-                errors.append(f"{s['id']}: {cid} is cut by the frame edge (box {x0:.0f},{y0:.0f}..{x1:.0f},{y1:.0f} "
-                              f"in {W}x{H})")
 
     # ---- 4. unlabelled numbers
     for s in shots:

@@ -645,6 +645,8 @@ def main(argv=None):
             # this card's own length and its own time on screen: typing fills the first 45% and the rest holds.
             t_in = s0 + 0.06
             t_typed = min(s1 - 0.10, s0 + 0.42 * (s1 - s0))   # inside the 45% the gate allows, with margin for rounding
+            # a typing card carries the set of the shot it covers, so the caption sits on the film's picture
+            # instead of on a black bed
             shots.append({"id": sh["id"], "type": "card", "start": round(s0, 3), "end": round(s1, 3),
                           "beat": "card", "segs": [[txt, round(t_in, 3), round(t_typed, 3)]],
                           "size": 108})
@@ -909,6 +911,19 @@ def main(argv=None):
             brief["props2d"] = props2d
         if tag:
             brief["tag"] = tag
+        # A number on screen is labelled from its first frame or it is not drawn: an unlabelled counter is a
+        # defect, not texture. The label is the noun the number counts, taken from the beat's own words.
+        if brief.get("props2d"):
+            kept = []
+            for p in brief["props2d"]:
+                if p.get("kind") == "counter" and not str(p.get("text") or "").strip():
+                    lab = NUM.noun_tag(text or "", 1, 14)
+                    if lab:
+                        p["text"] = lab
+                    else:
+                        continue
+                kept.append(p)
+            brief["props2d"] = kept
         shots.append(brief)
         pic_i += 1
         cast_used.update(subjects)

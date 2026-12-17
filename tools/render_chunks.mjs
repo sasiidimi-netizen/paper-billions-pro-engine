@@ -88,6 +88,7 @@ async function session(frames, type) {
   });
   const page = await browser.newPage();
   page.on('pageerror', (e) => console.error('[pageerror]', e.message));
+  if (process.env.PBDEBUG) page.on('console', (m) => console.error('[page]', m.text()));
   const boot = ((Date.now() - t0) / 1000).toFixed(1);
   await page.goto(`http://127.0.0.1:${srv.address().port}/index.html?w=${W}&h=${H}&nopre=1`, { waitUntil: 'load' });
   await page.waitForFunction('window.__ready === true || !!window.__error', { timeout: 600000, polling: 500 });
@@ -119,8 +120,9 @@ fs.mkdirSync(outDir, { recursive: true });
 
 if (stills) {
   const list = stills.split(',').map(Number).filter((n) => !Number.isNaN(n));
-  const { made } = await session(list, 'png');
-  console.log('stills:', made.map((f) => `f${String(f).padStart(5, '0')}.png`).join(' '), 'in', outDir);
+  const r = await session(list, 'png');
+  if (r.died) console.error('still failed:', r.died);
+  console.log('stills:', r.made.map((f) => `f${String(f).padStart(5, '0')}.png`).join(' '), 'in', outDir);
   process.exit(0);
 }
 

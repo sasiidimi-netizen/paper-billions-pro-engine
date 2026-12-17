@@ -439,6 +439,25 @@ async function main() {
         const hits = ray.intersectObjects(furniture.map((x) => x.o), false).filter((q) => q.distance < dist - 0.02);
         seen[name] = hits.length === 0;
       }
+      // framing: the body box projected through this shot's camera must sit inside the frame. A close-up may
+      // crop below the hips, but a head cut by the top edge, a body cut by a side edge, or a figure mostly out
+      // of frame is a fault.
+      const bbw = _b3(g);
+      let cut = null;
+      {
+        const cs = [];
+        for (let i2 = 0; i2 < 8; i2++) {
+          const v = new THREE.Vector3(i2 & 1 ? bbw.max.x : bbw.min.x, i2 & 2 ? bbw.max.y : bbw.min.y,
+                                      i2 & 4 ? bbw.max.z : bbw.min.z).project(camera);
+          cs.push(v);
+        }
+        const xs = cs.map((v) => v.x), ys = cs.map((v) => v.y);
+        const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+        const below = Math.max(0, -1 - minY) / Math.max(1e-6, maxY - minY);   // share of the body below the frame
+        if (minX < -0.02 || maxX > 1.02) cut = 'side';
+        else if (maxY > 1.02) cut = 'head';
+        else if (below > 0.55) cut = 'mostly_out';
+      }
       const bb = _b3(g).expandByScalar(-0.03);
       const figVol = Math.max(1e-6, (bb.max.x - bb.min.x) * (bb.max.y - bb.min.y) * (bb.max.z - bb.min.z));
       // a body can share a sliver of space with a desk it stands at; it is inside furniture when the middle of the
@@ -460,7 +479,7 @@ async function main() {
         const hit = ray.intersectObjects(furniture.map((x) => x.o), false).find((q) => q.distance < dist - 0.02);
         if (hit) hipBlockerTop = +_b3(hit.object).max.y.toFixed(2);
       }
-      figures.push({ id: cid, worldH: +h.toFixed(2), visible: seen,
+      figures.push({ id: cid, worldH: +h.toFixed(2), visible: seen, cut,
                      hidden: Object.entries(seen).filter(([, v]) => !v).map(([k]) => k),
                      centreInside, overlap: +worstOverlap.toFixed(2), hipBlockerTop });
     }
