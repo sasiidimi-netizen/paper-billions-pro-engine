@@ -62,6 +62,19 @@ A film, from descriptions: a `project.json` declares each set as `{ "kind": "sce
 
 `projects/bridge` is the smallest complete example: three shots, three descriptions, seven seconds, encoded with sound.
 
+## A container that places children must lift them
+
+A box, a cylinder and a cone are built CENTRED on their own origin. The top-level item loop lifts them by half their
+height so they stand on their `at[]` point. Every other thing that places items has to apply the same lift, and this
+has now cost two defects in one night: the grid placed children at the cell centre and sank a shelf of jars through its
+shelf, and the page hung its sheet half a page below its own printed face. Both rendered without an error and both were
+obvious the moment a frame was opened.
+
+So: any new placement container - a grid, a rack, a stack, a shelf, a wall of frames - must apply the same lift as the
+top-level loop, and a container that places children without it is a bug even when the code looks symmetrical. If the
+container's cells are places, the child stands on the place; if the container's cells are centres, say so in the field's
+documentation, because the two cannot both be true and nobody can tell by reading the call.
+
 ## What the engine will refuse, on purpose
 
 A hex colour, an unknown palette role, an unknown item type, a figure with no height, a shot whose set is not declared.
