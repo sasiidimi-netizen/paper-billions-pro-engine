@@ -63,8 +63,8 @@ def main():
     out = os.path.join(proj, "out")
     os.makedirs(os.path.join(out, "timeline"), exist_ok=True)
     os.makedirs(os.path.join(out, "audio"), exist_ok=True)
-    stages = ["research", "facts", "tts", "director", "briefs", "voice", "visualqa", "sectionqa", "figcheck", "mouths",
-              "mix", "render", "encode", "checks"] \
+    stages = ["research", "facts", "tts", "director", "briefs", "voice", "visualqa", "sectionqa", "figcheck",
+              "framegate", "mouths", "mix", "render", "encode", "checks"] \
         if a.stages == "all" else [s.strip() for s in a.stages.split(",")]
     py = lambda *x: [PY, *x]
 
@@ -113,6 +113,11 @@ def main():
             # the gate the film has to pass before anyone sees it. Data level first: a build that fails here is
             # wrong before a single frame is rendered, so it stops here rather than after a 20-minute render.
             run(py(os.path.join(TOOLS, "visual_qa.py"), proj))
+        elif st == "framegate":
+            # the four picture faults that shipped in the first proof: black beds, uncovered sentences, cut
+            # characters, unlabelled numbers. This runs before the render, so a bad build stops before 20 minutes
+            # are spent on it.
+            run(py(os.path.join(TOOLS, "framegate.py"), "--project", proj))
         elif st == "voice":
             run(py(os.path.join(TOOLS, "make_voice_timeline.py"), proj))
         elif st == "mouths":

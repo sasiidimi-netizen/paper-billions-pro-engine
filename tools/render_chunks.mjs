@@ -95,16 +95,24 @@ async function session(frames, type) {
   if (err) { console.error('engine failed:\n' + err); await browser.close(); srv.close(); process.exit(1); }
   const total = await page.evaluate(() => window.__total);
   const made = [];
-  for (const f of frames) {
-    const b64 = await page.evaluate((f, type, q) => { window.renderFrame(f); return document.querySelector('#ov'); }, f, type, quality);
-    void b64;
-    const shot = await page.screenshot({ type, quality: type === 'jpeg' ? quality : undefined, clip: { x: 0, y: 0, width: W, height: H }, optimizeForSpeed: true });
-    const ext = type === 'jpeg' ? 'jpg' : 'png';
-    fs.writeFileSync(path.join(outDir, `f${String(f).padStart(5, '0')}.${ext}`), shot);
-    made.push(f);
+  let died = null;
+  try {
+    for (const f of frames) {
+      await page.evaluate((f) => { window.renderFrame(f); }, f);
+      const shot = await page.screenshot({ type, quality: type === 'jpeg' ? quality : undefined, clip: { x: 0, y: 0, width: W, height: H }, optimizeForSpeed: true });
+      const ext = type === 'jpeg' ? 'jpg' : 'png';
+      fs.writeFileSync(path.join(outDir, `f${String(f).padStart(5, '0')}.${ext}`), shot);
+      made.push(f);
+    }
+  } catch (e) {
+    // the page or the browser went away mid-chunk. The frames already written are on disk and the loop that calls
+    // this resumes from them, so a dead session is a short chunk, not a lost run - and it exits cleanly.
+    died = e.message;
+  } finally {
+    try { await browser.close(); } catch (e) { /* already gone */ }
+    try { srv.close(); } catch (e) { /* already closed */ }
   }
-  await browser.close(); srv.close();
-  return { total, made, boot };
+  return { total, made, boot, died };
 }
 
 fs.mkdirSync(outDir, { recursive: true });
@@ -135,11 +143,13 @@ while (done < todo.length) {
   const batch = todo.slice(done, done + chunk);
   let r;
   try { r = await session(batch, type); }
-  catch (e) { console.error(`session died after ${done} frames: ${e.message}`); break; }
+  catch (e) { console.error(`session failed before it could render: ${e.message}`); break; }
   sessions++;
   done += r.made.length;
   const el = (Date.now() - start) / 1000;
+  if (r.died) console.error(`session ${sessions}: the page went away after ${r.made.length} frames (${r.died}); frames kept`);
   console.log(`session ${sessions}: +${r.made.length} frames (boot ${r.boot}s), ${done}/${todo.length}, ${(el / Math.max(1, done)).toFixed(3)} s/frame wall`);
+  if (!r.made.length) { console.error('no frames this session: stopping rather than spinning'); break; }
 }
 const next = todo[done] ?? null;
 console.log(next == null ? `DONE ${f0}..${f1 - 1} (${todo.length} frames this run)` : `PARTIAL next=${next} (${done}/${todo.length} this run)`);
