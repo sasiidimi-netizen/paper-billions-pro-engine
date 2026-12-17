@@ -1,0 +1,1151 @@
+{
+ "meta": {
+  "topic": "Elon Musk's Starlink Is Eating the Sky",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "duration_ms": 40745,
+  "demo": false,
+  "style_tokens": "config/style_tokens.json",
+  "resolution_label": "1080p"
+ },
+ "audio": {
+  "master": "audio/master_audio.wav",
+  "music": "audio/music.wav",
+  "narration": "audio/narration.wav",
+  "words": "audio/words.json",
+  "lufs": -14,
+  "silences": [
+   {
+    "start_ms": 7445,
+    "end_ms": 8345
+   },
+   {
+    "start_ms": 39495,
+    "end_ms": 40395
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "s000",
+   "start_ms": 0,
+   "end_ms": 2400,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "dinner",
+   "transition": "cut",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "Eleven thousand satellites. Circling the Earth right now. That is more than half of everything in orbit.",
+   "props": [
+    {
+     "kind": "CounterBoard",
+     "id": "c1b0_CounterBoard_0",
+     "in_ms": 60,
+     "out_ms": 2360,
+     "position": "center",
+     "text": "THE PRICE",
+     "impact_ms": 1200,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "point",
+     "x_pct": 74,
+     "head": "heads/char_authority_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s001",
+   "start_ms": 2400,
+   "end_ms": 4300,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "street",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "Eleven thousand satellites. Circling the Earth right now. That is more than half of everything in orbit.",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "hold",
+     "x_pct": 30,
+     "head": "heads/char_insider_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s002",
+   "start_ms": 4300,
+   "end_ms": 6300,
+   "act": 1,
+   "stage": "Stage3DTrack",
+   "room": "dinner",
+   "transition": "cut",
+   "camera": {
+    "move": "pan_lr",
+    "scale": 1.0
+   },
+   "subtitle": "Eleven thousand satellites. Circling the Earth right now. That is more than half of everything in orbit.",
+   "props": [
+    {
+     "kind": "ChartTrack",
+     "id": "c1b0_ChartTrack_2",
+     "in_ms": 4360,
+     "out_ms": 6260,
+     "position": "center",
+     "text": "THE CURVE",
+     "impact_ms": 5300,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "LowerThird",
+     "id": "lt2",
+     "in_ms": 4420,
+     "out_ms": 6300,
+     "name": "ELEVEN THOUSAND",
+     "pose": "hold",
+     "sub": "ELON MUSK'S STARLINK IS EATING THE SKY"
+    }
+   ],
+   "characters": [],
+   "splits": []
+  },
+  {
+   "id": "s003",
+   "start_ms": 6300,
+   "end_ms": 7445,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "skyline",
+   "transition": "cut",
+   "camera": {
+    "move": "pan_ud",
+    "scale": 1.0
+   },
+   "subtitle": "Eleven thousand satellites. Circling the Earth right now. That is more than half of everything in orbit.",
+   "props": [
+    {
+     "kind": "CounterBoard",
+     "id": "c1b0_CounterBoard_3",
+     "in_ms": 6360,
+     "out_ms": 7285,
+     "position": "center",
+     "text": "THE PEAK",
+     "impact_ms": 6812,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_ANALYST",
+     "name": "Analyst",
+     "voice": "CHAR_ANALYST",
+     "pose": "hold",
+     "x_pct": 74,
+     "head": "heads/char_analyst_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s004",
+   "start_ms": 7445,
+   "end_ms": 8845,
+   "act": 1,
+   "stage": "BlackTitleCard",
+   "room": "none",
+   "transition": "BlackTitleCard",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "eleven thousand",
+   "props": [],
+   "overlays": [],
+   "characters": []
+  },
+  {
+   "id": "s005",
+   "start_ms": 8845,
+   "end_ms": 12045,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "dinner",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "One company put them there. Starlink.",
+   "props": [
+    {
+     "kind": "GaugeProp",
+     "id": "c1b2_GaugeProp_5",
+     "in_ms": 8905,
+     "out_ms": 11855,
+     "position": "center",
+     "text": "COMPANY THEM",
+     "impact_ms": 10370,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "point",
+     "x_pct": 26,
+     "head": "heads/char_authority_closed.png",
+     "glasses": true,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s006",
+   "start_ms": 12045,
+   "end_ms": 15320,
+   "act": 2,
+   "stage": "Stage25D",
+   "room": "skyline",
+   "transition": "cut",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "Starlink brought in five point two billion dollars last quarter. It kept two point four billion as operating",
+   "props": [
+    {
+     "kind": "CounterBoard",
+     "id": "c2b0_CounterBoard_6",
+     "in_ms": 12105,
+     "out_ms": 15280,
+     "position": "center",
+     "text": "THE FALL",
+     "impact_ms": 13682,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "SpeedParticles",
+     "id": "sp6",
+     "in_ms": 12045,
+     "out_ms": 15320,
+     "mode": "speedlines"
+    }
+   ],
+   "characters": [
+    {
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "hold",
+     "x_pct": 74,
+     "head": "heads/char_insider_closed.png",
+     "glasses": true,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s007",
+   "start_ms": 15320,
+   "end_ms": 16480,
+   "act": 2,
+   "stage": "Stage3DVault",
+   "room": "vault",
+   "transition": "NestedZoomOut",
+   "camera": {
+    "move": "pull_back",
+    "scale": 1.0
+   },
+   "subtitle": "Starlink brought in five point two billion dollars last quarter. It kept two point four billion as operating",
+   "props": [
+    {
+     "kind": "ChartTrack",
+     "id": "c2b0_ChartTrack_7",
+     "in_ms": 15380,
+     "out_ms": 16440,
+     "position": "center",
+     "text": "THE PEAK",
+     "impact_ms": 15900,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [],
+   "splits": []
+  },
+  {
+   "id": "s008",
+   "start_ms": 16480,
+   "end_ms": 18900,
+   "act": 2,
+   "stage": "Stage25D",
+   "room": "skyline",
+   "transition": "cut",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "Starlink brought in five point two billion dollars last quarter. It kept two point four billion as operating",
+   "props": [
+    {
+     "kind": "CounterBoard",
+     "id": "c2b0_CounterBoard_8",
+     "in_ms": 16540,
+     "out_ms": 18860,
+     "position": "center",
+     "text": "THE PRICE",
+     "impact_ms": 17690,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "LowerThird",
+     "id": "lt8",
+     "in_ms": 16600,
+     "out_ms": 18680,
+     "name": "STARLINK BROUGHT IN FIVE",
+     "pose": "hold",
+     "sub": "ELON MUSK'S STARLINK IS EATING THE SKY"
+    }
+   ],
+   "characters": [
+    {
+     "id": "CHAR_ANALYST",
+     "name": "Analyst",
+     "voice": "CHAR_ANALYST",
+     "pose": "hold",
+     "x_pct": 26,
+     "head": "heads/char_analyst_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s009",
+   "start_ms": 18900,
+   "end_ms": 20195,
+   "act": 2,
+   "stage": "BlackTitleCard",
+   "room": "none",
+   "transition": "cut",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "Starlink brought in five point two billion",
+   "props": [],
+   "overlays": [],
+   "characters": [],
+   "splits": []
+  },
+  {
+   "id": "s010",
+   "start_ms": 20195,
+   "end_ms": 23520,
+   "act": 2,
+   "stage": "Stage25D",
+   "room": "street",
+   "transition": "push_in",
+   "camera": {
+    "move": "pan_lr",
+    "scale": 1.0
+   },
+   "subtitle": "Thirteen point six million people pay for it. One hundred and seventy four countries.",
+   "props": [
+    {
+     "kind": "ChartTrack",
+     "id": "c2b1_ChartTrack_10",
+     "in_ms": 20255,
+     "out_ms": 23480,
+     "position": "center",
+     "text": "THE FALL",
+     "impact_ms": 21857,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "cross",
+     "x_pct": 26,
+     "head": "heads/char_insider_closed.png",
+     "glasses": true,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s011",
+   "start_ms": 23520,
+   "end_ms": 26195,
+   "act": 2,
+   "stage": "Stage3DTrack",
+   "room": "vault",
+   "transition": "NestedZoomOut",
+   "camera": {
+    "move": "pan_ud",
+    "scale": 1.0
+   },
+   "subtitle": "Thirteen point six million people pay for it. One hundred and seventy four countries.",
+   "props": [
+    {
+     "kind": "ReceiptMachine",
+     "id": "c2b1_ReceiptMachine_11",
+     "in_ms": 23580,
+     "out_ms": 26005,
+     "position": "center",
+     "text": "THE BET",
+     "impact_ms": 24782,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "PolaroidSnap",
+     "id": "ps11",
+     "in_ms": 23720,
+     "out_ms": 25520,
+     "caption": "174"
+    }
+   ],
+   "characters": [],
+   "splits": []
+  },
+  {
+   "id": "s012",
+   "start_ms": 26195,
+   "end_ms": 29795,
+   "act": 3,
+   "stage": "Stage25D",
+   "room": "dinner",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "SpaceX launched thirteen thousand one hundred and eighty two of these satellites. Two thousand and twenty",
+   "props": [
+    {
+     "kind": "GaugeProp",
+     "id": "c3b0_GaugeProp_12",
+     "in_ms": 26255,
+     "out_ms": 29755,
+     "position": "center",
+     "text": "SPACEX LAUNCHED",
+     "impact_ms": 27995,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "SpeedParticles",
+     "id": "sp12",
+     "in_ms": 26195,
+     "out_ms": 29795,
+     "mode": "speedlines"
+    }
+   ],
+   "characters": [
+    {
+     "id": "CHAR_ANALYST",
+     "name": "Analyst",
+     "voice": "CHAR_ANALYST",
+     "pose": "point",
+     "x_pct": 74,
+     "head": "heads/char_analyst_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s013",
+   "start_ms": 29795,
+   "end_ms": 32540,
+   "act": 3,
+   "stage": "Stage25D",
+   "room": "skyline",
+   "transition": "cut",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "SpaceX launched thirteen thousand one hundred and eighty two of these satellites. Two thousand and twenty",
+   "props": [],
+   "overlays": [
+    {
+     "kind": "LowerThird",
+     "id": "lt13",
+     "in_ms": 29915,
+     "out_ms": 31995,
+     "name": "SPACEX LAUNCHED THIRTEEN",
+     "pose": "hold",
+     "sub": "ELON MUSK'S STARLINK IS EATING THE SKY"
+    }
+   ],
+   "characters": [
+    {
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "cross",
+     "x_pct": 30,
+     "head": "heads/char_authority_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s014",
+   "start_ms": 32540,
+   "end_ms": 34200,
+   "act": 3,
+   "stage": "Stage25D",
+   "room": "dinner",
+   "transition": "NestedZoomOut",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "SpaceX launched thirteen thousand one hundred and eighty two of these satellites. Two thousand and twenty",
+   "props": [
+    {
+     "kind": "ChartTrack",
+     "id": "c3b0_ChartTrack_14",
+     "in_ms": 32600,
+     "out_ms": 34160,
+     "position": "center",
+     "text": "THE CURVE",
+     "impact_ms": 33370,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "cross",
+     "x_pct": 74,
+     "head": "heads/char_insider_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s015",
+   "start_ms": 34200,
+   "end_ms": 35370,
+   "act": 3,
+   "stage": "Stage3DVault",
+   "room": "office",
+   "transition": "cut",
+   "camera": {
+    "move": "orbit",
+    "scale": 1.0
+   },
+   "subtitle": "SpaceX launched thirteen thousand one hundred and eighty two of these satellites. Two thousand and twenty",
+   "props": [
+    {
+     "kind": "GaugeProp",
+     "id": "c3b0_GaugeProp_15",
+     "in_ms": 34260,
+     "out_ms": 35180,
+     "position": "center",
+     "text": "SPACEX LAUNCHED",
+     "impact_ms": 34710,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [],
+   "splits": []
+  },
+  {
+   "id": "s016",
+   "start_ms": 35370,
+   "end_ms": 39495,
+   "act": 3,
+   "stage": "Stage25D",
+   "room": "dinner",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "The sky is a business now. And it is still being built.",
+   "props": [
+    {
+     "kind": "CounterBoard",
+     "id": "c3b1_CounterBoard_16",
+     "in_ms": 35430,
+     "out_ms": 39255,
+     "position": "center",
+     "text": "THE PEAK",
+     "impact_ms": 37332,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_ANALYST",
+     "name": "Analyst",
+     "voice": "CHAR_ANALYST",
+     "pose": "hold",
+     "x_pct": 26,
+     "head": "heads/char_analyst_closed.png",
+     "glasses": true,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s017",
+   "start_ms": 39495,
+   "end_ms": 40395,
+   "act": 1,
+   "stage": "BlackTitleCard",
+   "room": "none",
+   "transition": "BlackTitleCard",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "five point two billion a quarter",
+   "props": [],
+   "overlays": [],
+   "characters": []
+  }
+ ],
+ "sfx": [
+  {
+   "t_ms": 0,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 60,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 60,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 150,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 240,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 330,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 420,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 510,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 2400,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 2400,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 4300,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 4360,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 6300,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 6360,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 6360,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 6450,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 6540,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 6630,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 6720,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 6810,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 7445,
+   "file": "thud_slam.wav",
+   "db": -8.0,
+   "event": "black_card"
+  },
+  {
+   "t_ms": 8845,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 8845,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 8905,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 12045,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 12105,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 12105,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 12195,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 12285,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 12375,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 12465,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 12555,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 15320,
+   "file": "whoosh_whip.wav",
+   "db": -11.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 15320,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 15380,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 16480,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 16540,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 16540,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 16630,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 16720,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 16810,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 16900,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 16990,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 18900,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 18900,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 18960,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 20195,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 20255,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 23520,
+   "file": "whoosh_whip.wav",
+   "db": -11.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 23520,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 23580,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 23720,
+   "file": "shutter.wav",
+   "db": -8.0,
+   "event": "overlay"
+  },
+  {
+   "t_ms": 26195,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 26195,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 26255,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 29795,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 32540,
+   "file": "whoosh_whip.wav",
+   "db": -11.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 32540,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 32600,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 34200,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 34260,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 35370,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 35370,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 35430,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 35430,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 35520,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 35610,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 35700,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 35790,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 35880,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 39495,
+   "file": "thud_slam.wav",
+   "db": -8.0,
+   "event": "black_card"
+  }
+ ],
+ "title_cards": [
+  {
+   "id": "card4",
+   "text": "eleven thousand",
+   "in_ms": 7445,
+   "out_ms": 8345,
+   "style": "brush"
+  },
+  {
+   "id": "card17",
+   "text": "five point two billion a quarter",
+   "in_ms": 39495,
+   "out_ms": 40395,
+   "style": "brush"
+  }
+ ],
+ "chapters": [
+  {
+   "t_ms": 0,
+   "title": "Cold open"
+  },
+  {
+   "t_ms": 12045,
+   "title": "The business"
+  },
+  {
+   "t_ms": 26195,
+   "title": "The cost"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+  "topic": "Elon Musk's Starlink Is Eating the Sky",
+  "notes": "40-second demo cut for the 1080p runner. Every number is spelled out because the voice reads the text and the word timeline is built from it. Facts checked on 17 Dec 2026 against the sources below: satellite figures are GCAT's catalogue for 16 Dec 2026, money figures are SpaceX's Q3 2026 report, the most recent quarter reported.",
+  "sources": [
+    "https://uptherestats.com/orbit/constellations/starlink",
+    "https://s21.q4cdn.com/184289198/files/content_files/SpaceX-Reports-Third-Quarter-2026-Results.pdf",
+    "https://www.fierce-network.com/broadband/starlink-broadband-marches-onward-16m-new-global-subs-q3"
+  ],
+  "chapters": [
+    {
+      "title": "Cold open",
+      "beats": [
+        {"kind": "narration", "prosody": "cold_open",
+         "text": "Eleven thousand satellites. Circling the Earth right now. That is more than half of everything in orbit.",
+         "gap_after_ms": 120},
+        {"kind": "black_card", "text": "eleven thousand", "gap_after_ms": 500},
+        {"kind": "narration", "prosody": "reveal",
+         "text": "One company put them there. Starlink.", "gap_after_ms": 150}
+      ]
+    },
+    {
+      "title": "The business",
+      "beats": [
+        {"kind": "narration",
+         "text": "Starlink brought in five point two billion dollars last quarter. It kept two point four billion as operating profit.",
+         "prop": "CounterBoard", "gap_after_ms": 150},
+        {"kind": "narration",
+         "text": "Thirteen point six million people pay for it. One hundred and seventy four countries.",
+         "prop": "ChartTrack", "gap_after_ms": 150}
+      ]
+    },
+    {
+      "title": "The cost",
+      "beats": [
+        {"kind": "narration",
+         "text": "SpaceX launched thirteen thousand one hundred and eighty two of these satellites. Two thousand and twenty nine have already come down.",
+         "prop": "GaugeProp", "gap_after_ms": 150},
+        {"kind": "narration", "prosody": "reveal",
+         "text": "The sky is a business now. And it is still being built.", "gap_after_ms": 200},
+        {"kind": "black_card", "text": "five point two billion a quarter", "gap_after_ms": 350}
+      ]
+    }
+  ]
+}

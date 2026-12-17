@@ -1,0 +1,450 @@
+{
+ "audio": "narration.wav",
+ "duration_ms": 40745,
+ "words": [
+  {
+   "word": "11",
+   "start_ms": 0,
+   "end_ms": 560,
+   "prob": 0.085
+  },
+  {
+   "word": ",000",
+   "start_ms": 560,
+   "end_ms": 1300,
+   "prob": 0.952
+  },
+  {
+   "word": "satellites,",
+   "start_ms": 1300,
+   "end_ms": 1840,
+   "prob": 0.996
+  },
+  {
+   "word": "circling",
+   "start_ms": 2400,
+   "end_ms": 2880,
+   "prob": 0.989
+  },
+  {
+   "word": "the",
+   "start_ms": 2880,
+   "end_ms": 3060,
+   "prob": 0.999
+  },
+  {
+   "word": "Earth",
+   "start_ms": 3060,
+   "end_ms": 3260,
+   "prob": 0.674
+  },
+  {
+   "word": "right",
+   "start_ms": 3260,
+   "end_ms": 3540,
+   "prob": 0.988
+  },
+  {
+   "word": "now,",
+   "start_ms": 3540,
+   "end_ms": 3860,
+   "prob": 0.998
+  },
+  {
+   "word": "that",
+   "start_ms": 4300,
+   "end_ms": 4600,
+   "prob": 0.993
+  },
+  {
+   "word": "is",
+   "start_ms": 4600,
+   "end_ms": 4760,
+   "prob": 0.985
+  },
+  {
+   "word": "more",
+   "start_ms": 4760,
+   "end_ms": 4960,
+   "prob": 0.995
+  },
+  {
+   "word": "than",
+   "start_ms": 4960,
+   "end_ms": 5120,
+   "prob": 0.998
+  },
+  {
+   "word": "half",
+   "start_ms": 5120,
+   "end_ms": 5400,
+   "prob": 0.989
+  },
+  {
+   "word": "of",
+   "start_ms": 5400,
+   "end_ms": 5620,
+   "prob": 0.975
+  },
+  {
+   "word": "everything",
+   "start_ms": 5620,
+   "end_ms": 6060,
+   "prob": 0.994
+  },
+  {
+   "word": "in",
+   "start_ms": 6060,
+   "end_ms": 6300,
+   "prob": 0.995
+  },
+  {
+   "word": "orbit.",
+   "start_ms": 6300,
+   "end_ms": 6620,
+   "prob": 0.988
+  },
+  {
+   "word": "One",
+   "start_ms": 8620,
+   "end_ms": 9380,
+   "prob": 0.772
+  },
+  {
+   "word": "company",
+   "start_ms": 9380,
+   "end_ms": 9760,
+   "prob": 0.997
+  },
+  {
+   "word": "put",
+   "start_ms": 9760,
+   "end_ms": 9980,
+   "prob": 0.999
+  },
+  {
+   "word": "them",
+   "start_ms": 9980,
+   "end_ms": 10160,
+   "prob": 0.998
+  },
+  {
+   "word": "there,",
+   "start_ms": 10160,
+   "end_ms": 10360,
+   "prob": 0.998
+  },
+  {
+   "word": "Starlink.",
+   "start_ms": 10860,
+   "end_ms": 11200,
+   "prob": 0.804
+  },
+  {
+   "word": "Starlink",
+   "start_ms": 11980,
+   "end_ms": 12740,
+   "prob": 0.982
+  },
+  {
+   "word": "brought",
+   "start_ms": 12740,
+   "end_ms": 13080,
+   "prob": 0.971
+  },
+  {
+   "word": "in",
+   "start_ms": 13080,
+   "end_ms": 13260,
+   "prob": 0.994
+  },
+  {
+   "word": "$5",
+   "start_ms": 13260,
+   "end_ms": 13700,
+   "prob": 0.78
+  },
+  {
+   "word": ".2",
+   "start_ms": 13700,
+   "end_ms": 14260,
+   "prob": 0.994
+  },
+  {
+   "word": "billion",
+   "start_ms": 14260,
+   "end_ms": 14640,
+   "prob": 0.968
+  },
+  {
+   "word": "last",
+   "start_ms": 14640,
+   "end_ms": 15320,
+   "prob": 0.984
+  },
+  {
+   "word": "quarter.",
+   "start_ms": 15320,
+   "end_ms": 15820,
+   "prob": 0.976
+  },
+  {
+   "word": "It",
+   "start_ms": 16480,
+   "end_ms": 16600,
+   "prob": 0.993
+  },
+  {
+   "word": "kept",
+   "start_ms": 16600,
+   "end_ms": 16740,
+   "prob": 0.996
+  },
+  {
+   "word": "$2",
+   "start_ms": 16740,
+   "end_ms": 17120,
+   "prob": 0.892
+  },
+  {
+   "word": ".4",
+   "start_ms": 17120,
+   "end_ms": 17720,
+   "prob": 0.997
+  },
+  {
+   "word": "billion",
+   "start_ms": 17720,
+   "end_ms": 18060,
+   "prob": 0.992
+  },
+  {
+   "word": "as",
+   "start_ms": 18060,
+   "end_ms": 18420,
+   "prob": 0.993
+  },
+  {
+   "word": "operating",
+   "start_ms": 18420,
+   "end_ms": 18900,
+   "prob": 0.967
+  },
+  {
+   "word": "profit.",
+   "start_ms": 18900,
+   "end_ms": 19360,
+   "prob": 0.996
+  },
+  {
+   "word": "13",
+   "start_ms": 20220,
+   "end_ms": 20860,
+   "prob": 0.811
+  },
+  {
+   "word": ".6",
+   "start_ms": 20860,
+   "end_ms": 21600,
+   "prob": 0.997
+  },
+  {
+   "word": "million",
+   "start_ms": 21600,
+   "end_ms": 21900,
+   "prob": 0.99
+  },
+  {
+   "word": "people",
+   "start_ms": 21900,
+   "end_ms": 22260,
+   "prob": 0.994
+  },
+  {
+   "word": "pay",
+   "start_ms": 22260,
+   "end_ms": 22580,
+   "prob": 0.843
+  },
+  {
+   "word": "for",
+   "start_ms": 22580,
+   "end_ms": 22820,
+   "prob": 0.999
+  },
+  {
+   "word": "it,",
+   "start_ms": 22820,
+   "end_ms": 23040,
+   "prob": 0.999
+  },
+  {
+   "word": "174",
+   "start_ms": 23520,
+   "end_ms": 24840,
+   "prob": 0.976
+  },
+  {
+   "word": "countries.",
+   "start_ms": 24840,
+   "end_ms": 25340,
+   "prob": 0.99
+  },
+  {
+   "word": "SpaceX",
+   "start_ms": 26120,
+   "end_ms": 26820,
+   "prob": 0.603
+  },
+  {
+   "word": "launched",
+   "start_ms": 26820,
+   "end_ms": 27440,
+   "prob": 0.977
+  },
+  {
+   "word": "13",
+   "start_ms": 27440,
+   "end_ms": 28040,
+   "prob": 0.919
+  },
+  {
+   "word": ",100",
+   "start_ms": 28040,
+   "end_ms": 28900,
+   "prob": 0.675
+  },
+  {
+   "word": "and",
+   "start_ms": 28900,
+   "end_ms": 29480,
+   "prob": 0.848
+  },
+  {
+   "word": "82",
+   "start_ms": 29480,
+   "end_ms": 29980,
+   "prob": 0.992
+  },
+  {
+   "word": "of",
+   "start_ms": 29980,
+   "end_ms": 30280,
+   "prob": 0.985
+  },
+  {
+   "word": "these",
+   "start_ms": 30280,
+   "end_ms": 30440,
+   "prob": 0.935
+  },
+  {
+   "word": "satellites.",
+   "start_ms": 30440,
+   "end_ms": 30880,
+   "prob": 0.998
+  },
+  {
+   "word": "2029",
+   "start_ms": 32540,
+   "end_ms": 33240,
+   "prob": 0.638
+  },
+  {
+   "word": "have",
+   "start_ms": 33240,
+   "end_ms": 33560,
+   "prob": 0.992
+  },
+  {
+   "word": "already",
+   "start_ms": 33560,
+   "end_ms": 33920,
+   "prob": 0.997
+  },
+  {
+   "word": "come",
+   "start_ms": 33920,
+   "end_ms": 34200,
+   "prob": 0.994
+  },
+  {
+   "word": "down.",
+   "start_ms": 34200,
+   "end_ms": 34540,
+   "prob": 0.999
+  },
+  {
+   "word": "The",
+   "start_ms": 35580,
+   "end_ms": 35780,
+   "prob": 0.988
+  },
+  {
+   "word": "sky",
+   "start_ms": 35780,
+   "end_ms": 36140,
+   "prob": 0.963
+  },
+  {
+   "word": "is",
+   "start_ms": 36140,
+   "end_ms": 36380,
+   "prob": 0.997
+  },
+  {
+   "word": "a",
+   "start_ms": 36380,
+   "end_ms": 36440,
+   "prob": 0.995
+  },
+  {
+   "word": "business",
+   "start_ms": 36440,
+   "end_ms": 36700,
+   "prob": 0.999
+  },
+  {
+   "word": "now,",
+   "start_ms": 36700,
+   "end_ms": 37040,
+   "prob": 0.986
+  },
+  {
+   "word": "and",
+   "start_ms": 37500,
+   "end_ms": 37600,
+   "prob": 0.995
+  },
+  {
+   "word": "it",
+   "start_ms": 37600,
+   "end_ms": 37700,
+   "prob": 0.975
+  },
+  {
+   "word": "is",
+   "start_ms": 37700,
+   "end_ms": 37800,
+   "prob": 0.978
+  },
+  {
+   "word": "still",
+   "start_ms": 37800,
+   "end_ms": 38020,
+   "prob": 0.993
+  },
+  {
+   "word": "being",
+   "start_ms": 38020,
+   "end_ms": 38300,
+   "prob": 0.997
+  },
+  {
+   "word": "built.",
+   "start_ms": 38300,
+   "end_ms": 38680,
+   "prob": 0.997
+  }
+ ]
+}

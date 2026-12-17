@@ -1,0 +1,263 @@
+{
+ "total": 1222,
+ "shots": [
+  {
+   "id": "s000",
+   "start": 0,
+   "end": 2.4,
+   "f0": 0,
+   "f1": 72,
+   "type": "pic",
+   "set": "restaurant",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "wide",
+   "mood": "warm_amber"
+  },
+  {
+   "id": "s001",
+   "start": 2.4,
+   "end": 4.3,
+   "f0": 72,
+   "f1": 129,
+   "type": "pic",
+   "set": "restaurant",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "over_shoulder",
+   "mood": "warm_amber"
+  },
+  {
+   "id": "s002",
+   "start": 4.3,
+   "end": 6.3,
+   "f0": 129,
+   "f1": 189,
+   "type": "pic",
+   "set": "den",
+   "move": {
+    "pan": [
+     0.35,
+     0,
+     0
+    ]
+   },
+   "preset": "wide",
+   "mood": "warm_amber"
+  },
+  {
+   "id": "s003",
+   "start": 6.3,
+   "end": 7.433333333333334,
+   "f0": 189,
+   "f1": 223,
+   "type": "pic",
+   "set": "den",
+   "move": {
+    "pan": [
+     0,
+     0.28,
+     0
+    ]
+   },
+   "preset": "over_shoulder",
+   "mood": "cold_blue"
+  },
+  {
+   "id": "s004",
+   "start": 7.433333333333334,
+   "end": 8.833333333333334,
+   "f0": 223,
+   "f1": 265,
+   "type": "card",
+   "set": null,
+   "move": {},
+   "preset": null,
+   "mood": null
+  },
+  {
+   "id": "s005",
+   "start": 8.833333333333334,
+   "end": 12.033333333333333,
+   "f0": 265,
+   "f1": 361,
+   "type": "pic",
+   "set": "restaurant",
+   "move": {},
+   "preset": "wide",
+   "mood": "cold_blue"
+  },
+  {
+   "id": "s006",
+   "start": 12.033333333333333,
+   "end": 15.333333333333334,
+   "f0": 361,
+   "f1": 460,
+   "type": "pic",
+   "set": "desk",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "wide",
+   "mood": "crisis_red"
+  },
+  {
+   "id": "s007",
+   "start": 15.333333333333334,
+   "end": 16.466666666666665,
+   "f0": 460,
+   "f1": 494,
+   "type": "pic",
+   "set": "desk",
+   "move": {
+    "push": -0.035
+   },
+   "preset": "over_shoulder",
+   "mood": "crisis_red"
+  },
+  {
+   "id": "s008",
+   "start": 16.466666666666665,
+   "end": 18.9,
+   "f0": 494,
+   "f1": 567,
+   "type": "pic",
+   "set": "city",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "wide",
+   "mood": "crisis_red"
+  },
+  {
+   "id": "s009",
+   "start": 18.9,
+   "end": 20.2,
+   "f0": 567,
+   "f1": 606,
+   "type": "card",
+   "set": null,
+   "move": {},
+   "preset": null,
+   "mood": null
+  },
+  {
+   "id": "s010",
+   "start": 20.2,
+   "end": 23.533333333333335,
+   "f0": 606,
+   "f1": 706,
+   "type": "pic",
+   "set": "city",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "over_shoulder",
+   "mood": "warm_amber"
+  },
+  {
+   "id": "s011",
+   "start": 23.533333333333335,
+   "end": 26.2,
+   "f0": 706,
+   "f1": 786,
+   "type": "pic",
+   "set": "vault",
+   "move": {
+    "pan": [
+     0.35,
+     0,
+     0
+    ]
+   },
+   "preset": "wide",
+   "mood": "warm_amber"
+  },
+  {
+   "id": "s012",
+   "start": 26.2,
+   "end": 29.8,
+   "f0": 786,
+   "f1": 894,
+   "type": "pic",
+   "set": "vault",
+   "move": {
+    "pan": [
+     0,
+     0.28,
+     0
+    ]
+   },
+   "preset": "over_shoulder",
+   "mood": "cold_blue"
+  },
+  {
+   "id": "s013",
+   "start": 29.8,
+   "end": 32.53333333333333,
+   "f0": 894,
+   "f1": 976,
+   "type": "pic",
+   "set": "server",
+   "move": {},
+   "preset": "wide",
+   "mood": "cold_blue"
+  },
+  {
+   "id": "s014",
+   "start": 32.53333333333333,
+   "end": 34.2,
+   "f0": 976,
+   "f1": 1026,
+   "type": "pic",
+   "set": "server",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "over_shoulder",
+   "mood": "cold_blue"
+  },
+  {
+   "id": "s015",
+   "start": 34.2,
+   "end": 35.36666666666667,
+   "f0": 1026,
+   "f1": 1061,
+   "type": "pic",
+   "set": "boardroom",
+   "move": {
+    "push": 0.04
+   },
+   "preset": "wide",
+   "mood": "crisis_red"
+  },
+  {
+   "id": "s016",
+   "start": 35.36666666666667,
+   "end": 39.5,
+   "f0": 1061,
+   "f1": 1185,
+   "type": "pic",
+   "set": "boardroom",
+   "move": {
+    "push": 0.05
+   },
+   "preset": "over_shoulder",
+   "mood": "crisis_red"
+  },
+  {
+   "id": "s017",
+   "start": 39.5,
+   "end": 40.733333333333334,
+   "f0": 1185,
+   "f1": 1222,
+   "type": "card",
+   "set": null,
+   "move": {},
+   "preset": null,
+   "mood": null
+  }
+ ]
+}
