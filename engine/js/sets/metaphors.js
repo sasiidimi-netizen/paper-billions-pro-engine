@@ -1,0 +1,257 @@
+// METAPHOR TEMPLATES. Five topic-agnostic ways to draw a quantity, a queue, a split or a connection.
+// Every template is a function of its parameters only: nothing here knows a topic, a brand or a script.
+// A film that wants one names the set in its own project folder and passes the numbers it wants drawn.
+//
+//   makeTankFlow(cfg)          a tank filling or draining          { level, tint, inflow, drain, label }
+//   makePaperStackTower(cfg)   a tower of paper stacking up        { sheets, tint, wobble, label }
+//   makeClubDoorBlacklist(cfg) a roped door and a list of names    { names, admitted, tint, label }
+//   makeTornPaperSplit(cfg)    one sheet torn in two, pulling apart { gap, tilt, tint, label }
+//   makeCableTrace(cfg)        one cable traced through a bundle   { cables, traced, tint, sag, label }
+//
+// Each returns { scene, cards, update(st), anchors }. A label is drawn only when the film passes one, and a
+// label is a whole word the film declared, never a fragment of a sentence.
+import * as THREE from 'three';
+import { mat, basic, box, cyl, plane, canvasTex, glow, pointLight } from '../toon.js';
+import { rng } from '../util.js';
+import { INKC, FONT, paint, placeCast, fitSize } from './common.js';
+
+const WALL = (seed) => canvasTex(512, 512, (g, w, h) => {
+  paint(g, w, h, '#2a2b33', { top: '#33343d', bottom: '#1e1f26', seed, strokes: 8 });
+}, { repeat: [4, 2] });
+
+// a small painted plate: the only way a template shows a word
+function plate(text, o = {}) {
+  const t = canvasTex(512, 128, (g, w, h) => {
+    g.fillStyle = o.bg || '#e8e2d2'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = INKC; g.lineWidth = 6; g.strokeRect(3, 3, w - 6, h - 6);
+    g.fillStyle = INKC; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const size = fitSize(g, text, 64, w - 40);
+    g.font = `${size}px ${FONT}`;
+    g.fillText(text, w / 2, h / 2 + 2);
+  });
+  return t;
+}
+
+function room(scene, seed = 3) {
+  // painted, unlit surfaces: the engine's look is flat ink and flat colour, not a lit render
+  scene.add(plane(18, 11, basic(0xffffff, { map: WALL(seed).tex }), [0, 3.0, -4.6]));
+  scene.add(plane(18, 14, basic(0x2b2d34), [0, 0, -1], [-Math.PI / 2, 0, 0]));
+  scene.add(pointLight(0xffe0b0, 6, 12, [2.4, 3.4, 2.6]));
+}
+
+// ------------------------------------------------------------------ TankFlow
+export function makeTankFlow(cfg = {}, ctx) {
+  const P = { level: 0.55, tint: 0x4a90c8, inflow: true, drain: false, label: '', ...cfg };
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x14161c, 0.05);
+  room(scene, 11);
+  const tx = 0, tw = 2.4, th = 3.0, td = 1.5;
+  // the tank: a glass box with an ink frame, standing on the floor
+  scene.add(box(tw, th, td, basic(0x9fc4d8, { transparent: true, opacity: 0.13 }), [tx, 0, 0], { outline: 0.02 }));
+  for (const y of [0, th]) scene.add(box(tw + 0.06, 0.06, td + 0.06, basic(0x2b2f36), [tx, y, 0], { outline: 0.01 }));
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    scene.add(box(0.06, th, 0.06, basic(0x2b2f36), [tx + sx * tw / 2, 0, sz * td / 2], { outline: 0.008 }));
+  }
+  // the liquid: its top is the level, so the number the film passes is the number you see
+  const liquid = box(tw - 0.08, 1, td - 0.08, basic(P.tint, { transparent: true, opacity: 0.9 }), [tx, 0.02, 0], { outline: 0.012 });
+  scene.add(liquid);
+  const surf = box(tw - 0.06, 0.03, td - 0.06, basic(0xffffff, { transparent: true, opacity: 0.5 }), [tx, 0, 0], { outline: 0.004 });
+  scene.add(surf);
+  // inflow pipe over the top, drain tap at the bottom right
+  scene.add(cyl(0.11, 0.11, 1.5, basic(0x7d848f), [tx - tw / 2 - 0.55, th + 0.35, 0], { rot: [0, 0, Math.PI / 2], outline: 0.012 }));
+  scene.add(cyl(0.13, 0.13, 0.5, basic(0x6d747f), [tx - tw / 2 - 0.02, th + 0.1, 0], { outline: 0.012 }));
+  const stream = cyl(0.05, 0.05, 0.9, basic(P.tint, { transparent: true, opacity: 0.75 }), [tx - tw / 2 + 0.1, th - 0.1, 0], { outline: 0.006 });
+  scene.add(stream);
+  const tap = cyl(0.07, 0.07, 0.55, basic(0x8a8f99), [tx + tw / 2 + 0.2, 0.55, 0], { rot: [0, 0, Math.PI / 2], outline: 0.01 });
+  scene.add(tap);
+  // bubbles: a fixed handful, rising on a loop
+  const bub = [];
+  for (let i = 0; i < 14; i++) {
+    const R = rng(50 + i);
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.045 + R() * 0.04, 8, 8), basic(0xffffff, { transparent: true, opacity: 0.45 }));
+    scene.add(m); bub.push({ m, x: (R() - 0.5) * (tw - 0.4), z: (R() - 0.5) * (td - 0.4), ph: R() });
+  }
+  if (P.label) {
+    const t = plate(P.label);
+    scene.add(plane(1.5, 0.38, basic(0xffffff, { map: t.tex }), [0, th + 0.75, -0.2]));
+  }
+  const cards = placeCast(scene, ctx, P.cast || {});
+  function update(st) {
+    const t = st.t || 0;
+    const lv = Math.max(0.02, Math.min(1, P.level));
+    const h = (th - 0.1) * lv;
+    liquid.scale.y = h; liquid.position.y = 0.02;
+    surf.scale.y = 1; surf.position.y = 0.02 + h;
+    stream.visible = !!P.inflow;
+    for (const b of bub) {
+      const k = (t * 0.22 + b.ph) % 1;
+      b.m.position.set(b.x, 0.05 + k * h, b.z);
+      b.m.visible = k * h < h - 0.05 && P.level > 0.04;
+    }
+    for (const c of cards.list || []) c.update && c.update(st);
+  }
+  return { scene, cards, update, anchors: { tankTop: [0, th + 0.1, 0], tankFace: [0, th * 0.55, td / 2] } };
+}
+
+// ------------------------------------------------------- PaperStackTower
+export function makePaperStackTower(cfg = {}, ctx) {
+  const P = { sheets: 24, tint: 0xe6dfcc, wobble: 0.02, label: '', ...cfg };
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x15161c, 0.045);
+  room(scene, 21);
+  const sheets = [];
+  const R = rng(7);
+  for (let i = 0; i < P.sheets; i++) {
+    const m = box(1.5, 0.055, 1.1, basic(P.tint), [0, 0, 0], { outline: 0.01 });
+    scene.add(m);
+    sheets.push({ m, rot: (R() - 0.5) * P.wobble, dx: (R() - 0.5) * 0.05, ph: R() * 6.28 });
+  }
+  if (P.label) {
+    const t = plate(P.label);
+    scene.add(plane(1.6, 0.4, basic(0xffffff, { map: t.tex }), [0, 0.02, 1.4], [-Math.PI / 2, 0, 0]));
+  }
+  const cards = placeCast(scene, ctx, P.cast || {});
+  function update(st) {
+    const t = st.t || 0;
+    const shown = Math.max(1, Math.min(sheets.length, Math.round(P.sheets * Math.min(1, (st.progress ?? 1)))));
+    sheets.forEach((s, i) => {
+      s.m.visible = i < shown;
+      s.m.position.set(s.dx, i * 0.055, 0);
+      s.m.rotation.y = s.rot + Math.sin(t * 0.7 + s.ph) * 0.004;
+    });
+    for (const c of cards.list || []) c.update && c.update(st);
+  }
+  return { scene, cards, update, anchors: { stackTop: [0, P.sheets * 0.055, 0] } };
+}
+
+// ----------------------------------------------------- ClubDoorBlacklist
+export function makeClubDoorBlacklist(cfg = {}, ctx) {
+  const P = { names: ['DOT', 'GUS', 'TECH'], admitted: 2, tint: 0x8a2f3a, label: '', ...cfg };
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x101218, 0.05);
+  room(scene, 33);
+  // the door: a tall panel with a lit sign over it and a velvet rope across the step
+  scene.add(box(1.8, 2.9, 0.16, basic(P.tint), [0, 0, -1.2], { outline: 0.02 }));
+  scene.add(box(1.9, 0.16, 0.2, basic(0x2a2d34), [0, 2.9, -1.2], { outline: 0.01 }));
+  const sign = canvasTex(512, 160, (g, w, h) => {
+    g.fillStyle = '#1b1d24'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#d8c98a'; g.lineWidth = 8; g.strokeRect(6, 6, w - 12, h - 12);
+    g.fillStyle = '#e8dfb8'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = `${fitSize(g, P.label || 'DOOR', 74, w - 60)}px ${FONT}`;
+    g.fillText(P.label || 'DOOR', w / 2, h / 2);
+  });
+  scene.add(plane(1.5, 0.47, basic(0xffffff, { map: sign.tex }), [0, 2.55, -1.11]));
+  for (const s of [-1, 1]) scene.add(cyl(0.06, 0.06, 0.9, basic(0xc8a34a), [s * 0.95, 0.9, -0.7], { outline: 0.01 }));
+  const rope = box(1.9, 0.05, 0.05, basic(0x7a1f2a), [0, 1.3, -0.7], { outline: 0.008 });
+  scene.add(rope);
+  // the list: a clipboard the door keeps, one line per name, struck through when refused
+  const listTex = canvasTex(320, 420, null);
+  const drawList = () => listTex.draw((g, w, h) => {
+    g.fillStyle = '#efe9da'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = INKC; g.lineWidth = 8; g.strokeRect(4, 4, w - 8, h - 8);
+    g.fillStyle = INKC; g.font = `26px ${FONT}`; g.textAlign = 'left'; g.textBaseline = 'middle';
+    P.names.slice(0, 8).forEach((n, i) => {
+      const y = 56 + i * 44;
+      g.fillStyle = INKC; g.fillText(String(n), 26, y);
+      if (i < P.admitted) { g.strokeStyle = '#a02a2a'; g.lineWidth = 4; g.beginPath(); g.moveTo(20, y); g.lineTo(20 + g.measureText(String(n)).width + 10, y); g.stroke(); }
+    });
+  });
+  drawList();
+  scene.add(plane(0.6, 0.78, basic(0xffffff, { map: listTex.tex }), [-1.45, 1.5, -0.9]));
+  if (P.label) {
+    const t = plate(P.label);
+    scene.add(plane(1.4, 0.35, basic(0xffffff, { map: t.tex }), [1.35, 2.2, -0.9]));
+  }
+  const cards = placeCast(scene, ctx, P.cast || {});
+  function update(st) {
+    const t = st.t || 0;
+    rope.position.y = 1.3 + Math.sin(t * 1.2) * 0.01;
+    for (const c of cards.list || []) c.update && c.update(st);
+  }
+  return { scene, cards, update, anchors: { listFace: [-1.45, 1.5, -0.85], doorTop: [0, 2.95, -1.2] } };
+}
+
+// --------------------------------------------------------- TornPaperSplit
+export function makeTornPaperSplit(cfg = {}, ctx) {
+  const P = { gap: 0.35, tilt: 0.04, tint: 0xe9e2d0, label: '', ...cfg };
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x14151b, 0.05);
+  room(scene, 44);
+  // one sheet, torn down the middle: each half is its own mesh, so the gap is a parameter and not a texture
+  const half = (side) => {
+    const tex = canvasTex(256, 512, (g, w, h) => {
+      g.fillStyle = '#' + P.tint.toString(16).padStart(6, '0'); g.fillRect(0, 0, w, h);
+      g.strokeStyle = 'rgba(0,0,0,0.18)'; g.lineWidth = 2;
+      for (let y = 40; y < h - 30; y += 26) { g.beginPath(); g.moveTo(24, y); g.lineTo(w - 24, y); g.stroke(); }
+      // the tear: a ragged edge on the inner side
+      const R = rng(90 + side);
+      g.fillStyle = 'rgba(0,0,0,0)';
+      g.globalCompositeOperation = 'destination-out';
+      g.beginPath(); g.moveTo(side < 0 ? w : 0, 0);
+      for (let y = 0; y <= h; y += 16) g.lineTo((side < 0 ? w : 0) + (R() - 0.5) * 26, y);
+      g.lineTo(side < 0 ? w : 0, h); g.closePath(); g.fill();
+    });
+    const m = plane(1.1, 2.2, basic(0xffffff, { map: tex.tex }), [side * 0.55, 1.6, -0.6]);
+    scene.add(m); return m;
+  };
+  const left = half(-1), right = half(1);
+  if (P.label) {
+    const t = plate(P.label);
+    scene.add(plane(1.5, 0.38, basic(0xffffff, { map: t.tex }), [0, 3.15, -0.6]));
+  }
+  const cards = placeCast(scene, ctx, P.cast || {});
+  function update(st) {
+    const t = st.t || 0;
+    const g2 = P.gap * (0.6 + 0.4 * Math.sin(t * 0.8));
+    left.position.x = -0.55 - g2 / 2; right.position.x = 0.55 + g2 / 2;
+    left.rotation.z = P.tilt * 0.5; right.rotation.z = -P.tilt * 0.5;
+    for (const c of cards.list || []) c.update && c.update(st);
+  }
+  return { scene, cards, update, anchors: { tearCentre: [0, 1.6, -0.6] } };
+}
+
+// --------------------------------------------------------------- CableTrace
+export function makeCableTrace(cfg = {}, ctx) {
+  const P = { cables: 9, traced: 3, tint: 0x2f8fd0, sag: 0.35, label: '', ...cfg };
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x0e1016, 0.05);
+  room(scene, 55);
+  // a patch panel on the left, a machine on the right, and a bundle of cables between them
+  scene.add(box(0.12, 1.6, 1.4, basic(0x2b303a), [-2.2, 1.1, -0.6], { outline: 0.014 }));
+  scene.add(box(0.9, 1.5, 0.8, basic(0x30353f), [2.3, 0.75, -0.6], { outline: 0.016 }));
+  const cables = [];
+  const cols = [0x3a6fb0, 0xd0a02f, 0xc03a3a, 0x3aa060, 0x7a7a8a, 0x8a4ac0];
+  for (let i = 0; i < P.cables; i++) {
+    const isTraced = i === P.traced;
+    const y0 = 1.62 - i * 0.11 + (isTraced ? 0.22 : 0), y1 = 1.26 - i * 0.06 + (isTraced ? 0.2 : 0);
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-2.14, y0, -0.6),
+      new THREE.Vector3(-1.0, y0 - P.sag, -0.35),
+      new THREE.Vector3(0.6, y1 - P.sag * 0.6, -0.9),
+      new THREE.Vector3(2.3, y1, -0.6),
+    ]);
+    const geo = new THREE.TubeGeometry(curve, 48, isTraced ? 0.075 : 0.032, 8, false);
+    const m = new THREE.Mesh(geo, basic(isTraced ? P.tint : cols[i % cols.length]));
+    scene.add(m);
+    cables.push({ m, isTraced });
+  }
+  if (P.label) {
+    const t = plate(P.label);
+    scene.add(plane(1.5, 0.38, basic(0xffffff, { map: t.tex }), [0, 2.5, -0.6]));
+  }
+  const cards = placeCast(scene, ctx, P.cast || {});
+  function update(st) {
+    const t = st.t || 0;
+    for (const c of cables) if (c.isTraced) c.m.material.emissiveIntensity = 0.35 + 0.35 * (0.5 + 0.5 * Math.sin(t * 3.2));
+    for (const c of cards.list || []) c.update && c.update(st);
+  }
+  return { scene, cards, update, anchors: { panel: [-2.2, 1.9, -0.6], machine: [2.3, 1.5, -0.6] } };
+}
+
+export const METAPHOR_SETS = {
+  metaphor_tankflow: makeTankFlow,
+  metaphor_papertower: makePaperStackTower,
+  metaphor_clubdoor: makeClubDoorBlacklist,
+  metaphor_tornsplit: makeTornPaperSplit,
+  metaphor_cabletrace: makeCableTrace,
+};
