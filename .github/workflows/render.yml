@@ -73,8 +73,14 @@ jobs:
       - name: pipeline (research -> mix)
         if: inputs.mode == 'film'
         run: |
-          python run.py --project projects/barings --topic "${{ inputs.topic }}" --chapters "${{ inputs.chapters }}" \
-            --size "${{ inputs.size }}" --stages research,tts,director,briefs,voice,mouths,mix
+          # authored script is the default path; the Wikipedia compiler is the fallback when no script is given
+          if [ -f examples/script.barings.json ]; then
+            python run.py --project projects/barings --script examples/script.barings.json \
+              --size "${{ inputs.size }}" --stages research,tts,director,briefs,voice,mouths,mix
+          else
+            python run.py --project projects/barings --topic "${{ inputs.topic }}" --chapters "${{ inputs.chapters }}" \
+              --size "${{ inputs.size }}" --stages research,tts,director,briefs,voice,mouths,mix
+          fi
 
       - name: render frames (resumable, repeated until done)
         if: inputs.mode == 'film'
