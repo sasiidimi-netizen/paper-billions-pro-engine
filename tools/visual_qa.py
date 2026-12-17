@@ -226,6 +226,18 @@ def main(argv=None):
     a = ap.parse_args(argv)
     errors, notes = [], []
     shots = check_data(a.project, errors, notes)
+    # propcheck is the assertion a frame cannot argue with: a year prop holds one value on every frame, and a
+    # typing card is finished before its shot ends. It reads the engine's own counterValue, so it cannot drift.
+    try:
+        r = subprocess.run(["node", "tools/propcheck.mjs", a.project], capture_output=True, text=True, timeout=120)
+        for line in r.stdout.strip().splitlines():
+            if line.startswith("FAIL"):
+                errors.append("propcheck: " + line[5:].strip())
+        notes.append("propcheck: " + (r.stdout.strip().splitlines() or ["no output"])[-1])
+        if r.returncode != 0 and not any("propcheck:" in e for e in errors):
+            errors.append("propcheck exited %d: %s" % (r.returncode, (r.stderr or r.stdout).strip()[:200]))
+    except Exception as e:                                    # no node, no gate: say so rather than pass silently
+        errors.append("propcheck did not run: %s" % e)
     cards = [{"in": s.get("start", 0), "out": s.get("end", 0)} for s in shots if s.get("type") == "card"]
     if a.video:
         if not os.path.exists(a.video):

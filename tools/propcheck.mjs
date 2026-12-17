@@ -1,0 +1,50 @@
+// PROPFIX CHECK: the assertions a frame cannot argue with, checked before a film is rendered.
+//
+// 1. A year prop never shows any value but its own. The engine draws a plain counter at its value from the
+//    first frame (counterValue in engine/js/props2d.js); this check walks every frame of every year prop
+//    through that same function and fails if any frame disagrees. It also refuses the data that made the
+//    old roll possible: a plain prop whose `from` differs from its `to`.
+// 2. A typing card is finished before its shot ends, so no card is cut off mid-word.
+//
+// usage: node tools/propcheck.mjs projects/amul
+import { readFileSync } from 'node:fs';
+import { counterValue } from '../engine/js/props2d.js';
+
+const dir = process.argv[2] || 'projects/amul';
+const doc = JSON.parse(readFileSync(`${dir}/shots.json`, 'utf8'));
+const briefs = doc.briefs || doc.shots || [];
+const fps = doc.fps || 30;
+let tl = {};
+try { for (const s of (JSON.parse(readFileSync(`${dir}/out/timeline/shots.json`, 'utf8')).shots || [])) tl[s.id] = s; } catch {}
+const shotEnd = (b) => b.end ?? tl[b.id]?.end ?? (b.f1 != null ? b.f1 / fps : null);
+let bad = 0, years = 0, cards = 0;
+
+for (const b of briefs) {
+  const end = shotEnd(b);
+  for (const p of (b.props2d || [])) {
+    if (p.kind !== 'counter' || !p.plain) continue;
+    years++;
+    const to = p.to ?? 0;
+    if ((p.from ?? 0) !== to) { console.log(`FAIL ${b.id} ${p.id}: plain counter from ${p.from} to ${to} - a year may not count up`); bad++; }
+    const f0 = Math.ceil((p.in ?? 0) * fps), f1 = Math.floor((p.out ?? end) * fps);
+    const life = Math.max(0.08, ((p.out ?? end) - (p.in ?? 0)) * (p.anim ?? 0.35));
+    const seen = [];
+    for (let f = f0; f <= f1; f++) {
+      const T = f / fps, u = Math.min(1, Math.max(0, (T - (p.in ?? 0)) / life));
+      seen.push(Math.round(counterValue(p, u)));
+    }
+    const wrong = seen.filter((v) => v !== Math.round(to));
+    if (wrong.length) { console.log(`FAIL ${b.id} ${p.id}: ${wrong.length} frames show a value other than ${to} (${[...new Set(wrong)].join(', ')})`); bad++; }
+    console.log(`ok   ${b.id} ${p.id}  frames ${f0}-${f1} (${seen.length})  value ${to}  samples ${[...new Set(seen)].join('/')}  entrance ${seen.slice(0, 6).join(' ')}`);
+  }
+  if (b.type === 'card' && Array.isArray(b.segs) && b.segs.length) {
+    cards++;
+    const typed = Math.max(...b.segs.map((s) => s[2]));
+    if (end == null) { console.log(`FAIL ${b.id}: no shot end to compare the typing against`); bad++; continue; }
+    const margin = end - typed;
+    if (margin < 0.25) { console.log(`FAIL ${b.id}: typing ends ${margin.toFixed(2)}s before the shot ends`); bad++; }
+    else console.log(`ok   ${b.id} card finished typing ${margin.toFixed(2)}s before the shot ends (${end.toFixed(2)}s)`);
+  }
+}
+console.log(bad ? `FAIL: ${bad} prop problem(s)` : `PASS: ${years} year prop(s) hold one value on every frame, ${cards} card(s) finish typing before their shot ends`);
+process.exit(bad ? 1 : 0);

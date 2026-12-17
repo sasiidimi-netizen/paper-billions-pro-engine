@@ -187,7 +187,15 @@ def clip_words(text: str, limit: int) -> str:
     words = cut.split()
     while len(words) > 2 and words[-1].lower().strip(",.;:") in tail:
         words.pop()
-    return " ".join(words) or t[:limit]
+    out = " ".join(words) or t[:limit]
+    # A card that stops mid-clause reads as a cut-off sentence ("...bought their milk at low"). If the sentence
+    # breaks at a comma or colon inside the limit, end the card there instead: a whole clause, not a fragment.
+    head = t[:len(out)]
+    for mark in (", ", "; ", ": ", " - ", " -- "):
+        j = head.rfind(mark)
+        if j >= max(10, int(limit * 0.25)):
+            return head[:j].rstrip(" ,.;:-")
+    return out
 
 def word_at(ms, words):
     for w in words:
@@ -410,13 +418,28 @@ def main(argv=None):
     if need > 0:
         step = len(pics) / float(need)
         picks = [pics[min(len(pics) - 1, int(step * (k + 0.5)))] for k in range(need)]
+        seen = {clip_words(x.get("subtitle") or "", 46) for x in shots if x.get("stage") == "BlackTitleCard"}
         for i in picks:
-            sh = shots[i]
+            # a card carries the beat's own words once: if this shot's words are already on a card, take the
+            # nearest shot whose words are new, so no two cards repeat and none shows a fragment twice
+            chosen, txt = None, ""
+            for d in (0, 1, -1, 2, -2, 3, -3):
+                j = i + d
+                if not (0 <= j < len(shots)) or shots[j].get("stage") == "BlackTitleCard":
+                    continue
+                cand = clip_words(shots[j].get("subtitle") or "", 46)
+                if len(cand) >= 14 and cand not in seen:
+                    chosen, txt = shots[j], cand
+                    break
+            if chosen is None:
+                continue
+            seen.add(txt)
+            sh = chosen
             sh["stage"] = "BlackTitleCard"
             sh["transition"] = "cut"
             sh["room"] = "none"
             sh["props"], sh["overlays"], sh["characters"], sh["splits"] = [], [], [], []
-            sh["subtitle"] = clip_words(sh.get("subtitle") or "", 46)
+            sh["subtitle"] = txt
             sh["camera"] = {"move": "static", "scale": 1.0}
 
     for s in shots:

@@ -179,8 +179,14 @@ function fmtCompact(v, prefix = '', suffix = '') {
   if (a >= 1e6) return prefix + (v / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' + suffix;
   return prefix + fmtInt(Math.round(v)) + suffix;
 }
+export function counterValue(p, u) {
+  // A year is not a quantity: it prints at its own value from the first frame it exists, never counting up
+  // from a smaller number. A quantity keeps its roll, because the roll is what says "this is a total".
+  if (p.plain) return p.to ?? 0;
+  return (p.from ?? 0) + ((p.to ?? 1) - (p.from ?? 0)) * easeOut(clamp(u, 0, 1));
+}
 function counterProp(g, p, t, u) {
-  const v = (p.from ?? 0) + ((p.to ?? 1) - (p.from ?? 0)) * easeOut(clamp(u, 0, 1));
+  const v = counterValue(p, u);
   const txt = p.plain ? String(Math.round(v)) : fmtCompact(v, p.prefix || '', p.suffix || '');
   label(g, txt, p.x, p.y, p.size ?? 140, p.color || PAL.gold);
   if (p.text) label(g, p.text, p.x, p.y - (p.size ?? 140) * 0.72, (p.size ?? 140) * 0.3, PAL.paper);

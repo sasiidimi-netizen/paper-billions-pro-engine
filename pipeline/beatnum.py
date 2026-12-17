@@ -89,7 +89,7 @@ def parse(text: str) -> list[Num]:
                 raw += " " + toks[j]
                 j += 1
             unit, j = _unit_at(toks, j)
-            if unit == "" and re.fullmatch(r"\d{4},?", raw) and 1400 <= v <= 2100:
+            if unit == "" and re.fullmatch(r"\d{4}[,.;:!?]?", raw) and 1400 <= v <= 2100:
                 unit = "year"            # "in 1949": a year reads 1949, never 1,949
             out.append(Num(v, unit, raw, _noun_at(toks, j)))
             i = j

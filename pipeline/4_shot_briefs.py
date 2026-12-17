@@ -298,6 +298,17 @@ def main(argv=None):
     chapters = TL.get("chapters") or []
     chap_at = {round(c["t_ms"] / 1000.0, 2): c["title"] for c in chapters}
     family = topic_family((TL.get("meta") or {}).get("topic", ""))
+    # The subtitle is a clipped form of the beat, so a year late in the sentence never reaches it. The narration
+    # always says the year, so read the year and its time from the words the voice actually spoke.
+    spoken_years = []
+    try:
+        for x in json.load(open(os.path.join(proj, "out", "words.json")))["words"]:
+            tok = (x.get("word") or "").strip()
+            m = re.fullmatch(r"(\d{4})[,.;:!?]?", tok)
+            if m and 1400 <= int(m.group(1)) <= 2100:
+                spoken_years.append((x["start_ms"] / 1000.0, int(m.group(1)), tok))
+    except Exception:
+        pass
 
     for i, sh in enumerate(TL["shots"]):
         s0, s1 = sh["start_ms"] / 1000.0, sh["end_ms"] / 1000.0
@@ -307,7 +318,7 @@ def main(argv=None):
         if sh["stage"] == "BlackTitleCard":
             txt = sh.get("subtitle") or ""
             shots.append({"id": sh["id"], "type": "card", "start": round(s0, 3), "beat": "card",
-                          "segs": [[txt, round(s0 + 0.1, 3), round(max(s0 + 0.5, s1 - 0.15), 3)]],
+                          "segs": [[txt, round(s0 + 0.1, 3), round(max(s0 + 0.5, s1 - 0.35), 3)]],
                           "size": 108})
             cards.append({"id": sh["id"], "text": txt, "in": s0, "out": s1})
             audit.append({"shot": sh["id"], "kind": "card", "from": sh["stage"], "to": "typing card"})
@@ -377,7 +388,7 @@ def main(argv=None):
             if kind == "counter":
                 unit = nums[0]["unit"]
                 if unit == "year":            # a year does not roll up from zero and is never comma-grouped
-                    spec.update({"plain": True, "from": max(0, nums[0]["value"] - 20), "to": nums[0]["value"],
+                    spec.update({"plain": True, "from": nums[0]["value"], "to": nums[0]["value"],
                                  "prefix": "", "suffix": "", "size": 130, "x": 960, "y": 235,
                                  "color": "#ffd34a", "text": tag})
                     props2d.append(spec)
@@ -421,6 +432,18 @@ def main(argv=None):
                                 "name": (o.get("name") or "")[:26], "sub": (o.get("sub") or "")[:40]})
                 overlays_out.append(o["kind"])
             # (PolaroidSnap dropped: no photo content exists for it, and a blank card is a fault)
+        # A year the voice says on this shot gets its own plain counter: it prints at its value from the first
+        # frame (never counting up), so the year on screen is always the year being spoken.
+        years_here = [(t, v, tok) for (t, v, tok) in spoken_years if s0 <= t < s1]
+        if years_here and not any(p["kind"] == "counter" for p in props2d):
+            t_y, v_y, tok_y = years_here[0]
+            if tok_y not in used_props:
+                used_props.add(tok_y)
+                props2d.append({"kind": "counter", "id": f"yr{prop_i}", "in": round(s0 + 0.05, 3),
+                                "out": round(s1 - 0.05, 3), "x": 960, "y": 235, "size": 130,
+                                "plain": True, "from": v_y, "to": v_y,
+                                "prefix": "", "suffix": "", "text": "", "color": "#ffd34a"})
+                prop_i += 1
         # zero empty shots: a picture with nothing in it is a mistake, not a choice.
         # The filler is a caption built from the beat's own words, or the beat's own number as a
         # counter. No fabricated series, no placeholder value.
@@ -487,7 +510,7 @@ def main(argv=None):
             big = {"kind": kind, "id": f"int{int(s0)}", "in": round(s0 + 0.05, 3), "out": round(s1 - 0.05, 3),
                    "x": 960, "y": 520, "w": 760, "h": 420, "size": 96,
                    "plain": True if yr else None,
-                   "from": (max(0, inums[0].value - 20) if yr else 0),
+                   "from": (inums[0].value if yr else 0),
                    "to": inums[0].value if kind == "counter" else min(1.0, inums[0].value / 100.0),
                    "prefix": "$" if inums[0].unit == "$" else "",
                    "suffix": "%" if inums[0].unit == "%" else "",
