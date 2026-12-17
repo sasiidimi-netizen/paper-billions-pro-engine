@@ -58,6 +58,7 @@ def workplace_in(text):
 
 LUMA_FLOOR = 0.28
 LUMA_CEIL = 0.45
+LUMA_DARK_FLOOR = 0.06      # a shot that declares night may go under the band, not to nothing
 MAX_BLACK_SEGMENT = 0.3
 MAX_BLACK_SHARE = 0.02
 
@@ -151,11 +152,13 @@ def check_still(png, desc_path):
     dark = declares_dark(desc)
     lo = min(m601, m709)
     hi = max(m601, m709)
-    ok = (lo >= LUMA_FLOOR or dark) and hi <= LUMA_CEIL
+    ok = (lo >= LUMA_FLOOR or (dark and lo >= LUMA_DARK_FLOOR)) and hi <= LUMA_CEIL
     print("  luma  %s  bt601 mean %.4f  bt709 mean %.4f  band %.2f-%.2f%s"
           % (os.path.basename(png), m601, m709, LUMA_FLOOR, LUMA_CEIL, "  (declared dark)" if dark else ""))
     if not ok:
-        if lo < LUMA_FLOOR and not dark:
+        if dark and lo < LUMA_DARK_FLOOR:
+            why = "declared dark but %.4f is under the dark floor %.2f - a frame with no light in it is not a night frame" % (lo, LUMA_DARK_FLOOR)
+        elif lo < LUMA_FLOOR and not dark:
             why = "below the floor (bt709 %.4f)" % m709 if m709 < LUMA_FLOOR else "below the floor"
         else:
             why = "above the ceiling (bt709 %.4f)" % m709

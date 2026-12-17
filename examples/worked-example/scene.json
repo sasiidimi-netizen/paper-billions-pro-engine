@@ -151,7 +151,7 @@
         -3.15
       ],
       "tone": "practical:1",
-      "intensity": 8.625,
+      "intensity": 11.109,
       "range": 7.0,
       "decay": 1.5,
       "glow": 0.7,
@@ -168,7 +168,7 @@
         0.9,
         0.28
       ],
-      "intensity": 2.185,
+      "intensity": 2.814,
       "range": 7.5,
       "decay": 1.5
     },
@@ -188,7 +188,7 @@
         3.0,
         0
       ],
-      "intensity": 3.45,
+      "intensity": 4.444,
       "range": 9.0,
       "decay": 1.4,
       "glow": 1.4,
@@ -229,10 +229,10 @@
     ],
     "fov": 38
   },
-  "ambient": 2.766,
-  "key": 1.755,
-  "fill": 1.271,
-  "bounce": 1.001,
+  "ambient": 3.915,
+  "key": 2.484,
+  "fill": 1.798,
+  "bounce": 1.416,
   "ink_far": 14,
   "ink_width": 1.4,
   "ink_strength": 0.92,

@@ -311,18 +311,20 @@ async function main() {
   // puts a floor under the blacks, so a room reads as a lit room. A suspense or crisis beat opts back out with its own
   // grade (lift: 0, flrMin: 0, vig: 0.5), which is the only place deep dark grading is allowed.
   const G = { sat: 1.35, satClose: 1.45, vig: 0.26, vigClose: 0.34, warm: 0.035, lift: 0.13, flrMin: 0.075,
-              flrTint: [0.075, 0.068, 0.060], ...(P.grade || {}) };
+              scurve: 0.35, flrTint: [0.075, 0.068, 0.060], ...(P.grade || {}) };
   const grade = new ShaderPass({
-    uniforms: { tDiffuse: { value: null }, lift: { value: 0.13 }, warm: { value: 0 }, sat: { value: 1.35 }, gam: { value: 1.12 }, con: { value: 1.08 }, vig: { value: 0.26 }, flrMin: { value: 0.075 }, flrTint: { value: new THREE.Vector3(0.075, 0.068, 0.060) }, aspect: { value: W / H } },
+    uniforms: { tDiffuse: { value: null }, lift: { value: 0.13 }, warm: { value: 0 }, sat: { value: 1.35 }, gam: { value: 1.12 }, con: { value: 1.08 }, vig: { value: 0.26 }, flrMin: { value: 0.075 }, scurve: { value: 0.35 }, flrTint: { value: new THREE.Vector3(0.075, 0.068, 0.060) }, aspect: { value: W / H } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-    fragmentShader: `uniform sampler2D tDiffuse; uniform float lift, warm, sat, vig, aspect, gam, con, flrMin; uniform vec3 flrTint; varying vec2 vUv;
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float lift, warm, sat, vig, aspect, gam, con, flrMin, scurve; uniform vec3 flrTint; varying vec2 vUv;
       vec3 shoulder(vec3 x){ float k = 0.8; vec3 s = k + (1.0 - k) * 0.78 * (1.0 - exp(-(x - k) / ((1.0 - k) * 0.78))); return mix(x, s, step(k, x)); }
+      vec3 scurveOf(vec3 x, float k){ vec3 s = x * x * (3.0 - 2.0 * x); return mix(x, s, k); }
       void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb;
         c = shoulder(c); c = pow(max(c, 0.0), vec3(gam));
         c = clamp((c - 0.5) * con + 0.5, 0.0, 1.0);
+        c = scurveOf(clamp(c, 0.0, 1.0), scurve);
         float l = dot(c, vec3(0.299,0.587,0.114)); c = mix(vec3(l), c, sat);
         c.r *= 1.0 + warm; c.b *= 1.0 - warm;
-        vec2 p = (vUv - 0.5) * vec2(aspect, 1.0); float r = length(p) / 0.95; c *= 1.0 - vig * smoothstep(0.4, 1.25, r);
+        vec2 p = (vUv - 0.5) * vec2(aspect, 1.0); float r = length(p) / 0.95; c *= 1.0 - vig * smoothstep(0.28, 1.05, r);
         c = lift + c * (1.0 - lift);
         // A fill must never become a hole. Below the floor a pixel keeps its own hue and is scaled up until its
         // brightest channel reaches the floor, so a dark blue shelf stays a dark blue shelf instead of grading to
@@ -506,11 +508,16 @@ async function main() {
     // a shot's grade is a whole look (the project's mood table), so every grade term is per shot, and a close-up
     // only lifts saturation and vignette relative to the shot's own values
     const SG = sh.grade || {};
-    grade.uniforms.warm.value = SG.warm ?? G.warm; grade.uniforms.lift.value = SG.lift ?? G.lift;
+    // a shot that declares night or a dark interior is graded for it: no lift, no black floor, a closer vignette and a
+    // harder S. Everything else keeps the band, and framegate still fails an undeclared dark frame.
+    const shotDark = sh.dark === true || String(sh.mood || '').toLowerCase() === 'night';
+    grade.uniforms.warm.value = SG.warm ?? G.warm;
+    grade.uniforms.lift.value = SG.lift ?? (shotDark ? 0.0 : G.lift);
+    grade.uniforms.scurve.value = SG.scurve ?? (shotDark ? 0.62 : G.scurve);
     grade.uniforms.sat.value = (SG.sat ?? G.sat) * (close ? G.satClose / G.sat : 1);
-    grade.uniforms.vig.value = SG.vig ?? (close ? G.vigClose : G.vig);
+    grade.uniforms.vig.value = SG.vig ?? (shotDark ? Math.max(0.46, close ? G.vigClose : G.vig) : (close ? G.vigClose : G.vig));
     grade.uniforms.gam.value = SG.gam ?? G.gam ?? 1.12; grade.uniforms.con.value = SG.con ?? G.con ?? 1.08;
-    grade.uniforms.flrMin.value = SG.flrMin ?? G.flrMin ?? 0.0;
+    grade.uniforms.flrMin.value = SG.flrMin ?? (shotDark ? 0.0 : (G.flrMin ?? 0.0));
     if (SG.flrTint) grade.uniforms.flrTint.value.set(SG.flrTint[0], SG.flrTint[1], SG.flrTint[2]);
     composer.render();
     // ---- overlay

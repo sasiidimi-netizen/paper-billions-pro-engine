@@ -45,20 +45,32 @@ async function main() {
   ink.uniforms.strength.value = desc.ink_strength ?? 0.92;
   composer.addPass(ink);
   composer.addPass(new OutputPass());
-  const G = { lift: 0.02, warm: 0.0, sat: 1.0, gam: 1.05, con: 1.1, vig: 0.3, flrMin: 0.02, ...(desc.grade || {}) };
+  // A shot may declare that it is night, or a dark interior, and then it is graded for darkness instead of being
+  // lifted into the band: lift and flrMin go to zero, the vignette closes in, the S-curve gets harder. The band in
+  // framegate still applies to every frame that has NOT declared it, so this is an exemption a description asks for
+  // out loud, not a way to sneak a dark frame past the gate.
+  const dark = desc.dark === true || String(desc.mood || '').toLowerCase() === 'night' ||
+               (desc.grade && desc.grade.night === true);
+  const G = { lift: dark ? 0.0 : 0.02, warm: 0.0, sat: 1.0, gam: 1.05, con: 1.1,
+              vig: dark ? 0.46 : 0.34, scurve: dark ? 0.62 : 0.35, flrMin: dark ? 0.0 : 0.02,
+              ...(desc.grade || {}) };
   const grade = new ShaderPass({
     uniforms: { tDiffuse: { value: null }, lift: { value: G.lift }, warm: { value: G.warm }, sat: { value: G.sat }, gam: { value: G.gam },
-                con: { value: G.con }, vig: { value: G.vig }, flrMin: { value: G.flrMin },
+                con: { value: G.con }, vig: { value: G.vig }, flrMin: { value: G.flrMin }, scurve: { value: G.scurve },
                 flrTint: { value: new THREE.Vector3(0.012, 0.013, 0.018) }, aspect: { value: W / H } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-    fragmentShader: `uniform sampler2D tDiffuse; uniform float lift, warm, sat, vig, aspect, gam, con, flrMin; uniform vec3 flrTint; varying vec2 vUv;
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float lift, warm, sat, vig, aspect, gam, con, flrMin, scurve; uniform vec3 flrTint; varying vec2 vUv;
       vec3 shoulder(vec3 x){ float k = 0.8; vec3 s = k + (1.0 - k) * 0.78 * (1.0 - exp(-(x - k) / ((1.0 - k) * 0.78))); return mix(x, s, step(k, x)); }
+      // a filmic S: the toe and the shoulder steepen together, so the blacks go to black and the lit side keeps its
+      // separation. Applied before the lift, which is why a dark frame can hold a true black at all.
+      vec3 scurveOf(vec3 x, float k){ vec3 s = x * x * (3.0 - 2.0 * x); return mix(x, s, k); }
       void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb;
         c = shoulder(c); c = pow(max(c, 0.0), vec3(gam));
         c = clamp((c - 0.5) * con + 0.5, 0.0, 1.0);
+        c = scurveOf(clamp(c, 0.0, 1.0), scurve);
         float l = dot(c, vec3(0.299, 0.587, 0.114)); c = mix(vec3(l), c, sat);
         c.r *= 1.0 + warm; c.b *= 1.0 - warm;
-        vec2 p = (vUv - 0.5) * vec2(aspect, 1.0); float r = length(p) / 0.95; c *= 1.0 - vig * smoothstep(0.35, 1.2, r);
+        vec2 p = (vUv - 0.5) * vec2(aspect, 1.0); float r = length(p) / 0.95; c *= 1.0 - vig * smoothstep(0.28, 1.05, r);
         c = lift + c * (1.0 - lift);
         float lm = max(max(c.r, c.g), c.b);
         if (lm < flrMin) c = (lm > 0.002) ? c * (flrMin / lm) : flrTint;
