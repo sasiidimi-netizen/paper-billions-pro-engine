@@ -157,6 +157,11 @@ def check_data(project, errors, notes):
                         errors.append(f"{sid} {kind}: placeholder value {to}")
                     elif kind == "counter" and to in (0, 1):
                         errors.append(f"{sid} counter: value {to} is not a number the film says")
+                    # the number has to arrive early and hold: a counter still rolling late in its screen time
+                    # shows a wrong number, and a viewer reads the number, not the intent
+                    if kind == "counter" and (p.get("anim") or 0.2) > 0.2:
+                        errors.append(f"{sid} counter: rolls for {p.get('anim')} of its screen time; "
+                                      f"a number has to land in the first fifth and hold")
             if kind == "lowerthird":
                 name, sub = str(p.get("name") or ""), str(p.get("sub") or "")
                 box = p.get("w")

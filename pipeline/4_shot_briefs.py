@@ -992,6 +992,15 @@ def main(argv=None):
             solved = (SET_SLOTS.get(name) or {}).get("slots")
             if solved:
                 slots = [{"pos": list(sl["pos"]), "rotY": sl.get("rotY", 0.0)} for sl in solved]
+                # A solved slot is solved for framing, not for furniture: in the boardroom two of the solved slots
+                # sit inside the table, so a generated figure standing there is a man in a hole. A place the set's
+                # own cast already stands in is known to be clear, so slots near that plane come first.
+                if builtin:
+                    z0 = sorted(builtin.values(), key=lambda p: p["pos"][0])[0]["pos"][2]
+                    # drop the slots behind the plane the room's own cast stands in: that is where the furniture is
+                    ahead = [sl for sl in slots if sl["pos"][2] >= z0 - 0.35]
+                    if ahead:
+                        slots = ahead
             elif builtin:
                 base = sorted(builtin.values(), key=lambda p: p["pos"][0])
                 slots = []

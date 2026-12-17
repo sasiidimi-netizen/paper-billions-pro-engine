@@ -217,7 +217,11 @@ export function makeStage(cfg = {}, ctx) {
   // audience heads in the dark, low in frame
   const R = rng(29);
   for (let i = 0; i < 14; i++) { const h = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), mat(0x0e0e14)); h.position.set(-2.6 + i * 0.42 + R() * 0.1, 0.55, 2.4 + R() * 0.5); h.scale.set(1, 1.15, 0.9); scene.add(h); }
-  scene.add(new THREE.HemisphereLight(0x6a6a90, 0x1a1008, 0.22));
+  // the room has to exist between the cones: three spotlights on a black field read as three triangles in a
+  // void, not as a stage. The house fill lights the back wall, the boards and the audience edge.
+  scene.add(new THREE.HemisphereLight(0x9a96b8, 0x3a2a1e, 0.95));
+  scene.add(pointLight(0xffd8a8, 2.4, 14, [0.2, 3.2, 2.6]));
+  scene.add(pointLight(0xffc890, 1.1, 10, [-1.6, 2.2, 1.4]));
   const cards = placeCast(scene, ctx, cfg.cast ?? { dot: { pos: [-0.75, 0, -0.4], worldH: 1.62 }, gus: { pos: [0.95, 0, -0.6], worldH: 1.78 } });
   const F = fgSet(scene, FG_PRO.stage);
   { const g = F.groups.stageFgMic; g.add(cyl(0.02, 0.03, 1.0, 0x14141a, [-1.0, 0, 1.5], { outline: 0.006 })); g.add(cyl(0.05, 0.05, 0.14, 0x22222a, [-1.0, 1.0, 1.5], { outline: 0.006 })); }
@@ -342,10 +346,12 @@ export function makeMapRoom(cfg = {}, ctx) {
   scene.add(box(4.8, 2.5, 0.06, 0x1a201e, [-0.3, 0.75, -3.2], { outline: 0.014 }));
   // the light table with a glowing chart
   const light = canvasTex(768, 448, null);
-  scene.add(box(2.6, 0.9, 1.3, 0x333c38, [0.5, 0, -0.3], { outline: 0.016 }));
-  const lt = plane(2.3, 1.05, basic(0xffffff, { map: light.tex }), [0.5, 0.92, -0.3], [-Math.PI / 2, 0, 0]); scene.add(lt);
-  scene.add(glow(0x9fe0c0, 1.6, [0.5, 0.95, -0.3], 0.28));
-  scene.add(pointLight(0x9fe0c0, 3, 4, [0.5, 1.3, -0.3]));
+  // the light table used to sit in the middle of the room, 2.6m wide and 1.3m deep, so a figure placed at the
+  // room's own slots stood inside it. A set that has to hold a person leaves the floor in front of it free.
+  scene.add(box(2.2, 0.86, 0.95, 0x333c38, [0.75, 0, -1.35], { outline: 0.016 }));
+  const lt = plane(1.95, 0.78, basic(0xffffff, { map: light.tex }), [0.75, 0.88, -1.35], [-Math.PI / 2, 0, 0]); scene.add(lt);
+  scene.add(glow(0x9fe0c0, 1.6, [0.75, 0.92, -1.35], 0.28));
+  scene.add(pointLight(0x9fe0c0, 3, 4, [0.75, 1.3, -1.35]));
   // shelves of binders, a stool, a wall clock
   scene.add(box(1.4, 1.8, 0.4, 0x2c3430, [2.9, 0, -2.6], { outline: 0.012 }));
   for (const y of [0.5, 1.0, 1.5]) for (let i = 0; i < 5; i++) scene.add(box(0.2, 0.34, 0.3, [0x3a5a4a, 0x5a3a2a, 0x2a3a5a][i % 3], [2.4 + i * 0.23, y, -2.5], { outline: 0.005 }));

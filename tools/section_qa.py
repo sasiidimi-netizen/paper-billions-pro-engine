@@ -52,7 +52,11 @@ def measure(png):
 def verdict(m):
     if m["median_luma"] < 0.06 and m["black_share"] > 0.6:
         return "black"
-    if m["edge"] < 0.004:
+    # A close-up is a lit subject against a smooth background, so it has few edges by design: edge density alone
+    # calls a good close-up flat. A frame is flat when it is empty of detail AND carries no lit colour, which is
+    # the empty-plate case the check is for.
+    lit = m["median_luma"] >= 0.15 and m["saturation"] >= 0.12
+    if m["edge"] < 0.004 and not lit:
         return "flat"
     if m["median_luma"] > 0.92:
         return "blown"

@@ -200,7 +200,10 @@ export function drawProps(g, list, T) {
   if (!list || !list.length) return;
   for (const p of list) {
     if (T < p.in || T > p.out) continue;
-    const u = clamp((T - p.in) / Math.max(0.08, (p.out - p.in) * (p.anim ?? (p.kind === 'counter' ? 0.35 : 0.5))));
+    // A number has to arrive early and hold: a counter that is still rolling two thirds of the way through its
+    // screen time is a wrong number on screen, whatever it lands on. A fifth of the time, then it sits.
+    const anim = p.kind === 'counter' ? Math.min(p.anim ?? 0.2, 0.2) : (p.anim ?? 0.5);
+    const u = clamp((T - p.in) / Math.max(0.08, (p.out - p.in) * anim));
     const fn = DRAW[p.kind];
     if (!fn) continue;
     g.save();
