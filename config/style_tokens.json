@@ -1,460 +1,564 @@
 {
- "_meta": {
-  "engine": "paper-billions-engine",
-  "spec": "MASTER SPECIFICATION v2",
-  "derived_from": [
-   {
-    "id": "DLNT1JfIf6I",
-    "title": "How a Chinese Spy Got $77.5 Billion of Nvidia Chips",
-    "len_s": 1450,
-    "frames_sampled": 146
-   },
-   {
-    "id": "E-AnxFOwT3Y",
-    "title": "How Twitter Went From a $44 Billion Disaster to a $100 Billion Win",
-    "len_s": 1417,
-    "frames_sampled": 144
-   },
-   {
-    "id": "O2utq0ob4BA",
-    "title": "What happens without Warren Buffett?",
-    "len_s": 1373,
-    "frames_sampled": 141
-   },
-   {
-    "id": "Pn8hbYDX4XQ",
-    "title": "Why Millions Are About To Lose Their Cars",
-    "len_s": 1480,
-    "frames_sampled": 150
-   },
-   {
-    "id": "Vy1m4ZXNzpo",
-    "title": "Why Nvidia Would Fail Without Jensen Huang",
-    "len_s": 860,
-    "frames_sampled": 174
-   },
-   {
-    "id": "X-hlJ0fdBM4",
-    "title": "Google's Secret Weapon Was Stolen",
-    "len_s": 1102,
-    "frames_sampled": 114
-   },
-   {
-    "id": "Yni-Uot3HOs",
-    "title": "Why Bitcoin Just Crashed",
-    "len_s": 1200,
-    "frames_sampled": 123
-   },
-   {
-    "id": "_MG4v3foET8",
-    "title": "How a Chinese Spy Got Inside Nvidia",
-    "len_s": 1188,
-    "frames_sampled": 120
-   },
-   {
-    "id": "c0qlUYD7Q_Q",
-    "title": "Why the AI Bubble Is Finally Popping",
-    "len_s": 1652,
-    "frames_sampled": 168
-   },
-   {
-    "id": "cMtZZyUVTFQ",
-    "title": "Why Oracle Just Crashed",
-    "len_s": 1262,
-    "frames_sampled": 128
-   },
-   {
-    "id": "hPCywNDA60o",
-    "title": "The Biggest IPO in History Lost $80 Billion",
-    "len_s": 848,
-    "frames_sampled": 171
-   },
-   {
-    "id": "l-kyk3rVShs",
-    "title": "Why Elon Musk Is Unstoppable",
-    "len_s": 1424,
-    "frames_sampled": 144
-   },
-   {
-    "id": "nZPu8duzSqY",
-    "title": "How America Plans to Erase $40 Trillion",
-    "len_s": 1440,
-    "frames_sampled": 146
-   },
-   {
-    "id": "ub78TFKsg0o",
-    "title": "How Trump Bought Jensen Huang for $1 TRILLION",
-    "len_s": 1060,
-    "frames_sampled": 108
-   },
-   {
-    "id": "yB0ZCC9-gfw",
-    "title": "Why Companies Are Hiring Humans Again",
-    "len_s": 906,
-    "frames_sampled": 92
-   },
-   {
-    "id": "zEUKLSrbRZk",
-    "title": "Why the Stock Market Just Crashed",
-    "len_s": 900,
-    "frames_sampled": 181
-   }
-  ],
-  "method": "storyboard frame grids (1 frame/~9.8s) for all 16 channel videos + 2fps player captures on hooks; palette by k-means over chroma-filtered pixels; cut rhythm by 0.5s frame-difference on player captures",
-  "measured_per_video": [
-   {
-    "video_id": "Yni-Uot3HOs",
-    "title": "Why Bitcoin Just Crashed",
-    "duration_s": 1199.6,
-    "samples_2fps": 2400,
-    "strong_changes": 1334,
-    "mean_gap_s": 0.9,
-    "luma_mean": 120.9,
-    "luma_p10": 74.7,
-    "luma_p90": 168.5,
-    "black_pct": 4.2,
-    "near_black_frames": 102
-   },
-   {
-    "video_id": "_MG4v3foET8",
-    "title": "How a Chinese Spy Got Inside Nvidia",
-    "duration_s": 1187.9,
-    "samples_2fps": 2376,
-    "strong_changes": 829,
-    "mean_gap_s": 1.43,
-    "luma_mean": 69.5,
-    "luma_p10": 3.1,
-    "luma_p90": 148,
-    "black_pct": 13.2,
-    "near_black_frames": 314
-   },
-   {
-    "video_id": "hPCywNDA60o",
-    "title": "The Biggest IPO in History Lost $80 Billion",
-    "duration_s": 848.2,
-    "samples_2fps": 1697,
-    "strong_changes": 305,
-    "mean_gap_s": 2.78,
-    "luma_mean": 128.0,
-    "luma_p10": 3.8,
-    "luma_p90": 181.3,
-    "black_pct": 10.4,
-    "near_black_frames": 177
-   },
-   {
-    "video_id": "Vy1m4ZXNzpo",
-    "title": "Why Nvidia Would Fail Without Jensen Huang",
-    "duration_s": 860.301,
-    "samples_2fps": 1721,
-    "strong_changes": 570,
-    "mean_gap_s": 1.5,
-    "median_gap_s": 1.0,
-    "luma_mean": 96.3,
-    "luma_p10": 15.9,
-    "luma_p90": 162.3,
-    "black_pct": 9.9,
-    "threshold_luma_diff": 18.0
-   },
-   {
-    "video_id": "X-hlJ0fdBM4",
-    "title": "Google's Secret Weapon Was Stolen",
-    "duration_s": 1102.361,
-    "samples_2fps": 2205,
-    "strong_changes": 794,
-    "mean_gap_s": 1.37,
-    "median_gap_s": 1.0,
-    "luma_mean": 111.7,
-    "luma_p10": 3.1,
-    "luma_p90": 186.2,
-    "black_pct": 11.8,
-    "threshold_luma_diff": 18.0
-   }
-  ],
-  "measurement_scope": "5 of 16 channel videos measured at 2fps over their full length (a visual change = mean luma difference > 18/255 between consecutive samples). Mean gap 1.6s (range 0.9-2.78), mean luma 105.3 (range 69.5-128.0), mean black share 9.9%. Rejected rather than guessed: DLNT1JfIf6I and E-AnxFOwT3Y (pre-roll ads never cleared), O2utq0ob4BA (player never played, every frame identical), Pn8hbYDX4XQ (player decoded to black). Nothing is extrapolated to the unmeasured videos.",
-  "engine_measured": {
-   "dur_s": 31.2,
-   "resolution": "1920x1080",
-   "fps": 30,
-   "luminance_mean": 70.2,
-   "luminance_p10": 6.9,
-   "luminance_p90": 144.3,
-   "black_frame_share_pct": 13.8,
-   "shots": 19,
-   "mean_shot_s": 1.61,
-   "min_shot_s": 0.9,
-   "max_shot_s": 2.31,
-   "lufs": -14.31,
-   "true_peak_db": -4.45,
-   "measured_on": "paper-billions-tulip-demo-1080p.mp4, build 2026-12-17",
-   "method": "frame differencing in numpy at 10fps for luma/black/changes; ffmpeg loudnorm for LUFS and true peak; shot counts from the render timeline"
+  "_meta": {
+    "engine": "paper-billions-engine",
+    "spec": "MASTER SPECIFICATION v2",
+    "derived_from": [
+      {
+        "id": "DLNT1JfIf6I",
+        "title": "How a Chinese Spy Got $77.5 Billion of Nvidia Chips",
+        "len_s": 1450,
+        "frames_sampled": 146
+      },
+      {
+        "id": "E-AnxFOwT3Y",
+        "title": "How Twitter Went From a $44 Billion Disaster to a $100 Billion Win",
+        "len_s": 1417,
+        "frames_sampled": 144
+      },
+      {
+        "id": "O2utq0ob4BA",
+        "title": "What happens without Warren Buffett?",
+        "len_s": 1373,
+        "frames_sampled": 141
+      },
+      {
+        "id": "Pn8hbYDX4XQ",
+        "title": "Why Millions Are About To Lose Their Cars",
+        "len_s": 1480,
+        "frames_sampled": 150
+      },
+      {
+        "id": "Vy1m4ZXNzpo",
+        "title": "Why Nvidia Would Fail Without Jensen Huang",
+        "len_s": 860,
+        "frames_sampled": 174
+      },
+      {
+        "id": "X-hlJ0fdBM4",
+        "title": "Google's Secret Weapon Was Stolen",
+        "len_s": 1102,
+        "frames_sampled": 114
+      },
+      {
+        "id": "Yni-Uot3HOs",
+        "title": "Why Bitcoin Just Crashed",
+        "len_s": 1200,
+        "frames_sampled": 123
+      },
+      {
+        "id": "_MG4v3foET8",
+        "title": "How a Chinese Spy Got Inside Nvidia",
+        "len_s": 1188,
+        "frames_sampled": 120
+      },
+      {
+        "id": "c0qlUYD7Q_Q",
+        "title": "Why the AI Bubble Is Finally Popping",
+        "len_s": 1652,
+        "frames_sampled": 168
+      },
+      {
+        "id": "cMtZZyUVTFQ",
+        "title": "Why Oracle Just Crashed",
+        "len_s": 1262,
+        "frames_sampled": 128
+      },
+      {
+        "id": "hPCywNDA60o",
+        "title": "The Biggest IPO in History Lost $80 Billion",
+        "len_s": 848,
+        "frames_sampled": 171
+      },
+      {
+        "id": "l-kyk3rVShs",
+        "title": "Why Elon Musk Is Unstoppable",
+        "len_s": 1424,
+        "frames_sampled": 144
+      },
+      {
+        "id": "nZPu8duzSqY",
+        "title": "How America Plans to Erase $40 Trillion",
+        "len_s": 1440,
+        "frames_sampled": 146
+      },
+      {
+        "id": "ub78TFKsg0o",
+        "title": "How Trump Bought Jensen Huang for $1 TRILLION",
+        "len_s": 1060,
+        "frames_sampled": 108
+      },
+      {
+        "id": "yB0ZCC9-gfw",
+        "title": "Why Companies Are Hiring Humans Again",
+        "len_s": 906,
+        "frames_sampled": 92
+      },
+      {
+        "id": "zEUKLSrbRZk",
+        "title": "Why the Stock Market Just Crashed",
+        "len_s": 900,
+        "frames_sampled": 181
+      }
+    ],
+    "method": "storyboard frame grids (1 frame/~9.8s) for all 16 channel videos + 2fps player captures on hooks; palette by k-means over chroma-filtered pixels; cut rhythm by 0.5s frame-difference on player captures",
+    "measured_per_video": [
+      {
+        "video_id": "Yni-Uot3HOs",
+        "title": "Why Bitcoin Just Crashed",
+        "duration_s": 1199.6,
+        "samples_2fps": 2400,
+        "strong_changes": 1334,
+        "mean_gap_s": 0.9,
+        "luma_mean": 120.9,
+        "luma_p10": 74.7,
+        "luma_p90": 168.5,
+        "black_pct": 4.2,
+        "near_black_frames": 102
+      },
+      {
+        "video_id": "_MG4v3foET8",
+        "title": "How a Chinese Spy Got Inside Nvidia",
+        "duration_s": 1187.9,
+        "samples_2fps": 2376,
+        "strong_changes": 829,
+        "mean_gap_s": 1.43,
+        "luma_mean": 69.5,
+        "luma_p10": 3.1,
+        "luma_p90": 148,
+        "black_pct": 13.2,
+        "near_black_frames": 314
+      },
+      {
+        "video_id": "hPCywNDA60o",
+        "title": "The Biggest IPO in History Lost $80 Billion",
+        "duration_s": 848.2,
+        "samples_2fps": 1697,
+        "strong_changes": 305,
+        "mean_gap_s": 2.78,
+        "luma_mean": 128.0,
+        "luma_p10": 3.8,
+        "luma_p90": 181.3,
+        "black_pct": 10.4,
+        "near_black_frames": 177
+      },
+      {
+        "video_id": "Vy1m4ZXNzpo",
+        "title": "Why Nvidia Would Fail Without Jensen Huang",
+        "duration_s": 860.301,
+        "samples_2fps": 1721,
+        "strong_changes": 570,
+        "mean_gap_s": 1.5,
+        "median_gap_s": 1.0,
+        "luma_mean": 96.3,
+        "luma_p10": 15.9,
+        "luma_p90": 162.3,
+        "black_pct": 9.9,
+        "threshold_luma_diff": 18.0
+      },
+      {
+        "video_id": "X-hlJ0fdBM4",
+        "title": "Google's Secret Weapon Was Stolen",
+        "duration_s": 1102.361,
+        "samples_2fps": 2205,
+        "strong_changes": 794,
+        "mean_gap_s": 1.37,
+        "median_gap_s": 1.0,
+        "luma_mean": 111.7,
+        "luma_p10": 3.1,
+        "luma_p90": 186.2,
+        "black_pct": 11.8,
+        "threshold_luma_diff": 18.0
+      }
+    ],
+    "measurement_scope": "5 of 16 channel videos measured at 2fps over their full length (a visual change = mean luma difference > 18/255 between consecutive samples). Mean gap 1.6s (range 0.9-2.78), mean luma 105.3 (range 69.5-128.0), mean black share 9.9%. Rejected rather than guessed: DLNT1JfIf6I and E-AnxFOwT3Y (pre-roll ads never cleared), O2utq0ob4BA (player never played, every frame identical), Pn8hbYDX4XQ (player decoded to black). Nothing is extrapolated to the unmeasured videos.",
+    "engine_measured": {
+      "dur_s": 31.2,
+      "resolution": "1920x1080",
+      "fps": 30,
+      "luminance_mean": 70.2,
+      "luminance_p10": 6.9,
+      "luminance_p90": 144.3,
+      "black_frame_share_pct": 13.8,
+      "shots": 19,
+      "mean_shot_s": 1.61,
+      "min_shot_s": 0.9,
+      "max_shot_s": 2.31,
+      "lufs": -14.31,
+      "true_peak_db": -4.45,
+      "measured_on": "paper-billions-tulip-demo-1080p.mp4, build 2026-12-17",
+      "method": "frame differencing in numpy at 10fps for luma/black/changes; ffmpeg loudnorm for LUFS and true peak; shot counts from the render timeline"
+    }
+  },
+  "color": {
+    "measured_dominant_palette": [
+      {
+        "hex": "#383533",
+        "weight": 0.179
+      },
+      {
+        "hex": "#78726C",
+        "weight": 0.113
+      },
+      {
+        "hex": "#86817A",
+        "weight": 0.11
+      },
+      {
+        "hex": "#807B74",
+        "weight": 0.096
+      },
+      {
+        "hex": "#817B73",
+        "weight": 0.09
+      },
+      {
+        "hex": "#7B756F",
+        "weight": 0.088
+      }
+    ],
+    "measured_accent_palette": [
+      {
+        "hex": "#5B3225",
+        "weight": 0.214,
+        "role": "dark terracotta / shadow wood"
+      },
+      {
+        "hex": "#944F3D",
+        "weight": 0.154,
+        "role": "terracotta mid"
+      },
+      {
+        "hex": "#BD8D5C",
+        "weight": 0.125,
+        "role": "ochre / desk"
+      },
+      {
+        "hex": "#E7CB7E",
+        "weight": 0.101,
+        "role": "mustard highlight"
+      },
+      {
+        "hex": "#1F294B",
+        "weight": 0.085,
+        "role": "night navy"
+      },
+      {
+        "hex": "#34405E",
+        "weight": 0.072,
+        "role": "night navy light"
+      },
+      {
+        "hex": "#305B32",
+        "weight": 0.065,
+        "role": "deep sage"
+      },
+      {
+        "hex": "#69B357",
+        "weight": 0.041,
+        "role": "sage highlight"
+      }
+    ],
+    "canvas_paper": "#EFE7D6",
+    "canvas_paper_warm": "#F4EDDD",
+    "night_teal": "#12303B",
+    "ink": "#111111",
+    "outline": "#111111",
+    "accent_red": "#944F3D",
+    "accent_mustard": "#E7CB7E",
+    "accent_sage": "#69B357",
+    "accent_terracotta": "#BD8D5C",
+    "led_green": "#3CE07A",
+    "led_red": "#FF3B30",
+    "note": "reference is warm, desaturated, flat-fill vector; black is a true #000000 card, not near-black",
+    "night_navy": "#1F294B"
+  },
+  "stroke": {
+    "outline_px_1080p": 3,
+    "outline_px_4k": 6,
+    "character_limb_px": 3,
+    "prop_detail_px": 2,
+    "inner_highlight_px": 1,
+    "stroke_join": "round",
+    "stroke_cap": "round"
+  },
+  "type": {
+    "title_brush": "Permanent Marker",
+    "title_script": "Caveat",
+    "ui_sans": "Inter",
+    "number_led": "Oswald",
+    "title_case": "UPPERCASE for stamps/labels, sentence case for brush hooks",
+    "brush_stroke_color": "#FFFFFF",
+    "brush_card_bg": "#000000",
+    "lower_third_name_case": "UPPERCASE"
+  },
+  "lighting": {
+    "vignette_strength": 0.3,
+    "vignette_inner_radius_pct": 62,
+    "spotlight_cone_opacity": [
+      0.12,
+      0.18
+    ],
+    "spotlight_count": [
+      1,
+      3
+    ],
+    "spotlight_color": "#FFF3D6",
+    "tabletop_shadow_opacity": 0.28,
+    "tabletop_shadow_blur_px": 18,
+    "parallax_foreground_speed": 1.15,
+    "parallax_background_speed": 0.85,
+    "measured_luma": {
+      "mean": 108.5,
+      "p10": 17.9,
+      "p90": 176.5,
+      "black_card_frame_frac": 0.108,
+      "very_dark_frame_frac": 0.153,
+      "bright_frame_frac": 0.53
+    },
+    "measured_luma_range": {
+      "mean": [
+        69.5,
+        128.0
+      ]
+    },
+    "unmeasured": [
+      "reference narration WPM",
+      "reference music ducking depth (dB)"
+    ]
+  },
+  "motion": {
+    "fps": 30,
+    "max_shot_s": 4.0,
+    "measured_hook_shot_s": {
+      "_MG4v3foET8": {
+        "mean": 1.25,
+        "strong_changes_in_20s": 16
+      },
+      "nZPu8duzSqY": {
+        "mean": 0.83,
+        "strong_changes_in_20s": 24
+      }
+    },
+    "whip_pan": {
+      "duration_ms": 180,
+      "blur_stdDeviation": "24,0",
+      "overshoot_pct": 6
+    },
+    "nested_zoom_out": {
+      "planes": 3,
+      "duration_ms": 900,
+      "easing": "easeOutCubic"
+    },
+    "split_screen": {
+      "cols": [
+        1,
+        2,
+        3
+      ],
+      "divider_wipe_ms": 420,
+      "divider_width_px": 3
+    },
+    "push_in": {
+      "scale": [
+        1.0,
+        1.08
+      ],
+      "duration_ms": 2800,
+      "easing": "easeInOutSine"
+    },
+    "black_title_card": {
+      "reveal": "brush stroke wipe",
+      "stroke_wipe_ms": 520,
+      "hold_ms": [
+        800,
+        1500
+      ]
+    },
+    "easing": {
+      "standard": [
+        0.4,
+        0,
+        0.2,
+        1
+      ],
+      "spring": {
+        "damping": 14,
+        "stiffness": 180,
+        "mass": 1
+      },
+      "overshoot_pct": 8
+    },
+    "measured_gap_range_s": [
+      0.9,
+      2.78
+    ],
+    "measured_cut_target_s": 1.7
+  },
+  "props": {
+    "scale": {
+      "spring_overshoot_pct": 8,
+      "dust_puff": true,
+      "slam_sfx": "thud_slam"
+    },
+    "beam": {
+      "brick_count": [
+        6,
+        9
+      ],
+      "fracture_pieces": 12,
+      "sign_swing_deg": 28,
+      "hinge": "single"
+    },
+    "counter": {
+      "style": "split-flap",
+      "roll_ms": 40,
+      "led_color": "#FF3B30"
+    },
+    "chart": {
+      "draw_ms": 1200,
+      "glow": true,
+      "marquee_badge": true
+    },
+    "receipt": {
+      "feed_px_per_s": 140,
+      "perforation": true
+    }
+  },
+  "audio": {
+    "narrator_wpm": 160,
+    "music_duck_db": -22,
+    "music_swell_db": -14,
+    "master_lufs": -14,
+    "silence_hard_cut_ms": [
+      800,
+      1500
+    ],
+    "sfx_lead_ms": 0,
+    "ssml": {
+      "punchline_break_ms": 350,
+      "fast_list_rate": "+8%",
+      "reveal_rate": "-6%",
+      "reveal_pitch": "-2Hz"
+    }
+  },
+  "grammar_observed": {
+    "hook": "cold open in media res, concrete place + stakes, then a 5-word black-screen hook card",
+    "analogy": "one vivid physical analogy per core concept, no jargon",
+    "interjection": "1-line acted character quote every 12-18s in a contrasting voice",
+    "recurring_bits": [
+      "fake website mockup with QR code",
+      "red stamp on document",
+      "LED split-flap number",
+      "gauge needle into red zone",
+      "whiteboard with red arrow annotations",
+      "map with dashed route and pins",
+      "cutaway interior of building/vault",
+      "line chart with dashed annotation circle"
+    ],
+    "structure": "5 acts: hook, setup, mechanism, escalation, payoff with callback to hook"
+  },
+  "scene_palette": {
+    "ink": [
+      "2a2a30",
+      "15161b",
+      "3a2a1c",
+      "f2ece0",
+      "6d4a34",
+      "ffffff"
+    ],
+    "practical": [
+      "ffb060",
+      "ffc070",
+      "ffd4a0",
+      "fff0c8",
+      "2a2418",
+      "ffcf80"
+    ],
+    "other": [
+      "ffd34a",
+      "26334d",
+      "392620",
+      "3b3340",
+      "5b4a33",
+      "f0e6d8"
+    ],
+    "floor": [
+      "ffffff",
+      "16203a",
+      "392620",
+      "4a3f2e",
+      "35332f",
+      "1a100a"
+    ],
+    "wall": [
+      "ffffff",
+      "2a2b33",
+      "2b241c",
+      "12201e",
+      "39352e",
+      "c9764a"
+    ],
+    "wood": [
+      "ffffff",
+      "5e3a24",
+      "c0392b",
+      "774a2e",
+      "2e3238",
+      "2f5a8a"
+    ],
+    "window": [
+      "060b22",
+      "15203a",
+      "33302c",
+      "ffffff",
+      "2a2016",
+      "3f4f63"
+    ],
+    "skin": [
+      "ffffff",
+      "2f3a52",
+      "5ff08e",
+      "c0392b",
+      "9fb0c8",
+      "c8d4e6"
+    ],
+    "metal": [
+      "2f6fd0",
+      "d0a02f",
+      "9aa2ab",
+      "4a5058",
+      "333941",
+      "6a7280"
+    ],
+    "paper": [
+      "e2bd6e",
+      "ffffff",
+      "1d1a1a",
+      "e6dfcc",
+      "1c2546",
+      "392619"
+    ],
+    "highlight": [
+      "ffffff",
+      "e8f4ee",
+      "fffaf0"
+    ],
+    "fabric": [
+      "4a3124",
+      "3a261c",
+      "ffffff"
+    ],
+    "plant": [
+      "dddddd",
+      "c0392b"
+    ]
+  },
+  "_scene_palette_meta": {
+    "source": "harvested from engine/js/sets/*.js before the set library was deleted",
+    "literals_read": 1302,
+    "distinct_after_clustering": 435,
+    "missing_roles": [
+      "skirting"
+    ]
   }
- },
- "color": {
-  "measured_dominant_palette": [
-   {
-    "hex": "#383533",
-    "weight": 0.179
-   },
-   {
-    "hex": "#78726C",
-    "weight": 0.113
-   },
-   {
-    "hex": "#86817A",
-    "weight": 0.11
-   },
-   {
-    "hex": "#807B74",
-    "weight": 0.096
-   },
-   {
-    "hex": "#817B73",
-    "weight": 0.09
-   },
-   {
-    "hex": "#7B756F",
-    "weight": 0.088
-   }
-  ],
-  "measured_accent_palette": [
-   {
-    "hex": "#5B3225",
-    "weight": 0.214,
-    "role": "dark terracotta / shadow wood"
-   },
-   {
-    "hex": "#944F3D",
-    "weight": 0.154,
-    "role": "terracotta mid"
-   },
-   {
-    "hex": "#BD8D5C",
-    "weight": 0.125,
-    "role": "ochre / desk"
-   },
-   {
-    "hex": "#E7CB7E",
-    "weight": 0.101,
-    "role": "mustard highlight"
-   },
-   {
-    "hex": "#1F294B",
-    "weight": 0.085,
-    "role": "night navy"
-   },
-   {
-    "hex": "#34405E",
-    "weight": 0.072,
-    "role": "night navy light"
-   },
-   {
-    "hex": "#305B32",
-    "weight": 0.065,
-    "role": "deep sage"
-   },
-   {
-    "hex": "#69B357",
-    "weight": 0.041,
-    "role": "sage highlight"
-   }
-  ],
-  "canvas_paper": "#EFE7D6",
-  "canvas_paper_warm": "#F4EDDD",
-  "night_teal": "#12303B",
-  "ink": "#111111",
-  "outline": "#111111",
-  "accent_red": "#944F3D",
-  "accent_mustard": "#E7CB7E",
-  "accent_sage": "#69B357",
-  "accent_terracotta": "#BD8D5C",
-  "led_green": "#3CE07A",
-  "led_red": "#FF3B30",
-  "note": "reference is warm, desaturated, flat-fill vector; black is a true #000000 card, not near-black",
-  "night_navy": "#1F294B"
- },
- "stroke": {
-  "outline_px_1080p": 3,
-  "outline_px_4k": 6,
-  "character_limb_px": 3,
-  "prop_detail_px": 2,
-  "inner_highlight_px": 1,
-  "stroke_join": "round",
-  "stroke_cap": "round"
- },
- "type": {
-  "title_brush": "Permanent Marker",
-  "title_script": "Caveat",
-  "ui_sans": "Inter",
-  "number_led": "Oswald",
-  "title_case": "UPPERCASE for stamps/labels, sentence case for brush hooks",
-  "brush_stroke_color": "#FFFFFF",
-  "brush_card_bg": "#000000",
-  "lower_third_name_case": "UPPERCASE"
- },
- "lighting": {
-  "vignette_strength": 0.3,
-  "vignette_inner_radius_pct": 62,
-  "spotlight_cone_opacity": [
-   0.12,
-   0.18
-  ],
-  "spotlight_count": [
-   1,
-   3
-  ],
-  "spotlight_color": "#FFF3D6",
-  "tabletop_shadow_opacity": 0.28,
-  "tabletop_shadow_blur_px": 18,
-  "parallax_foreground_speed": 1.15,
-  "parallax_background_speed": 0.85,
-  "measured_luma": {
-   "mean": 108.5,
-   "p10": 17.9,
-   "p90": 176.5,
-   "black_card_frame_frac": 0.108,
-   "very_dark_frame_frac": 0.153,
-   "bright_frame_frac": 0.53
-  },
-  "measured_luma_range": {
-   "mean": [
-    69.5,
-    128.0
-   ]
-  },
-  "unmeasured": [
-   "reference narration WPM",
-   "reference music ducking depth (dB)"
-  ]
- },
- "motion": {
-  "fps": 30,
-  "max_shot_s": 4.0,
-  "measured_hook_shot_s": {
-   "_MG4v3foET8": {
-    "mean": 1.25,
-    "strong_changes_in_20s": 16
-   },
-   "nZPu8duzSqY": {
-    "mean": 0.83,
-    "strong_changes_in_20s": 24
-   }
-  },
-  "whip_pan": {
-   "duration_ms": 180,
-   "blur_stdDeviation": "24,0",
-   "overshoot_pct": 6
-  },
-  "nested_zoom_out": {
-   "planes": 3,
-   "duration_ms": 900,
-   "easing": "easeOutCubic"
-  },
-  "split_screen": {
-   "cols": [
-    1,
-    2,
-    3
-   ],
-   "divider_wipe_ms": 420,
-   "divider_width_px": 3
-  },
-  "push_in": {
-   "scale": [
-    1.0,
-    1.08
-   ],
-   "duration_ms": 2800,
-   "easing": "easeInOutSine"
-  },
-  "black_title_card": {
-   "reveal": "brush stroke wipe",
-   "stroke_wipe_ms": 520,
-   "hold_ms": [
-    800,
-    1500
-   ]
-  },
-  "easing": {
-   "standard": [
-    0.4,
-    0,
-    0.2,
-    1
-   ],
-   "spring": {
-    "damping": 14,
-    "stiffness": 180,
-    "mass": 1
-   },
-   "overshoot_pct": 8
-  },
-  "measured_gap_range_s": [
-   0.9,
-   2.78
-  ],
-  "measured_cut_target_s": 1.7
- },
- "props": {
-  "scale": {
-   "spring_overshoot_pct": 8,
-   "dust_puff": true,
-   "slam_sfx": "thud_slam"
-  },
-  "beam": {
-   "brick_count": [
-    6,
-    9
-   ],
-   "fracture_pieces": 12,
-   "sign_swing_deg": 28,
-   "hinge": "single"
-  },
-  "counter": {
-   "style": "split-flap",
-   "roll_ms": 40,
-   "led_color": "#FF3B30"
-  },
-  "chart": {
-   "draw_ms": 1200,
-   "glow": true,
-   "marquee_badge": true
-  },
-  "receipt": {
-   "feed_px_per_s": 140,
-   "perforation": true
-  }
- },
- "audio": {
-  "narrator_wpm": 160,
-  "music_duck_db": -22,
-  "music_swell_db": -14,
-  "master_lufs": -14,
-  "silence_hard_cut_ms": [
-   800,
-   1500
-  ],
-  "sfx_lead_ms": 0,
-  "ssml": {
-   "punchline_break_ms": 350,
-   "fast_list_rate": "+8%",
-   "reveal_rate": "-6%",
-   "reveal_pitch": "-2Hz"
-  }
- },
- "grammar_observed": {
-  "hook": "cold open in media res, concrete place + stakes, then a 5-word black-screen hook card",
-  "analogy": "one vivid physical analogy per core concept, no jargon",
-  "interjection": "1-line acted character quote every 12-18s in a contrasting voice",
-  "recurring_bits": [
-   "fake website mockup with QR code",
-   "red stamp on document",
-   "LED split-flap number",
-   "gauge needle into red zone",
-   "whiteboard with red arrow annotations",
-   "map with dashed route and pins",
-   "cutaway interior of building/vault",
-   "line chart with dashed annotation circle"
-  ],
-  "structure": "5 acts: hook, setup, mechanism, escalation, payoff with callback to hook"
- }
 }
