@@ -10,7 +10,11 @@
    "shop floor",
    "assembly line",
    "workbench",
-   "lathe"
+   "lathe",
+   "film stock",
+   "photographic film",
+   "film roll",
+   "production line"
   ],
   "office": [
    "office",
@@ -19,7 +23,9 @@
   ],
   "lab": [
    "laboratory",
-   "lab bench"
+   "lab",
+   "lab bench",
+   "bench test"
   ],
   "trading": [
    "trading floor",
@@ -27,12 +33,22 @@
    "trading desk"
   ],
   "court": [
-   "courtroom"
+   "courtroom",
+   "court",
+   "bankruptcy",
+   "bankrupt",
+   "receivership",
+   "insolvency",
+   "filing"
   ],
   "shop": [
    "shop",
    "storefront",
-   "grocery"
+   "grocery",
+   "counter",
+   "shop counter",
+   "camera shop",
+   "store"
   ],
   "restaurant": [
    "restaurant",
@@ -63,13 +79,32 @@
   "atelier": [
    "atelier",
    "paint bench"
+  ],
+  "bench": [
+   "bench",
+   "workbench",
+   "drawing board",
+   "prototype",
+   "camera",
+   "cameras",
+   "camera body",
+   "lathe"
+  ],
+  "phone": [
+   "phone",
+   "phones",
+   "smartphone",
+   "smartphones",
+   "camera phone",
+   "handset"
   ]
  },
  "sets": {
   "desk": {
    "places": [
     "office",
-    "lab"
+    "lab",
+    "bench"
    ],
    "people": true
   },
@@ -204,7 +239,8 @@
    "places": [
     "factory",
     "atelier",
-    "office"
+    "office",
+    "bench"
    ],
    "people": true
   }

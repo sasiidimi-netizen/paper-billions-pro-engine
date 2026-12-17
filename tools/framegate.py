@@ -27,7 +27,9 @@ FF = os.environ.get("FFMPEG", "ffmpeg")
 if not os.path.exists(FF):
     FF = "ffmpeg"
 
-PEOPLE = ("worker", "workers", "woman", "women", "girl", "girls", "employee", "employees", "people", "men",
+PEOPLE = ("engineer", "engineers", "boss", "bosses", "executive", "executives", "manager", "managers",
+          "chemist", "chemists", "technician", "technicians", "clerk", "clerks", "trader", "traders",
+          "worker", "workers", "woman", "women", "girl", "girls", "employee", "employees", "people", "men",
           "man", "staff", "crew", "painter", "painters", "clerk", "clerks", "family", "families", "crowd")
 # what each set actually contains, from one table the router reads too: a beat that names a workplace may only
 # be shown in a room that has that workplace in it. Naming a factory over a skyline is not a caption problem, it
@@ -42,13 +44,23 @@ WORKPLACES = _CONTENTS.get("workplaces") or {}
 SET_PLACES = {k: set((v or {}).get("places") or []) for k, v in (_CONTENTS.get("sets") or {}).items()}
 
 
-def workplace_in(text):
-    """(kind, the word that named it) for the first workplace the beat names, or None."""
+def workplaces_in(text):
+    """Every workplace the beat names, as (kind, the word that named it). A sentence can name two - "cameras
+    went digital and then into phones" names a bench and a phone - and checking only the first one lets the
+    second go missing from the picture."""
+    out = []
     for kind, words in WORKPLACES.items():
         for w in words:
             if re.search(r"\b" + re.escape(w) + r"\b", text):
-                return kind, w
-    return None
+                out.append((kind, w))
+                break
+    return out
+
+
+def workplace_in(text):
+    """(kind, the word that named it) for the first workplace the beat names, or None."""
+    found = workplaces_in(text)
+    return found[0] if found else None
 
 
 MAX_BLACK_SEGMENT = 0.3
@@ -183,18 +195,32 @@ def main():
                           f"(set {s.get('set')!r})")
         # the room has to contain the workplace the sentence names: benches and dials for a factory floor, a
         # desk for an office. A person standing in an unrelated room is not coverage of the thing named.
-        named_place = workplace_in(text)
-        if named_place:
-            kind, word = named_place
+        named_places = workplaces_in(text)
+        if named_places:
             cov_places += 1
             setname = s.get("set") or ""
-            if kind not in SET_PLACES.get(setname, set()):
-                errors.append(f"{s['id']}: the beat says {word!r} and the shot is {setname!r}, which has no "
-                              f"{kind} in it" + ("" if figures else " and nobody standing in it"))
+            for kind, word in named_places:
+                if kind not in SET_PLACES.get(setname, set()):
+                    errors.append(f"{s['id']}: the beat says {word!r} and the shot is {setname!r}, which has no "
+                                  f"{kind} in it" + ("" if figures else " and nobody standing in it"))
 
+    recognised = cov_places + cov_people
+    pct = round(100.0 * recognised / cov_shots) if cov_shots else 0
     notes.append(f"coverage: {cov_shots} shot(s) read against their own beat sentence, {cov_places} naming a "
                  f"workplace and {cov_people} naming people, from config/set_contents.json "
                  f"({len(WORKPLACES)} workplaces, {len(SET_PLACES)} sets)")
+    notes.append(f"coverage vocabulary: {recognised} of {cov_shots} shot(s) carried a workplace or person word "
+                 f"the table knows ({pct}%)")
+    # A gate that recognises nothing passes every shot by looking at none of them, and that is how a film about
+    # Kodak's engineer, bosses, film, phones and bankruptcy went through with every set wrong. Blind is a
+    # failure, not a pass.
+    if cov_shots >= 8 and recognised == 0:
+        errors.append(f"coverage: none of {cov_shots} shots carried a workplace or person word the table knows, "
+                      f"so the coverage check read nothing; add the words this script uses to "
+                      f"config/set_contents.json")
+    elif cov_shots >= 8 and pct < 34:
+        errors.append(f"coverage: only {recognised} of {cov_shots} shots ({pct}%) carried a word the table knows, "
+                      f"so most of this film went unchecked")
 
     # ---- 4. unlabelled numbers
     for s in shots:

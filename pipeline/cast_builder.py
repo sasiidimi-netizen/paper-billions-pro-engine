@@ -90,10 +90,18 @@ ROLES = {
         words=["brush", "brushes", "painter", "painters", "dial", "dials", "seamstress", "lip-pointed"],
         body=("cardigan", "#8a7a6a"), hair=("bob", "#3a2a20"), hat=None, hat_color=None,
         glasses=None, skin=["#e2b78d", "#c99a6e"], worldH=1.64, prop=None),
+    # an engineer is a person at a bench in a shirt and tie, not a labourer in a hard hat: the hard hat belongs
+    # to the worker role, and putting one on every profession made the whole cast look like a building site
     "engineer": dict(
         words=["engineer", "engineers", "technician", "designer", "architect", "inventor", "welder", "fitter"],
-        body=("tie", "#4a6b8a"), hair=("short", "#2b2622"), hat="hardhat", hat_color="#e8d24a",
+        body=("tie", "#4a6b8a"), hair=("short", "#2b2622"), hat=None, hat_color=None,
         glasses="#3a3a44", skin=["#d8a374", "#b8814f"], worldH=1.74, prop=None),
+    # the people a company answers to: a suit, no hat, no tools
+    "executive": dict(
+        words=["executive", "executives", "boss", "bosses", "director", "directors", "chairman", "board",
+               "shareholder", "shareholders", "manager", "managers"],
+        body=("suit", "#333b4a"), hair=("short", "#4a4038"), hat=None, hat_color=None,
+        glasses=None, skin=["#d9a877", "#c08b5c"], worldH=1.76, prop=None),
     "founder": dict(
         words=["founder", "entrepreneur", "ceo", "owner", "businessman", "industrialist", "tycoon"],
         body=("suit", "#3a4356"), hair=("short", "#2a2320"), hat=None, hat_color=None,

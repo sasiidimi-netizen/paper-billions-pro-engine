@@ -134,7 +134,21 @@ SET_PLACES = {k: set((v or {}).get("places") or []) for k, v in (SET_CONTENTS.ge
 
 PEOPLE_WORDS = ("worker", "workers", "woman", "women", "girl", "girls", "employee", "employees", "people",
                 "men", "man", "staff", "crew", "painter", "painters", "clerk", "clerks", "family", "families",
-                "crowd")
+                "crowd",
+                # a beat that says these names a person, and a shot with no person in it does not show it
+                "engineer", "engineers", "boss", "bosses", "executive", "executives", "manager", "managers",
+                "chemist", "chemists", "technician", "technicians", "founder", "founders")
+
+
+# Beats that name a room without naming a workplace word the table holds: the bosses are a boardroom, and
+# money made from film is a factory or a counter. These are phrases, not single words, because "film" alone is
+# also what this engine makes.
+ROOM_PHRASES = [
+    (("boss", "bosses", "board", "executive", "executives", "shareholders"), "boardroom"),
+    # the factory floor is the workshop set: there is no set called "factory", the room that contains a factory
+    # is the workshop, and the contents table is what says so
+    (("money from film", "sold film", "selling film", "film stock", "photographic film"), "workshop"),
+]
 
 
 def named_workplace(text):
@@ -486,6 +500,9 @@ def pick_set(text, room, prev, used, family=None, ban=(), allow_metaphor=False):
     loop, so it is skipped unless the family has nothing else left."""
     low = (text or "").lower()
     named = named_workplace(low)
+    for keys, room_set in ROOM_PHRASES:
+        if any(k in low for k in keys) and room_set in SETS:
+            return room_set, True
     people_named = any(re.search(r"\b" + w + r"\b", low) for w in PEOPLE_WORDS)
     if named or people_named:
         # a beat that names a workplace may only be shown in a room that has that workplace in it, and a beat
@@ -815,7 +832,9 @@ def main(argv=None):
             setname = prev_set
         # rule 4 by construction: no set may hold more than 20% of the film, so a set that is nearly full hands the
         # shot to the least-used set that can carry it
-        if share.get(setname, 0.0) + (s1 - s0) > 0.20 * dur:
+        # a forced set is the room the sentence names: the 20% cap must not drag that beat into a different room,
+        # because a wrong room is a worse fault than a set that holds a fifth of the film
+        if not forced and share.get(setname, 0.0) + (s1 - s0) > 0.20 * dur:
             # the cap keeps one set from holding the film, but it must not drag a space film back into
             # the interior sets: the candidates come from the topic's own family first
             pool = list(family) if family else list(SETS)
@@ -828,6 +847,16 @@ def main(argv=None):
         have = SETS[setname]["cast"]
         subjects = [CAST_MAP.get(c["id"], "dot") for c in (sh.get("characters") or [])]
         subjects = [w for w in dict.fromkeys(subjects) if w in have][:2]   # a set can only show the cast it places
+        # two figures of the same role in one frame are the same drawing twice: that reads as a clone, not a
+        # crowd, so a shot shows one figure per role
+        if len(subjects) > 1:
+            seen_role, keep = set(), []
+            for w in subjects:
+                role = re.sub(r"\d+$", "", w)
+                if role in seen_role:
+                    continue
+                seen_role.add(role); keep.append(w)
+            subjects = keep
         if not subjects and have:
             subjects = [list(have)[0]]
         layout = "pair" if len(subjects) > 1 else ("single" if subjects else "scene")

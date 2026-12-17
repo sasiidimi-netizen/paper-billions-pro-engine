@@ -1,0 +1,89 @@
+{
+ "topic": "Kodak",
+ "notes": "The user's own script, word for word. Nothing added, nothing rewritten. No counters: the script has no count noun with a number.",
+ "chapters": [
+  {
+   "title": "a camera with no film",
+   "beats": [
+    {
+     "kind": "narration",
+     "text": "In 1975, a young engineer at Kodak built something strange: a camera with no film.",
+     "prop": "none",
+     "gap_after_ms": 550
+    },
+    {
+     "kind": "narration",
+     "text": "It was heavy, slow, and the pictures were blurry.",
+     "prop": "none",
+     "gap_after_ms": 350
+    },
+    {
+     "kind": "narration",
+     "text": "But it worked.",
+     "prop": "none",
+     "gap_after_ms": 350
+    },
+    {
+     "kind": "narration",
+     "text": "He showed it to the bosses.",
+     "prop": "none",
+     "gap_after_ms": 350
+    },
+    {
+     "kind": "narration",
+     "text": "They didn't celebrate.",
+     "prop": "none",
+     "gap_after_ms": 350
+    },
+    {
+     "kind": "narration",
+     "text": "They worried.",
+     "prop": "none",
+     "gap_after_ms": 350
+    },
+    {
+     "kind": "narration",
+     "text": "Kodak made its money from film, and this machine didn't need any.",
+     "prop": "none",
+     "gap_after_ms": 350
+    },
+    {
+     "kind": "narration",
+     "text": "So they kept it quiet and went on selling film.",
+     "prop": "none",
+     "gap_after_ms": 550
+    },
+    {
+     "kind": "narration",
+     "text": "Other companies didn't wait.",
+     "prop": "none",
+     "gap_after_ms": 350
+    },
+    {
+     "kind": "narration",
+     "text": "Cameras went digital, and then they moved into phones.",
+     "prop": "none",
+     "gap_after_ms": 550
+    },
+    {
+     "kind": "narration",
+     "text": "Kodak, the company that invented the idea, ended up filing for bankruptcy.",
+     "prop": "none",
+     "gap_after_ms": 550
+    },
+    {
+     "kind": "narration",
+     "text": "Sometimes a company doesn't miss the future.",
+     "prop": "none",
+     "gap_after_ms": 350
+    },
+    {
+     "kind": "narration",
+     "text": "It sees it, and protects the past instead.",
+     "prop": "none",
+     "gap_after_ms": 350
+    }
+   ]
+  }
+ ]
+}
