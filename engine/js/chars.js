@@ -412,10 +412,22 @@ export function drawPerson(g, D, S) {
   if (D.legs && !S.noLegs) {
     for (const s of [-1, 1]) {
       const x = cx + s * B.w * 0.16;
-      const sw = S.walk != null ? Math.sin(S.walk * Math.PI * 2 + (s > 0 ? Math.PI : 0)) : 0;
-      const fx = x + sw * 70, fy = D.legs.foot - 6 - Math.max(0, -Math.cos(S.walk * Math.PI * 2 + (s > 0 ? Math.PI : 0))) * (S.walk != null ? 30 : 0);
-      g.taper = [0, 0.2]; strokeLine(g, [[x, D.legs.top], [fx, fy]], lw * 1.6);
-      g.beginPath(); g.ellipse(fx + s * 18, fy + 2, r * 0.17, r * 0.075, 0, 0, Math.PI * 2); g.fillStyle = D.legs.shoe; g.fill(); inkStroke(g, lw * 0.8);
+      // a figure only walks when the shot sets a walk phase: an absent phase must leave the feet planted, and
+      // reading Math.cos(undefined) gives NaN, which silently voids the whole leg path. Guard the phase itself.
+      const walking = typeof S.walk === 'number' && isFinite(S.walk);
+      const ph = walking ? S.walk * Math.PI * 2 + (s > 0 ? Math.PI : 0) : 0;
+      const sw = walking ? Math.sin(ph) : 0;
+      const lift = walking ? Math.max(0, -Math.cos(ph)) * 30 : 0;
+      const fx = x + sw * 70, fy = D.legs.foot - 6 - lift;
+      // legs drawn as filled tapered shapes, not brush strokes: a filled polygon cannot vanish the way a
+      // tapered stroke can, and a figure with no legs reads as a torso hovering over the floor
+      const halfW = Math.max(lw * 0.9, B.w * 0.072);
+      const trouser = D.legs.color || shade(B.color, -0.42);
+      g.beginPath();
+      g.moveTo(x - halfW, D.legs.top); g.lineTo(x + halfW, D.legs.top);
+      g.lineTo(fx + halfW * 0.74, fy); g.lineTo(fx - halfW * 0.74, fy); g.closePath();
+      g.fillStyle = trouser; g.fill(); inkStroke(g, lw * 0.6);
+      g.beginPath(); g.ellipse(fx + s * 18, fy + 2, r * 0.17, r * 0.075, 0, 0, Math.PI * 2); g.fillStyle = D.legs.shoe; g.fill(); inkStroke(g, lw * 0.7);
     }
   }
   const top = B.top + bob, bot = B.bot;
@@ -605,7 +617,18 @@ export class Card {
   }
   set(state, tint = 1) {
     const key = JSON.stringify(state);
-    if (key !== this.key) { this.key = key; this.g.clearRect(0, 0, this.canvas.width, this.canvas.height); this.drawFn(this.g, this.def, state); this.tex.needsUpdate = true; }
+    if (key !== this.key) {
+      this.key = key;
+      // reset the whole 2d state, not just the pixels: a clip left set by the previous draw (the body clip in
+      // drawPerson) would otherwise survive and swallow everything drawn outside it on the next frame - which
+      // is how a figure loses its legs while the draw path runs perfectly
+      const g = this.g;
+      if (typeof g.reset === 'function') g.reset();
+      else { g.setTransform(1, 0, 0, 1, 0, 0); }
+      g.clearRect(0, 0, this.canvas.width, this.canvas.height);
+      this.drawFn(g, this.def, state);
+      this.tex.needsUpdate = true;
+    }
     this.mat.color.setScalar(tint);
   }
   face(camera) {

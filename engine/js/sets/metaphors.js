@@ -381,6 +381,23 @@ export function makeCableTrace(cfg = {}, ctx) {
   // a patch panel on the left, a machine on the right, and a bundle of cables between them
   // a steel backboard on the wall: the cables run along a surface, and each end is something they enter
   scene.add(box(5.6, 2.4, 0.08, basic(0x3b414c), [0, 1.35, -1.16], { outline: 0.014 }));
+  // the top of the frame is not dead: light spilling up the wall behind the run, and the machine's own shadow
+  // a cold wash of light up the wall: the room is cold and the traced run is the only warm thing in frame,
+  // so the wall's light must not compete with it for warmth
+  const wash = canvasTex(256, 256, (g, w, h) => {
+    const gr = g.createRadialGradient(w * 0.5, h * 0.62, 8, w * 0.5, h * 0.62, w * 0.52);
+    gr.addColorStop(0, 'rgba(126,150,180,0.55)'); gr.addColorStop(0.55, 'rgba(96,116,146,0.26)'); gr.addColorStop(1, 'rgba(70,86,110,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  });
+  scene.add(plane(6.2, 4.2, new THREE.MeshBasicMaterial({ map: wash.tex, transparent: true, depthWrite: false, toneMapped: false }), [0.2, 2.5, -1.11]));
+  const shad = canvasTex(256, 256, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, w, 0);
+    gr.addColorStop(0, 'rgba(8,8,10,0.55)'); gr.addColorStop(1, 'rgba(8,8,10,0)');
+    g.fillStyle = gr; g.beginPath(); g.moveTo(0, 0); g.lineTo(w * 0.8, 0); g.lineTo(w * 0.45, h); g.lineTo(0, h); g.closePath(); g.fill();
+  });
+  scene.add(plane(2.6, 2.6, new THREE.MeshBasicMaterial({ map: shad.tex, transparent: true, depthWrite: false, toneMapped: false }), [1.1, 1.5, -1.1]));
+  scene.add(box(4.9, 0.1, 0.1, basic(0x4a5058), [0, 2.36, -1.09], { outline: 0.008 }));   // a conduit across the wall
+  for (const x of [-1.6, 0.4, 2.2]) scene.add(box(0.12, 0.16, 0.06, basic(0x6a7078), [x, 2.36, -1.06], { outline: 0.005 }));
   for (const [x, y] of [[-2.6, 2.5], [2.6, 2.5], [-2.6, 0.2], [2.6, 0.2]]) scene.add(box(0.1, 0.1, 0.14, basic(0x6a7078), [x, y, -1.1], { outline: 0.006 }));
   // the tray the run lies in, with rungs, and a drop of cable to each end
   scene.add(box(4.9, 0.05, 0.34, basic(0x565d68), [0, 0.62, -0.92], { outline: 0.008 }));
@@ -398,7 +415,9 @@ export function makeCableTrace(cfg = {}, ctx) {
   for (let i = 0; i < 6; i++) scene.add(cyl(0.055, 0.055, 0.09, basic(0x0e1014), [-2.35, 1.85 - i * 0.12, -1.08], { outline: 0.005 }));
   const cables = [];
   let dot = null, dotCurve = null;
-  const cols = [0x3a6fb0, 0xd0a02f, 0xc03a3a, 0x3aa060, 0x7a7a8a, 0x8a4ac0];
+  // the untraced bundle stays near-neutral: greys and two cold blues. The traced run is the only warm thing in
+  // the frame, so the eye goes where the narration goes and the room stops looking like a toy.
+  const cols = [0x4a5058, 0x3c434c, 0x596270, 0x333941, 0x6a7280, 0x44506a];
   for (let i = 0; i < P.cables; i++) {
     const isTraced = i === P.traced;
     const y0 = 1.34 - i * 0.07 + (isTraced ? 0.16 : 0), y1 = 1.0 - i * 0.045 + (isTraced ? 0.14 : 0);
