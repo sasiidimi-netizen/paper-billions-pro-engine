@@ -85,10 +85,20 @@ const shots = await page.evaluate(() => window.__shots);
 const pick = only ? shots.filter((s) => String(s.id) === String(only)) : shots;
 const report = [];
 for (const s of pick) {
-  const f = Math.floor((s.f0 + s.f1) / 2);
-  let r;
-  try { r = await page.evaluate((f) => window.inspectFrame(f), f); }
-  catch (e) { r = { frame: f, shot: s.id, set: s.set, error: e.message }; }
+  // several frames per shot, and the WORST one is the verdict: a shot clean at its middle with a prop in the
+  // subject's face three frames earlier is not clean. Same rule the framing gate now uses.
+  const span = Math.max(1, s.f1 - s.f0);
+  const frames = [...new Set([0.1, 0.45, 0.9].map((u) => Math.floor(s.f0 + span * u)))];
+  let worstR = null, worstF = null, worstN = -1;
+  for (const f of frames) {
+    let r;
+    try { r = await page.evaluate((f) => window.inspectFrame(f), f); }
+    catch (e) { r = { frame: f, shot: s.id, set: s.set, error: e.message, figures: [], signs: [], axisFaults: [] }; }
+    const n = (r.figures || []).reduce((acc, fig) => acc + (fig.hidden ? fig.hidden.length : 0) + (fig.centreInside ? 2 : 0)
+      + (fig.cut ? 1 : 0) + ((fig.overlap || 0) > 0.3 ? 1 : 0), 0) + ((r.axisFaults || []).length * 2);
+    if (n > worstN) { worstN = n; worstR = r; worstF = f; }
+  }
+  const r = worstR, f = worstF;
   const faults = [];
   if (r.error) faults.push({ kind: 'error', detail: r.error });
   for (const fig of r.figures || []) {
@@ -101,6 +111,12 @@ for (const s of pick) {
     else if (fig.hidden.length) faults.push({ kind: 'occluded', figure: fig.id, parts: fig.hidden });
     if (fig.overlap > 0.3) faults.push({ kind: 'inside_furniture', figure: fig.id, share: fig.overlap });
     if (fig.cut) faults.push({ kind: 'cut_by_frame', figure: fig.id, edge: fig.cut });
+  }
+  for (const a of r.axisFaults || []) faults.push({ kind: 'set_piece_on_axis', detail: a });
+  // every part hidden is not a warning, it is a shot with nobody in it: named as a hard failure
+  for (const fig of r.figures || []) {
+    if ((fig.hidden || []).length >= 4) faults.push({ kind: 'NO_SUBJECT', figure: fig.id, parts: fig.hidden,
+      detail: 'every body point is behind set geometry - this shot has no visible subject' });
   }
   for (const sg of r.signs || []) {
     if (sg.outside) faults.push({ kind: 'text_outside_frame', text: sg.text, corners: sg.outside, over: sg.worst });

@@ -635,19 +635,48 @@ async function main() {
     });
     const ray = new THREE.Raycaster();
     const figures = [];
+    // RULE (a set-design rule, not a patch): a set piece tall enough to stand in front of a person may not sit
+    // within a few metres of the lens on its axis. The court put a 1.9 m chair back 2.8 m in front of the
+    // camera and the shot rendered as a red wall with nobody in it, while every framing number was healthy.
+    const axisFaults = [];
+    if (S && S.scene) {
+      const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion).normalize();
+      for (const x of furniture) {
+        const b = x.b, sz = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
+        if (sz.y < 1.2) continue;                     // a desk, a bench, a table: it cannot hide a person
+        // a rod, a pen, a cable, a lamp stand: tall but too thin to swallow a frame, and firing on those is how a
+        // detector loses its authority
+        if (sz.x < 0.3 || sz.z < 0.08) continue;
+        const v = c.clone().sub(camera.position);
+        const along = v.dot(fwd);
+        if (along <= 0.4 || along > 4.0) continue;    // behind the lens, or too far to swallow the frame
+        const perp = v.clone().addScaledVector(fwd, -along).length();
+        if (perp > 0.6) continue;                     // off the axis: it frames the shot instead of blocking it
+        axisFaults.push(`${sz.x.toFixed(2)}x${sz.y.toFixed(2)}x${sz.z.toFixed(2)}m set piece at `
+                        + `(${c.x.toFixed(2)},${c.y.toFixed(2)},${c.z.toFixed(2)}) stands ${along.toFixed(2)}m in front of the `
+                        + `lens, ${perp.toFixed(2)}m off its axis`);
+      }
+    }
     for (const [cid, card] of Object.entries(cards)) {
       const g = card.group; if (!g || !g.visible) continue;
       if (card.role === 'bg' || card.role === 'set') continue;   // scenery, not a figure the shot is about
       const p = new THREE.Vector3(); g.getWorldPosition(p);
       const h = (g.userData && g.userData.worldH) || (card.mesh?.geometry?.parameters?.height) || 1.6;
       const parts = { head: 0.93, chest: 0.70, hips: 0.50, knees: 0.28 };
-      const seen = {};
+      const seen = {}, blockers = {};
+      // what is in the way, named: a fault that says "occluded" without saying by WHAT is a fault nobody can fix
+      const describe = (o) => {
+        const b = _b3(o), sz = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
+        return `${o.name || 'set piece'} ${sz.x.toFixed(2)}x${sz.y.toFixed(2)}x${sz.z.toFixed(2)}m at `
+             + `(${c.x.toFixed(2)},${c.y.toFixed(2)},${c.z.toFixed(2)})`;
+      };
       for (const [name, u] of Object.entries(parts)) {
         const target = new THREE.Vector3(p.x, h * u, p.z);
         const dir = target.clone().sub(camera.position); const dist = dir.length(); dir.normalize();
         ray.set(camera.position, dir); ray.far = dist - 0.02; ray.near = 0;
         const hits = ray.intersectObjects(furniture.map((x) => x.o), false).filter((q) => q.distance < dist - 0.02);
         seen[name] = hits.length === 0;
+        if (hits.length) blockers[name] = describe(hits[0].object);
       }
       // framing: the body box projected through this shot's camera must sit inside the frame. A close-up may
       // crop below the hips, but a head cut by the top edge, a body cut by a side edge, or a figure mostly out
@@ -696,7 +725,7 @@ async function main() {
         const hit = ray.intersectObjects(furniture.map((x) => x.o), false).find((q) => q.distance < dist - 0.02);
         if (hit) hipBlockerTop = +_b3(hit.object).max.y.toFixed(2);
       }
-      figures.push({ id: cid, worldH: +h.toFixed(2), visible: seen, cut,
+      figures.push({ id: cid, worldH: +h.toFixed(2), visible: seen, blockers, cut,
                      hidden: Object.entries(seen).filter(([, v]) => !v).map(([k]) => k),
                      centreInside, overlap: +worstOverlap.toFixed(2), hipBlockerTop });
     }
@@ -712,7 +741,7 @@ async function main() {
       }
       signs.push({ text: o.userData.setSign, outside, worst: +worst.toFixed(3) });
     });
-    return { frame: f, shot: sh.id, set: sh.set || null, figures, signs };
+    return { frame: f, shot: sh.id, set: sh.set || null, figures, signs, axisFaults };
   };
   window.renderFrame = renderFrame;
   window.__total = TL.total;
