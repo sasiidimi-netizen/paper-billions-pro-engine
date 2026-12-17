@@ -462,17 +462,25 @@
       "2a2a30",
       "15161b",
       "3a2a1c",
-      "f2ece0",
+      "2b2420",
+      "3a3a3e",
+      "2e1a10"
+    ],
+    "wood": [
       "6d4a34",
-      "ffffff"
+      "5a3a24",
+      "d0a02f",
+      "c0392b",
+      "4a3a2a",
+      "c03a3a"
     ],
     "practical": [
-      "ffb060",
       "ffc070",
-      "ffd4a0",
+      "ffb060",
       "fff0c8",
-      "2a2418",
-      "ffcf80"
+      "ffe0a0",
+      "ffd98a",
+      "e2bd6e"
     ],
     "other": [
       "ffd34a",
@@ -482,8 +490,31 @@
       "5b4a33",
       "f0e6d8"
     ],
-    "floor": [
+    "paper": [
+      "f2ece0",
+      "c8d8f0",
+      "e8e0d0",
+      "9aa4b0",
+      "9fd0ff",
+      "c0c4cc"
+    ],
+    "metal": [
+      "3a4152",
+      "6a7078",
+      "8c929c",
+      "5a5f6a",
+      "4a4a52",
+      "2a3350"
+    ],
+    "highlight": [
       "ffffff",
+      "fbf6ea",
+      "ecebe6",
+      "e8f2ff",
+      "e8fff0"
+    ],
+    "floor": [
+      "3a5a8a",
       "16203a",
       "392620",
       "4a3f2e",
@@ -491,20 +522,20 @@
       "1a100a"
     ],
     "wall": [
-      "ffffff",
+      "2f6fd0",
       "2a2b33",
       "2b241c",
-      "12201e",
       "39352e",
-      "c9764a"
+      "12201e",
+      "3f6fc4"
     ],
-    "wood": [
-      "ffffff",
-      "5e3a24",
-      "c0392b",
-      "774a2e",
-      "2e3238",
-      "2f5a8a"
+    "plant": [
+      "5ff08e",
+      "2d6a44",
+      "2f9a5a",
+      "46ff86",
+      "3f7a44",
+      "4ae08a"
     ],
     "window": [
       "060b22",
@@ -515,50 +546,43 @@
       "3f4f63"
     ],
     "skin": [
-      "ffffff",
-      "2f3a52",
-      "5ff08e",
       "c0392b",
-      "9fb0c8",
-      "c8d4e6"
-    ],
-    "metal": [
-      "2f6fd0",
-      "d0a02f",
-      "9aa2ab",
-      "4a5058",
-      "333941",
-      "6a7280"
-    ],
-    "paper": [
-      "e2bd6e",
-      "ffffff",
-      "1d1a1a",
-      "e6dfcc",
-      "1c2546",
-      "392619"
-    ],
-    "highlight": [
-      "ffffff",
-      "e8f4ee",
-      "fffaf0"
+      "ff6a5a",
+      "e8c09a",
+      "8a7a2a",
+      "efe7d6",
+      "8a6a3a"
     ],
     "fabric": [
       "4a3124",
       "3a261c",
       "ffffff"
     ],
-    "plant": [
-      "dddddd",
-      "c0392b"
+    "skirting": [
+      "466da8",
+      "1a2746",
+      "452e27",
+      "5a4c38"
     ]
   },
   "_scene_palette_meta": {
     "source": "harvested from engine/js/sets/*.js before the set library was deleted",
     "literals_read": 1302,
-    "distinct_after_clustering": 435,
+    "distinct_after_clustering": 321,
     "missing_roles": [
       "skirting"
     ]
+  },
+  "_derived_palette": {
+    "skirting": {
+      "from": "floor",
+      "rule": "floor tone lightened 22%",
+      "colours": [
+        "466da8",
+        "1a2746",
+        "452e27",
+        "5a4c38"
+      ]
+    }
   }
 }
