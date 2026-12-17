@@ -1,0 +1,42 @@
+{
+ "topic": "Netflix",
+ "notes": "Sabeel's own script, final version, given Dec 17 2026 at 2:43pm: 720p, target 40 s. Six paragraphs, six beats, word for word in his order. He cut 'To Blockbuster, it looked like a toy.' and 'People stopped driving to stores.' himself; they stay out. No {name, role} or {value, unit} is declared, so the film carries zero lower-thirds.",
+ "voice_speed": 0.98,
+ "chapters": [
+  {
+   "title": "Netflix",
+   "beats": [
+    {
+     "kind": "narration",
+     "text": "In 2000, a small DVD-by-mail company offered to sell itself to Blockbuster for fifty million dollars. Blockbuster said no.",
+     "gap_after_ms": 220
+    },
+    {
+     "kind": "narration",
+     "text": "Blockbuster had thousands of stores. Netflix had a website and a few red envelopes.",
+     "gap_after_ms": 220
+    },
+    {
+     "kind": "narration",
+     "text": "But Netflix kept going. It moved to monthly subscriptions, then to streaming.",
+     "gap_after_ms": 220
+    },
+    {
+     "kind": "narration",
+     "text": "In 2010, Blockbuster filed for bankruptcy.",
+     "gap_after_ms": 220
+    },
+    {
+     "kind": "narration",
+     "text": "Today, Netflix is one of the biggest entertainment companies in the world.",
+     "gap_after_ms": 220
+    },
+    {
+     "kind": "narration",
+     "text": "The biggest threat is rarely a rival that looks like you. It's the one that looks too small to matter.",
+     "gap_after_ms": 220
+    }
+   ]
+  }
+ ]
+}

@@ -34,7 +34,11 @@ function sizeOf(v) {
   return m ? [Number(m[1]), Number(m[2])] : [1280, 720];
 }
 const [W, H] = sizeOf(args.size || project.size);
-const MARGIN = 0.06, MAX_FRAC = 0.40, MIN_FRAC = 0.06;
+const MARGIN = 0.06, MIN_FRAC = 0.06;
+// How big a head may be depends on the framing: a close-up or an over-the-shoulder is meant to put a head in
+// the near part of the frame, while a wide or medium shot that fills with a face is the person crowding the
+// lens. One number for both flags every legitimate over-the-shoulder as a fault.
+const MAX_FRAC = { close: 0.62, over_shoulder: 0.62, default: 0.40 };
 const CH = 1536, FOOT = 1500;                       // the character canvas: head radius and eye line are in its pixels
 
 // camera as the renderer builds it: PerspectiveCamera(fov, W/H) at pos looking at look, up +Y
@@ -83,7 +87,7 @@ for (const sh of shots) {
     if (clipped) verdict = 'clipped';
     else if (outside) verdict = 'off-frame';
     else if (nearEdge) verdict = 'edge';
-    else if (headPx > MAX_FRAC * H) verdict = 'too big';
+    else if (headPx > (MAX_FRAC[sh.preset] ?? MAX_FRAC.default) * H) verdict = 'too big';
     else if (headPx < MIN_FRAC * H) verdict = 'too small';
     if (['clipped', 'edge', 'too big', 'too small'].includes(verdict)) fails++;
     rows.push({ shot: sh.id, set: sh.set, cast: id, head_px: Math.round(headPx), head_frac: +(headPx / H).toFixed(3), verdict });

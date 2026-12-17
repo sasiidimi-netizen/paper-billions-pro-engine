@@ -1,0 +1,1054 @@
+{
+ "meta": {
+  "topic": "Netflix",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "duration_ms": 38345,
+  "demo": false,
+  "style_tokens": "config/style_tokens.json",
+  "resolution_label": "1080p"
+ },
+ "audio": {
+  "master": "audio/master_audio.wav",
+  "music": "audio/music.wav",
+  "narration": "audio/narration.wav",
+  "words": "audio/words.json",
+  "lufs": -14,
+  "silences": [
+   {
+    "start_ms": 7740,
+    "end_ms": 8775
+   },
+   {
+    "start_ms": 18500,
+    "end_ms": 20860
+   },
+   {
+    "start_ms": 31700,
+    "end_ms": 35300
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "s000",
+   "start_ms": 0,
+   "end_ms": 1580,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "office",
+   "transition": "cut",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "In 2000, a small DVD-by-mail company offered to sell itself to Blockbuster for fifty million dollars",
+   "props": [
+    {
+     "kind": "CounterBoard",
+     "id": "c1b0_CounterBoard_0",
+     "in_ms": 60,
+     "out_ms": 1540,
+     "position": "center",
+     "text": "2000",
+     "value": 2000.0,
+     "unit": "year",
+     "nums": [
+      {
+       "value": 2000.0,
+       "unit": "year",
+       "text": "2000",
+       "noun": "small"
+      },
+      {
+       "value": 50000000.0,
+       "unit": "$",
+       "text": "$50M",
+       "noun": "blockbuster"
+      }
+     ],
+     "impact_ms": 790,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "point",
+     "x_pct": 74,
+     "head": "heads/char_authority_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s001",
+   "start_ms": 1580,
+   "end_ms": 5180,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "street",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "In 2000, a small DVD-by-mail company offered to sell itself to Blockbuster for fifty million dollars",
+   "props": [
+    {
+     "kind": "ChartTrack",
+     "id": "c1b0_ChartTrack_1",
+     "in_ms": 1640,
+     "out_ms": 5140,
+     "position": "center",
+     "text": "2000",
+     "value": 2000.0,
+     "unit": "year",
+     "nums": [
+      {
+       "value": 2000.0,
+       "unit": "year",
+       "text": "2000",
+       "noun": "small"
+      },
+      {
+       "value": 50000000.0,
+       "unit": "$",
+       "text": "$50M",
+       "noun": "blockbuster"
+      }
+     ],
+     "impact_ms": 3380,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "cross",
+     "x_pct": 26,
+     "head": "heads/char_insider_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s002",
+   "start_ms": 5180,
+   "end_ms": 7740,
+   "act": 1,
+   "stage": "Stage3DTrack",
+   "room": "office",
+   "transition": "cut",
+   "camera": {
+    "move": "pan_lr",
+    "scale": 1.0
+   },
+   "subtitle": "In 2000, a small DVD-by-mail company offered to sell itself to Blockbuster for fifty million dollars",
+   "props": [
+    {
+     "kind": "CounterBoard",
+     "id": "c1b0_CounterBoard_2",
+     "in_ms": 5240,
+     "out_ms": 7700,
+     "position": "center",
+     "text": "2000",
+     "value": 2000.0,
+     "unit": "year",
+     "nums": [
+      {
+       "value": 2000.0,
+       "unit": "year",
+       "text": "2000",
+       "noun": "small"
+      },
+      {
+       "value": 50000000.0,
+       "unit": "$",
+       "text": "$50M",
+       "noun": "blockbuster"
+      }
+     ],
+     "impact_ms": 6460,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "LowerThird",
+     "id": "lt2",
+     "in_ms": 5300,
+     "out_ms": 7380,
+     "name": "NETFLIX",
+     "pose": "hold",
+     "sub": "NETFLIX"
+    }
+   ],
+   "characters": [],
+   "splits": []
+  },
+  {
+   "id": "s003",
+   "start_ms": 7740,
+   "end_ms": 8775,
+   "act": 1,
+   "stage": "BlackTitleCard",
+   "room": "none",
+   "transition": "cut",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "In 2000, a small DVD-by-mail company",
+   "props": [],
+   "overlays": [],
+   "characters": [],
+   "splits": []
+  },
+  {
+   "id": "s004",
+   "start_ms": 8775,
+   "end_ms": 9995,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "office",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "In 2000, a small DVD-by-mail company offered to sell itself to Blockbuster for fifty million dollars",
+   "props": [
+    {
+     "kind": "CounterBoard",
+     "id": "c1b0_CounterBoard_4",
+     "in_ms": 8835,
+     "out_ms": 9735,
+     "position": "center",
+     "text": "2000",
+     "value": 2000.0,
+     "unit": "year",
+     "nums": [
+      {
+       "value": 2000.0,
+       "unit": "year",
+       "text": "2000",
+       "noun": "small"
+      },
+      {
+       "value": 50000000.0,
+       "unit": "$",
+       "text": "$50M",
+       "noun": "blockbuster"
+      }
+     ],
+     "impact_ms": 9275,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "point",
+     "x_pct": 26,
+     "head": "heads/char_authority_closed.png",
+     "glasses": true,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s005",
+   "start_ms": 9995,
+   "end_ms": 12780,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "street",
+   "transition": "cut",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "Blockbuster had thousands of stores. Netflix had a website and a few red envelopes.",
+   "props": [],
+   "overlays": [
+    {
+     "kind": "SpeedParticles",
+     "id": "sp5",
+     "in_ms": 9995,
+     "out_ms": 12780,
+     "mode": "speedlines"
+    }
+   ],
+   "characters": [
+    {
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "hold",
+     "x_pct": 74,
+     "head": "heads/char_insider_closed.png",
+     "glasses": true,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s006",
+   "start_ms": 12780,
+   "end_ms": 15080,
+   "act": 1,
+   "stage": "Stage3DVault",
+   "room": "screen",
+   "transition": "cut",
+   "camera": {
+    "move": "pull_back",
+    "scale": 1.0
+   },
+   "subtitle": "Blockbuster had thousands of stores. Netflix had a website and a few red envelopes.",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_ANALYST",
+     "name": "Analyst",
+     "voice": "CHAR_ANALYST",
+     "pose": "point",
+     "x_pct": 30,
+     "head": "heads/char_analyst_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s007",
+   "start_ms": 15080,
+   "end_ms": 16440,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "street",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "Blockbuster had thousands of stores. Netflix had a website and a few red envelopes.",
+   "props": [],
+   "overlays": [
+    {
+     "kind": "LowerThird",
+     "id": "lt7",
+     "in_ms": 15200,
+     "out_ms": 16220,
+     "name": "NETFLIX",
+     "pose": "hold",
+     "sub": "NETFLIX"
+    }
+   ],
+   "characters": [
+    {
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "cross",
+     "x_pct": 70,
+     "head": "heads/char_authority_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s008",
+   "start_ms": 16440,
+   "end_ms": 18500,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "screen",
+   "transition": "cut",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "But Netflix kept going. It moved to monthly subscriptions, then to streaming.",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "hold",
+     "x_pct": 26,
+     "head": "heads/char_insider_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s009",
+   "start_ms": 18500,
+   "end_ms": 20860,
+   "act": 1,
+   "stage": "BlackTitleCard",
+   "room": "none",
+   "transition": "cut",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "But Netflix kept going. It moved",
+   "props": [],
+   "overlays": [],
+   "characters": [],
+   "splits": []
+  },
+  {
+   "id": "s010",
+   "start_ms": 20860,
+   "end_ms": 22210,
+   "act": 1,
+   "stage": "Stage3DTrack",
+   "room": "screen",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "pan_ud",
+    "scale": 1.0
+   },
+   "subtitle": "But Netflix kept going. It moved to monthly subscriptions, then to streaming.",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "cross",
+     "x_pct": 30,
+     "head": "heads/char_authority_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s011",
+   "start_ms": 22210,
+   "end_ms": 26380,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "vault",
+   "transition": "cut",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "In 2010, Blockbuster filed for bankruptcy.",
+   "props": [
+    {
+     "kind": "ScaleProp",
+     "id": "c1b3_ScaleProp_11",
+     "in_ms": 22270,
+     "out_ms": 26120,
+     "position": "center",
+     "text": "2010",
+     "value": 2010.0,
+     "unit": "year",
+     "nums": [
+      {
+       "value": 2010.0,
+       "unit": "year",
+       "text": "2010",
+       "noun": "blockbuster"
+      }
+     ],
+     "impact_ms": 24185,
+     "accent": "#E7CB7E"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "SpeedParticles",
+     "id": "sp11",
+     "in_ms": 22210,
+     "out_ms": 26160,
+     "mode": "speedlines"
+    }
+   ],
+   "characters": [
+    {
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "hold",
+     "x_pct": 74,
+     "head": "heads/char_insider_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s012",
+   "start_ms": 26380,
+   "end_ms": 27480,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "office",
+   "transition": "cut",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "Today, Netflix is one of the biggest entertainment companies in the world.",
+   "props": [],
+   "overlays": [
+    {
+     "kind": "LowerThird",
+     "id": "lt12",
+     "in_ms": 26500,
+     "out_ms": 27480,
+     "name": "NETFLIX",
+     "pose": "hold",
+     "sub": "NETFLIX"
+    }
+   ],
+   "characters": [
+    {
+     "id": "CHAR_ANALYST",
+     "name": "Analyst",
+     "voice": "CHAR_ANALYST",
+     "pose": "point",
+     "x_pct": 30,
+     "head": "heads/char_analyst_closed.png",
+     "glasses": true,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s013",
+   "start_ms": 27480,
+   "end_ms": 30440,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "street",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "push_in",
+    "scale": 1.08
+   },
+   "subtitle": "Today, Netflix is one of the biggest entertainment companies in the world.",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "cross",
+     "x_pct": 70,
+     "head": "heads/char_authority_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s014",
+   "start_ms": 30440,
+   "end_ms": 31700,
+   "act": 1,
+   "stage": "Stage3DVault",
+   "room": "office",
+   "transition": "cut",
+   "camera": {
+    "move": "orbit",
+    "scale": 1.0
+   },
+   "subtitle": "Today, Netflix is one of the biggest entertainment companies in the world.",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "hold",
+     "x_pct": 30,
+     "head": "heads/char_insider_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s015",
+   "start_ms": 31700,
+   "end_ms": 35300,
+   "act": 1,
+   "stage": "BlackTitleCard",
+   "room": "none",
+   "transition": "cut",
+   "camera": {
+    "move": "static",
+    "scale": 1.0
+   },
+   "subtitle": "The biggest threat is rarely",
+   "props": [],
+   "overlays": [],
+   "characters": [],
+   "splits": []
+  },
+  {
+   "id": "s016",
+   "start_ms": 35300,
+   "end_ms": 37125,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "dinner",
+   "transition": "WhipPan",
+   "camera": {
+    "move": "pan_lr",
+    "scale": 1.0
+   },
+   "subtitle": "The biggest threat is rarely a rival that looks like you. It's the one that looks too small to matter.",
+   "props": [],
+   "overlays": [],
+   "characters": [
+    {
+     "id": "CHAR_AUTHORITY",
+     "name": "Authority",
+     "voice": "CHAR_AUTHORITY",
+     "pose": "cross",
+     "x_pct": 30,
+     "head": "heads/char_authority_closed.png",
+     "glasses": true,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  },
+  {
+   "id": "s017",
+   "start_ms": 37125,
+   "end_ms": 38125,
+   "act": 1,
+   "stage": "Stage25D",
+   "room": "skyline",
+   "transition": "cut",
+   "camera": {
+    "move": "pan_ud",
+    "scale": 1.0
+   },
+   "subtitle": "The biggest threat is rarely a rival that looks like you. It's the one that looks too small to matter.",
+   "props": [],
+   "overlays": [
+    {
+     "kind": "LowerThird",
+     "id": "lt17",
+     "in_ms": 37245,
+     "out_ms": 38125,
+     "name": "NETFLIX",
+     "pose": "hold",
+     "sub": "NETFLIX"
+    },
+    {
+     "kind": "SpeedParticles",
+     "id": "sp17",
+     "in_ms": 37125,
+     "out_ms": 38125,
+     "mode": "speedlines"
+    }
+   ],
+   "characters": [
+    {
+     "id": "CHAR_INSIDER",
+     "name": "Insider",
+     "voice": "CHAR_INSIDER",
+     "pose": "hold",
+     "x_pct": 74,
+     "head": "heads/char_insider_closed.png",
+     "glasses": false,
+     "shades": false,
+     "lip_sync": false,
+     "lines": []
+    }
+   ],
+   "splits": []
+  }
+ ],
+ "sfx": [
+  {
+   "t_ms": 0,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 60,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 60,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 150,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 240,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 330,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 420,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 510,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 1580,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 1580,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 1640,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 5180,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 5240,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 5240,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 5330,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 5420,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 5510,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 5600,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 5690,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 7740,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 7800,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 8257,
+   "file": "thud_slam.wav",
+   "db": -7.0,
+   "event": "prop_impact"
+  },
+  {
+   "t_ms": 8317,
+   "file": "dust_puff.wav",
+   "db": -14.0,
+   "event": "prop_impact"
+  },
+  {
+   "t_ms": 8775,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 8775,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 8835,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 8835,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 8925,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 9015,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 9105,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 9195,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 9285,
+   "file": "tick.wav",
+   "db": -13.0,
+   "event": "counter_roll"
+  },
+  {
+   "t_ms": 9995,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 12780,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 15080,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 15080,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 16440,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 18500,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 20860,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 20860,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 22210,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 22270,
+   "file": "pop.wav",
+   "db": -10.0,
+   "event": "prop_enter"
+  },
+  {
+   "t_ms": 24185,
+   "file": "thud_slam.wav",
+   "db": -7.0,
+   "event": "prop_impact"
+  },
+  {
+   "t_ms": 24245,
+   "file": "dust_puff.wav",
+   "db": -14.0,
+   "event": "prop_impact"
+  },
+  {
+   "t_ms": 26380,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 27480,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 27480,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 30440,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 31700,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 35300,
+   "file": "whoosh_whip.wav",
+   "db": -7.0,
+   "event": "transition"
+  },
+  {
+   "t_ms": 35300,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  },
+  {
+   "t_ms": 37125,
+   "file": "tick.wav",
+   "db": -17.0,
+   "event": "beat_cut"
+  }
+ ],
+ "title_cards": [],
+ "chapters": [
+  {
+   "t_ms": 0,
+   "title": "Netflix"
+  }
+ ]
+}

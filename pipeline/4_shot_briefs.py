@@ -67,6 +67,9 @@ TOPIC_FAMILIES = [
 # that can show them; this list is what keeps a generated farmer from being parked out of shot.
 NO_CAST_SETS = {"city"}
 
+# every set a topic family owns: reachable only while that family is the active one
+FAMILY_SETS = {st for _keys, _sets in TOPIC_FAMILIES for st in _sets}
+
 # Where a generated person can stand in each set and still read: solved by tools/cast_slots.py, which projects a
 # head through every camera preset the set answers. Data beats a guess, so the briefs read it before falling back
 # to the set's own cast positions; a set with no solved slots and no cast of its own gets no invented person.
@@ -80,6 +83,7 @@ except Exception:
 # room names the director emits -> the set that carries that meaning, in preference order
 ROOM_SETS = {
     "office": ["boardroom", "desk", "map_room"],
+    "screen": ["den", "desk", "server"],
     "vault": ["vault", "map_room", "boardroom"],
     "street": ["city", "stage"],
     "dinner": ["restaurant", "den", "boardroom"],
@@ -191,6 +195,51 @@ def structured_label(sh, nums):
     return ""
 
 
+def dodge_heads(shots, sets_cfg, W=1920, H=1080):
+    """Move an overlay off a face. The counter, gauge and chart are drawn in overlay space; the cast stand in
+    world space, so nothing in the pipeline noticed them landing on each other. This projects each placed head
+    through the shot's own camera and slides the overlay to the nearest position that clears it."""
+    import cast_builder
+    moved = 0
+    for sh in shots:
+        cam, props = sh.get("cam"), sh.get("props2d") or []
+        if not cam or not props or not sh.get("set"):
+            continue
+        placed = (sets_cfg.get(sh["set"]) or {}).get("cast") or {}
+        hidden = set(sh.get("hide") or [])
+        heads = []
+        for cid, p in placed.items():
+            if cid in hidden:
+                continue
+            b = cast_builder.head_box(cam, p.get("pos") or [0, 0, 0], p.get("worldH") or 1.66, W=W, H=H)
+            if b:
+                heads.append((b[0] - 12, b[1] - 12, b[2] + 12, b[3] + 12))
+        if not heads:
+            continue
+        for pr in props:
+            if pr.get("kind") not in ("counter", "chart", "gauge", "scale", "receipt"):
+                continue
+            size = pr.get("size") or 96
+            txt = str(pr.get("text") or pr.get("to") or pr.get("from") or "")
+            w = max(pr.get("w") or 0, size * 0.62 * max(3, len(txt)))
+            h = max(pr.get("h") or 0, size * 1.25)
+            x, y = pr.get("x", W / 2), pr.get("y", H / 2)
+            def box(cx, cy):
+                return (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+            def hits(b):
+                return any(not (b[2] < hd[0] or b[0] > hd[2] or b[3] < hd[1] or b[1] > hd[3]) for hd in heads)
+            if not hits(box(x, y)):
+                continue
+            cands = [(W - x, y), (x, max(h * 0.7, y - 250)), (x, min(H - h * 0.7, y + 250)),
+                     (W - x, max(h * 0.7, y - 250)), (W * 0.18, y), (W * 0.82, y)]
+            for cx, cy in cands:
+                if 60 < cx < W - 60 and 60 < cy < H - 60 and not hits(box(cx, cy)):
+                    pr["x"], pr["y"] = round(cx), round(cy)
+                    moved += 1
+                    break
+    return moved
+
+
 def pick_set(text, room, prev, used, family=None, ban=()):
     """(set, forced): forced means the beat's own words pulled it there.
 
@@ -207,6 +256,10 @@ def pick_set(text, room, prev, used, family=None, ban=()):
                 return s2, False
         return free[0], False
     for keys, s in KEYWORD_SETS:
+        # a family's own sets belong to that family: a business beat that says "company" or "sold" must not
+        # land in the dairy market, and a space beat must not land in a kitchen
+        if s in FAMILY_SETS:
+            continue
         if any(k in low for k in keys) and s != prev:
             return s, True
     for s in ROOM_SETS.get(room, ["boardroom"]):
@@ -687,6 +740,9 @@ def main(argv=None):
         project["sets"][name] = cfg
     if cutouts:
         project["cutouts"] = cutouts
+    dodged = dodge_heads(shots, project["sets"])
+    if dodged:
+        print(f"[4] moved {dodged} overlay(s) off a face")
     json.dump(project, open(os.path.join(proj, "project.json"), "w"), indent=1)
     json.dump({"acting": acting, "shots": shots, "end": round(dur, 3)},
               open(os.path.join(proj, "shots.json"), "w"), indent=1)

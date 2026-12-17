@@ -14,6 +14,42 @@ import json
 import os
 import re
 
+# ---------------------------------------------------------------- where a head lands on screen
+# One implementation, shared: the slot solver, the overlay dodger and tools/slotcheck.mjs all answer the same
+# question - where does this person's head sit in this camera - so the answer is computed the same way here.
+CH, FOOT = 1536, 1500          # the character canvas: head radius and eye line are in its pixels
+
+
+def project(cam, p, W=1920, H=1080):
+    """World point -> overlay pixel, for a camera {pos, look, fov} as the renderer builds it."""
+    import math
+    pos, look, fov = cam["pos"], cam["look"], cam.get("fov", 45)
+    sub = lambda a, b: [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
+    dot = lambda a, b: a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+    cross = lambda a, b: [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+    n = lambda a: (lambda l: [v / l for v in a])(math.hypot(*a) or 1)
+    f = n(sub(look, pos)); r = n(cross(f, [0, 1, 0])); u = cross(r, f)
+    tanY = math.tan(fov * math.pi / 360); aspect = W / H
+    v = sub(p, pos); z = dot(v, f)
+    if z <= 0.02:
+        return None
+    nx = dot(v, r) / (z * tanY * aspect); ny = dot(v, u) / (z * tanY)
+    return [(nx * 0.5 + 0.5) * W, (0.5 - ny * 0.5) * H]
+
+
+def head_box(cam, pos_xyz, world_h=1.66, head_r=205, head_y=560, W=1920, H=1080):
+    """The screen box of a head: (l, t, r, b) in overlay pixels, or None when it is behind the lens."""
+    x, y, z = pos_xyz[0], pos_xyz[1] if len(pos_xyz) > 1 else 0.0, pos_xyz[2]
+    cy = y + world_h * (FOOT - head_y) / CH
+    r = world_h * head_r / CH
+    pts = [project(cam, [x - r, cy + r, z], W, H), project(cam, [x + r, cy + r, z], W, H),
+           project(cam, [x - r, cy - r, z], W, H), project(cam, [x + r, cy - r, z], W, H)]
+    if any(p is None for p in pts):
+        return None
+    xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
 # ---------------------------------------------------------------- the role library
 # One entry per role: the words that name it, the clothes that read as that job, and the palette.
 # Colours are the engine's flat brush palette (muted, inkable), never pure primaries.
