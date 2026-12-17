@@ -12,3 +12,4 @@ projects/*/out/ssml/
 projects/*/out/tts/
 .cache/
 *.log
+node_modules
