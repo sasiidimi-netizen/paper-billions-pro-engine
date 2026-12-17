@@ -202,9 +202,9 @@ async function main() {
   // grade: true blacks, more saturation (more again on close-ups), mid-tone contrast, highlight shoulder, vignette
   const G = { sat: 1.35, satClose: 1.45, vig: 0.38, vigClose: 0.48, warm: 0.03, lift: 0.0, ...(P.grade || {}) };
   const grade = new ShaderPass({
-    uniforms: { tDiffuse: { value: null }, lift: { value: 0.0 }, warm: { value: 0 }, sat: { value: 1.35 }, gam: { value: 1.12 }, con: { value: 1.08 }, vig: { value: 0.4 }, aspect: { value: W / H } },
+    uniforms: { tDiffuse: { value: null }, lift: { value: 0.0 }, warm: { value: 0 }, sat: { value: 1.35 }, gam: { value: 1.12 }, con: { value: 1.08 }, vig: { value: 0.4 }, flrMin: { value: 0.0 }, flrTint: { value: new THREE.Vector3(0.05, 0.05, 0.06) }, aspect: { value: W / H } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-    fragmentShader: `uniform sampler2D tDiffuse; uniform float lift, warm, sat, vig, aspect, gam, con; varying vec2 vUv;
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float lift, warm, sat, vig, aspect, gam, con, flrMin; uniform vec3 flrTint; varying vec2 vUv;
       vec3 shoulder(vec3 x){ float k = 0.8; vec3 s = k + (1.0 - k) * 0.78 * (1.0 - exp(-(x - k) / ((1.0 - k) * 0.78))); return mix(x, s, step(k, x)); }
       void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb;
         c = shoulder(c); c = pow(max(c, 0.0), vec3(gam));
@@ -213,6 +213,11 @@ async function main() {
         c.r *= 1.0 + warm; c.b *= 1.0 - warm;
         vec2 p = (vUv - 0.5) * vec2(aspect, 1.0); float r = length(p) / 0.95; c *= 1.0 - vig * smoothstep(0.4, 1.25, r);
         c = lift + c * (1.0 - lift);
+        // A fill must never become a hole. Below the floor a pixel keeps its own hue and is scaled up until its
+        // brightest channel reaches the floor, so a dark blue shelf stays a dark blue shelf instead of grading to
+        // black and leaving its outline hanging in nothing. A true black takes the mood's dim tint instead.
+        float lm = max(max(c.r, c.g), c.b);
+        if (lm < flrMin) c = (lm > 0.002) ? c * (flrMin / lm) : flrTint;
         gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0); }`,
   });
   composer.addPass(grade);
@@ -310,6 +315,8 @@ async function main() {
     grade.uniforms.sat.value = (SG.sat ?? G.sat) * (close ? G.satClose / G.sat : 1);
     grade.uniforms.vig.value = SG.vig ?? (close ? G.vigClose : G.vig);
     grade.uniforms.gam.value = SG.gam ?? G.gam ?? 1.12; grade.uniforms.con.value = SG.con ?? G.con ?? 1.08;
+    grade.uniforms.flrMin.value = SG.flrMin ?? G.flrMin ?? 0.0;
+    if (SG.flrTint) grade.uniforms.flrTint.value.set(SG.flrTint[0], SG.flrTint[1], SG.flrTint[2]);
     composer.render();
     // ---- overlay
     if (sh.tag) {

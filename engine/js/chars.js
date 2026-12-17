@@ -454,7 +454,10 @@ export function drawPerson(g, D, S) {
     g.beginPath(); g.roundRect(cx - r * 0.75, top + r * 1.6, r * 0.42, r * 0.3, 8); g.fillStyle = shade(B.color, -0.12); g.fill(); inkStroke(g, lw * 0.5); // pocket
   } else if (B.style === 'braces') {
     g.beginPath(); g.moveTo(cx - r * 0.36, top); g.lineTo(cx, top + r * 0.42); g.lineTo(cx + r * 0.36, top); g.closePath(); g.fillStyle = shade(B.color, 0.55); g.fill(); inkStroke(g, lw * 0.7);
-    for (const s of [-1, 1]) { g.beginPath(); g.moveTo(cx + s * r * 0.52, top + 6); g.lineTo(cx + s * r * 0.4, bot); g.lineWidth = r * 0.11; g.strokeStyle = '#b8322c'; g.stroke(); g.lineWidth = lw * 0.5; g.strokeStyle = INK; g.stroke(); }
+    // braces run over the shirt and stop at the waistband: drawn to the hem they read as two red stripes
+    // painted on the body, which is a drawing error, not clothing
+    const belt = bot - (bot - top) * 0.2;
+    for (const s of [-1, 1]) { g.beginPath(); g.moveTo(cx + s * r * 0.52, top + 6); g.lineTo(cx + s * r * 0.42, belt); g.lineWidth = r * 0.11; g.strokeStyle = '#b8322c'; g.stroke(); g.lineWidth = lw * 0.5; g.strokeStyle = INK; g.stroke(); }
     // tie
     g.beginPath(); g.moveTo(cx - r * 0.08, top + r * 0.38); g.lineTo(cx + r * 0.08, top + r * 0.38); g.lineTo(cx + r * 0.12, top + r * 1.5); g.lineTo(cx, top + r * 1.7); g.lineTo(cx - r * 0.12, top + r * 1.5); g.closePath(); g.fillStyle = '#2b3550'; g.fill(); inkStroke(g, lw * 0.6);
     g.fillStyle = '#2a1e18'; g.fillRect(cx - B.w, bot - (bot - top) * 0.2, B.w * 2, r * 0.12);

@@ -373,10 +373,17 @@ PRESETS = ["wide", "over_shoulder", "close", "low", "top"]
 # Three lighting moods, applied as a grade on the set's own practicals (the engine grades per shot).
 # A mood is a whole look, not a nudge: warmth, saturation, lift, gamma, contrast and vignette all move together,
 # so two moods are told apart at a glance and one mood holds a whole beat together.
-MOODS = {"warm_amber": {"warm": 0.075, "sat": 1.34, "lift": 0.0, "gam": 1.10, "con": 1.09, "vig": 0.32},
-         "cold_blue": {"warm": -0.035, "sat": 1.14, "lift": 0.006, "gam": 1.15, "con": 1.15, "vig": 0.44},
-         "crisis_red": {"warm": 0.10, "sat": 1.42, "lift": 0.030, "gam": 1.10, "con": 1.09, "vig": 0.40}}
+MOODS = {"warm_amber": {"warm": 0.075, "sat": 1.34, "lift": 0.0, "gam": 1.10, "con": 1.09, "vig": 0.32,
+                         "flrMin": 0.085, "flrTint": [0.090, 0.078, 0.066]},
+         "cold_blue": {"warm": -0.035, "sat": 1.14, "lift": 0.006, "gam": 1.15, "con": 1.15, "vig": 0.44,
+                       "flrMin": 0.080, "flrTint": [0.060, 0.072, 0.092]},
+         "crisis_red": {"warm": 0.10, "sat": 1.42, "lift": 0.030, "gam": 1.10, "con": 1.09, "vig": 0.40,
+                        "flrMin": 0.105, "flrTint": [0.105, 0.082, 0.070]}}
 MOOD_ORDER = ["warm_amber", "cold_blue", "crisis_red"]
+# The director names a transition for every shot and the sound already carries the whoosh, but the names were
+# dropped on the way in, so every cut in the film landed hard against a whip sound. The engine enters a shot one
+# of three ways: a hard cut, a whip (camera swing plus horizontal blur over the first frames) or a flash.
+TRANSITIONS = {"WhipPan": "whip", "NestedZoomOut": "whip", "FlashCut": "flash", "cut": "cut"}
 # The grade follows the story, not the shot counter: the incumbent's scale is warm and lit, the small challenger
 # is cold and thin, the fall is red. A beat that says none of these words falls back to the rotation, so a topic
 # without this vocabulary still varies.
@@ -783,6 +790,11 @@ def main(argv=None):
                  "fg": [SETS[setname]["fg"]], "armW": {w: (1.9 if framing == "close" else 2.7) for w in subjects},
                  "preset": preset, "mood": mood,
                  "grade": dict(MOODS[mood])}
+        _tr = TRANSITIONS.get(sh.get("transition") or "cut")
+        if _tr == "whip":
+            brief["whipIn"] = True
+        elif _tr == "flash":
+            brief["flashIn"] = True
         if subjects:
             brief["act"] = {w: w + "Keys" for w in subjects if acting.get(w + "Keys")}
         # only the shot's own subjects are on screen: a set places its cast once, so everyone else is hidden here

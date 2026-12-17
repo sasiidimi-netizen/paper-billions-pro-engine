@@ -146,7 +146,9 @@ export function makeVault(cfg = {}, ctx) {
   scene.add(deskLamp(scene, [1.55, 0.86, -0.5], { scale: 1.15, shade: 0x6a5a20, i: 5 }));
   scene.add(box(0.9, 1.5, 0.4, 0x2e2a24, [-2.55, 0, -2.2], { outline: 0.014 }));   // ledger shelf
   for (const y of [0.35, 0.75, 1.15]) for (let i = 0; i < 4; i++) scene.add(box(0.16, 0.3, 0.3, [0x8a3a2a, 0x2f5a8a, 0x6a5a2a, 0x3a6a4a][i], [-2.75 + i * 0.19, y, -2.05], { outline: 0.006 }));
-  scene.add(new THREE.HemisphereLight(0x8a8578, 0x2a1c10, 0.26));
+  // the room light is the fill the grade is allowed to work with: at 0.26 the wall rendered almost black and the
+  // grade could only crush it further, so the room reads as furniture outlines in a void instead of a dim vault
+  scene.add(new THREE.HemisphereLight(0x9a927e, 0x3a2a1a, 0.85));
   scene.add(pointLight(0xffcf8a, 2.2, 6, [0.6, 2.2, 1.0]));
   const cards = placeCast(scene, ctx, cfg.cast ?? { gus: { pos: [0.55, 0, 0.85], worldH: 1.76 }, dot: { pos: [-0.85, 0, 0.6], worldH: 1.6 } });
   const F = fgSet(scene, FG_PRO.vault);
