@@ -611,6 +611,12 @@ SPACE_SETS = ("orbit", "satellite", "rocket", "earth")
 
 
 def _cam_for_base(setname, preset, look_shift=0.0):
+    # a room's own preset camera wins: the generic preset maths is tuned for an office-sized room, and a bench
+    # room framed by it puts the furniture in a band across the middle with a hall of empty floor below
+    own = (SETS.get(setname) or {}).get("camPresets") or {}
+    if preset in own:
+        c = own[preset]
+        return {"pos": list(c["pos"]), "look": list(c["look"]), "fov": c.get("fov", 44)}
     pos, look, fov = SETS[setname]["cam"]
     pos, look = list(pos), list(look)
     if setname in DAIRY_FAMILY:
@@ -632,8 +638,10 @@ def _cam_for_base(setname, preset, look_shift=0.0):
         p = [look[0] + (pos[0] - look[0]) * 0.52, look[1] + (pos[1] - look[1]) * 0.52 + 0.08, look[2] + (pos[2] - look[2]) * 0.52]
         return {"pos": [round(v, 2) for v in p], "look": [round(v, 2) for v in look], "fov": 36}
     if preset == "wide":
-        p = [look[0] + (pos[0] - look[0]) * 1.22, pos[1] + 0.18, look[2] + (pos[2] - look[2]) * 1.22]
-        return {"pos": [round(v, 2) for v in p], "look": [round(v, 2) for v in look], "fov": 52}
+        # 1.05 rather than 1.22: at 1.22 the furniture sat in a band across the middle of the frame with a third
+        # of the picture below it as empty floor, and the lens was above the people looking down at it
+        p = [look[0] + (pos[0] - look[0]) * 1.05, pos[1] + 0.04, look[2] + (pos[2] - look[2]) * 1.05]
+        return {"pos": [round(v, 2) for v in p], "look": [round(v, 2) for v in look], "fov": 50}
     if preset == "over_shoulder":
         p = [pos[0] + 0.62, pos[1] + 0.22, look[2] + (pos[2] - look[2]) * 0.62]
         return {"pos": [round(v, 2) for v in p], "look": [round(v, 2) for v in look], "fov": 40}
@@ -1061,8 +1069,12 @@ def main(argv=None):
             here = set_roles.get(setname) or {}
             lead = sorted(here, key=lambda r: (here[r]["first"], -here[r]["count"], r))[0] if here else None
             mine = {lead} if lead else set(gen_roles)
+        # one figure per named role: two drawings of the same person standing together is a clone, not a crowd,
+        # so a beat that names one executive shows one executive
+        extra_same_role = [cid for role, ids in gen_roles.items() if role in mine for cid in ids[1:]]
         hide = ([w for w in SETS[setname]["cast"] if w not in subjects]
-                + [cid for role, ids in gen_roles.items() if role not in mine for cid in ids])
+                + [cid for role, ids in gen_roles.items() if role not in mine for cid in ids]
+                + extra_same_role)
         if hide:
             brief["hide"] = hide
         # rule 3: every 45-60 s the film breaks out of the rooms into a full-frame data sequence

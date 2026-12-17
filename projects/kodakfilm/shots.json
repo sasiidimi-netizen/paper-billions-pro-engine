@@ -147,16 +147,16 @@
    "beat": "act1",
    "cam": {
     "pos": [
-     0.324,
-     1.84,
-     4.974
+     0.336,
+     1.666,
+     5.001
     ],
     "look": [
      0.0,
      1.12,
      0.15
     ],
-    "fov": 51
+    "fov": 52
    },
    "move": {
     "push": 0.05
@@ -187,6 +187,7 @@
     "dot": "dotKeys"
    },
    "hide": [
+    "engineer2",
     "executive1",
     "executive2",
     "obj_kodak"
@@ -246,6 +247,7 @@
    "whipIn": true,
    "act": {},
    "hide": [
+    "engineer2",
     "executive1",
     "executive2",
     "obj_kodak",
@@ -316,16 +318,16 @@
    "beat": "act1",
    "cam": {
     "pos": [
-     0.41,
-     1.44,
-     0.32
+     1.734,
+     1.744,
+     1.376
     ],
     "look": [
      -0.87,
      1.06,
      -1.0
     ],
-    "fov": 41
+    "fov": 47
    },
    "move": {
     "pan": [
@@ -356,6 +358,7 @@
    },
    "act": {},
    "hide": [
+    "engineer2",
     "executive1",
     "executive2",
     "obj_kodak",
@@ -370,16 +373,16 @@
    "beat": "act1",
    "cam": {
     "pos": [
-     -0.234,
-     1.761,
-     4.478
+     -0.247,
+     1.66,
+     4.36
     ],
     "look": [
      -0.13,
      1.14,
      0.2
     ],
-    "fov": 55
+    "fov": 56
    },
    "move": {
     "pan": [
@@ -415,6 +418,8 @@
     "dot": "dotKeys"
    },
    "hide": [
+    "engineer2",
+    "executive2",
     "gus"
    ]
   },
@@ -426,16 +431,16 @@
    "beat": "act1",
    "cam": {
     "pos": [
-     0.178,
-     1.882,
-     5.514
+     0.19,
+     1.78,
+     5.49
     ],
     "look": [
      0.1,
      1.18,
      0.6
     ],
-    "fov": 53
+    "fov": 54
    },
    "move": {},
    "fg": [
@@ -466,6 +471,7 @@
    "hide": [
     "engineer1",
     "engineer2",
+    "executive2",
     "gus",
     "obj_kodak"
    ]
@@ -518,7 +524,9 @@
     "gus": "gusKeys"
    },
    "hide": [
-    "dot"
+    "dot",
+    "engineer2",
+    "executive2"
    ]
   },
   {
@@ -565,6 +573,7 @@
    },
    "act": {},
    "hide": [
+    "engineer2",
     "executive1",
     "executive2",
     "obj_kodak",
@@ -633,16 +642,16 @@
    "beat": "act1",
    "cam": {
     "pos": [
-     -0.32,
-     1.7,
-     3.8
+     -0.345,
+     1.614,
+     3.756
     ],
     "look": [
      -0.23,
      1.2,
      -0.35
     ],
-    "fov": 54
+    "fov": 55
    },
    "move": {
     "push": 0.05
@@ -674,6 +683,8 @@
     "dot": "dotKeys"
    },
    "hide": [
+    "engineer2",
+    "executive2",
     "gus"
    ]
   },
@@ -685,16 +696,16 @@
    "beat": "act1",
    "cam": {
     "pos": [
-     0.72,
-     1.84,
-     4.974
+     0.984,
+     1.588,
+     4.308
     ],
     "look": [
      0.18,
      1.12,
      0.15
     ],
-    "fov": 52
+    "fov": 56
    },
    "move": {
     "push": 0.05
@@ -725,6 +736,7 @@
     "dot": "dotKeys"
    },
    "hide": [
+    "engineer2",
     "executive1",
     "executive2",
     "obj_kodak"
@@ -738,16 +750,16 @@
    "beat": "act1",
    "cam": {
     "pos": [
-     -0.39,
-     1.93,
-     1.63
+     -0.27,
+     1.79,
+     1.06
     ],
     "look": [
      0.28,
      1.6,
      -2.4
     ],
-    "fov": 53
+    "fov": 51
    },
    "move": {
     "pan": [
@@ -775,7 +787,11 @@
      0.082,
      0.07
     ]
-   }
+   },
+   "hide": [
+    "engineer2",
+    "executive2"
+   ]
   },
   {
    "id": "s013",
@@ -794,7 +810,7 @@
      1.6,
      -2.4
     ],
-    "fov": 46
+    "fov": 43
    },
    "move": {
     "pan": [
@@ -823,7 +839,11 @@
      0.07
     ]
    },
-   "whipIn": true
+   "whipIn": true,
+   "hide": [
+    "engineer2",
+    "executive2"
+   ]
   },
   {
    "set": "court",
@@ -891,16 +911,16 @@
    "beat": "act1",
    "cam": {
     "pos": [
-     -0.537,
-     1.882,
-     5.514
+     -0.575,
+     1.78,
+     5.49
     ],
     "look": [
      -0.29,
      1.18,
      0.6
     ],
-    "fov": 56
+    "fov": 54
    },
    "move": {},
    "fg": [
@@ -932,6 +952,7 @@
     "dot",
     "engineer1",
     "engineer2",
+    "executive2",
     "obj_kodak"
    ]
   },
@@ -943,16 +964,16 @@
    "beat": "act1",
    "cam": {
     "pos": [
-     0.382,
-     1.882,
-     5.514
+     0.41,
+     1.78,
+     5.49
     ],
     "look": [
      0.2,
      1.18,
      0.6
     ],
-    "fov": 54
+    "fov": 55
    },
    "move": {
     "push": 0.05
@@ -986,6 +1007,7 @@
    "hide": [
     "engineer1",
     "engineer2",
+    "executive2",
     "gus",
     "obj_kodak"
    ]

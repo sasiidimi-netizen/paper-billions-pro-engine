@@ -329,6 +329,17 @@ async function main() {
     camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   }
 
+  // ---- room light. Every set is lit by its own practicals, and the result was a room where the walls and the
+  // floor fell to black and only the lamp pools read. A soft sky fill and one lens-side lamp lift the floor and
+  // the wall to a value the picture can see without flattening the set.
+  for (const [name, S] of Object.entries(sets)) {
+    if (!S || !S.scene || S.__lit) continue;
+    const sky = new THREE.HemisphereLight(0x9fb0c4, 0x4a4136, 0.62);
+    const fill = new THREE.PointLight(0xbcd0e4, 1.15, 12, 2);
+    fill.position.set(0.4, 2.6, 3.4);
+    S.scene.add(sky); S.scene.add(fill); S.__lit = true;
+  }
+
   // ---- the framing repair, where the truth is. The brief solver fits a body from a model of the card; the
   // picture measures the card itself. A set that offsets or scales its cast makes the two disagree, and the
   // figure lands half out of frame with every check upstream still green. The repair slides the shot's camera
@@ -391,20 +402,6 @@ async function main() {
       };
       const right = new THREE.Vector3(), up = new THREE.Vector3(), fwd = new THREE.Vector3();
       let steps = 0, opened = 0;
-      // phase zero: close the lens in until the head is near the edge, so the shot is close as well as whole.
-      // The fit used to only ever pull back, which turned a close-up into a distant wide; the head margin is
-      // what limits how close it may come, and the moment a step would break it the step is taken back.
-      for (let k = 0; k < 14; k++) {
-        const before = sample();
-        if (!before.size || before.worst <= 0.085) break;
-        const c = sh.cam, keep = [c.pos, c.look];
-        const toward = 0.07;
-        c.pos = [c.pos[0] - (c.pos[0] - c.look[0]) * toward, c.pos[1] - (c.pos[1] - c.look[1]) * toward,
-                 c.pos[2] - (c.pos[2] - c.look[2]) * toward];
-        const after = sample();
-        if (after.worst < 0.055) { c.pos = keep[0]; c.look = keep[1]; break; }
-        steps++;
-      }
       // phase one: give the lens room, a little back and a little wider each step, until every body is whole
       // a floor on the pull-back: past this the fit stops rather than turn the shot into a distant wide. A
       // subject at 34% of the frame height is still the subject of the shot; below that the room is.
