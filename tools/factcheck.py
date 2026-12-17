@@ -70,6 +70,9 @@ def main():
         for n in NUM.findall(b.get("text", "")):
             spoken_nums.setdefault(norm_num(n), []).append(b.get("id"))
 
+    if not fact_lines:
+        problems.append({"kind": "no_claims", "detail": "FACTS.md carries no claim lines: an empty claim set cannot "
+                          "verify anything, so the gate does not pass it"})
     if fact_lines:
         # every claim line carries a source
         for l in fact_lines:
@@ -87,7 +90,10 @@ def main():
             # threat is rarely a rival that looks like you") is a conclusion, and conclusions do not need sources.
             PRON = set("The A An It Its It's In But And Or Today Then Now That This These Those They Their He She We I If "
                        "When After Before So As At By For From On To With Not No Yes Nobody Everyone Someone Because While".split())
-            names = [w for w in re.findall(r"(?<![.!?]\s)\b[A-Z][a-zA-Z]+\b", txt) if w not in PRON]
+            # a capital only counts when it is not just the first word of a sentence
+            body = re.sub(r"^\W*[A-Z][a-zA-Z]*", "", txt)
+            body = re.sub(r"(?<=[.!?]\s)[A-Z][a-zA-Z]*", "", body)
+            names = [w for w in re.findall(r"\b[A-Z][a-zA-Z]+\b", body) if w not in PRON]
             claimy = bool(NUM.search(txt)) or bool(names)
             if claimy and bw and len(bw & fact_words) < max(2, len(bw) // 4):
                 problems.append({"kind": "beat_not_covered", "beat": b.get("id"), "text": txt[:120]})

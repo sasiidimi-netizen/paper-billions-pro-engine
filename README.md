@@ -15,6 +15,36 @@ python run.py --project projects/myfilm --stages encode,checks
 
 ---
 
+## 0. From a clean checkout
+
+```
+pip install -r requirements.txt          # edge-tts, faster-whisper, numpy
+npm install                              # three.js, the renderer's only dependency
+export FFMPEG=$(command -v ffmpeg)
+
+python run.py --project projects/myfilm --topic "How the South Sea Bubble Burst" --chapters 5 --size 1280x720 --stages all
+```
+
+Stages, in order: `research, facts, tts, director, briefs, voice, sectionqa, mouths, mix, render, encode, checks`.
+Each stage can be run alone, and every stage is resumable.
+
+Two gates run inside that list and are not optional:
+
+* **facts** (`tools/factcheck.py`) runs *before* the voice. It reads `projects/<film>/FACTS.md`, one claim per
+  bullet with its source, and fails the run when the narration states a figure or a named claim that FACTS.md
+  does not carry, or when FACTS.md has no claim lines at all. The research stage seeds FACTS.md from the sources
+  it read; correct and extend it by hand before you voice a film. A film is never voiced on an unwritten claim.
+* **sectionqa** (`tools/section_qa.py`) runs after the voice timeline exists. It renders one still per shot in
+  every section, measures each one, and flags a shot that is black, flat, blown, or shot from below eye level.
+
+`node tools/propcheck.mjs projects/<film>` and `node tools/slotcheck.mjs --project projects/<film> --size 1280x720`
+check the labels, counters and layout on a built film.
+
+A film's own data lives in its project folder: `FACTS.md`, `script.json` (or an authored script), `shot_fixes.json`
+and `set_patch.json`. `engine/` is generic and is never edited for a topic.
+
+---
+
 ## 1. What is merged, and where the seam is
 
 | Stage | Comes from | What it does |

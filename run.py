@@ -63,7 +63,7 @@ def main():
     out = os.path.join(proj, "out")
     os.makedirs(os.path.join(out, "timeline"), exist_ok=True)
     os.makedirs(os.path.join(out, "audio"), exist_ok=True)
-    stages = ["research", "facts", "tts", "director", "briefs", "sectionqa", "voice", "mouths", "mix", "render", "encode", "checks"] \
+    stages = ["research", "facts", "tts", "director", "briefs", "voice", "sectionqa", "mouths", "mix", "render", "encode", "checks"] \
         if a.stages == "all" else [s.strip() for s in a.stages.split(",")]
     py = lambda *x: [PY, *x]
 
@@ -98,8 +98,9 @@ def main():
                    "--tokens", os.path.join(ROOT, "config", "style_tokens.json"),
                    "--out", os.path.join(out, "timeline.json"), "--res", "1080p"))
         elif st == "briefs":
+            # sections are written every time: the section QA and any single-section rebuild read them
             run(py(os.path.join(PIPE, "4_shot_briefs.py"), "--timeline", os.path.join(out, "timeline.json"),
-                   "--project", proj, "--size", size))
+                   "--project", proj, "--size", size, "--split-sections"))
         elif st == "voice":
             run(py(os.path.join(TOOLS, "make_voice_timeline.py"), proj))
         elif st == "mouths":

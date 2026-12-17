@@ -98,7 +98,16 @@ def wikipedia_research(topic: str, offline_dir: str | None = None) -> dict:
         out["extract"] = page.get("extract", "")[:60000]
     except Exception as e:
         out["extract_error"] = str(e)[:200]
-    if cache:
+    if not out["extract"] and cache and os.path.exists(cache):
+        # the live fetch failed (rate limit, offline): a cached pass for this film is the same research
+        try:
+            cached = json.load(open(cache))
+            if cached.get("extract"):
+                cached["from_cache"] = True
+                return cached
+        except Exception:
+            pass
+    if cache and out["extract"]:
         os.makedirs(offline_dir, exist_ok=True)
         json.dump(out, open(cache, "w"), indent=1)
     return out
@@ -107,16 +116,54 @@ MONEY = re.compile(r"(?:\$|£|€|¥)\s?\d[\d,.]*\s?(?:billion|million|trillion|
 YEAR = re.compile(r"\b(1[5-9]\d\d|20\d\d)\b")
 NUM = re.compile(r"\b\d[\d,.]*\s?(?:%|percent|billion|million|trillion|thousand|x|times)?\b")
 
+def strip_markup(t: str) -> str:
+    """Article text as sentences: no HTML, no citation markers, no image or table caption fragments."""
+    # tag removal never spans text: a mangled tag ("<sup [7]</sup") would otherwise eat the article
+    t = re.sub(r"</?sup\b[^<>]{0,24}>?", " ", t)
+    t = re.sub(r"</?[a-zA-Z][^<>]{0,80}>", " ", t)
+    t = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", t)
+    t = re.sub(r"\[\s*\d+\s*\]", " ", t)
+    # infobox and table rows ("| Founded | 1914 | | Type | Private |") are columns, not sentences
+    t = "\n".join(l for l in t.splitlines() if l.count("|") < 2)
+    # a heading or an image caption has no full stop: it fuses into the next sentence if it is kept
+    t = "\n".join(l for l in t.splitlines() if not (len(l.strip()) < 70 and not l.strip().endswith((".", "!", "?", '"', ")"))))
+    return re.sub(r"[ \t]+", " ", t)
+
+
 def sentences(text: str) -> list[str]:
-    text = re.sub(r"\s+", " ", text)
+    text = re.sub(r"\s+", " ", strip_markup(text))
     parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(])", text)
-    return [p.strip() for p in parts if 40 <= len(p.strip()) <= 260]
+    keep = []
+    for p in parts:
+        p = p.strip()
+        if not (40 <= len(p) <= 260):
+            continue
+        # a caption or a table header is not a claim: it ends on a dash, has an unclosed bracket, or is a
+        # column label like "Consumer Price Index (estimate) 1800-"
+        if re.search(r"[-\u2013\u2014]\s*$", p) or p.count("(") != p.count(")") or p.count("[") != p.count("]"):
+            continue
+        if re.search(r"\bConsumer Price Index\b|\bestimate\)", p):
+            continue
+        if REF.search(p) or not VERBISH.search(p):
+            continue
+        keep.append(p)
+    return keep
 
 CRUFT = re.compile(r"\b(?:retrieved|archived|ISBN|doi|OCLC|in Dutch|\[s\.n\.\]|pl,|Vol\.|"
                    r"citation needed|see also|references|external links|further reading|JSTOR|Wayback)\b", re.I)
+# a footnote is not a claim: "14. ^\"Radium dial painters\"", "Kindersley, Nicki (November 15, 2005)", a bare URL
+REF = re.compile(r"\u2191|\bwww\.|\bhttps?://|^\s*\d+[\.,]\s|\b(?:19|20)\d{2}-\d{2}-\d{2}\b|"
+                 r"\b[A-Z][a-z]+,\s+[A-Z][a-z]+\s*\(|\bpp?\.\s*\d|\bibid\b|\bPDF\b|^\s*[\d\s]{2,}\"|"
+                 r"\s[-\u2013]\s", re.I)
+# a title, a citation or a caption is not a claim either: a sentence has to state something, so it carries a verb
+VERBISH = re.compile(r"\b(?:is|are|was|were|be|been|being|has|have|had|did|does|do|began|become|became|sold|made|"
+                     r"make|used|use|died|die|paid|pay|took|take|gave|give|kept|found|won|lost|built|bought|sued|"
+                     r"rose|fell|grew|grown|hired|worked|contracted|established|filed|told|said|knew|known|left|"
+                     r"went|gone|got|gotten|ran|run|set|saw|seen|led|held|brought|turned|started|stopped|continued)\b",
+                     re.I)
 
 def score(s: str) -> float:
-    if CRUFT.search(s):
+    if CRUFT.search(s) or REF.search(s):
         return -10.0
     v = 0.0
     v += 4.0 * len(MONEY.findall(s))
@@ -132,6 +179,10 @@ def score(s: str) -> float:
 
 def extract_facts(r: dict, limit: int = 40) -> list[dict]:
     pool = sentences(r.get("summary", "")) + sentences(r.get("extract", ""))
+    # relevance: a sentence that never names the subject is not a fact about it
+    toks = {w.lower() for w in re.split(r"\W+", r.get("topic", "")) if len(w) > 3 and w.lower() not in STOPWORDS}
+    if toks:
+        pool = [x for x in pool if toks & {w.lower() for w in re.split(r"\W+", x)}]
     seen, facts = set(), []
     for s in sorted(pool, key=score, reverse=True):
         k = s[:70].lower()
@@ -475,6 +526,8 @@ def write_facts_md(proj_dir: str, research: dict, facts: list, limit: int = 10):
     path = os.path.join(proj_dir, "FACTS.md")
     if os.path.exists(path):
         return path, False
+    if not facts:
+        return path, False
     src = (research.get("sources") or [""])[0] or "research pass"
     lines = [f"# FACTS - {research.get('topic', '')}".rstrip(), "",
              "Claims this film may make, each with its source. Seeded from the research pass; correct or add by hand",
@@ -496,7 +549,12 @@ def main(argv=None):
                     help="how many chapters the film has (2-8). A 2- or 3-chapter run is a TEST CUT: cold open + payoff")
     a = ap.parse_args(argv)
     os.makedirs(a.out, exist_ok=True)
-    research = wikipedia_research(a.topic, offline_dir=a.out if a.offline else None)
+    research = wikipedia_research(a.topic, offline_dir=a.out)
+    if not research.get("extract"):
+        sys.exit(f"error: research found no source text for {a.topic!r} "
+                 f"({research.get('summary_error') or research.get('extract_error') or 'no page'}). "
+                 f"A film is not built on an empty source: fix the fetch, or drop a researched "
+                 f"out/research_cache.json in place.")
     json.dump(research, open(os.path.join(a.out, "research.json"), "w"), indent=1)
     script = build_script(a.topic, research, a.demo, a.chapters)
     json.dump(script, open(os.path.join(a.out, "script.json"), "w"), indent=1)

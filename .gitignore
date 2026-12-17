@@ -13,3 +13,4 @@ projects/*/out/tts/
 .cache/
 *.log
 node_modules
+projects/*/out/sections/*/*.png
