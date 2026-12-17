@@ -63,9 +63,19 @@ SETS = {
     "vault": {"cast": {"gus": {"pos": [0.55, 0, 0.85], "worldH": 1.78}, "dot": {"pos": [-0.85, 0, 0.6], "worldH": 1.62}}, "cam": ([0.1, 1.5, 3.35], [0, 1.14, 0.2], 46), "fg": "vaultFgTable"},
     # one bench room that reads as a factory floor, a dial floor, a watch atelier or a paint bench: two benches,
     # a row of dials, paint pots and brushes, tools on the wall, and people standing at the benches
-    "workshop": {"cast": {"worker": {"pos": [-0.95, 0, -0.35], "worldH": 1.72},
-                          "painter": {"pos": [0.95, 0, -0.30], "worldH": 1.66}},
-                 "cam": ([0.0, 1.52, 3.55], [0, 1.10, -0.55], 46), "fg": None},
+    # the two bench hands stand close enough that an over-the-shoulder preset can hold both whole; at a metre
+    # apart the camera had to retreat to fit them and the bench went small in a lot of empty floor
+    # the hands stand at the long bench, behind it, so the bench is the thing they work at rather than a plank
+    # in front of them; a person between the two benches is cut at the waist by the front one
+    # the hands stand in FRONT of the long bench, not behind it: behind it, at a low camera, only their heads
+    # clear the bench top and the top plane of the bench fills the frame as a blank band
+    "workshop": {"cast": {"worker": {"pos": [-1.00, 0, -0.42], "worldH": 1.72},
+                          "painter": {"pos": [1.10, 0, -0.48], "worldH": 1.66}},
+                 # the camera sits low and close so the bench and the hands at it fill the frame's height
+                 "cam": ([0.0, 1.15, 2.45], [0, 0.96, -0.90], 50), "fg": None,
+                 "camPresets": {"wide": {"pos": [0.0, 1.15, 2.45], "look": [0, 0.96, -0.90], "fov": 50},
+                                "over_shoulder": {"pos": [-0.05, 1.44, 0.32], "look": [-1.15, 1.06, -1.00], "fov": 42},
+                                "close": {"pos": [-0.35, 1.14, 0.30], "look": [-0.60, 1.06, -0.85], "fov": 38}}},
     "boardroom": {"cast": {"dot": {"pos": [-0.9, 0, 1.15], "worldH": 1.62}, "gus": {"pos": [1.0, 0, 1.0], "worldH": 1.78}}, "cam": ([0.0, 1.54, 3.7], [0, 1.18, 0.6], 46), "fg": "boardFgWide"},
     "restaurant": {"cast": {"dot": {"pos": [-0.62, 0, 0.42], "worldH": 1.62}, "gus": {"pos": [0.7, 0, 0.38], "worldH": 1.78}}, "cam": ([0.0, 1.5, 3.25], [0, 1.14, 0.2], 46), "fg": "restFgTwo"},
     "stage": {"cast": {"dot": {"pos": [-0.75, 0, -0.4], "worldH": 1.62}, "gus": {"pos": [0.95, 0, -0.6], "worldH": 1.78}}, "cam": ([0.0, 1.56, 3.45], [0, 1.2, -0.3], 48), "fg": "stageFgWide"},
@@ -599,6 +609,12 @@ MOVE_WEIGHTS = [("push_in", 50), ("pan_lr", 14), ("pan_ud", 14), ("static", 14),
 
 def cam_for(setname, preset, look_shift=0.0):
     """The preset camera, unless tools/cast_slots.py had to move it to keep this set's own cast whole."""
+    # a room can carry its own preset cameras: the generic ones are tuned for an office-sized room, and in a
+    # small bench room they sit so far back that the furniture fills the top third and the floor eats the frame
+    own = (SETS.get(setname) or {}).get("camPresets") or {}
+    if preset in own:
+        c = own[preset]
+        return {"pos": list(c["pos"]), "look": list(c["look"]), "fov": c.get("fov", 44)}
     cam = _cam_for_base(setname, preset, look_shift)
     ov = ((SET_SLOTS.get(setname) or {}).get("cam") or {}).get(preset)
     return ov if ov else cam

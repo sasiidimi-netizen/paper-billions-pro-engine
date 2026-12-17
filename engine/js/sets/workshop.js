@@ -42,12 +42,22 @@ export function makeWorkshop(cfg = {}, ctx) {
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0x0b0a09, 4.5, 13);
   // ---- the room: concrete floor, riveted steel wall, a strip of high windows with daylight in it
-  const floorT = canvasTex(512, 512, (g, w, h) => paint(g, w, h, '#4a453d', { top: '#544e45', bottom: '#3a352e', seed: 4, strokes: 0 }));
+  const floorT = canvasTex(512, 512, (g, w, h) => paint(g, w, h, '#3b3730', { top: '#443f37', bottom: '#2e2a24', seed: 4, strokes: 0 }));
   scene.add(plane(16, 14, mat(0xffffff, { map: floorT.tex }), [0, 0, -2], [-Math.PI / 2, 0, 0]));
   const wallT = canvasTex(512, 512, (g, w, h) => {
-    paint(g, w, h, '#3d444a', { top: '#474f56', bottom: '#31373c', seed: 12, strokes: 0 });
-    g.fillStyle = 'rgba(0,0,0,0.25)'; for (let y = 0; y < h; y += 64) g.fillRect(0, y, w, 4);
-    g.fillStyle = 'rgba(255,255,255,0.05)'; for (let x = 0; x < w; x += 64) g.fillRect(x, 0, 3, h);
+    // a wall that reads as a surface: a value clearly above the floor, seams every panel, a rivet at each
+    // corner of every panel, and a little grime under the seams so the panels are not flat cards
+    paint(g, w, h, '#5b646d', { top: '#67717b', bottom: '#4d555d', seed: 12, strokes: 0 });
+    for (let y = 0; y < h; y += 128) {
+      g.fillStyle = 'rgba(0,0,0,0.30)'; g.fillRect(0, y, w, 6);
+      g.fillStyle = 'rgba(255,255,255,0.10)'; g.fillRect(0, y + 6, w, 3);
+      g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(0, y + 9, w, 10);
+    }
+    for (let x = 0; x < w; x += 128) { g.fillStyle = 'rgba(0,0,0,0.22)'; g.fillRect(x, 0, 5, h); g.fillStyle = 'rgba(255,255,255,0.07)'; g.fillRect(x + 5, 0, 2, h); }
+    for (let x = 14; x < w; x += 128) for (let y = 14; y < h; y += 128) {
+      g.fillStyle = 'rgba(255,255,255,0.22)'; g.beginPath(); g.arc(x, y, 4, 0, Math.PI * 2); g.fill();
+      g.fillStyle = 'rgba(0,0,0,0.35)'; g.beginPath(); g.arc(x + 1.5, y + 2, 3, 0, Math.PI * 2); g.fill();
+    }
   }, { repeat: [4, 2] });
   scene.add(plane(16, 5.2, mat(0xffffff, { map: wallT.tex }), [0, 2.6, -3.4]));
   const win = canvasTex(1024, 128, (g, w, h) => {
@@ -130,7 +140,20 @@ export function makeWorkshop(cfg = {}, ctx) {
     scene.add(glow(0xffce8a, 0.8, [x, 2.96, -1.3], 0.9));
     scene.add(pointLight(0xffc27a, 3.2, 5.5, [x, 2.9, -1.3]));
   }
-  scene.add(new THREE.HemisphereLight(0x8a93a2, 0x2a231c, 0.62));
+  // the lamps pool on the floor: two soft ellipses of warm light under the benches, so the ground the film
+  // stands on is lit rather than a void under the furniture
+  for (const [x, z, w2] of [[-1.5, -0.7, 3.2], [1.4, -0.6, 3.0], [0.2, 1.2, 2.6]]) {
+    const pool = canvasTex(256, 256, (g, w, h) => {
+      g.clearRect(0, 0, w, h);
+      const gr = g.createRadialGradient(128, 128, 8, 128, 128, 128);
+      gr.addColorStop(0, 'rgba(255,206,140,0.55)'); gr.addColorStop(0.55, 'rgba(255,186,110,0.22)');
+      gr.addColorStop(1, 'rgba(255,170,90,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    });
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(w2, w2 * 0.72), new THREE.MeshBasicMaterial({ map: pool.tex, transparent: true, depthWrite: false, toneMapped: false }));
+    p.rotation.x = -Math.PI / 2; p.position.set(x, 0.012, z); scene.add(p);
+  }
+  scene.add(new THREE.HemisphereLight(0x8a93a2, 0x3a3228, 0.72));
   // a soft fill from the lens side: a room lit only by practicals reads as a black void below the benches
   scene.add(pointLight(0xa8bcd6, 1.5, 9, [0, 2.2, 2.6]));
   // ---- the crew behind the benches: three background figures, so the room is worked in, not empty
