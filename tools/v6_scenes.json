@@ -117,5 +117,71 @@
     }
    }
   ]
+ },
+ "props_empty": {
+  "room": {
+   "warm": true
+  },
+  "cam": {
+   "zoom": 1.0
+  },
+  "props": [],
+  "figures": [
+   {
+    "x": 620,
+    "groundY": 960,
+    "h": 720,
+    "design": {
+     "skin": "#e0ab7d",
+     "hair": "#241c16",
+     "hairStyle": "short",
+     "glasses": false,
+     "shirt": "#5a7a52",
+     "shirtStyle": "shirt",
+     "build": 1.0
+    },
+    "pose": {
+     "arms": 0.16,
+     "elbow": 0.26
+    }
+   }
+  ]
+ },
+ "props_one": {
+  "room": {
+   "warm": true
+  },
+  "cam": {
+   "zoom": 1.0
+  },
+  "props": [
+   {
+    "id": "document",
+    "x": 900,
+    "y": 700,
+    "w": 150,
+    "h": 195
+   }
+  ],
+  "figures": [
+   {
+    "x": 620,
+    "groundY": 960,
+    "h": 720,
+    "design": {
+     "skin": "#e0ab7d",
+     "hair": "#241c16",
+     "hairStyle": "short",
+     "glasses": false,
+     "shirt": "#5a7a52",
+     "shirtStyle": "shirt",
+     "build": 1.0
+    },
+    "pose": {
+     "arms": 0.16,
+     "elbow": 0.26
+    }
+   }
+  ]
  }
 }

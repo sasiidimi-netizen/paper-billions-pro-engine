@@ -181,6 +181,7 @@ export function drawProp(ctx, id, x, y, w, h, opts = {}) {
   if (!spec) return false;
   const sx = w / spec.w, sy = h / spec.h;
   ctx.save();
+  try {
   ctx.translate(x, y);
   ctx.rotate((opts.rot || 0) * Math.PI / 180);
   ctx.scale(sx, sy);
@@ -212,9 +213,14 @@ export function drawProp(ctx, id, x, y, w, h, opts = {}) {
       continue;
     }
     if (sh.fill) { ctx.fillStyle = P(sh.fill); ctx.fill(); }
-    if (sh.lw) { ctx.lineWidth = sh.lw * lwScale; ctx.strokeStyle = INK; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke(); }
+    if (sh.lw) { ctx.lineWidth = Math.max(1, sh.lw * 0.02 * lwScale); ctx.strokeStyle = INK; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke(); }
   }
-  ctx.restore();
+  } catch (e) {
+    // a broken prop entry must not leave the canvas transform changed for every prop drawn after it
+    console.warn('prop ' + id + ' failed: ' + e.message);
+  } finally {
+    ctx.restore();
+  }
   return true;
 }
 

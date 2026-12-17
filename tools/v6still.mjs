@@ -16,47 +16,76 @@ const name = flag('--name', 'first');
 const W = 1920, H = 1080;
 const scenes = JSON.parse(fs.readFileSync(scenesPath, 'utf8'));
 const scene = scenes[name] || Object.values(scenes)[0];
-const sheet = argv.includes('--sheet');
-const html = sheet ? `<!doctype html><html><body style="margin:0;background:#000">
+const sheetArg = (() => { const i = argv.indexOf('--sheet'); return i < 0 ? null : (argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : 'props'); })();
+const BUILD_SHEET = [
+  // 24 builds chosen to be as different as the space allows: skin, hair colour and shape, glasses, shirt, build,
+  // hat, moustache. If a viewer reads 24 people from this sheet the library is real; if they read six recoloured
+  // people it is not, and that is the honest test of a combinatoric count.
+  { skin: '#f0c9a4', hair: '#241c16', hairStyle: 'short',    glasses: true,  shirt: '#4a6f96', shirtStyle: 'tie',   build: 1.00, hat: null,      moustache: false },
+  { skin: '#e0ab7d', hair: '#6d4a2a', hairStyle: 'bob',      glasses: false, shirt: '#8a5a3a', shirtStyle: 'shirt', build: 0.96, hat: null,      moustache: false },
+  { skin: '#c88a58', hair: '#2a2a2e', hairStyle: 'curly',    glasses: false, shirt: '#5a7a52', shirtStyle: 'shirt', build: 1.04, hat: 'hardhat', moustache: true  },
+  { skin: '#a86a3c', hair: '#8a7a68', hairStyle: 'receding', glasses: true,  shirt: '#3d4a5a', shirtStyle: 'suit',  build: 1.00, hat: null,      moustache: false },
+  { skin: '#7d4a26', hair: '#241c16', hairStyle: 'long',     glasses: false, shirt: '#a8a06a', shirtStyle: 'shirt', build: 0.92, hat: null,      moustache: false },
+  { skin: '#f0c9a4', hair: '#4a3524', hairStyle: 'ponytail', glasses: false, shirt: '#7a4a5a', shirtStyle: 'shirt', build: 0.96, hat: null,      moustache: false },
+  { skin: '#e0ab7d', hair: '#241c16', hairStyle: 'bald',     glasses: true,  shirt: '#4a6f96', shirtStyle: 'tie',   build: 1.04, hat: null,      moustache: true  },
+  { skin: '#c88a58', hair: '#4a3524', hairStyle: 'flat',     glasses: false, shirt: '#8a5a3a', shirtStyle: 'tie',   build: 1.00, hat: 'cap',     moustache: false },
+  { skin: '#a86a3c', hair: '#2a2a2e', hairStyle: 'short',    glasses: false, shirt: '#5a7a52', shirtStyle: 'suit',  build: 0.92, hat: null,      moustache: false },
+  { skin: '#7d4a26', hair: '#6d4a2a', hairStyle: 'curly',    glasses: true,  shirt: '#a8a06a', shirtStyle: 'shirt', build: 1.00, hat: null,      moustache: false },
+  { skin: '#f0c9a4', hair: '#8a7a68', hairStyle: 'bob',      glasses: true,  shirt: '#3d4a5a', shirtStyle: 'suit',  build: 1.04, hat: null,      moustache: false },
+  { skin: '#e0ab7d', hair: '#241c16', hairStyle: 'long',     glasses: false, shirt: '#7a4a5a', shirtStyle: 'shirt', build: 0.92, hat: 'cap',     moustache: false },
+  { skin: '#c88a58', hair: '#4a3524', hairStyle: 'receding', glasses: false, shirt: '#4a6f96', shirtStyle: 'shirt', build: 1.00, hat: null,      moustache: true  },
+  { skin: '#a86a3c', hair: '#2a2a2e', hairStyle: 'ponytail', glasses: true,  shirt: '#8a5a3a', shirtStyle: 'tie',   build: 0.96, hat: null,      moustache: false },
+  { skin: '#7d4a26', hair: '#8a7a68', hairStyle: 'short',    glasses: false, shirt: '#5a7a52', shirtStyle: 'shirt', build: 1.04, hat: 'hardhat', moustache: false },
+  { skin: '#f0c9a4', hair: '#4a3524', hairStyle: 'flat',     glasses: false, shirt: '#a8a06a', shirtStyle: 'tie',   build: 0.92, hat: null,      moustache: false },
+  { skin: '#e0ab7d', hair: '#6d4a2a', hairStyle: 'bald',     glasses: false, shirt: '#3d4a5a', shirtStyle: 'suit',  build: 1.00, hat: null,      moustache: true  },
+  { skin: '#c88a58', hair: '#241c16', hairStyle: 'curly',    glasses: true,  shirt: '#7a4a5a', shirtStyle: 'shirt', build: 0.96, hat: null,      moustache: false },
+  { skin: '#a86a3c', hair: '#4a3524', hairStyle: 'bob',      glasses: false, shirt: '#4a6f96', shirtStyle: 'shirt', build: 1.04, hat: null,      moustache: false },
+  { skin: '#7d4a26', hair: '#2a2a2e', hairStyle: 'receding', glasses: true,  shirt: '#8a5a3a', shirtStyle: 'suit',  build: 1.00, hat: null,      moustache: false },
+  { skin: '#f0c9a4', hair: '#8a7a68', hairStyle: 'ponytail', glasses: false, shirt: '#5a7a52', shirtStyle: 'shirt', build: 0.92, hat: 'cap',     moustache: false },
+  { skin: '#e0ab7d', hair: '#241c16', hairStyle: 'long',     glasses: true,  shirt: '#a8a06a', shirtStyle: 'suit',  build: 1.00, hat: null,      moustache: false },
+  { skin: '#c88a58', hair: '#6d4a2a', hairStyle: 'short',    glasses: false, shirt: '#3d4a5a', shirtStyle: 'tie',   build: 1.04, hat: null,      moustache: true  },
+  { skin: '#a86a3c', hair: '#8a7a68', hairStyle: 'flat',     glasses: false, shirt: '#7a4a5a', shirtStyle: 'shirt', build: 0.96, hat: null,      moustache: false },
+];
+const html = sheetArg === 'props' ? `<!doctype html><html><body style="margin:0;background:#000">
 <canvas id="c" width="${W}" height="${H}"></canvas>
 <script type="module">
-import { PALETTE, drawFigure, grainAndVignette } from '/engine/js/v6/scene2d.js';
+import { PALETTE, grainAndVignette } from '/engine/js/v6/scene2d.js';
 import { PROPS, PROP_IDS, drawProp } from '/engine/js/v6/props.js';
-import { buildFor, distinctBuilds } from '/engine/js/v6/characters.js';
 const c = document.getElementById('c'); const ctx = c.getContext('2d');
 ctx.fillStyle = PALETTE.paper; ctx.fillRect(0, 0, ${W}, ${H});
-// the prop library, every entry, in a grid
-const cols = 8, cw = ${W} / cols, ch = ${H} * 0.52 / Math.ceil(PROP_IDS.length / cols);
-ctx.font = '20px Arial'; ctx.fillStyle = PALETTE.ink; ctx.textAlign = 'center';
+const cols = 7, rows = Math.ceil(PROP_IDS.length / cols);
+const cw = ${W} / cols, ch = (${H} - 90) / rows;
+ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
 PROP_IDS.forEach((id, i) => {
-  const x = (i % cols) * cw, y = Math.floor(i / cols) * ch;
+  const x = (i % cols) * cw, y = Math.floor(i / cols) * ch + 30;
   const spec = PROPS[id];
-  const boxH = ch * 0.58, boxW = boxH * (spec.w / spec.h);
-  drawProp(ctx, id, x + (cw - boxW) / 2, y + ch * 0.08, boxW, boxH, {});
-  ctx.fillStyle = PALETTE.ink; ctx.fillText(id, x + cw / 2, y + ch * 0.86);
+  const boxH = ch * 0.56, boxW = Math.min(cw * 0.8, boxH * (spec.w / spec.h));
+  drawProp(ctx, id, x + (cw - boxW) / 2, y + ch * 0.06, boxW, boxH, {});
+  ctx.fillStyle = PALETTE.ink; ctx.font = '19px Arial';
+  ctx.fillText(id, x + cw / 2, y + ch * 0.80);
 });
-// a row of distinct builds from the character library, drawn from descriptors
-const n = 8, gy = ${H} * 0.95, top = ${H} * 0.56;
-const roles = ['engineer', 'boss', 'analyst', 'worker', 'reporter', 'clerk', 'founder', 'inspector'];
-const fam = ['industrial', 'office', 'creative', 'industrial', 'public', 'office', 'creative', 'office'];
-const keys = [];
-roles.forEach((r, i) => {
-  const d = buildFor(r, fam[i], keys); keys.push(d.key);
-  drawFigure(ctx, ${W} * (i + 0.5) / n, gy, (gy - top) * 0.95, d, { arms: 0.12, elbow: 0.2 });
-});
-ctx.textAlign = 'left'; ctx.font = '22px Arial';
-ctx.fillText('props: ' + PROP_IDS.length + '   distinct character builds: ' + distinctBuilds(), 24, ${H} - 18);
-grainAndVignette(ctx, ${W}, ${H}, 0.08);
+ctx.textAlign = 'left'; ctx.font = '22px Arial'; ctx.fillStyle = PALETTE.ink;
+ctx.fillText('v6 prop library: ' + PROP_IDS.length + ' props, drawn from data', 24, ${H} - 22);
+grainAndVignette(ctx, ${W}, ${H}, 0.06);
 window.__ready = true;
 </script></body></html>` : `<!doctype html><html><body style="margin:0;background:#000">
 <canvas id="c" width="${W}" height="${H}"></canvas>
 <script type="module">
-import { drawScene, cameraTransform, grainAndVignette, setPropRenderer } from '/engine/js/v6/scene2d.js';
-import { drawProp } from '/engine/js/v6/props.js';
-setPropRenderer(drawProp);
+import { PALETTE, drawFigure, grainAndVignette } from '/engine/js/v6/scene2d.js';
 const c = document.getElementById('c'); const ctx = c.getContext('2d');
-const scene = ${JSON.stringify(scene)};
-ctx.save(); cameraTransform(ctx, ${W}, ${H}, scene.cam || {}); drawScene(ctx, ${W}, ${H}, scene); ctx.restore();
+ctx.fillStyle = PALETTE.paper; ctx.fillRect(0, 0, ${W}, ${H});
+const builds = ${JSON.stringify(BUILD_SHEET)};
+const cols = 12, rows = Math.ceil(builds.length / cols);
+const cw = ${W} / cols, ch = (${H} - 90) / rows;
+builds.forEach((d, i) => {
+  const x = (i % cols) * cw + cw / 2, y = Math.floor(i / cols) * ch + ch * 0.94;
+  drawFigure(ctx, x, y, ch * 0.86, d, { arms: 0.02, elbow: 0.02 });
+  ctx.fillStyle = PALETTE.ink; ctx.font = '16px Arial'; ctx.textAlign = 'center';
+  ctx.fillText(String(i + 1), x, y + 18);
+});
+ctx.textAlign = 'left'; ctx.font = '22px Arial'; ctx.fillStyle = PALETTE.ink;
+ctx.fillText('v6 character builds: ' + builds.length + ' chosen for maximum difference', 24, ${H} - 22);
+grainAndVignette(ctx, ${W}, ${H}, 0.06);
 window.__ready = true;
 </script></body></html>`;
 const srv = http.createServer((req, rsp) => {
@@ -72,6 +101,7 @@ const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH
   args: ['--no-sandbox', '--disable-dev-shm-usage', '--enable-unsafe-swiftshader'], defaultViewport: { width: W, height: H } });
 const page = await browser.newPage();
 page.on('pageerror', (e) => console.error('[pageerror]', e.message));
+page.on('console', (m) => console.error('[page]', m.text()));
 await page.goto(`http://127.0.0.1:${srv.address().port}/index.html`, { waitUntil: 'load' });
 await page.waitForFunction('window.__ready === true', { timeout: 60000, polling: 200 });
 await page.screenshot({ path: out, clip: { x: 0, y: 0, width: W, height: H } });

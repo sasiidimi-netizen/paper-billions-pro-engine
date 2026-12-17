@@ -119,8 +119,8 @@ export function drawFigure(ctx, x, groundY, h, desc, pose = {}) {
   const upper = bodyH * 0.42, fore = bodyH * 0.38;
   for (const side of [-1, 1]) {
     const swing = (pose.arms ?? 0.10) * side * -1;
-    const bend = (pose.elbow ?? 0.18) * side;
-    const sx = side * (bodyW / 2 - armW * 0.15);
+    const bend = (pose.elbow ?? 0.18) * side * -1;
+    const sx = side * (bodyW / 2 - armW * 0.55);
     const ex = sx + Math.sin(swing) * upper;
     const ey = shoulderY + Math.cos(swing) * upper;
     const wx = ex + Math.sin(swing + bend) * fore;
@@ -128,7 +128,7 @@ export function drawFigure(ctx, x, groundY, h, desc, pose = {}) {
     const path = () => {
       ctx.beginPath();
       ctx.moveTo(sx, shoulderY);
-      ctx.quadraticCurveTo((sx + ex) / 2 + side * armW * 0.25, (shoulderY + ey) / 2, ex, ey);
+      ctx.quadraticCurveTo((sx + ex) / 2 + side * armW * 0.05, (shoulderY + ey) / 2, ex, ey);
       ctx.quadraticCurveTo(ex + (wx - ex) * 0.4, ey + (wy - ey) * 0.6, wx, wy);
     };
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -339,7 +339,7 @@ export function drawScene(ctx, W, H, scene) {
   for (const pr of (scene.props || [])) {
     // props are drawn between the set and the figures unless a layer says otherwise
     if ((pr.layer || 'mid') !== 'mid') continue;
-    drawPropRef(ctx, pr);
+    try { drawPropRef(ctx, pr); } catch (e) { console.warn('prop ' + pr.id + ' failed:', e.message); }
   }
   for (const fig of (scene.figures || [])) {
     drawFigure(ctx, fig.x, fig.groundY ?? horizon + (H - horizon) * 0.55, fig.h ?? H * 0.5, fig.design, fig.pose || {});
