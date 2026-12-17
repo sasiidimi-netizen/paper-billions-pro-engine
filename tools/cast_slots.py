@@ -22,7 +22,8 @@ B = import_module("4_shot_briefs")
 W, H = 1280, 720
 CH, FOOT = 1536, 1500          # the character canvas: head radius and eye line are in its pixels
 CAM_FIX = {}
-MARGIN = 0.06                  # safe margin, fraction of frame width/height
+MARGIN = 0.08                  # safe margin the camera solver aims for: a head nearer the edge than this
+                              # is legal but reads as about to be cut, so the framing opens up instead
 MIN_FRAC, MAX_FRAC = 0.065, 0.38  # head height as a fraction of frame height: just inside the gate's own limits
 HEAD_R, HEAD_Y = 205, 560      # the generated cast's own design numbers
 
@@ -115,14 +116,19 @@ def solve_cameras(name):
         if ok(cam):
             continue
         best = None
-        for pull in [1.1, 1.2, 1.3, 1.45, 1.6]:
-            for extra in [0, 3, 6]:
-                c = {"pos": [round(cam["pos"][0] + (cam["pos"][0] - cam["look"][0]) * (pull - 1), 2),
-                             round(cam["pos"][1] + (cam["pos"][1] - cam["look"][1]) * (pull - 1), 2),
-                             round(cam["pos"][2] + (cam["pos"][2] - cam["look"][2]) * (pull - 1), 2)],
-                     "look": list(cam["look"]), "fov": cam["fov"] + extra}
-                if ok(c):
-                    best = c
+        # pull back first, then open the lens, then slide the lens toward the middle of the cast: an
+        # over-the-shoulder that puts a face 6% from the edge is legal and still reads as about to be cut
+        for pull in [1.1, 1.2, 1.3, 1.45, 1.6, 1.8, 2.0, 2.3, 2.6]:
+            for extra in [0, 3, 6, 10]:
+                for shift in [0.0, 0.3, -0.3, 0.6, -0.6]:
+                    c = {"pos": [round(cam["pos"][0] + (cam["pos"][0] - cam["look"][0]) * (pull - 1) + shift, 2),
+                                 round(cam["pos"][1] + (cam["pos"][1] - cam["look"][1]) * (pull - 1), 2),
+                                 round(cam["pos"][2] + (cam["pos"][2] - cam["look"][2]) * (pull - 1), 2)],
+                         "look": list(cam["look"]), "fov": cam["fov"] + extra}
+                    if ok(c):
+                        best = c
+                        break
+                if best:
                     break
             if best:
                 break

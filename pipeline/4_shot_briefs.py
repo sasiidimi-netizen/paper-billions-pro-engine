@@ -223,6 +223,67 @@ def hook_words(text, lo=3, hi=6):
     return " ".join(cut).rstrip(" ,.;:-")
 
 
+FRAME_MARGIN = 0.09          # aim a little past the 8% floor so rounding cannot land on it
+
+
+def fix_framing(shots, sets_cfg, W=1920, H=1080):
+    """Open a shot until every figure in it has room. The preset is what moves, per shot, using the same
+    projection the gate uses: pull the lens back, open it, or slide the look toward the person. A character
+    the set was built around is never dropped to make a framing work."""
+    import cast_builder
+    moved = 0
+    for sh in shots:
+        cam = sh.get("cam")
+        if not cam or not sh.get("set"):
+            continue
+        placed = (sets_cfg.get(sh["set"]) or {}).get("cast") or {}
+        hidden = set(sh.get("hide") or [])
+        people = [(cid, c) for cid, c in placed.items() if cid not in hidden]
+        if not people:
+            continue
+        cap = 0.62 if sh.get("preset") in ("close", "over_shoulder") else 0.40
+
+        def measure(c):
+            worst, fracs = 1.0, []
+            for cid, p in people:
+                wh = p.get("worldH") or 1.66
+                b = cast_builder.head_box(c, p.get("pos") or [0, 0, 0], wh, W=W, H=H)
+                if not b:
+                    return -1.0, []
+                l, t, r, bo = b
+                if l < 0 or r > W or t < 0:
+                    return -1.0, []
+                m = min(l, W - r, t, H - bo) / W
+                worst = min(worst, m)
+                fracs.append((bo - t) / H)
+            return worst, fracs
+
+        worst, fracs = measure(cam)
+        if worst >= FRAME_MARGIN and all(0.065 <= f <= cap for f in fracs):
+            continue
+        base = dict(cam)
+        best = None
+        for pull in [0, 0.15, 0.3, 0.5, 0.8, 1.1]:
+            for extra in [0, 3, 6]:
+                for shift in [0.0, 0.15, -0.15, 0.3, -0.3]:
+                    c = {"pos": [round(base["pos"][0] + (base["pos"][0] - base["look"][0]) * pull + shift, 3),
+                                 round(base["pos"][1] + (base["pos"][1] - base["look"][1]) * pull, 3),
+                                 round(base["pos"][2] + (base["pos"][2] - base["look"][2]) * pull, 3)],
+                         "look": list(base["look"]), "fov": base["fov"] + extra}
+                    w2, f2 = measure(c)
+                    if w2 >= FRAME_MARGIN and all(0.065 <= f <= cap for f in f2):
+                        best = c
+                        break
+                if best:
+                    break
+            if best:
+                break
+        if best:
+            sh["cam"] = best
+            moved += 1
+    return moved
+
+
 def dodge_heads(shots, sets_cfg, W=1920, H=1080):
     """Move an overlay off a face. The counter, gauge and chart are drawn in overlay space; the cast stand in
     world space, so nothing in the pipeline noticed them landing on each other. This projects each placed head
@@ -783,6 +844,9 @@ def main(argv=None):
         project["sets"][name] = cfg
     if cutouts:
         project["cutouts"] = cutouts
+    framed = fix_framing(shots, project["sets"])
+    if framed:
+        print(f"[4] opened {framed} shot(s) until every figure had {int(FRAME_MARGIN * 100)}% of room")
     dodged = dodge_heads(shots, project["sets"])
     if dodged:
         print(f"[4] moved {dodged} overlay(s) off a face")
