@@ -254,6 +254,24 @@ COUNT_STOP = {"of", "the", "a", "an", "and", "who", "that", "which", "in", "on",
               "years", "year", "times", "per", "more", "than", "about", "over", "under"}
 
 
+# words that can follow a number and are not what it counts. An ordinal is a position in a list, not a
+# quantity, so "FIRST 42" is not a label for anything: the number it sat next to counts something else.
+ORDINAL = {"first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth",
+           "eleventh", "twelfth", "last", "next", "final", "other", "only", "same", "own", "half", "dozen",
+           "score"}
+# the rest of a spoken number: "four thousand workers" counts workers, not thousands
+SCALE_WORD = {"hundred", "thousand", "million", "billion", "trillion", "point", "and",
+              "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven",
+              "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen",
+              "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"}
+
+
+def _proper_noun(word, text):
+    """A capitalised word inside a sentence is a name or a place, not a count noun. ORANGE is a city in New
+    Jersey, so "ORANGE 36" labelled a death toll with the name of a town."""
+    return bool(re.search(r"\b" + re.escape(word[:1].upper() + word[1:].lower()) + r"\b", text or ""))
+
+
 def count_label(text):
     """The noun a number in this sentence counts, or None.
 
@@ -261,18 +279,26 @@ def count_label(text):
     no such noun there is no label, and an unlabelled number is not drawn: a counter that says "ORANGE 36" is a
     dummy label, which is worse than no counter.
     """
-    for m in re.finditer(r"\b" + COUNT_WORD + r"\b[\s,]*((?:[a-z][a-z-]*\s+){0,3})", text or "", re.I):
-        for w in m.group(1).split():
-            lw = w.lower().strip(",.")
+    t = text or ""
+    for m in re.finditer(r"\b" + COUNT_WORD + r"\b", t, re.I):
+        # look past the rest of the number phrase ("four thousand", "more than fifty") for the noun it counts
+        for w in re.findall(r"[A-Za-z][A-Za-z-]*", t[m.end():])[:8]:
+            lw = w.lower()
             if lw in COUNT_STOP or len(lw) < 3:
                 continue
+            if lw in SCALE_WORD:
+                continue               # still inside the number itself: the noun comes after it
+            if lw in ORDINAL:
+                return None            # an ordinal is a position, not a quantity: never a counter label
+            if _proper_noun(lw, t):
+                return None            # a capitalised word is a name or a place: never a counter label
             if lw.endswith("s") and not lw.endswith("ss"):
                 return lw.upper()[:14]
-            if lw in ("people", "staff", "police"):
-                return lw.upper()[:14]
-            return None            # the first real word is not a count noun: this number counts something else
+            if lw in ("people", "staff", "police", "women", "men", "children", "person", "workers",
+                      "victims", "deaths", "lives", "patients", "soldiers", "employees"):
+                return lw.upper()[:14]          # an irregular plural is still a count noun
+            break                      # a real word that is not a count noun: this number counts something else
     return None
-
 
 def structured_label(sh, nums):
     """The label a shot may show: a field the script declares, never a slice of its sentence.
@@ -893,6 +919,12 @@ def main(argv=None):
             if nums and nums[0].get("unit") == "year":
                 spec.update({"kind": "counter", "plain": True, "from": nums[0]["value"],
                              "to": nums[0]["value"], "prefix": "", "suffix": ""})
+            # a counter has to reach its final value and sit on it before the shot cuts: rolling in 20% of a
+            # span that runs past the cut leaves the wrong number on screen at the last frame (WOMEN 46 of 50)
+            if spec.get("kind") == "counter" and spec.get("out") is not None and spec.get("in") is not None:
+                span = max(0.10, float(spec["out"]) - float(spec["in"]))
+                room = (s1 - 0.30) - float(spec["in"])
+                spec["anim"] = round(max(0.05, min(0.20, room / span)), 3) if room > 0 else 0.05
             props2d.append(spec)
         for o in sh.get("overlays") or []:
             if o["kind"] == "LowerThird":
