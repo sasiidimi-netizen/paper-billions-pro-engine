@@ -400,8 +400,6 @@ async function main() {
         }
         return { ...(best || {}), worst };
       };
-      const r0 = sample();
-      console.log(`[fit0] ${sh.id} worst=${r0.worst.toFixed(3)} size=${(r0.size||0).toFixed(0)} id=${r0.id} figs=${figs.map(f=>f[0]).join('|')}`);
       const right = new THREE.Vector3(), up = new THREE.Vector3(), fwd = new THREE.Vector3();
       let steps = 0, opened = 0;
       // phase one: give the lens room, a little back and a little wider each step, until every body is whole
