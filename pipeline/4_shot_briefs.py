@@ -80,7 +80,11 @@ SETS = {
     "restaurant": {"cast": {"dot": {"pos": [-0.62, 0, 0.42], "worldH": 1.62}, "gus": {"pos": [0.7, 0, 0.38], "worldH": 1.78}}, "cam": ([0.0, 1.5, 3.25], [0, 1.14, 0.2], 46), "fg": "restFgTwo"},
     "stage": {"cast": {"dot": {"pos": [-0.75, 0, -0.4], "worldH": 1.62}, "gus": {"pos": [0.95, 0, -0.6], "worldH": 1.78}}, "cam": ([0.0, 1.56, 3.45], [0, 1.2, -0.3], 48), "fg": "stageFgWide"},
     "map_room": {"cast": {"gus": {"pos": [-0.5, 0, 0.7], "worldH": 1.78}, "dot": {"pos": [1.5, 0, 0.5], "worldH": 1.62}}, "cam": ([0.35, 1.5, 3.35], [0.3, 1.14, 0.4], 46), "fg": "mapFgTable"},
-    "court": {"cast": {}, "cam": ([-0.7, 1.75, 0.9], [0, 1.6, -2.4], 50), "fg": "courtFgTable"},
+    # the court carries its own over-shoulder: the generic preset walks the lens to z=-0.35, which is one metre in
+    # front of a witness standing at the bar, and the figure fills the frame with his head through the top edge.
+    # This room is deep, so its over-shoulder sits back at the bench and looks down the room.
+    "court": {"cast": {}, "cam": ([-0.7, 1.75, 0.9], [0, 1.6, -2.4], 50), "fg": "courtFgTable",
+              "camPresets": {"over_shoulder": {"pos": [0.62, 1.62, 1.05], "look": [-0.35, 1.30, -1.35], "fov": 42}}},
     "city": {"cast": {}, "cam": ([1.5, 0.6, 12.0], [0, 13.5, -16.0], 50), "fg": "cityFg"},
     # the space family: a film about orbit does not sit in the boardroom
     "orbit": {"cast": {}, "cam": ([0.0, 1.65, 4.8], [0, 0.95, -2.0], 46), "fg": "orbitFgLimb"},

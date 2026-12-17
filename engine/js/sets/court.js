@@ -55,8 +55,12 @@ export function makeCourt(cfg = {}, ctx) {
   scene.add(box(3.6, 1.15, 0.9, mat(0x6b4128), [0, 0.3, -2.1], { outline: 0.016 }));
   scene.add(plane(3.6, 1.15, mat(0xffffff, { map: benchFront.tex }), [0, 0.875, -1.645]));
   scene.add(box(3.8, 0.07, 1.0, 0x7a4c2e, [0, 1.45, -2.1], { outline: 0.012 }));
-  scene.add(box(0.9, 1.9, 0.18, 0x5a1e1e, [0, 0.3, -2.75], { outline: 0.014 }));
-  scene.add(cyl(0.45, 0.45, 0.18, 0x5a1e1e, [0, 2.2, -2.75], { outline: 0.014 }));
+  // the judge's chair, behind the bench and LOW. It used to be a 1.9 m panel standing 2.8 m in front of the
+  // room's over-shoulder lens: three court shots rendered as a red wall with nobody visible in them while every
+  // framing number was healthy. A chair back belongs behind the bench and below the sight line to a standing
+  // figure, not on the camera's axis.
+  scene.add(box(0.9, 0.95, 0.16, 0x5a1e1e, [0, 0.30, -3.15], { outline: 0.014 }));
+  scene.add(cyl(0.45, 0.45, 0.10, 0x5a1e1e, [0, 1.25, -3.15], { outline: 0.014 }));
   // gavel + sound block, banker's lamp
   const block = cyl(0.11, 0.12, 0.05, 0x3a2214, [-0.6, 1.52, -1.95], { outline: 0.008 }); scene.add(block);
   const gavel = new THREE.Group(); gavel.position.set(-0.86, 1.55, -1.95); scene.add(gavel);

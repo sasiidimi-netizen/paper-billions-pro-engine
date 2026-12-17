@@ -229,65 +229,66 @@
    "slots": [
     {
      "pos": [
-      -1.03,
+      -1.1,
       0.0,
-      -4.79
+      -1.35
      ],
      "rotY": -0.14,
      "frac": [
-      0.076,
-      0.139,
-      0.184,
-      0.109,
-      0.115
+      null,
+      null,
+      null,
+      null,
+      null
      ]
     },
     {
      "pos": [
-      -0.05,
+      -0.1,
       0.0,
-      -4.58
+      -1.3
      ],
      "rotY": 0.14,
      "frac": [
-      0.076,
-      0.144,
-      0.184,
-      0.106,
-      0.115
+      null,
+      null,
+      null,
+      null,
+      null
      ]
     },
     {
      "pos": [
-      0.93,
+      0.9,
       0.0,
-      -4.38
+      -1.35
      ],
      "rotY": 0.14,
      "frac": [
-      0.076,
-      0.149,
-      0.184,
-      0.103,
-      0.116
+      null,
+      null,
+      null,
+      null,
+      null
      ]
     },
     {
      "pos": [
-      1.91,
+      -2.05,
       0.0,
-      -4.17
+      -1.55
      ],
-     "rotY": 0.14,
+     "rotY": -0.14,
      "frac": [
-      0.076,
-      0.155,
-      0.184,
-      0.101,
-      0.117
+      null,
+      null,
+      null,
+      null,
+      null
      ]
     }
-   ]
+   ],
+   "_note": "hand-placed: the solved slots stood the cast at z=-4.79, behind the bench and behind the judge's chair back, so the court shots rendered with nobody visible. A witness stands in front of the bench, between it and the lens."
   },
   "dairy": {
    "presets_ok": 5,

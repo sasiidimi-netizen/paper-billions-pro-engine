@@ -715,11 +715,15 @@ async function main() {
         const rN = (card.headPixels(camera, H) / (H / 2));
         const hv = new THREE.Vector3(hp.x, hcy, hp.z).project(camera);
         const head = { l: hv.x - rN, r: hv.x + rN, t: hv.y + rN, b: hv.y - rN };
+        // the figure's own distance ALONG the axis, not the 3D distance to its feet: comparing a piece's axis
+        // distance with a hypotenuse made a panel standing behind the subject read as in front of his face.
+        const figAlong = new THREE.Vector3(hp.x, hcy, hp.z).sub(camera.position)
+          .dot(new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion));
         const headArea = Math.max(1e-6, (head.r - head.l) * (head.t - head.b));
         for (const x of furniture) {
           const c = x.b.getCenter(new THREE.Vector3());
           const along = c.clone().sub(camera.position).dot(new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion));
-          if (along <= 0.2 || along >= hp.distanceTo(camera.position) - 0.1) continue;   // behind the lens, or behind the figure
+          if (along <= 0.2 || along >= figAlong - 0.05) continue;   // behind the lens, or behind the figure
           const sz = x.b.getSize(new THREE.Vector3());
           if (sz.x < 0.06 && sz.z < 0.06) continue;                                     // a rod seen end-on
           // the room itself is not a prop: a floor or a wall plane projects over every head in the frame
