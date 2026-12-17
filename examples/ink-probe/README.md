@@ -22,3 +22,7 @@ a crease is a rule that passes on the build we are complaining about. The edge t
 overlap.json, which is a depth break like a silhouette and is drawn at the same weight. The probes for that edge are not
 pinned down yet - the tone choices in overlap.json leave the wall too dark for the threshold, so the scans find no ink
 where the edge is. That is the next step, not a result.
+
+Status, deliberately left here: `overlap.json` does not yet locate the edge it exists to measure - its tone choices
+leave the wall dark enough that the ink threshold finds nothing where the interior edge is - so the rule is unproven in
+the direction that matters. It is a half-built rule that says so, which is worth more than a finished one that pretends.
