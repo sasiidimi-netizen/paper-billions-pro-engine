@@ -95,6 +95,45 @@ def write_wav(p: str, x: np.ndarray):
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((x * 32767).astype("<i2").tobytes())
 
+def write_wav_stereo(p: str, l: np.ndarray, r: np.ndarray):
+    """the master is a stereo file: the two channels are built separately and written interleaved"""
+    x = np.stack([np.clip(l, -1, 1), np.clip(r, -1, 1)], 1)
+    with wave.open(p, "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((x * 32767).astype("<i2").tobytes())
+
+def spectrum_shares(path: str) -> dict:
+    """share of the file's spectral energy below 300 Hz and above 8 kHz, averaged over 0.75 s windows.
+    This is the number that says whether a mix is muddy at the bottom and dull at the top."""
+    try:
+        x = read_wav(path)
+    except Exception:
+        return {}
+    w = 1 << 15
+    if len(x) < w:
+        return {}
+    acc = np.zeros(w // 2 + 1); cnt = 0
+    win = np.hanning(w)
+    for i in range(0, len(x) - w, w // 2):
+        acc += np.abs(np.fft.rfft(x[i:i + w] * win)) ** 2; cnt += 1
+    if not cnt:
+        return {}
+    p = acc / cnt
+    f = np.fft.rfftfreq(w, 1.0 / SR)
+    tot = float(p[1:].sum())
+    if tot <= 0:
+        return {}
+    return {"lt300_hz_pct": round(float(p[(f > 0) & (f < 300)].sum()) / tot * 100, 1),
+            "gt8k_hz_pct": round(float(p[f > 8000].sum()) / tot * 100, 1)}
+
+def pan_gains(stem: str) -> tuple:
+    """equal-power pan for one cue, fixed by the stem's own name so a re-run places the same sound in the same
+    place. Kept inside +/-0.35: a documentary keeps its effects near the centre, it just is not one point."""
+    h = sum(ord(c) for c in stem) % 7
+    pan = (h - 3) / 3.0 * 0.35
+    th = (pan + 1.0) * np.pi / 4.0
+    return float(np.cos(th)), float(np.sin(th))
+
 def db(x):
     return 10 ** (x / 20.0)
 
@@ -143,7 +182,14 @@ def main(argv=None):
     total_ms = tl["meta"]["duration_ms"]
     n = int(total_ms * SR / 1000) + SR // 10
 
-    narration = read_wav(os.path.join(a.work, "narration.wav"))
+    # ---- voice EQ: a high-pass at 80 Hz takes the rumble out of the room, a presence shelf at 6 kHz gives the
+    # narration documentary clarity. Applied to the voice only: the music and the effects keep their own tone.
+    VOICE_EQ = "highpass=f=80:poles=2,treble=g=2.5:f=6000:width_type=o:width=2.5"
+    nar_raw = os.path.join(a.work, "narration.wav")
+    nar_eq = os.path.join(a.work, "narration_eq.wav")
+    subprocess.run([FFMPEG, "-y", "-hide_banner", "-loglevel", "error", "-i", nar_raw,
+                    "-af", VOICE_EQ, "-ar", str(SR), "-ac", "1", "-c:a", "pcm_s16le", nar_eq], check=True)
+    narration = read_wav(nar_eq)
     narration = np.pad(narration, (0, max(0, n - len(narration))))[:n]
     act = json.load(open(os.path.join(a.work, "speech_activity.json")))
 
@@ -195,10 +241,13 @@ def main(argv=None):
     music = bed * gain
     write_wav(os.path.join(a.work, "music.wav"), music)
 
-    # sfx
-    mix = narration.copy() * db(-1.0)
+    # ---- stereo assembly. The narration is the centre, the bed is widened either side of it, and every effect
+    # sits a little off centre: a mono master throws away the width the music already has.
+    left = narration * db(-1.0)
+    right = narration * db(-1.0)
     cache = {}
     sfx_matched = 0
+    pans = []
     for cue in tl["sfx"]:
         default = os.path.join(a.assets, "sfx", cue["file"])
         f = pick_sfx(sfx_idx, cue, default, real_map)
@@ -208,24 +257,35 @@ def main(argv=None):
             sfx_matched += 1
         if f not in cache:
             cache[f] = load_audio(f)
+            gl, gr = pan_gains(os.path.splitext(os.path.basename(f))[0].lower())
+            cache[f + "\0pan"] = (gl, gr)
         s = int(cue["t_ms"] * SR / 1000)
         if s >= n:
             continue
         smp = cache[f] * db(cue["db"])
+        gl, gr = cache[f + "\0pan"]
+        pans.append((cue["file"], round(gl, 3), round(gr, 3)))
         e = min(n, s + len(smp))
-        mix[s:e] += smp[:e - s]
-    mix += music
+        left[s:e] += smp[:e - s] * gl
+        right[s:e] += smp[:e - s] * gr
+    # the bed is widened: the same signal with a slow opposite level offset, so the stereo image breathes and
+    # the mono sum is untouched (side energy only, no comb filtering on a downmix)
+    t = np.arange(n, dtype=np.float32) / SR
+    side = music * (0.14 * (0.5 + 0.5 * np.sin(2 * np.pi * 0.07 * t)))
+    left += music + side
+    right += music - side
 
-    peak = float(np.abs(mix).max())
+    peak = float(max(np.abs(left).max(), np.abs(right).max()))
     if peak > 0.99:
-        mix *= 0.99 / peak
+        left *= 0.99 / peak; right *= 0.99 / peak
     raw = os.path.join(a.work, "master_pre.wav")
-    write_wav(raw, mix)
+    write_wav_stereo(raw, left, right)
     before = measure_lufs(raw)
+    spec_before = spectrum_shares(raw)
 
     master = os.path.join(a.work, "master_audio.wav")
     subprocess.run([FFMPEG, "-y", "-hide_banner", "-loglevel", "error", "-i", raw,
-                    "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", str(SR), "-ac", "1",
+                    "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", str(SR), "-ac", "2",
                     "-c:a", "pcm_s16le", master], check=True)
     after = measure_lufs(master)
     # close the last few tenths of a dB with a measured corrective gain (max 3 tries)
@@ -237,10 +297,14 @@ def main(argv=None):
         tmp = master + ".tmp.wav"
         subprocess.run([FFMPEG, "-y", "-hide_banner", "-loglevel", "error", "-i", master,
                         "-af", f"volume={delta:.2f}dB,alimiter=limit=0.78:level=false",
-                        "-ar", str(SR), "-ac", "1", "-c:a", "pcm_s16le", tmp], check=True)
+                        "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le", tmp], check=True)
         os.replace(tmp, master)
         after = measure_lufs(master)
+    spec_after = spectrum_shares(master)
     report = {"duration_ms": total_ms, "sfx_cues": len(tl["sfx"]),
+              "channels": 2, "sample_rate": SR, "voice_eq": VOICE_EQ,
+              "spectrum_before": spec_before, "spectrum_after": spec_after,
+              "sfx_pan_db": {"left": sorted({p[1] for p in pans})[:3], "right": sorted({p[2] for p in pans})[:3]},
               "music_duck_db": sfxmap["ducking"]["music_under_speech_db"],
               "music_pause_db": sfxmap["ducking"]["music_in_pause_db"],
               "silence_windows": len(tl["audio"].get("silences", [])),
@@ -252,6 +316,7 @@ def main(argv=None):
               "sfx_fallback": len(tl["sfx"]) - sfx_matched,
               "sfx_dir": a.sfx_dir or None, "music_dir": a.music_dir or None}
     json.dump(report, open(os.path.join(a.work, "mix_report.json"), "w"), indent=1)
+    print(f"[5] stereo master: {spec_after}")
     print(f"[5] {report['sfx_cues']} sfx cues, {report['silence_windows']} silence windows, "
           f"speech {report['speech_ratio']*100:.0f}% of runtime")
     print(f"[5] loudness: before {before.get('input_i','?')} LUFS -> after {after.get('input_i','?')} LUFS "

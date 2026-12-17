@@ -164,6 +164,26 @@ def short_label(text: str) -> str:
 
 import beatnum as NUM
 
+def throttle_sfx(sfx, chapters):
+    """The film had 67 cues in 42.8 s, 1.57 a second: a tick on every cut, a shutter on every frame that moved.
+    His spec: tick and shutter fire only on a major beat or a reveal, and no stem repeats inside 0.45 s of
+    itself. Everything else is left alone, so the effects that mark real events still play."""
+    ch_starts = {c["t_ms"] for c in chapters}
+    out, last = [], {}
+    for cue in sorted(sfx, key=lambda c: c["t_ms"]):
+        stem = cue.get("file", "")
+        if stem in ("tick.wav", "shutter.wav"):
+            major = cue["t_ms"] in ch_starts or cue.get("event") in ("counter_land", "reveal", "chapter")
+            if not major:
+                continue
+        prev = last.get(stem)
+        if prev is not None and cue["t_ms"] - prev < 450:
+            continue
+        last[stem] = cue["t_ms"]
+        out.append(cue)
+    return out
+
+
 DATA_PROPS = ("CounterBoard", "ChartTrack", "GaugeProp", "ReceiptMachine", "CheckWriter",
               "ScaleProp", "DestructibleBeam", "BalloonProp")
 
@@ -340,8 +360,9 @@ def main(argv=None):
                     sfx.append({"t_ms": pr["impact_ms"], "file": "thud_slam.wav", "db": -7.0, "event": "prop_impact"})
                     sfx.append({"t_ms": pr["impact_ms"] + 60, "file": "dust_puff.wav", "db": -14.0, "event": "prop_impact"})
                 if p["kind"] == "CounterBoard":
-                    for k in range(6):
-                        sfx.append({"t_ms": pr["in_ms"] + k * 90, "file": "tick.wav", "db": -13.0, "event": "counter_roll"})
+                    # one tick where the number lands, not six as it rolls: a tick on every frame of a counter is
+                    # the sound of a slot machine, and the roll itself already reads as movement
+                    sfx.append({"t_ms": pr["in_ms"] + 5 * 90, "file": "tick.wav", "db": -13.0, "event": "counter_land"})
                 if p["kind"] == "CheckWriter":
                     sfx.append({"t_ms": pr["in_ms"], "file": "pen_write.wav", "db": -10.0, "event": "check_writer"})
             overlays = []
@@ -505,6 +526,9 @@ def main(argv=None):
         t = next((s["start_ms"] for s in shots if s["act"] == a_["act"]), 0)
         chapters.append({"t_ms": t, "title": a_["title"]})
 
+    before_throttle = len(sfx)
+    sfx = throttle_sfx(sfx, chapters)
+
     timeline = {
         "meta": {"topic": script["topic"], "fps": fps, "width": W, "height": H,
                  "duration_ms": total, "demo": bool(a.demo),
@@ -522,7 +546,7 @@ def main(argv=None):
     print(f"[3] {len(shots)} shots over {total/1000:.2f}s  "
           f"(mean {sum(s['end_ms']-s['start_ms'] for s in shots)/max(1,len(shots))/1000:.2f}s, "
           f"max {max((s['end_ms']-s['start_ms']) for s in shots)/1000:.2f}s), "
-          f"{len(sfx)} sfx cues, {len(cards)} title cards")
+          f"{len(sfx)} sfx cues (from {before_throttle} before the throttle), {len(cards)} title cards")
     long = [s for s in shots if s["end_ms"] - s["start_ms"] > MAX_SHOT_MS + 1]
     print(f"[3] shots over {MAX_SHOT_MS}ms: {len(long)}")
     return 0
