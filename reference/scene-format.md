@@ -165,6 +165,29 @@ cool room is the most reliable device in the reference, so the lamp stays warm w
 halo follows the lamp, because it takes its colour from the light. A description that really wants cold light passes
 its own `keep` without those roles.
 
+### A warm act must keep a cool side
+
+Rotating the palette warm rotates the WALLS warm along with the light, and the device the whole look rests on - a warm
+practical inside a cool room - goes with it. An act whose walls, floor and furniture are all warm is a lamp with nothing
+to be warm against. Measured on two frames: the night room holds 64.8% of its visible surfaces cool, with the lit side at
+R-B +50.6 against a shadow side at -21.2; an act with brown walls, an orange floor and a warm lamp holds 7.9% cool and
+the shadow side is still warm at +10.0.
+
+So a per-act palette keeps a cool counterpart. The rule for a description today:
+
+- shifting the palette warm must not rotate the cool side warm. If the act has to be warm, the wall away from the key,
+  the floor and the skirting stay on the cold side of neutral - they are what the light is warm against;
+- an act that genuinely has no cool side says so on purpose rather than drifting into it.
+
+`tools/palettecheck.py` measures it on a frame and fails one with no cool side:
+
+    python3 tools/palettecheck.py --still frame.png              # needs >= 20% of visible surfaces cool
+    python3 tools/palettecheck.py --still frame.png --allwarm    # an act that declares it has none on purpose
+
+The engine half of the rule is designed and not yet written: a `shift.cool` list (default `wall`, `floor`, `skirting`)
+whose roles rotate the other way when the act shifts warm, and a `shift.allWarm` flag for the deliberate case. It is
+deliberately not in the engine tonight - it changes every frame, and the film is rendering.
+
 ## Props that stand on the floor
 
 `at` is the **base** of a `slab`, `cyl`, `cone` and `sign`, not its centre. A table is therefore a top slab plus legs:

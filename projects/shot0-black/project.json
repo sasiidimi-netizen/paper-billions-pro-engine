@@ -1,0 +1,145 @@
+{
+ "fps": 24,
+ "size": [
+  1280,
+  720
+ ],
+ "cast": "default",
+ "letterbox": 0.128,
+ "step": 1,
+ "grain": false,
+ "palette": {
+  "ink": [
+   "2a2a30",
+   "15161b",
+   "3a2a1c",
+   "2b2420",
+   "3a3a3e",
+   "2e1a10"
+  ],
+  "wood": [
+   "6d4a34",
+   "5a3a24",
+   "d0a02f",
+   "c0392b",
+   "4a3a2a",
+   "c03a3a"
+  ],
+  "practical": [
+   "ffc070",
+   "ffb060",
+   "fff0c8",
+   "ffe0a0",
+   "ffd98a",
+   "e2bd6e"
+  ],
+  "other": [
+   "ffd34a",
+   "26334d",
+   "392620",
+   "3b3340",
+   "5b4a33",
+   "f0e6d8"
+  ],
+  "paper": [
+   "f2ece0",
+   "c8d8f0",
+   "e8e0d0",
+   "9aa4b0",
+   "9fd0ff",
+   "c0c4cc"
+  ],
+  "metal": [
+   "3a4152",
+   "6a7078",
+   "8c929c",
+   "5a5f6a",
+   "4a4a52",
+   "2a3350"
+  ],
+  "highlight": [
+   "ffffff",
+   "fbf6ea",
+   "ecebe6",
+   "e8f2ff",
+   "e8fff0"
+  ],
+  "floor": [
+   "3a5a8a",
+   "16203a",
+   "392620",
+   "4a3f2e",
+   "35332f",
+   "1a100a"
+  ],
+  "wall": [
+   "2f6fd0",
+   "2a2b33",
+   "2b241c",
+   "39352e",
+   "12201e",
+   "3f6fc4"
+  ],
+  "plant": [
+   "5ff08e",
+   "2d6a44",
+   "2f9a5a",
+   "46ff86",
+   "3f7a44",
+   "4ae08a"
+  ],
+  "window": [
+   "060b22",
+   "15203a",
+   "33302c",
+   "ffffff",
+   "2a2016",
+   "3f4f63"
+  ],
+  "skin": [
+   "c0392b",
+   "ff6a5a",
+   "e8c09a",
+   "8a7a2a",
+   "efe7d6",
+   "8a6a3a"
+  ],
+  "fabric": [
+   "4a3124",
+   "3a261c",
+   "ffffff"
+  ],
+  "skirting": [
+   "466da8",
+   "1a2746",
+   "452e27",
+   "5a4c38"
+  ]
+ },
+ "sets": {
+  "void": {
+   "kind": "scene",
+   "desc": {
+    "dark": true,
+    "ambient": 0,
+    "key": 0,
+    "fill": 0,
+    "bounce": 0,
+    "lights": [],
+    "items": [],
+    "walls": [],
+    "ground": {
+     "w": 4,
+     "d": 4,
+     "tone": "floor:3"
+    },
+    "grade": {
+     "flrMin": 0,
+     "lift": 0,
+     "vig": 0,
+     "grain": 0
+    }
+   }
+  }
+ }
+}

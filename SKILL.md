@@ -62,6 +62,14 @@ A film, from descriptions: a `project.json` declares each set as `{ "kind": "sce
 
 `projects/bridge` is the smallest complete example: three shots, three descriptions, seven seconds, encoded with sound.
 
+## A warm act keeps a cool side
+
+A warm practical against a cool room is the reference's most reliable device, and it is a property of the whole frame,
+not of the lamp. A palette shift rotates every role, so an act declared warm turns its walls warm with its light and the
+contrast goes with it. Before a description ships an act, `tools/palettecheck.py --still <frame>` must pass: at least a
+fifth of the visible surfaces cool, and the lit side warmer than the shadow side. An act with no cool side on purpose
+passes with `--allwarm`, and that is a decision someone writes down, not a default.
+
 ## The extra design is not a fallback
 
 A described figure cannot name a cast design. Every described figure starts from the generated extra (`bgPerson`) and a
