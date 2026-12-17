@@ -6,13 +6,17 @@
 Every gate prints its number and PASS or FAIL, and the exit code is 1 if any gate fails. These are the
 gates that have to fail on the old 3D output before the new engine can be trusted to pass them:
 
-  1. LIGHT      mean luma 0.28-0.65 and dark pixels (<0.08) <= 25% of the picture, unless the beat's mood is
-                explicitly night or suspense. The 3D films measured 0.096 mean with 68.6% near-black.
-  2. STEREO     stereo side energy >= 5% of the total. A two-channel container with duplicated mono measured
+  1. LIGHT      mean luma 0.35-0.60 and dark pixels (<0.08) <= 20% of the picture: bright editorial daylight.
+                The bands are the acceptance test set at 8:47pm, and they are narrower than the first version
+                (0.28-0.65 / 25%) because the target is a specific look, not merely "not dark". The 3D films
+                measured 0.142 mean with 43.8% near-black and fail both ends.
+  2. STEREO     stereo side energy >= 8% of the total. A two-channel container with duplicated mono measured
                 0.02% - it is not stereo, it is mono in two channels.
   3. SPECTRUM   >8 kHz energy >= 2.5% and <300 Hz <= 42% of the audible band. Muffled voice measured 0.6% and
                 53.6%.
-  4. SFX        at most 35 sound-effect hits per minute.
+  4. SFX        15-25 sound-effect hits per minute. A band, not a ceiling: a film with too few hits is as wrong
+                as one with too many, and the floor is the half that is easy to forget. The old 3D film runs
+                12.4/min and now fails on the floor as well as everything else.
   5. IDENTITY   no two characters in one shot may resolve to the same identity descriptor, and no counter may
                 cut away before it reaches its target and holds it for 0.4 s.
 
@@ -62,9 +66,9 @@ def gate_light(video, proj, tmp):
     if not st["frames"]:
         return False, ["no frames decoded"], []
     mean_luma, mean_dark = st["mean"], st["dark_share"]
-    notes = [f"mean luma {mean_luma:.3f} (gate 0.28-0.65) over {st['frames']} frames",
-             f"dark pixels <{M.DARK}: {mean_dark * 100:.1f}% (gate <= 25%)"]
-    ok = 0.28 <= mean_luma <= 0.65 and mean_dark <= 0.25
+    notes = [f"mean luma {mean_luma:.3f} (gate 0.35-0.60) over {st['frames']} frames",
+             f"dark pixels <{M.DARK}: {mean_dark * 100:.1f}% (gate <= 20%)"]
+    ok = 0.35 <= mean_luma <= 0.60 and mean_dark <= 0.20
     return ok, notes, [mean_luma, mean_dark]
 
 
@@ -72,8 +76,8 @@ def gate_stereo(video):
     au = M.audio_stats(video)
     if au["side_share"] is None:
         return False, ["no audio decoded"], None
-    notes = [f"stereo side energy {au['side_share']:.2f}% of total (gate >= 5%)"]
-    return au["side_share"] >= 5.0, notes, au["side_share"]
+    notes = [f"stereo side energy {au['side_share']:.2f}% of total (gate >= 8%)"]
+    return au["side_share"] >= 8.0, notes, au["side_share"]
 
 
 def gate_spectrum(video):
@@ -89,8 +93,12 @@ def gate_sfx(proj, duration):
     tl = read(os.path.join(proj, "out", "timeline.json"), {}) or {}
     cues = tl.get("sfx") or []
     per_min = len(cues) / max(1e-6, duration / 60.0)
-    notes = [f"{len(cues)} SFX cue(s) over {duration:.1f}s = {per_min:.1f}/min (gate <= 35)"]
-    return per_min <= 35.0, notes, per_min
+    notes = [f"{len(cues)} SFX cue(s) over {duration:.1f}s = {per_min:.1f}/min (gate 15-25)"]
+    if per_min < 15.0:
+        notes.append("below the floor: the film needs more intentional sound effects, not fewer")
+    elif per_min > 25.0:
+        notes.append("above the ceiling: the hits are crowding each other")
+    return 15.0 <= per_min <= 25.0, notes, per_min
 
 
 def _bucket(colour):

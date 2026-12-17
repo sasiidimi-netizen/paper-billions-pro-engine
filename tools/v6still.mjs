@@ -118,7 +118,61 @@ ctx.fillText('v6 silhouettes x idle poses: ' + BODY_TYPE_IDS.length + ' bodies, 
 grainAndVignette(ctx, ${W}, ${H}, 0.06);
 window.__ready = true;
 </script></body></html>`;
-const html = sheetArg === 'props' ? PROPS_HTML : sheetArg === 'bodies' ? BODIES_HTML : BUILDS_HTML;
+const PRIM_HTML = `<!doctype html><html><body style="margin:0;background:#000">
+<canvas id="c" width="${W}" height="${H}"></canvas>
+<script type="module">
+import { PALETTE, drawRoom, drawFigure, grainAndVignette } from '/engine/js/v6/scene2d.js';
+import { drawSplitPanels, SPLIT_LAYOUT_IDS, PANEL_STYLES, PANEL_STYLE_IDS, drawCorkboard,
+         CORK_TONE_IDS, PIN_LAYOUT_IDS, STRING_PATTERN_IDS, CORK_VARIANTS } from '/engine/js/v6/primitives.js';
+const c = document.getElementById('c'); const ctx = c.getContext('2d');
+ctx.fillStyle = PALETTE.paper; ctx.fillRect(0, 0, ${W}, ${H});
+const d1 = { skin: '#d9a06a', hair: '#2a2018', hairStyle: 'short', glasses: false, shirt: '#5f7d8c',
+             shirtStyle: 'shirt', build: 1.0, hat: null, moustache: false, silhouette: 'straight' };
+const d2 = { skin: '#8a5a34', hair: '#4a3320', hairStyle: 'bob', glasses: true, shirt: '#7a4a5a',
+             shirtStyle: 'tie', build: 1.02, hat: null, moustache: false, silhouette: 'broad' };
+// --- split panels: every layout, with the same two-shot inside it so the layout is the only difference
+const cols = 4, rows = 2, bw = ${W} / cols, bh = (${H} * 0.56) / rows;
+SPLIT_LAYOUT_IDS.forEach((id, i) => {
+  const bx = (i % cols) * bw, by = Math.floor(i / cols) * bh;
+  ctx.save(); ctx.beginPath(); ctx.rect(bx + 4, by + 4, bw - 8, bh - 8); ctx.clip();
+  ctx.translate(bx + 4, by + 4);
+  const w = bw - 8, h = bh - 8;
+  drawSplitPanels(ctx, w, h, id, 'ink', (c2, p, k) => {
+    drawRoom(c2, p.w, p.h, { window: k % 2 === 0, picture: k % 3 === 0 });
+    const figH = p.h * 0.62;
+    drawFigure(c2, p.w * 0.34, p.h * 0.92, figH, d1, { arms: 0.06 });
+    drawFigure(c2, p.w * 0.70, p.h * 0.92, figH * 0.94, d2, { arms: 0.04, bodyType: 'broad' });
+  });
+  ctx.restore();
+  ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = 2; ctx.strokeRect(bx + 4, by + 4, bw - 8, bh - 8);
+  ctx.fillStyle = PALETTE.ink; ctx.font = 'bold 17px Arial'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText(id, bx + 12, by + 10);
+});
+// --- evidence corkboard: four variants, same evidence, different board
+const items = [{ prop: 'document', label: 'INVOICE' }, { prop: 'patent', label: 'PATENT' },
+               { prop: 'cheque', label: 'CHEQUE' }, { prop: 'camera', label: 'CAMERA' },
+               { prop: 'newspaper', label: 'PRESS' }, { prop: 'mapPin', label: 'SITE' }];
+const variants = [{ tone: 'cork', layout: 'scattered', string: 'chain' },
+                  { tone: 'dark', layout: 'two-clusters', string: 'web' },
+                  { tone: 'linen', layout: 'timeline-row', string: 'chain' },
+                  { tone: 'cork', layout: 'radial', string: 'web' }];
+const cbh = ${H} * 0.33, cbw = (${W} - 60) / variants.length;
+variants.forEach((v, i) => {
+  const x = 20 + i * (cbw + 6), y = ${H} * 0.62;
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y, cbw, cbh); ctx.clip(); ctx.translate(x, y);
+  const info = drawCorkboard(ctx, cbw, cbh, v, items);
+  ctx.restore();
+  ctx.fillStyle = PALETTE.ink; ctx.font = 'bold 16px Arial'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+  ctx.fillText(v.tone + ' / ' + v.layout + ' / ' + v.string, x + 4, y - 6);
+});
+ctx.fillStyle = PALETTE.ink; ctx.font = '22px Arial'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+ctx.fillText('v6 primitives: ' + SPLIT_LAYOUT_IDS.length + ' split-panel layouts x ' + PANEL_STYLE_IDS.length +
+             ' panel styles, and ' + CORK_VARIANTS + ' corkboard variants (' + CORK_TONE_IDS.length + ' tones x ' +
+             PIN_LAYOUT_IDS.length + ' pin layouts x ' + STRING_PATTERN_IDS.length + ' string patterns)', 24, ${H} - 14);
+grainAndVignette(ctx, ${W}, ${H}, 0.06);
+window.__ready = true;
+</script></body></html>`;
+const html = sheetArg === 'props' ? PROPS_HTML : sheetArg === 'bodies' ? BODIES_HTML : sheetArg === 'primitives' ? PRIM_HTML : BUILDS_HTML;
 const srv = http.createServer((req, rsp) => {
   const url = req.url.split('?')[0];
   if (url === '/' || url === '/index.html') { rsp.writeHead(200, { 'Content-Type': 'text/html' }); return rsp.end(html); }

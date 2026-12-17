@@ -213,7 +213,10 @@ export function drawProp(ctx, id, x, y, w, h, opts = {}) {
       continue;
     }
     if (sh.fill) { ctx.fillStyle = P(sh.fill); ctx.fill(); }
-    if (sh.lw) { ctx.lineWidth = Math.max(1, sh.lw * 0.02 * lwScale); ctx.strokeStyle = INK; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke(); }
+    // lineWidth is in the PROP's own units, and the context is already scaled by the prop's size. Multiplying by
+    // the scale again drew a 3 px rule as a 570 px one and painted the whole prop black - the bug behind the black
+    // contact sheet, and the reason a prop read as a solid block at film scale.
+    if (sh.lw) { ctx.lineWidth = Math.max(0.0015, sh.lw * 0.02); ctx.strokeStyle = INK; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke(); }
   }
   } catch (e) {
     // a broken prop entry must not leave the canvas transform changed for every prop drawn after it
