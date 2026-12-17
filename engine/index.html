@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: 'Hand'; src: url('node_modules/@fontsource/patrick-hand/files/patrick-hand-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Lucky'; src: url('node_modules/@fontsource/luckiest-guy/files/luckiest-guy-latin-400-normal.woff2') format('woff2'); }
+  html, body { margin: 0; padding: 0; background: #000; width: 960px; height: 540px; overflow: hidden; }
+  #gl canvas, #ov { position: absolute; left: 0; top: 0; width: 960px; height: 540px; display: block; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+  <div id="gl"></div>
+  <canvas id="ov" width="960" height="540"></canvas>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

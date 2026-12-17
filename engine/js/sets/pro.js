@@ -1,0 +1,300 @@
+// FIVE NEW DRESSED SETS for long-form documentaries, built to the same contract as the shipped seven:
+//   make(cfg, ctx) -> { scene, cards, update(st), setFg, fgGroups }
+// (references/06-sets-and-colour.md: cel-shaded materials, brush ink from the screen-space pass, warm practicals,
+// clutter, something that moves in every shot, story words in cfg and never in the code.)
+//
+//   boardroom   long table, glass wall over a night city, wall screen, brass pendants, chairs, papers, water
+//   vault       a steel door with its wheel, deposit boxes, ledgers, a counting table under a brass lamp
+//   stage       a theatre: red curtains, mic stand, spotlight cones, audience heads in the dark
+//   restaurant  a bistro at night: candle, wine, window bokeh, hanging lamps, plates
+//   map_room    a war room: a wall map with pins and strings, a light table with a glowing chart, shelves
+//
+// cfg per set (all optional): sign/label/board text, cast placement, dress:false. Foreground groups are listed in FG_PRO.
+import * as THREE from 'three';
+import { mat, basic, box, cyl, plane, canvasTex, glow, bokehDisc, pointLight } from '../toon.js';
+import { rng, clamp } from '../util.js';
+import { FONT, HAND, paint, inkText, fitSize, placeCast } from './common.js';
+import { deskLamp, pendant, plant, books, frameArt } from './dress.js';
+
+export const FG_PRO = {
+  boardroom: ['boardFgWide', 'boardFgScreen'],
+  vault: ['vaultFgDoor', 'vaultFgTable'],
+  stage: ['stageFgMic', 'stageFgWide'],
+  restaurant: ['restFgTwo', 'restFgTable'],
+  map_room: ['mapFgTable', 'mapFgWall'],
+};
+
+// ---------------------------------------------------------------- shared dressing bits
+function fgSet(scene, names) {
+  const groups = {};
+  for (const n of names) { const g = new THREE.Group(); g.visible = false; scene.add(g); groups[n] = g; }
+  return { groups, set(list) { for (const [k, g] of Object.entries(groups)) g.visible = (list || []).includes(k); } };
+}
+function wallAndFloor(scene, o) {
+  const wallT = canvasTex(512, 512, (g, w, h) => paint(g, w, h, o.wall, { top: o.wallTop || o.wall, bottom: o.wallBot || o.wall, seed: o.seed || 3 }), { repeat: [5, 2] });
+  scene.add(plane(14, 4.2, mat(0xffffff, { map: wallT.tex }), [0, 2.1, o.z ?? -3.2]));
+  const floorT = canvasTex(512, 512, (g, w, h) => {
+    paint(g, w, h, o.floor, { seed: (o.seed || 3) + 7 });
+    g.strokeStyle = 'rgba(0,0,0,0.22)'; g.lineWidth = 4;
+    for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(0, i * 85); g.lineTo(w, i * 85); g.stroke(); }
+  }, { repeat: [6, 6] });
+  scene.add(plane(14, 12, mat(0xffffff, { map: floorT.tex }), [0, 0, 0], [-Math.PI / 2, 0, 0]));
+}
+function cityBokeh(scene, n, seed, area, o = {}) {
+  const R = rng(seed), out = [];
+  for (let i = 0; i < n; i++) {
+    const b = bokehDisc(R() < 0.7 ? (o.warm ?? 0xffc77a) : 0x9fd0ff, 0.1 + R() * 0.18,
+      [area[0] + R() * (area[1] - area[0]), area[2] + R() * (area[3] - area[2]), area[4] + R() * (area[5] - area[4])], 0.16 + R() * 0.3);
+    scene.add(b); out.push([b, R() * 10, b.material.opacity]);
+  }
+  return (T) => { for (const [b, ph, op] of out) b.material.opacity = op * (0.72 + 0.28 * Math.sin(T * 1.1 + ph)); };
+}
+function nightWindow(scene, w, h, pos, seed) {
+  const ct = canvasTex(768, 512, null);
+  const R = rng(seed), bld = [];
+  for (let i = 0; i < 16; i++) {
+    const x = R() * 768, bw = 50 + R() * 110, bh = 120 + R() * 300, win = [];
+    for (let y = 512 - bh + 12; y < 512; y += 24) for (let xx = x + 8; xx < x + bw - 8; xx += 18) if (R() < 0.42) win.push([xx, y, R() < 0.68, R() * 10]);
+    bld.push({ x, bw, bh, win });
+  }
+  ct.redraw = (T) => ct.draw((g, ww, hh) => {
+    const gr = g.createLinearGradient(0, 0, 0, hh); gr.addColorStop(0, '#0b1230'); gr.addColorStop(1, '#26305c');
+    g.fillStyle = gr; g.fillRect(0, 0, ww, hh);
+    for (const b of bld) { g.fillStyle = '#111a33'; g.fillRect(b.x, hh - b.bh, b.bw, b.bh); for (const [x, y, warm, ph] of b.win) { if (Math.sin(T * 0.7 + ph * 3) < -0.94) continue; g.fillStyle = warm ? '#ffd98a' : '#bfe0ff'; g.fillRect(x, y, 9, 11); } }
+  }, Math.floor(T * 4));
+  ct.redraw(0);
+  const m = basic(0xffffff, { map: ct.tex }); m.color.setScalar(0.92);
+  scene.add(plane(w, h, m, pos));
+  return ct;
+}
+function screenTex(scene, w, h, pos, rotY = 0) {
+  const ct = canvasTex(768, 448, null);
+  const m = basic(0xffffff, { map: ct.tex });
+  const p = plane(w, h, m, pos); p.rotation.y = rotY; scene.add(p);
+  return ct;
+}
+
+// ---------------------------------------------------------------- BOARDROOM
+export function makeBoardroom(cfg = {}, ctx) {
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x0d1018, 7, 20);
+  wallAndFloor(scene, { wall: '#2c3340', wallTop: '#39414f', wallBot: '#232a35', floor: '#3a3026', seed: 11, z: -3.4 });
+  const win = nightWindow(scene, 5.2, 2.2, [0.6, 1.95, -3.36], 21);
+  for (const x of [-2.0, 0.6, 3.2]) scene.add(box(0.1, 2.3, 0.12, 0x1b2028, [x, 0, -3.3], { outline: 0.012 }));
+  scene.add(box(5.4, 0.1, 0.14, 0x1b2028, [0.6, 2.28, -3.3], { outline: 0.012 }));
+  const scr = screenTex(scene, 2.2, 1.24, [-2.6, 1.9, -3.34], 0.06);
+  scene.add(box(2.4, 1.4, 0.08, 0x14181f, [-2.6, 1.2, -3.4], { outline: 0.014 }));
+  // the long table: a dark slab on two pedestals, papers and glasses on it
+  scene.add(box(4.6, 0.12, 1.5, 0x4a3524, [0, 0.78, -0.2], { outline: 0.018 }));
+  for (const x of [-1.6, 1.6]) scene.add(box(0.34, 0.78, 1.0, 0x3a2a1c, [x, 0, -0.2], { outline: 0.014 }));
+  for (let i = 0; i < 7; i++) scene.add(box(0.3, 0.012, 0.42, 0xf1ebdd, [-1.9 + i * 0.62, 0.9, -0.2 + (i % 2 ? 0.34 : -0.3)], { outline: 0.004 }));
+  for (const [x, z] of [[-1.1, 0.28], [0.4, 0.26], [1.7, 0.3]]) { scene.add(cyl(0.045, 0.038, 0.12, mat(0xbfd8e8, { transparent: true, opacity: 0.55 }), [x, 0.9, z], { outline: 0.006 })); }
+  for (const x of [-2.5, 2.7]) { scene.add(box(0.44, 0.82, 0.44, 0x24282f, [x, 0, 1.0], { outline: 0.012 })); scene.add(box(0.46, 0.56, 0.09, 0x2c3138, [x, 0.82, 1.0], { outline: 0.01 })); }
+  for (const x of [-1.6, 0.4, 2.2]) { const p = pendant(scene, [x, 2.6, -0.5], { scale: 1.1, shade: 0x6a4a22, i: 4.5 }); scene.add(p); }
+  scene.add(new THREE.HemisphereLight(0x9aa2c0, 0x2c2018, 0.42));
+  scene.add(pointLight(0xffd4a0, 2.4, 10, [0, 2.5, 2.4]));
+  const cards = placeCast(scene, ctx, cfg.cast ?? { dot: { pos: [-0.9, 0, 1.15], worldH: 1.6 }, gus: { pos: [1.0, 0, 1.0], worldH: 1.76 } });
+  const F = fgSet(scene, FG_PRO.boardroom);
+  { const g = F.groups.boardFgWide; g.add(deskLamp(g, [-2.1, 0.8, 1.9], { scale: 1.1 })); g.add(box(0.5, 0.3, 0.4, 0x2a2f36, [-1.2, 0.8, 2.0], { outline: 0.01 })); }
+  { const g = F.groups.boardFgScreen; g.add(box(0.9, 0.5, 0.06, 0x1a1f26, [-1.9, 1.0, 1.5], { outline: 0.012 })); }
+  const bokeh = cityBokeh(scene, 16, 5, [-3.5, 4.5, 1.2, 2.6, -3.2, -2.6]);
+  const signText = cfg.sign ?? '';
+  return {
+    scene, setFg: F.set, fgGroups: Object.keys(F.groups), cards,
+    update(st) {
+      const T = st.T;
+      win.redraw(T);
+      bokeh(T);
+      scr.draw((g, w, h) => {
+        g.fillStyle = '#08120f'; g.fillRect(0, 0, w, h);
+        g.strokeStyle = 'rgba(120,220,170,0.2)'; g.lineWidth = 2;
+        for (let x = 0; x < w; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+        g.strokeStyle = '#5ff08e'; g.lineWidth = 8; g.beginPath();
+        for (let i = 0; i < 26; i++) { const y = h * (0.82 - i * 0.026 - Math.sin(i * 0.7 + T * 0.4) * 0.03); i ? g.lineTo(30 + i * 27, y) : g.moveTo(30, y); }
+        g.stroke();
+        if (signText) inkText(g, signText, w / 2, 46, fitSize(g, signText, 44, w - 60), '#ffe28a');
+      }, Math.floor(T * 6));
+    },
+  };
+}
+
+// ---------------------------------------------------------------- VAULT
+export function makeVault(cfg = {}, ctx) {
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x120d08, 5, 14);
+  wallAndFloor(scene, { wall: '#3b3229', wallTop: '#463b30', wallBot: '#2b241c', floor: '#2e2620', seed: 17, z: -2.9 });
+  // the door: a steel circle in a frame, with its wheel and spokes
+  const door = new THREE.Group(); door.position.set(-1.5, 1.15, -2.8); scene.add(door);
+  door.add(box(2.0, 2.3, 0.2, 0x59606b, [0, -1.15, 0], { outline: 0.02 }));
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.09, 12, 32), mat(0x8b939f)); ring.position.set(0, 0, 0.14); door.add(ring);
+  const wheel = new THREE.Group(); wheel.position.set(0, 0, 0.2); door.add(wheel);
+  wheel.add(new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.05, 10, 26), mat(0xb8a24a)));
+  for (let i = 0; i < 4; i++) { const s = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.06, 0.06), mat(0xb8a24a)); s.rotation.z = i * Math.PI / 4; wheel.add(s); }
+  wheel.add(cyl(0.07, 0.07, 0.16, 0xb8a24a, [0, -0.08, 0], { outline: 0.008 }));
+  for (const y of [0.5, 1.5]) for (let i = 0; i < 4; i++) scene.add(box(0.3, 0.22, 0.1, 0x4b515b, [-0.55 + i * 0.36, y, -2.78], { outline: 0.008 }));
+  // deposit boxes on the right wall
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 4; c++) scene.add(box(0.34, 0.26, 0.12, 0x3f454e, [1.35 + c * 0.38, 0.55 + r * 0.3, -2.78], { outline: 0.006 }));
+  // the counting table: ledger, banded stacks, a brass lamp
+  scene.add(box(2.4, 0.1, 1.0, 0x4a3626, [0.6, 0.86, -0.4], { outline: 0.016 }));
+  for (const x of [0.0, 1.2]) scene.add(box(0.18, 0.86, 0.8, 0x3a2a1c, [x, 0, -0.4], { outline: 0.012 }));
+  for (let i = 0; i < 9; i++) scene.add(box(0.26, 0.05, 0.13, i % 3 ? 0xd8c88a : 0xc0b070, [0.05 + (i % 3) * 0.3, 0.91 + Math.floor(i / 3) * 0.05, -0.55 + Math.floor(i / 3) * 0.16], { outline: 0.004 }));
+  scene.add(box(0.5, 0.03, 0.36, 0xf0e8d6, [1.15, 0.92, -0.35], { outline: 0.004 }));
+  scene.add(deskLamp(scene, [1.55, 0.86, -0.5], { scale: 1.15, shade: 0x6a5a20, i: 5 }));
+  scene.add(box(0.9, 1.5, 0.4, 0x2e2a24, [-2.55, 0, -2.2], { outline: 0.014 }));   // ledger shelf
+  for (const y of [0.35, 0.75, 1.15]) for (let i = 0; i < 4; i++) scene.add(box(0.16, 0.3, 0.3, [0x8a3a2a, 0x2f5a8a, 0x6a5a2a, 0x3a6a4a][i], [-2.75 + i * 0.19, y, -2.05], { outline: 0.006 }));
+  scene.add(new THREE.HemisphereLight(0x8a8578, 0x2a1c10, 0.26));
+  scene.add(pointLight(0xffcf8a, 2.2, 6, [0.6, 2.2, 1.0]));
+  const cards = placeCast(scene, ctx, cfg.cast ?? { gus: { pos: [0.55, 0, 0.85], worldH: 1.76 }, dot: { pos: [-0.85, 0, 0.6], worldH: 1.6 } });
+  const F = fgSet(scene, FG_PRO.vault);
+  { const g = F.groups.vaultFgDoor; g.add(cyl(0.5, 0.5, 0.1, 0x59606b, [-2.0, 1.0, 1.4], { outline: 0.014 })); }
+  { const g = F.groups.vaultFgTable; g.add(box(0.4, 0.24, 0.3, 0x3f454e, [-1.2, 0.9, 1.5], { outline: 0.01 })); }
+  const bokeh = cityBokeh(scene, 10, 9, [-3.0, 3.0, 0.6, 1.8, -2.6, -2.2], { warm: 0xffb45a });
+  return {
+    scene, setFg: F.set, fgGroups: Object.keys(F.groups), cards,
+    update(st) {
+      const T = st.T;
+      bokeh(T);
+      wheel.rotation.z = Math.sin(T * 0.6) * 0.02 + (st.cue?.openAt && st.T > st.cue.openAt ? Math.min(1, (st.T - st.cue.openAt) * 1.6) * 2.4 : 0);
+    },
+  };
+}
+
+// ---------------------------------------------------------------- STAGE
+export function makeStage(cfg = {}, ctx) {
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x0a0a10, 6, 18);
+  const floorT = canvasTex(512, 512, (g, w, h) => { paint(g, w, h, '#3a2a1e', { seed: 23 }); g.strokeStyle = 'rgba(0,0,0,0.3)'; g.lineWidth = 5; for (let i = 0; i < 8; i++) { g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64, h); g.stroke(); } }, { repeat: [8, 6] });
+  scene.add(plane(16, 12, mat(0xffffff, { map: floorT.tex }), [0, 0.02, 0], [-Math.PI / 2, 0, 0]));
+  // back wall + curtains
+  scene.add(plane(14, 6, mat(0x1a1418), [0, 3, -4.2]));
+  for (const side of [-1, 1]) {
+    const c = canvasTex(256, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, 0); for (let i = 0; i <= 8; i++) gr.addColorStop(i / 8, i % 2 ? '#7a1a22' : '#5a1218'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+    const m = mat(0xffffff, { map: c.tex });
+    const p = plane(1.6, 5.4, m, [side * 3.1, 2.7, -3.9]); p.rotation.y = side * -0.25; scene.add(p);
+  }
+  scene.add(plane(4.2, 5.4, mat(0x6a1620), [0, 2.7, -4.15]));   // the back drop between the legs
+  // mic stand, small table, papers
+  scene.add(cyl(0.03, 0.05, 1.05, 0x1c1c22, [0.15, 0, 0.1], { outline: 0.008 }));
+  scene.add(cyl(0.16, 0.16, 0.03, 0x1c1c22, [0.15, 0, 0.1], { outline: 0.006 }));
+  scene.add(cyl(0.045, 0.045, 0.16, 0x2a2a32, [0.15, 1.05, 0.1], { outline: 0.006 }));
+  // spotlight cones
+  for (const [x, col] of [[-1.6, 0xffe0a0], [0.2, 0xfff0c8], [1.9, 0xffd0a0]]) {
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(1.25, 4.4, 24, 1, true), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.055, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }));
+    cone.position.set(x, 2.2, -1.4); scene.add(cone);
+    scene.add(glow(col, 1.4, [x, 4.3, -1.4], 0.5));
+    scene.add(pointLight(col, 3.2, 6, [x, 3.6, -1.2]));
+  }
+  // audience heads in the dark, low in frame
+  const R = rng(29);
+  for (let i = 0; i < 14; i++) { const h = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), mat(0x0e0e14)); h.position.set(-2.6 + i * 0.42 + R() * 0.1, 0.55, 2.4 + R() * 0.5); h.scale.set(1, 1.15, 0.9); scene.add(h); }
+  scene.add(new THREE.HemisphereLight(0x6a6a90, 0x1a1008, 0.22));
+  const cards = placeCast(scene, ctx, cfg.cast ?? { dot: { pos: [-0.75, 0, -0.4], worldH: 1.62 }, gus: { pos: [0.95, 0, -0.6], worldH: 1.78 } });
+  const F = fgSet(scene, FG_PRO.stage);
+  { const g = F.groups.stageFgMic; g.add(cyl(0.02, 0.03, 1.0, 0x14141a, [-1.0, 0, 1.5], { outline: 0.006 })); g.add(cyl(0.05, 0.05, 0.14, 0x22222a, [-1.0, 1.0, 1.5], { outline: 0.006 })); }
+  { const g = F.groups.stageFgWide; g.add(glow(0xffe0a0, 1.6, [-2.2, 3.6, 1.6], 0.4)); }
+  const banner = cfg.sign ?? '';
+  return {
+    scene, setFg: F.set, fgGroups: Object.keys(F.groups), cards,
+    update(st) {
+      const T = st.T;
+      for (const o of scene.children) if (o.isPointLight) o.intensity = 3.2 * (0.94 + 0.06 * Math.sin(T * 3.1 + o.position.x));
+      if (banner) { /* drawn on the back drop by the brief's tag, not in the set: keeps the words in cfg-driven data */ }
+    },
+  };
+}
+
+// ---------------------------------------------------------------- RESTAURANT
+export function makeRestaurant(cfg = {}, ctx) {
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x0e0b08, 5, 16);
+  wallAndFloor(scene, { wall: '#4a3428', wallTop: '#57402f', wallBot: '#38261c', floor: '#33261c', seed: 31, z: -3.0 });
+  const win = nightWindow(scene, 4.4, 2.0, [0.3, 1.85, -2.96], 41);
+  for (const x of [-1.9, 0.3, 2.5]) scene.add(box(0.08, 2.2, 0.1, 0x2a1c14, [x, 0, -2.92], { outline: 0.01 }));
+  // the bistro table: round top, candle, two glasses, plates
+  scene.add(cyl(0.62, 0.62, 0.06, 0xf0e6d2, [0, 0.74, -0.2], { outline: 0.012 }));
+  scene.add(cyl(0.06, 0.09, 0.74, 0x3a2a1c, [0, 0, -0.2], { outline: 0.01 }));
+  scene.add(cyl(0.03, 0.04, 0.1, 0xe8dcc0, [0.05, 0.8, -0.35], { outline: 0.005 }));
+  scene.add(glow(0xffb060, 0.5, [0.05, 0.9, -0.35], 0.75));
+  scene.add(pointLight(0xffa850, 3.4, 3.4, [0.05, 1.0, -0.3]));
+  for (const [x, z] of [[-0.34, -0.05], [0.4, -0.1]]) { scene.add(cyl(0.05, 0.04, 0.14, mat(0xbfd8e8, { transparent: true, opacity: 0.5 }), [x, 0.8, z], { outline: 0.005 })); }
+  for (const [x, z] of [[-0.36, -0.42], [0.42, -0.44]]) scene.add(cyl(0.16, 0.13, 0.02, 0xf6f0e2, [x, 0.8, z], { outline: 0.004 }));
+  { const x = 1.25; scene.add(box(0.4, 0.42, 0.4, 0x5a3a26, [x, 0, 0.6], { outline: 0.012 })); scene.add(box(0.42, 0.46, 0.09, 0x6a4830, [x, 0.42, 0.6], { outline: 0.01 })); }
+  // hanging lamps over the room
+  for (const x of [-2.3, 2.0]) scene.add(pendant(scene, [x, 2.5, -0.8], { scale: 1.0, shade: 0x7a4a20, i: 4 }));
+  // shelves and bottles on the back wall
+  scene.add(box(1.9, 1.3, 0.3, 0x3a2a1c, [2.7, 0.8, -2.7], { outline: 0.012 }));
+  for (const y of [1.0, 1.45]) for (let i = 0; i < 7; i++) scene.add(cyl(0.035, 0.045, 0.26, [0x3a6a3a, 0x6a2a2a, 0x8a6a2a][i % 3], [2.0 + i * 0.22, y, -2.6], { outline: 0.004 }));
+  scene.add(new THREE.HemisphereLight(0x8a7a98, 0x241608, 0.26));
+  const cards = placeCast(scene, ctx, cfg.cast ?? { dot: { pos: [-0.62, 0, 0.42], worldH: 1.6 }, gus: { pos: [0.7, 0, 0.38], worldH: 1.76 } });
+  const F = fgSet(scene, FG_PRO.restaurant);
+  { const g = F.groups.restFgTwo; g.add(box(0.34, 0.02, 0.24, 0xf2ece0, [1.05, 0.72, 1.85], { outline: 0.004 })); }
+  { const g = F.groups.restFgTable; g.add(cyl(0.2, 0.18, 0.02, 0xf6f0e2, [0.9, 0.78, 1.5], { outline: 0.004 })); }
+  const bokeh = cityBokeh(scene, 14, 13, [-2.4, 3.0, 1.1, 2.4, -2.6, -2.2]);
+  return {
+    scene, setFg: F.set, fgGroups: Object.keys(F.groups), cards,
+    update(st) {
+      const T = st.T;
+      win.redraw(T); bokeh(T);
+      for (const o of scene.children) if (o.isPointLight) o.intensity = (o.intensity > 3.2 ? 3.4 : o.intensity) * (0.9 + 0.1 * Math.sin(T * 9 + o.position.x * 3));
+    },
+  };
+}
+
+// ---------------------------------------------------------------- MAP ROOM
+export function makeMapRoom(cfg = {}, ctx) {
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x0c1014, 6, 18);
+  wallAndFloor(scene, { wall: '#26302c', wallTop: '#2e3a35', wallBot: '#1e2724', floor: '#2a2622', seed: 43, z: -3.2 });
+  // the wall map: painted landmass blocks, pins, strings
+  const mapT = canvasTex(1024, 512, (g, w, h) => {
+    g.fillStyle = '#12201e'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = 'rgba(140,200,180,0.16)'; g.lineWidth = 2;
+    for (let x = 0; x < w; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+    for (let y = 0; y < h; y += 64) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+    const R = rng(47);
+    for (let i = 0; i < 9; i++) {
+      const x = R() * w * 0.8, y = R() * h * 0.7, ww = 60 + R() * 150, hh = 40 + R() * 110;
+      g.fillStyle = ['#2e4a3a', '#3a4a2e', '#2a3a4a'][i % 3];
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + ww, y - hh * 0.2); g.lineTo(x + ww * 0.9, y + hh); g.lineTo(x - ww * 0.1, y + hh * 0.8); g.closePath(); g.fill();
+    }
+    g.strokeStyle = '#e8d060'; g.lineWidth = 3;
+    for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(120 + i * 150, 120 + (i % 2) * 90); g.quadraticCurveTo(300 + i * 60, 200, 480 + i * 40, 300); g.stroke(); }
+  });
+  scene.add(plane(4.6, 2.3, basic(0xdddddd, { map: mapT.tex }), [-0.3, 2.0, -3.16]));
+  scene.add(box(4.8, 2.5, 0.06, 0x1a201e, [-0.3, 0.75, -3.2], { outline: 0.014 }));
+  // the light table with a glowing chart
+  const light = canvasTex(768, 448, null);
+  scene.add(box(2.6, 0.9, 1.3, 0x333c38, [0.5, 0, -0.3], { outline: 0.016 }));
+  const lt = plane(2.3, 1.05, basic(0xffffff, { map: light.tex }), [0.5, 0.92, -0.3], [-Math.PI / 2, 0, 0]); scene.add(lt);
+  scene.add(glow(0x9fe0c0, 1.6, [0.5, 0.95, -0.3], 0.28));
+  scene.add(pointLight(0x9fe0c0, 3, 4, [0.5, 1.3, -0.3]));
+  // shelves of binders, a stool, a wall clock
+  scene.add(box(1.4, 1.8, 0.4, 0x2c3430, [2.9, 0, -2.6], { outline: 0.012 }));
+  for (const y of [0.5, 1.0, 1.5]) for (let i = 0; i < 5; i++) scene.add(box(0.2, 0.34, 0.3, [0x3a5a4a, 0x5a3a2a, 0x2a3a5a][i % 3], [2.4 + i * 0.23, y, -2.5], { outline: 0.005 }));
+  scene.add(cyl(0.22, 0.22, 0.06, 0x3a2a1c, [-1.7, 0.55, 0.6], { outline: 0.008 }));
+  scene.add(cyl(0.05, 0.05, 0.55, 0x2a2018, [-1.7, 0, 0.6], { outline: 0.006 }));
+  scene.add(new THREE.HemisphereLight(0x8a9a90, 0x1a2018, 0.28));
+  scene.add(pointLight(0xffd4a0, 1.8, 8, [0, 2.6, 1.8]));
+  const cards = placeCast(scene, ctx, cfg.cast ?? { gus: { pos: [-0.5, 0, 0.7], worldH: 1.76 }, dot: { pos: [1.5, 0, 0.5], worldH: 1.6 } });
+  const F = fgSet(scene, FG_PRO.map_room);
+  { const g = F.groups.mapFgTable; g.add(box(0.5, 0.12, 0.34, 0x2a3230, [-0.4, 0.9, 1.5], { outline: 0.008 })); }
+  { const g = F.groups.mapFgWall; g.add(cyl(0.2, 0.2, 0.04, 0xf0ead8, [-2.2, 2.2, 1.4], { outline: 0.008 })); }
+  const bokeh = cityBokeh(scene, 10, 19, [-3.0, 3.2, 1.0, 2.4, -2.8, -2.4], { warm: 0x9fe0c0 });
+  return {
+    scene, setFg: F.set, fgGroups: Object.keys(F.groups), cards,
+    update(st) {
+      const T = st.T;
+      bokeh(T);
+      light.draw((g, w, h) => {
+        g.fillStyle = '#06120e'; g.fillRect(0, 0, w, h);
+        g.fillStyle = 'rgba(110,230,180,0.16)';
+        for (let i = 0; i < 12; i++) { const bh = (0.25 + 0.6 * Math.abs(Math.sin(i * 1.7 + T * 0.25))) * h * 0.8; g.fillRect(40 + i * 60, h - bh - 30, 42, bh); }
+        g.strokeStyle = '#8ff0c8'; g.lineWidth = 5; g.beginPath();
+        for (let i = 0; i < 12; i++) { const bh = (0.25 + 0.6 * Math.abs(Math.sin(i * 1.7 + T * 0.25))) * h * 0.8; const x = 61 + i * 60, y = h - bh - 30; i ? g.lineTo(x, y) : g.moveTo(x, y); }
+        g.stroke();
+      }, Math.floor(T * 6));
+    },
+  };
+}
+
+export const PRO_SETS = { boardroom: makeBoardroom, vault: makeVault, stage: makeStage, restaurant: makeRestaurant, map_room: makeMapRoom };
