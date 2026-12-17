@@ -305,10 +305,17 @@ async function main() {
   const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 0 }));
   const renderPass = new RenderPass(first.scene, camera); composer.addPass(renderPass);
   const ink = new InkPass(first.scene, camera); composer.addPass(ink);
-  const dof = { scene: first.scene, enabled: false, uniforms: { focus: { value: 3 }, aperture: { value: 0.01 }, maxblur: { value: 0.01 } }, render() {}, setSize() {}, dispose() {} }; // FAST: DOF pass off
-  // bloom kept low (0.32) so lamps glow without washing out the lit faces; project.json "bloom": [strength, radius, threshold]
-  const BL = P.bloom || [0.32, 0.4, 0.88];
-  // FAST: bloom pass off
+  // THE LENS. Depth of field is real now: a bokeh pass that respects the cut-out alpha of the figure cards, so a
+  // background softens without the figures turning into soft rectangles. It is off unless a shot asks for it with
+  // "dof": { focus, aperture, maxblur } or a target, because a deep-focus room is a legitimate choice.
+  const dof = new DOFPass(first.scene, camera, { focus: 3, aperture: 0.00005, maxblur: 0.006 });
+  dof.enabled = false;
+  composer.addPass(dof);
+  // bloom on by default in the film path: a lamp glows without washing the lit faces out. project.json "bloom":
+  // [strength, radius, threshold], or "bloom": false to turn it off.
+  const BL = P.bloom === false ? null : (P.bloom || [0.32, 0.4, 0.88]);
+  const bloom = BL ? new UnrealBloomPass(new THREE.Vector2(W, H), BL[0], BL[1], BL[2]) : null;
+  if (bloom) composer.addPass(bloom);
   composer.addPass(new OutputPass());
   // grade: true blacks, more saturation (more again on close-ups), mid-tone contrast, highlight shoulder, vignette
   // BRIGHTNESS DEFAULTS. The old defaults (lift 0, flrMin 0, vig 0.38) are what produced a 0.15 mean luma with 42% of
@@ -318,9 +325,9 @@ async function main() {
   const G = { sat: 1.35, satClose: 1.45, vig: 0.26, vigClose: 0.34, warm: 0.035, lift: 0.13, flrMin: 0.075,
               scurve: 0.35, flrTint: [0.075, 0.068, 0.060], ...(P.grade || {}) };
   const grade = new ShaderPass({
-    uniforms: { tDiffuse: { value: null }, lift: { value: 0.13 }, warm: { value: 0 }, sat: { value: 1.35 }, gam: { value: 1.12 }, con: { value: 1.08 }, vig: { value: 0.26 }, flrMin: { value: 0.075 }, scurve: { value: 0.35 }, bar: { value: 0.128 }, flrTint: { value: new THREE.Vector3(0.075, 0.068, 0.060) }, aspect: { value: W / H } },
+    uniforms: { tDiffuse: { value: null }, lift: { value: 0.13 }, warm: { value: 0 }, sat: { value: 1.35 }, gam: { value: 1.12 }, con: { value: 1.08 }, vig: { value: 0.26 }, flrMin: { value: 0.075 }, scurve: { value: 0.35 }, bar: { value: 0.128 }, grain: { value: 0.05 }, gtime: { value: 0 }, flrTint: { value: new THREE.Vector3(0.075, 0.068, 0.060) }, aspect: { value: W / H } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-    fragmentShader: `uniform sampler2D tDiffuse; uniform float lift, warm, sat, vig, aspect, gam, con, flrMin, scurve, bar; uniform vec3 flrTint; varying vec2 vUv;
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float lift, warm, sat, vig, aspect, gam, con, flrMin, scurve, bar, grain, gtime; uniform vec3 flrTint; varying vec2 vUv;
       vec3 shoulder(vec3 x){ float k = 0.8; vec3 s = k + (1.0 - k) * 0.78 * (1.0 - exp(-(x - k) / ((1.0 - k) * 0.78))); return mix(x, s, step(k, x)); }
       vec3 scurveOf(vec3 x, float k){ vec3 s = x * x * (3.0 - 2.0 * x); return mix(x, s, k); }
       void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb;
@@ -336,6 +343,12 @@ async function main() {
         // black and leaving its outline hanging in nothing. A true black takes the mood's dim tint instead.
         float lm = max(max(c.r, c.g), c.b);
         if (lm < flrMin) c = (lm > 0.002) ? c * (flrMin / lm) : flrTint;
+        // film grain: a fine, moving, per-pixel noise that only bites in the mids and shadows, so a lit face stays clean
+        if (grain > 0.0) {
+          vec2 gp = vUv * vec2(aspect * 900.0, 900.0);
+          float n = fract(sin(dot(gp + gtime * 71.3, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+          c += n * grain * (0.35 + 0.65 * (1.0 - smoothstep(0.25, 0.85, max(max(c.r, c.g), c.b))));
+        }
         // the bars are bars: nothing grades them, nothing lights them, nothing shows through them
         if (bar > 0.0 && (vUv.y < bar || vUv.y > 1.0 - bar)) c = vec3(0.0);
         gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0); }`,
@@ -471,6 +484,24 @@ async function main() {
     const T = f / FPS, sh = shotAt(f), t = T - sh.start;
     ov.clearRect(0, 0, 1920, 1080);
     if (sh.type === 'card' && !sh.set) { OV.typingCard(ov, sh.segs, T, { size: sh.size }); return { shot: sh.id }; }
+    // the head boxes of everything standing in this shot, in overlay space, so a card over the picture can clear them
+    const headBoxes = () => {
+      const S0 = sets[sh.set]; if (!S0) return [];
+      const cards = S0.figures && S0.figures.length ? S0.figures : Object.values(S0.cards || {});
+      const out = [];
+      for (const c of cards) {
+        if (!c || !c.group || !c.group.visible) continue;
+        try {
+          const p = new THREE.Vector3(); c.group.getWorldPosition(p); p.y += (c.headY ?? 1.0);
+          const n = p.clone().project(camera);
+          if (n.z > 1) continue;
+          const r = Math.max(24, c.headPixels(camera, 1080) * 1.6);
+          const x = (n.x * 0.5 + 0.5) * 1920, y = (-n.y * 0.5 + 0.5) * 1080;
+          out.push([x - r, y - r * 1.25, x + r, y + r * 1.1]);
+        } catch (e) { /* a card without a head box cannot be avoided */ }
+      }
+      return out;
+    };
     if (sh.type === 'chapter') { OV.chapterCard(ov, sh.text, sh.size); return { shot: sh.id }; }
     const S = sets[sh.set];
     placeCamera(sh, t, f);
@@ -540,6 +571,8 @@ async function main() {
     const SG = { ...descDefaults, ...(setDesc.grade || {}), ...(sh.grade || {}) };
     const lb = sh.letterbox ?? LB;
     grade.uniforms.bar.value = lb; setOvTransform(lb);
+    grade.uniforms.grain.value = P.grain === false ? 0 : (SG.grain ?? P.grain ?? 0.05);
+    grade.uniforms.gtime.value = f * 0.37;
     // a shot that declares night or a dark interior is graded for it: no lift, no black floor, a closer vignette and a
     // harder S. Everything else keeps the band, and framegate still fails an undeclared dark frame.
     grade.uniforms.warm.value = SG.warm ?? G.warm;
@@ -554,7 +587,7 @@ async function main() {
     // ---- overlay
     if (sh.type === 'card') {
       ov.save(); ov.fillStyle = 'rgba(6,8,12,0.34)'; ov.fillRect(0, 0, W, H); ov.restore();
-      OV.typingCard(ov, sh.segs, T, { size: sh.size, backdrop: false });
+      OV.typingCard(ov, sh.segs, T, { size: sh.size, backdrop: false, avoid: headBoxes() });
       return { shot: sh.id };
     }
     if (sh.tag) {

@@ -73,7 +73,25 @@ export function typingCard(g, segs, T, o = {}) {
   while (size > 60 && lines.some((l) => brushTextWidth(l, size) > maxW)) { size -= 6; lines = wrap(size); }
   let shown = 0, acc = 0;
   for (const [txt, t0, t1] of segs) { if (T < t0) break; const u = clamp((T - t0) / Math.max(0.05, t1 - t0)); shown = acc + Math.ceil(u * txt.length); acc += txt.length; if (u < 1) break; }
-  const lh = size * 1.30, y0 = H * 0.47 - (lines.length - 1) * lh / 2 + size * 0.3;
+  const lh = size * 1.30;
+  const maxW2 = Math.max(...lines.map((l) => brushTextWidth(l, size)));
+  const boxAt = (yy) => [W / 2 - maxW2 / 2, yy - size * 0.95, W / 2 + maxW2 / 2, yy + (lines.length - 1) * lh + size * 0.35];
+  const hits = (b, a) => b[0] < a[2] && b[2] > a[0] && b[1] < a[3] && b[3] > a[1];
+  // A CARD NEVER SITS ON A FACE. The reference either clears the subject or goes to a black card with nothing behind
+  // it; it never runs lettering across a head. The description cannot break this: the text moves, or it refuses.
+  let y0 = H * 0.47 - (lines.length - 1) * lh / 2 + size * 0.3;
+  const avoid = (o.avoid || []).filter(Boolean);
+  if (avoid.length && avoid.some((a) => hits(boxAt(y0), a))) {
+    const steps = [-0.16, 0.16, -0.28, 0.28, -0.40, 0.40];
+    const found = steps.map((d) => y0 + H * d).find((yy) => !avoid.some((a) => hits(boxAt(yy), a)));
+    if (found === undefined) {
+      const b = boxAt(y0);
+      throw new Error(`card text cannot clear a face: the text box ${b.map((v) => Math.round(v)).join(',')} ` +
+        `intersects a figure's head box and no position inside the frame clears it. Move the figure, shorten the ` +
+        `line, or put the card on its own black bed.`);
+    }
+    y0 = found;
+  }
   const fill = o.fill || '#f6f6f4';
   let used = 0;
   lines.forEach((ln, i) => {
@@ -86,9 +104,10 @@ export function typingCard(g, segs, T, o = {}) {
   });
 }
 export function chapterCard(g, text, size = 136) {
+  // lettered in the brush alphabet like every other word in the film: a chapter card is a card, not a font sample
   g.fillStyle = '#000000'; g.fillRect(0, 0, W, H);
-  g.font = `${size}px ${HAND}`; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-  g.fillStyle = '#f6f6f4'; g.fillText(text, W / 2, H * 0.5 + size * 0.3);
+  const w = brushTextWidth(text, size);
+  brushWord(g, text, W / 2 - w / 2, H * 0.5 + size * 0.35, size, '#f6f6f4', { seed: 23, weight: 0.16 });
 }
 // rolling counter that shakes while it climbs (counters roll as the number is said)
 export function counter(g, label, value, x, y, o = {}) {

@@ -242,6 +242,29 @@ and `pull` are the same move with opposite signs and both are eased.
 Speed as a field: `"step": 1` in `project.json` animates every frame, `2` animates on twos and `3` on threes. The
 camera stays smooth and the figures and atmosphere step, which is how hand-drawn film moves.
 
+## Cards, and the rule they cannot break
+
+A card never sits on a face. The engine projects every figure's head box into the frame and the card's text box must
+clear all of them: the text is moved up or down inside the frame to the first position that clears, and if no position
+clears it the card refuses:
+
+    card text cannot clear a face: the text box 222,354,1698,661 intersects a figure's head box and no position inside
+    the frame clears it. Move the figure, shorten the line, or put the card on its own black bed.
+
+A card with no set behind it is a black card and has nothing to avoid. `projects/letterbox-card` shows a card clearing
+a figure, and the same project with a low camera shows the refusal.
+
+## The lens (film path)
+
+    "dof": { "focus": 4.4, "aperture": 0.006, "maxblur": 0.01 }   per shot, or { "target": ["alice"] } to focus on a figure
+    "bloom": [0.32, 0.4, 0.88]                                      project.json, strength / radius / threshold, or false
+    "grain": 0.05                                                   project.json, or false; per shot with grade.grain
+
+`dof.focus` is the distance in metres from the camera to the subject, `aperture` the lens opening (0.002 subtle,
+0.02 very strong) and `maxblur` the clamp on the blur radius. `dof.target` names cast members and the engine focuses
+on the middle of them. Bloom is on by default in the film path so a practical glows without washing out the lit
+faces; `"bloom": false` turns it off. Grain is a fine moving noise that only bites in the mids and shadows.
+
 ## Cards
 
 A typing card is lettered with the brush alphabet, not a font, laid out by measuring the ink width of each word and
