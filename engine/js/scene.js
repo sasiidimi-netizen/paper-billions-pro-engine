@@ -267,6 +267,8 @@ function buildFigure(f, C, camera, opt) {
     if (D.legs) def.legs = { ...(def.legs || { top: 1300, foot: 1488, shoe: '#2a2220' }), color: '#' + C(D.legs, 'figure legs').toString(16).padStart(6, '0') };
   }
   const card = new Card((g, D, S) => drawPerson(g, D, S), def, { worldH: f.h || 1.65 });
+  // a figure's contact pool only exists if the set asked for pools at all ("shadow": {"on": true})
+  if (opt.contact === true) card.shadow.visible = true;
   // the card's own quad must not show: the drawn figure is a cut-out, so the pixels around it are discarded rather
   // than shaded, and the quad never draws a face of its own
   card.mat.transparent = false; card.mat.alphaTest = 0.5; card.mat.alphaToCoverage = false; card.mat.depthWrite = true;
@@ -494,6 +496,16 @@ export function buildScene(desc, opt = {}) {
   const meta = { boxes: 0, lights: 0, palette_roles: new Set() };
   const count = (c) => { meta.boxes++; return c; };
 
+  // ---- CONTACT POOLS ARE OFF UNLESS THE SET ASKS FOR THEM, under the same flag as the cast shadows.
+  // A pool is a plane with a radial-gradient texture whose centre is 0.85 black and tone-mapped off, so the grade never
+  // touches it: it stays black while the room around it goes dark. It is centred on the object and 1.7x its footprint,
+  // so the part that shows past the object in perspective is a hard dark band along the bottom and right of every paper
+  // and card on a desk, plus a soft pool spreading over the surface underneath. The reference has neither: nothing on
+  // its desks carries a shadow, and the only shading on the desk is one painted crescent on its front face. So the
+  // crescent is how an object gets depth here, and a pool is something a set asks for by name.
+  const SH = desc.shadow || {};
+  const CONTACT = SH.on === true && SH.contact !== false;
+
   // ---- ground: how far it runs, in metres, and what it is made of
   const gr = desc.ground || {};
   // a large face may declare a surface: fine grain plus an optional two-tone wash (see surfaceTex)
@@ -565,7 +577,7 @@ export function buildScene(desc, opt = {}) {
     // light" and can fall out of frame, the pool answers "what is this standing on". Flat things (a mat, a floor tile)
     // are skipped, and an item can opt out with "contact": false.
     // an item placed by from/to (a beam) or by its own points (a shape) has no at[], and a contact pool needs a place
-    const onFloor = Array.isArray(it.at) && (it.at[1] ?? 0) <= 0.02 && (it.h ?? 0) > 0.15 && it.contact !== false;
+    const onFloor = CONTACT && Array.isArray(it.at) && (it.at[1] ?? 0) <= 0.02 && (it.h ?? 0) > 0.15 && it.contact !== false;
     if (onFloor) {
       const fx = Math.max(it.w ?? (it.r ?? 0.2) * 2, it.d ?? (it.r ?? 0.2) * 2);
       scene.add(contactShadow(fx * 1.7, (it.d ?? (it.r ?? 0.2) * 2) * 1.7,
@@ -607,7 +619,6 @@ export function buildScene(desc, opt = {}) {
   // anything onto a floor or a wall. A cast shadow is also the single clearest "this is a 3D render" tell in a frame
   // that is otherwise drawn flat, because a shadow is a fact about light travelling through space and a drawn picture
   // does not have that. So the default is none, and a set that wants one says "shadow": {"on": true} and means it.
-  const SH = desc.shadow || {};
   if (SH.on === true) {
     key.castShadow = true;
     const ms = SH.mapSize ?? 2048;
@@ -637,7 +648,7 @@ export function buildScene(desc, opt = {}) {
   const figures = [];
   const figureByName = {};
   (desc.figures || []).forEach((f, i) => {
-    const card = buildFigure(f, C, camera, opt);
+    const card = buildFigure(f, C, camera, { ...opt, contact: CONTACT });
     const name = f.id || ('fig' + i);
     card.figName = name; card.spec = f;
     scene.add(card.group); figures.push(card); figureByName[name] = card;

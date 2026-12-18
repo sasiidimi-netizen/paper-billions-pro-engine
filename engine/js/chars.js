@@ -852,6 +852,10 @@ export class Card {
     const gr = sg.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, 'rgba(0,0,0,0.6)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); sg.fillStyle = gr; sg.fillRect(0, 0, 128, 128);
     this.shadow = new THREE.Mesh(new THREE.PlaneGeometry(worldW * 0.75, worldW * 0.22), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false, toneMapped: false }));
     this.shadow.rotation.x = -Math.PI / 2; this.shadow.position.y = 0.004;
+    // OFF unless the set asks for a contact pool. A figure's feet need to answer "what is this standing on", and this
+    // mesh was that answer - but it is a black ellipse under every card, ungraded, and the reference stands its figures
+    // on the floor with a line and nothing else. The ground line and the ink do that job; a pool is opt-in.
+    this.shadow.visible = false;
     this.group.add(this.shadow);
     this.key = null;
     this.headY = def && def.headY ? worldH * (footY - def.headY) / ch : worldH * 0.55;
