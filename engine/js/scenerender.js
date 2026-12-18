@@ -45,14 +45,16 @@ async function main() {
   composer.addPass(new RenderPass(scene, camera));
   const ink = new InkPass(scene, camera, W, H);
   ink.uniforms.inkFar.value = desc.ink_far ?? 20;
-  ink.uniforms.width.value = desc.ink_width ?? 1.5;
-  ink.uniforms.strength.value = desc.ink_strength ?? 0.92;
-  composer.addPass(ink);
+  // one weight in output pixels, 3-4 px at a 300 px figure the way the reference draws it, scaled with the frame
+  ink.uniforms.width.value = desc.ink_width ?? Math.max(2.5, Math.round(4.2 * (H / 720) * 10) / 10);
+  ink.uniforms.strength.value = desc.ink_strength ?? 1.0;
   // the still carries the same lens as the film: bloom so a practical glows the way it will in the film, and grain so
   // an approved still is the picture the film actually delivers. Without this the film read four points lighter than
   // the still it was approved from.
   const BL = desc.bloom === false ? null : (desc.bloom || [0.32, 0.4, 0.88]);
   if (BL) composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), BL[0], BL[1], BL[2]));
+  // THE INK PASS RUNS LAST, AFTER THE BLOOM: composited under it, a lit shape's own glow washed its outline away.
+  composer.addPass(ink);
   composer.addPass(new OutputPass());
   // A shot may declare that it is night, or a dark interior, and then it is graded for darkness instead of being
   // lifted into the band: lift and flrMin go to zero, the vignette closes in, the S-curve gets harder. The band in

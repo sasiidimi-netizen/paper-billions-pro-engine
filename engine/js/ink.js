@@ -14,10 +14,13 @@ const INK_FRAG = `uniform sampler2D tColor, tNormal, tDepth; uniform vec2 res; u
     float d0 = lin(vUv);
     if (d0 > far * 0.95) { gl_FragColor = col; return; }
     vec2 px = 1.0 / res;
-    // brush: width breathes along the screen; slight wobble of the sampling point
-    float b = vn(vUv * vec2(7.0, 4.0) + seed) * 0.65 + vn(vUv * vec2(23.0, 17.0) + seed * 1.7) * 0.35;
-    float w = width * (0.55 + 0.95 * b) * clamp(pow(2.6 / d0, 0.3), 0.7, 1.55);
-    vec2 uv = vUv + (vec2(vn(vUv * 90.0 + seed), vn(vUv * 90.0 + seed + 7.3)) - 0.5) * px * 1.4;
+    // THE LINE IS A LINE, AT ONE WEIGHT, AT EVERY DISTANCE. This used to breathe with a noise field (0.55x to 1.5x),
+    // wobble the sampling point by up to 1.4 px, and thin with depth, so one boundary was 0.8 px here and 2.2 px there
+    // and gone in the far half of the room. The reference draws one weight on every boundary - body against wall, arm
+    // against body, desk edge, lamp - and it does not thin with distance. Measured on their frames: 3-4 px at a 300 px
+    // figure. So the width is constant and it is set in output pixels by the caller.
+    float w = width;
+    vec2 uv = vUv;
     float w0 = 1.0 / lin(uv); vec3 n0 = nrm(uv);
     float e = 0.0;
     for (int i = 0; i < 4; i++) {
@@ -28,8 +31,10 @@ const INK_FRAG = `uniform sampler2D tColor, tNormal, tDepth; uniform vec2 res; u
       float nd = max(1.0 - dot(n0, nrm(uv + o)), 1.0 - dot(n0, nrm(uv - o)));
       e = max(e, smoothstep(0.22, 0.5, nd));
     }
-    e *= strength * (1.0 - smoothstep(inkFar * 0.55, inkFar, d0));
-    gl_FragColor = vec4(mix(col.rgb, vec3(0.071, 0.063, 0.078), e), col.a);
+    // no distance fade: ink is ink whether the boundary is a metre or eight metres away. inkFar is kept as a uniform so
+    // a description that still passes it does not break, but it no longer decides whether a line is drawn.
+    e = clamp(e * strength, 0.0, 1.0);
+    gl_FragColor = vec4(mix(col.rgb, vec3(0.006, 0.005, 0.008), e), col.a);
   }`;
 
 export class InkPass extends Pass {
@@ -43,7 +48,7 @@ export class InkPass extends Pass {
                 [THREE.DoubleSide]: new THREE.MeshNormalMaterial({ side: THREE.DoubleSide }) };
     this.uniforms = { tColor: { value: null }, tNormal: { value: this.rt.texture }, tDepth: { value: this.rt.depthTexture },
       res: { value: new THREE.Vector2(W, H) }, near: { value: 0.05 }, far: { value: 300 }, width: { value: 1.5 },
-      inkFar: { value: 20 }, seed: { value: 0 }, strength: { value: 0.92 } };
+      inkFar: { value: 20 }, seed: { value: 0 }, strength: { value: 1.0 } };
     this.quad = new FullScreenQuad(new THREE.ShaderMaterial({ uniforms: this.uniforms,
       vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
       fragmentShader: INK_FRAG }));
