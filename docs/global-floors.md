@@ -114,12 +114,36 @@ The recommendation, which is a writing change and not an engine one:
 2. **A long register** - either a sixty-word sentence, or a beat that is deliberately one image held while the narration
    runs.
 
+## The floor that never fires (FACE_FLOOR)
+
+`liftFace` lifts a colour whose brightest channel is under 0.45 until it reaches the floor. It has exactly two call sites:
+`scene.js:223`, a sign board's hex, and `toon.js:67`, which runs only when `box()` is handed a RAW COLOUR:
+
+    typeof material === 'object' && material.isMaterial ? material : mat(liftFace(material), o)
+
+Every item in `scene.js` hands `box()` a material - `mat(C(it.tone, ...))` - and there are eleven such call sites. So the
+floor is bypassed for every set item in the engine, and the objects it was written to protect (a dark chair, a dark slab)
+never see it. Its one live path is a sign board whose tone is already above the threshold.
+
+Measured with the ink pass disabled so it could not confound the result: FACE_FLOOR 0.45 against 0 differs in **0.0% of
+pixels** on both the desk fixture and the sign fixture. It is inert.
+
+**Recommendation: delete `liftFace` and its two call sites when this project resumes, with a before-and-after frame.**
+Not before. A dead path that reads like a live rule will be mistaken for one by the next person, which is the reason to
+remove it - and the reason to do it deliberately rather than in passing.
+
 ## The response test
 
 A measurement of a surface must be paired with a response test: render once with that surface's own tone changed, and
 require the region to move. Every check in this repo that measures luminance in a rectangle assumes the rectangle contains
 the thing its name says - the black budget, the ground coverage, the torso fill, the line counter and every wall number
 all do. None of them can tell a surface from a clear colour.
+
+THE SECOND FAILURE MODE IS THE SAME MISTAKE ONE LAYER OUT: changing a thing, seeing the frame move, and attributing the
+movement to the change you just made rather than to the one you made earlier. FACE_FLOOR was reported as moving 43% of a
+frame; it was the wall fix, because the comparison frame predated it. The measurement was true, plausible, and attached to
+the wrong cause. Any before-and-after must state which commit the "before" frame came from, and any change should be
+rendered against a frame from the same commit with only that one change applied.
 
 This is not hypothetical. Flat elevation made every wall in every set invisible, because a wall is a rotated box whose
 room-facing face is its side. The frames looked correct: the practical's bloom fell across the background clear colour and
