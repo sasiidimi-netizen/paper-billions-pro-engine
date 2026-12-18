@@ -3,7 +3,7 @@
 // main.js draws the rest), canvas textures, glow sprites.
 import * as THREE from 'three';
 
-export const INK = 0x121014;
+export const INK = 0x050406;   // same black the card draws its own lines with: 0x121014 measured 4.6/255 after the grade
 export const inkMat = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide });
 // the cel ramp: shadow tone, a narrow mid band, lit tone (nearest filtering = hard terminators)
 const ramp = (() => { // the shadow band carries the object's colour, not just its silhouette: at 92 a shadowed face rendered as a hole

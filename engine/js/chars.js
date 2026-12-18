@@ -13,7 +13,9 @@
 import * as THREE from 'three';
 import { brushify } from './brush.js';
 
-const INK = '#141014';
+// the drawn line, in the card's own texture: #141014 measured 4.6/255 once the grade had run on it, which reads as a
+// dark edge rather than ink. The reference's line is essentially pure black, so this is black with the faintest warm cast.
+const INK = '#050406';
 const hexToRgb = (h) => { h = h.replace('#', ''); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); };
 const rgbToHex = (c) => '#' + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
 export const mix = (a, b, t) => { const A = hexToRgb(a), B = hexToRgb(b); return rgbToHex(A.map((v, i) => v + (B[i] - v) * t)); };
@@ -36,14 +38,19 @@ function litFill(g, path, base, L, box, lw, o = {}) {
   const lit = shade(mix(base, warm, 0.14), 0.0);
   const rimC = shade(mix(base, warm, 0.7), 0.3);
   const shadowC = shade(mix(base, '#3d2f5c', 0.2), -((L.dark ?? 0.26) + 0.1));
-  const rw = r * (o.rimW ?? 0.07) * (0.6 + 0.5 * (L.rim ?? 0.7));
+  // NO RIM LIGHT ON A FIGURE. The style law's 8-12% rim belongs to the set; on a character it draws a lighter band just
+  // inside the outline, which reads as a lit edge wrapping the form. The reference has none: their figures are flat fill
+  // right up to the line, and a rim on top of that fights the flat drawing it is meant to belong to.
+  const rw = 0;
   // how far the lit disc slides off the form: at 1 the shadow is a crescent, at ~2.5 the form splits into a lit half
   // and a half that falls away. The reference's close shots split the face, they do not rim it.
   const so = r * (o.shadow ?? 0.36) * (L.split ?? 1);
   const big = [x0 - 40, y0 - 40, x1 - x0 + 80, y1 - y0 + 80];
   g.save(); path(); g.clip();
-  g.fillStyle = rimC; g.fillRect(...big);
-  g.save(); g.translate(-ux * rw, -uy * rw); path(); g.restore(); g.clip();
+  if (rw > 0.25) {
+    g.fillStyle = rimC; g.fillRect(...big);
+    g.save(); g.translate(-ux * rw, -uy * rw); path(); g.restore(); g.clip();
+  }
   g.fillStyle = shadowC; g.fillRect(...big);
   g.save(); g.filter = `blur(${Math.max(2, Math.round(r * 0.045))}px)`; g.translate(ux * so * 0.9, uy * so * 0.9); path(); g.fillStyle = lit; g.fill(); g.restore();
   const gx = cx + ux * r * 0.75, gy = cy + uy * r * 0.75;

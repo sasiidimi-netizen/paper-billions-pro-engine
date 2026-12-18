@@ -53,76 +53,11 @@ class DOFPass extends BokehPass {
   }
 }
 
-// ---------------------------------------------------------------- screen-space BRUSH INK on the sets
-// A normal + depth pre-pass, then every depth break (silhouettes, overlaps) and crease (normal change) gets a black line.
-// The line's width varies along the screen like a loaded brush (low-frequency noise), wobbles slightly (sample jitter),
-// is heavier on near objects and fades out into the fog, so walls, desks, racks and props read as drawn, like the cast.
-// Character cards are drawn as flat camera-facing normals (their own brush lines do the work); sprites, transparent meshes,
-// inverted-hull outlines and anything tagged userData.noInk are left out.
-const INK_FRAG = `uniform sampler2D tColor, tNormal, tDepth; uniform vec2 res; uniform float near, far, width, inkFar, seed, strength; varying vec2 vUv;
-  float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-  float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(h21(i), h21(i+vec2(1,0)), f.x), mix(h21(i+vec2(0,1)), h21(i+vec2(1,1)), f.x), f.y); }
-  float lin(vec2 uv){ float z = texture2D(tDepth, uv).x * 2.0 - 1.0; return (2.0 * near * far) / (far + near - z * (far - near)); }
-  vec3 nrm(vec2 uv){ return texture2D(tNormal, uv).xyz * 2.0 - 1.0; }
-  void main(){
-    vec4 col = texture2D(tColor, vUv);
-    float d0 = lin(vUv);
-    if (d0 > far * 0.95) { gl_FragColor = col; return; }
-    vec2 px = 1.0 / res;
-    // THE LINE IS A LINE, AT ONE WEIGHT, AT EVERY DISTANCE. This used to breathe with a noise field (0.55x to 1.5x),
-    // wobble the sampling point by up to 1.4 px, and thin with depth, so one boundary was 0.8 px here and 2.2 px there
-    // and gone in the far half of the room. The reference draws one weight on every boundary - body against wall, arm
-    // against body, desk edge, lamp - and it does not thin with distance. Measured on their frames: 3-4 px at a 300 px
-    // figure. So the width is constant and it is set in output pixels by the caller.
-    float w = width;
-    vec2 uv = vUv;
-    float w0 = 1.0 / lin(uv); vec3 n0 = nrm(uv);
-    float e = 0.0;
-    for (int i = 0; i < 4; i++) {
-      vec2 o = (i == 0 ? vec2(1, 0) : i == 1 ? vec2(0, 1) : i == 2 ? vec2(0.707, 0.707) : vec2(0.707, -0.707)) * px * w;
-      float wa = 1.0 / lin(uv + o), wb = 1.0 / lin(uv - o);
-      float dd = abs(wa + wb - 2.0 * w0) / w0;                  // 2nd difference of 1/z: zero on any flat plane
-      e = max(e, smoothstep(0.006, 0.03, dd));
-      float nd = max(1.0 - dot(n0, nrm(uv + o)), 1.0 - dot(n0, nrm(uv - o)));
-      e = max(e, smoothstep(0.22, 0.5, nd));
-    }
-    // no distance fade: ink is ink whether the boundary is a metre or eight metres away. inkFar is kept as a uniform so
-    // a description that still passes it does not break, but it no longer decides whether a line is drawn.
-    e = clamp(e * strength, 0.0, 1.0);
-    gl_FragColor = vec4(mix(col.rgb, vec3(0.006, 0.005, 0.008), e), col.a);
-  }`;
-class InkPass extends Pass {
-  constructor(scene, camera) {
-    super();
-    this.scene = scene; this.camera = camera;
-    this.rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType }); this.rt.depthTexture = new THREE.DepthTexture(W, H); this.rt.depthTexture.type = THREE.UnsignedIntType;
-    this.nm = { [THREE.FrontSide]: new THREE.MeshNormalMaterial({ side: THREE.FrontSide }), [THREE.BackSide]: new THREE.MeshNormalMaterial({ side: THREE.BackSide }), [THREE.DoubleSide]: new THREE.MeshNormalMaterial({ side: THREE.DoubleSide }) };
-    this.uniforms = { tColor: { value: null }, tNormal: { value: this.rt.texture }, tDepth: { value: this.rt.depthTexture }, res: { value: new THREE.Vector2(W, H) }, near: { value: 0.05 }, far: { value: 300 }, width: { value: 1.5 }, inkFar: { value: 20 }, seed: { value: 0 }, strength: { value: 1.0 } };
-    this.quad = new FullScreenQuad(new THREE.ShaderMaterial({ uniforms: this.uniforms, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }', fragmentShader: INK_FRAG }));
-  }
-  render(renderer, writeBuffer, readBuffer) {
-    const swaps = [], hidden = [];
-    this.scene.traverse((o) => {
-      if (!o.visible) return;
-      if (o.isSprite || o.userData.hull || o.userData.noInk || (o.isMesh && o.material.transparent && !o.material.alphaTest)) { hidden.push(o); return; }
-      if (!o.isMesh) return;
-      let m = this.nm[o.material.side ?? THREE.FrontSide];
-      if (o.material.alphaTest > 0) m = o.userData.inkMat || (o.userData.inkMat = new THREE.ShaderMaterial({ uniforms: { map: { value: o.material.map } }, side: THREE.DoubleSide,
-        vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-        fragmentShader: 'uniform sampler2D map; varying vec2 vUv; void main(){ if (texture2D(map, vUv).a < 0.5) discard; gl_FragColor = vec4(0.5, 0.5, 1.0, 1.0); }' }));
-      swaps.push([o, o.material]); o.material = m;
-    });
-    for (const o of hidden) o.visible = false;
-    const fog = this.scene.fog, bg = this.scene.background; this.scene.fog = null; this.scene.background = null;
-    try {
-      const oc = new THREE.Color(); renderer.getClearColor(oc); const oa = renderer.getClearAlpha();
-      renderer.setClearColor(0x8080ff, 1); renderer.setRenderTarget(this.rt); renderer.clear(); renderer.render(this.scene, this.camera);
-      renderer.setClearColor(oc, oa);
-    } finally { for (const [o, m] of swaps) o.material = m; for (const o of hidden) o.visible = true; this.scene.fog = fog; this.scene.background = bg; }
-    this.uniforms.tColor.value = readBuffer.texture; this.uniforms.near.value = this.camera.near; this.uniforms.far.value = this.camera.far;
-    renderer.setRenderTarget(this.renderToScreen ? null : writeBuffer); this.quad.render(renderer);
-  }
-}
+// The ink pass lives in one place now: ./ink.js. It used to be defined here as well, a second copy of the same shader
+// with its own defaults, and the two drifted - this one kept the old breathing width and the grey ink long after the
+// shared pass was fixed. Two copies of one rule is the failure that produced the mouths lookup bug; tools/inklinecheck.py
+// --duplicates fails if a second definition ever comes back.
+import { InkPass } from './ink.js';
 // how far the ink reaches into each set (metres; it fades out between 55% and 100% of this) and its width in pixels.
 // A set's config can override them: "ink": { "far": 12, "width": 1.8 }, or "ink": false for no set ink.
 const INK_FAR = { city: 140, floor: 17, server: 11, rack: 3.2, desk: 6, den: 9, court: 12,
@@ -389,7 +324,7 @@ async function main() {
   // like the end of a shading ramp rather than a drawn edge, and why a frame with a blown practical had no black in it
   // at all. The pass builds its own normal/depth target from the scene, so its position in the chain does not change
   // what it measures - only whether the line survives to the output.
-  const ink = new InkPass(first.scene, camera);
+  const ink = new InkPass(first.scene, camera, W, H);
   ink.uniforms.width.value = P.ink_width ?? Math.max(2.5, Math.round(4.2 * (H / 720) * 10) / 10);
   // THE LENS. Depth of field is real now: a bokeh pass that respects the cut-out alpha of the figure cards, so a
   // background softens without the figures turning into soft rectangles. It is off unless a shot asks for it with
@@ -402,7 +337,6 @@ async function main() {
   const BL = P.bloom === false ? null : (P.bloom || [0.32, 0.4, 0.88]);
   const bloom = BL ? new UnrealBloomPass(new THREE.Vector2(W, H), BL[0], BL[1], BL[2]) : null;
   if (bloom) composer.addPass(bloom);
-  composer.addPass(ink);          // the line is drawn over the bloom, not under it
   composer.addPass(new OutputPass());
   // grade: true blacks, more saturation (more again on close-ups), mid-tone contrast, highlight shoulder, vignette
   // BRIGHTNESS DEFAULTS. The old defaults (lift 0, flrMin 0, vig 0.38) are what produced a 0.15 mean luma with 42% of
@@ -440,7 +374,7 @@ async function main() {
         if (bar > 0.0 && (vUv.y < bar || vUv.y > 1.0 - bar)) c = vec3(0.0);
         gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0); }`,
   });
-  composer.addPass(grade);
+
   const whip = new ShaderPass({
     uniforms: { tDiffuse: { value: null }, amt: { value: 0 } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
@@ -450,6 +384,12 @@ async function main() {
         gl_FragColor = vec4(s / 32.0, 1.0); }`,
   });
   composer.addPass(whip);
+  // THE INK IS THE LAST PASS IN THE CHAIN, AFTER EVERY ADDITIVE ONE. Bloom is additive (it adds a blurred bright field
+  // over the whole frame), the grade is additive (lift adds a constant to every pixel, grain adds noise, the flrMin floor
+  // scales blacks up), and both used to sit above the line: a lifted shot had a hard floor of 27-33/255 and the ink lay
+  // flat on that floor, so no ink colour could ever be darker than the lift. A shot declared night has lift 0, which is
+  // why the same engine drew black ink in one frame and none in another. Ink goes on last, so nothing adds light over it.
+  composer.addPass(ink);
 
   const mouthOf = (who, f) => { const v = VIS[who]; if (!v) return null; const i = f - v.f0; return i >= 0 && i < v.shapes.length ? v.shapes[i] : null; };
   const speaking = (who, T) => V.lines.some((l) => l.speaker === who && T >= l.start && T <= l.end);

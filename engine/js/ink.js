@@ -33,7 +33,10 @@ const INK_FRAG = `uniform sampler2D tColor, tNormal, tDepth; uniform vec2 res; u
     }
     // no distance fade: ink is ink whether the boundary is a metre or eight metres away. inkFar is kept as a uniform so
     // a description that still passes it does not break, but it no longer decides whether a line is drawn.
-    e = clamp(e * strength, 0.0, 1.0);
+    // THE LINE IS BINARY. A smoothstep left the edge of every stroke at partial coverage, so the darkest pixel in a
+    // stroke was 0.98 of the way to ink and the measured line came out at 4.6/255 instead of the reference's 0.9-1.1:
+    // the last 2% of a bright fill is 4 points of white. Inside the stroke it is now exactly the ink colour.
+    e = step(0.45, e) * strength;
     gl_FragColor = vec4(mix(col.rgb, vec3(0.006, 0.005, 0.008), e), col.a);
   }`;
 

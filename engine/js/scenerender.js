@@ -53,8 +53,6 @@ async function main() {
   // the still it was approved from.
   const BL = desc.bloom === false ? null : (desc.bloom || [0.32, 0.4, 0.88]);
   if (BL) composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), BL[0], BL[1], BL[2]));
-  // THE INK PASS RUNS LAST, AFTER THE BLOOM: composited under it, a lit shape's own glow washed its outline away.
-  composer.addPass(ink);
   composer.addPass(new OutputPass());
   // A shot may declare that it is night, or a dark interior, and then it is graded for darkness instead of being
   // lifted into the band: lift and flrMin go to zero, the vignette closes in, the S-curve gets harder. The band in
@@ -95,6 +93,9 @@ async function main() {
         gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0); }`,
   });
   composer.addPass(grade);
+  // THE INK PASS RUNS LAST, AFTER THE BLOOM AND AFTER THE GRADE: composited under the bloom a lit shape's own glow washed
+  // its outline away, and composited under the grade the grain and the toe lifted the line back to a dark grey.
+  composer.addPass(ink);
 
   function renderStill() {
     composer.render();
