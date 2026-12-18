@@ -213,12 +213,15 @@ function buildSign(it, C, fonts) {
   const fit = OV.fitBrushText(it.text ?? '', asked, 1024, {
     field: `a sign board ${it.w}x${it.h} m (${1024}x${ch} px face)`,
   });
-  const ct = canvasTex(1024, ch, (c, cw, chh) => {
+  // `cut` is how many letters of the board's own word are painted: the reveal is a window over lettering that is
+  // already drawn at its own size and position, so nothing reflows and nothing is measured twice.
+  const paint = (c, cw, chh, cut = null) => {
     c.fillStyle = boardHex; c.fillRect(0, 0, cw, chh);
     // hand lettering, not a font: the same brush alphabet the film's titles use, so the board is part of the drawing
     const size = fit.size;
     const wpx = OV.brushTextWidth(it.text ?? '', size);
-    OV.brushWord(c, it.text, (cw - wpx) / 2, chh * 0.78, size, inkHex, { shadow: false });
+    const letters = [...String(it.text ?? '')];
+    const shown = cut === null ? letters.join('') : letters.slice(0, cut).join('');
     if (it.underline !== false) {
       const y = chh * 0.90, pad = size * 0.10;
       c.save(); c.strokeStyle = inkHex; c.lineCap = 'round';
@@ -229,7 +232,14 @@ function buildSign(it, C, fonts) {
       }
       c.restore();
     }
-  });
+  };
+  const ct = canvasTex(1024, ch, (c, cw, chh) => paint(c, cw, chh));
+  // the reveal the write action drives: u of 0 is a blank board, 1 is the finished word
+  g.userData.reveal = (u) => {
+    const n = [...String(it.text ?? '')].length;
+    const cut = Math.round(Math.max(0, Math.min(1, u)) * n);
+    ct.draw((c, cw, chh) => paint(c, cw, chh, cut));
+  };
   const face = new THREE.Mesh(new THREE.PlaneGeometry(it.w * 0.96, it.h * 0.9), basic(0xffffff, { map: ct.tex }));
   face.position.set(0, it.h / 2, it.t / 2 + 0.004);
   g.add(face);
@@ -272,7 +282,10 @@ function buildFigure(f, C, camera, opt) {
   // ---- POSE. The rig has always had arms (elbow + hand + a hand kind + a prop) but a description could not reach
   // them, so every figure came out armless. `pose.arms` is now a documented field with a default, and the default is
   // arms down: a person with no arms is a diagram, not a person.
-  const PO = f.pose || {};
+  // TOP-LEVEL IS ACCEPTED, because a description that writes "arms": "down" at the figure's top level meant it and used
+  // to be ignored in silence. `pose` wins where both are given.
+  const PO = { arms: f.arms, hand: f.hand, prop: f.prop, sit: f.sit, front: f.armsFront, ...(f.pose || {}) };
+  for (const k of Object.keys(PO)) if (PO[k] === undefined) delete PO[k];
   const B = def.body, cx = 512, legTop = (def.legs && def.legs.top) || 1300, legFoot = (def.legs && def.legs.foot) || 1488;
   // sitting: the hips go to the seat height, which in card pixels is seat metres against the figure's world height.
   // The legs then run from the hip forward and down to the floor, so the shin's length follows the seat rather than
@@ -298,9 +311,11 @@ function buildFigure(f, C, camera, opt) {
         return { armL: null, armR: { e: [shR[0] + B.w * 0.2, shY - 70], h: [shR[0] + B.w * 0.1, shY - 190], hand: handKind } };
       case 'none':
         return { armL: null, armR: null };
-      default:        // 'down'
-        return { armL: { e: [shL[0] - B.w * 0.22, midY], h: [cx - B.w * 0.50, legTop + 40 + sitD], hand: handKind },
-                 armR: { e: [shR[0] + B.w * 0.22, midY], h: [cx + B.w * 0.50, legTop + 40 + sitD], hand: handKind } };
+      default:        // 'down': the hand hangs CLEAR of the hip. At B.w * 0.50 the hand sits exactly on the body outline
+                      // and the whole arm reads as a stripe of body colour, which is how a figure with arms came out
+                      // looking armless. The elbow steps out and the hand sits outside the silhouette.
+        return { armL: { e: [shL[0] - B.w * 0.26, midY + 10], h: [cx - B.w * 0.64, legTop + 30 + sitD], hand: handKind },
+                 armR: { e: [shR[0] + B.w * 0.26, midY + 10], h: [cx + B.w * 0.64, legTop + 30 + sitD], hand: handKind } };
     }
   };
   const A = armsFor(PO.arms || 'down');
@@ -366,7 +381,9 @@ function buildPage(it, C, ctx = {}) {
   const ph = Math.max(64, Math.round(px * it.h / it.w));
   const paperHex = '#' + tone.toString(16).padStart(6, '0');
   const inkHex = (role) => '#' + C(role || 'ink:0', 'page ink').toString(16).padStart(6, '0');
-  const ct = canvasTex(px, ph, (c, cw, ch) => {
+  // `cut` is the per-entry letter budget for the page's own print: the same reveal as the board, applied to every
+  // piece of lettering on the sheet, each one at the size and position it already has.
+  const paint = (c, cw, ch, cut = null) => {
     c.fillStyle = paperHex; c.fillRect(0, 0, cw, ch);
     const X = (f) => f * cw, Y = (f) => f * ch;
     // a picture block
@@ -390,15 +407,22 @@ function buildPage(it, C, ctx = {}) {
       }
     }
     // hand lettering: a masthead, a caption, a figure
-    for (const T of it.text || []) {
+    (it.text || []).forEach((T, k) => {
       const size = (T.size ?? 0.08) * ch;
       const wpx = OV.brushTextWidth(T.text, size);
       const x0 = T.align === 'center' ? X(T.x) - wpx / 2 : T.align === 'right' ? X(T.x) - wpx : X(T.x);
       // T.y is the TOP of the lettering, not its baseline: the brush glyphs overshoot their advance, so a baseline
       // placed at the top edge clips the masthead.
-      OV.brushWord(c, T.text, x0, Math.max(size * 0.92, Y(T.y) + size * 0.92), size, inkHex(T.tone || 'ink:0'), { shadow: false, weight: T.weight ?? 0.16 });
-    }
-  });
+      const letters = [...String(T.text ?? '')];
+      const shown = cut === null ? letters.join('') : letters.slice(0, cut[k] ?? 0).join('');
+      if (shown) OV.brushWord(c, shown, x0, Math.max(size * 0.92, Y(T.y) + size * 0.92), size, inkHex(T.tone || 'ink:0'), { shadow: false, weight: T.weight ?? 0.16 });
+    });
+  };
+  const ct = canvasTex(px, ph, (c, cw, ch) => paint(c, cw, ch));
+  g.userData.reveal = (u) => {
+    const cut = (it.text || []).map((T) => Math.round(Math.max(0, Math.min(1, u)) * [...String(T.text ?? '')].length));
+    ct.draw((c, cw, ch) => paint(c, cw, ch, cut));
+  };
   const face = new THREE.Mesh(new THREE.PlaneGeometry(it.w, it.h), basic(0xffffff, { map: ct.tex }));
   face.position.set(0, it.h / 2, t / 2 + 0.002);
   g.add(face);
@@ -493,6 +517,9 @@ export function buildScene(desc, opt = {}) {
     scene.add(m);
   }
   // ---- furniture and props, each one a declared size at a declared place
+  // A NAMED ITEM is how an action finds an object without coordinates: `object: "board"` resolves to the board the set
+  // declared as name "board", so the author writes what the thing is and the engine puts the hand on it.
+  const namedItems = {};
   for (const it of desc.items || []) {
     let g = buildItemGeom(it, C, { rand, fonts: opt.fonts });
     // a box item stands ON its at[] point; a cylinder or cone also declares its height, so its base sits there and it
@@ -507,6 +534,7 @@ export function buildScene(desc, opt = {}) {
       if (it.face) g.rotation.y = it.face;
     }
     scene.add(g); count(g);
+    if (it.name) namedItems[it.name] = { g, it };
     // a form standing on the floor gets a soft contact pool at its foot: the key light's shadow answers "where is the
     // light" and can fall out of frame, the pool answers "what is this standing on". Flat things (a mat, a floor tile)
     // are skipped, and an item can opt out with "contact": false.
@@ -589,6 +617,29 @@ export function buildScene(desc, opt = {}) {
   // the shot rather than snapped at the start, and it is authored in the same card space the rig draws in, so it needs
   // no projection and cannot drift off the body. `at` is where the object is: [x, y] in card pixels.
   const lerp2 = (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
+  // WHERE AN OBJECT IS, IN THE CARD SPACE THE RIG DRAWS IN. A hand is placed in card pixels, so an action that names an
+  // object instead of coordinates needs the object's world position brought through the figure's own card. Without this
+  // every action that omits `at` - which is every action in the rewritten film - reaches for a made-up point near the
+  // body and the hand closes on nothing.
+  const cardPx = (card, wp) => {
+    card.group.updateMatrixWorld(true);
+    const v = card.mesh.worldToLocal(new THREE.Vector3(wp[0], wp[1], wp[2]));
+    const par = card.mesh.geometry.parameters, worldH = par.height, worldW = par.width;
+    const off = worldH * (1500 / 1536 - 0.5);
+    // A HAND CANNOT LEAVE THE CARD. The rig draws arms on the figure's own 1024-wide canvas, so anything further than
+    // about half a card width from the figure's centre is out of reach and the arm would end at the canvas edge. The
+    // point is clamped to the card so the arm always ends inside the drawing; an object beyond that is staged too far
+    // away for a hand to touch, which is a framing problem, not a rig problem.
+    const x = Math.max(60, Math.min(964, (v.x / worldW + 0.5) * 1024));
+    const y = Math.max(240, Math.min(1440, 1536 * (1 - ((v.y - off) / worldH + 0.5))));
+    return [x, y];
+  };
+  // the point on a named item a hand should go to: its own top face, not its origin
+  const itemAnchor = (name) => {
+    const N = namedItems[name]; if (!N) return null;
+    const p = new THREE.Vector3(); N.g.getWorldPosition(p);
+    return [p.x, p.y + (N.it.h ?? 0) * 0.55, p.z];
+  };
   // ---- ACTIONS. A figure that only stands is a tableau. An action is a named thing done WITH AN OBJECT, spread across
   // a span of the shot rather than snapped at the start, authored in the same card space the rig draws in so it cannot
   // drift off the body. The published shape (docs/actions.md) is a list on the figure:
@@ -638,7 +689,10 @@ export function buildScene(desc, opt = {}) {
       // mark as it grows, so the action and the mark are the same motion.
       const w = (a.sheetW ?? 430), h = (a.sheetH ?? 290);
       const c = a.at || [cx + B.w * 0.55, waist - 60];
-      out.sheet = { x: c[0], y: c[1], w, h, u, mark: a.mark || 'line', text: a.text, rot: a.rot || 0 };
+      // mark:"text" writes on the OBJECT'S OWN lettering, so there is no sheet in hand: the hand carries the brush and
+      // the word appears on the board or the page the object already is.
+      const onObject = a.mark === 'text';
+      if (!onObject) out.sheet = { x: c[0], y: c[1], w, h, u, mark: a.mark || 'line', text: a.text, rot: a.rot || 0 };
       const tipX = c[0] - w * 0.36 + clamp01(u) * w * 0.72;
       const tipY = c[1] - h * 0.10 + h * 0.16 + Math.sin(clamp01(u) * 9) * h * 0.05;
       // the writing forearm rises from under the sheet: an elbow placed halfway up the chest puts the whole arm across
@@ -648,7 +702,7 @@ export function buildScene(desc, opt = {}) {
       out.armR = { e: [c[0] + w * 0.60, c[1] + h * 0.42], h: [tipX, tipY - 14], hand: 'grip' };
       // the other hand holds the page up by its near edge, its elbow outside the page on the other side
       out.armL = { e: [c[0] - w * 0.60, c[1] + h * 0.42], h: [c[0] - w * 0.52, c[1] + h * 0.26], hand: 'grip' };
-      out.prop = a.object === 'board' ? null : (obj === 'sheet' ? 'brush' : obj);
+      out.prop = onObject ? 'brush' : (obj === 'sheet' ? 'brush' : obj);
       out.tilt = 0.07; out.browRaise = 0.15;
     }
     return out;
@@ -713,7 +767,22 @@ export function buildScene(desc, opt = {}) {
         // rig uses. Passing the bare width made every action's elbow come out NaN, which drew an arm with no upper
         // half - the hand and the mug were on the canvas and invisible behind the body.
         const geo = { cx: 512, B: { w: card.baseState.bodyW || 430 }, shY: card.baseState.shY || 900, waist: card.baseState.waist || 1150, legTop: card.baseState.legTop || 1300 };
-        const act = actionFor(spec, hit.a, hit.u, geo);
+        // an action may name an object instead of a place; the hand then goes to where that object actually is
+        let spec2 = hit.a;
+        if (!Array.isArray(hit.a.at) && hit.a.object) {
+          const anchor = itemAnchor(hit.a.object);
+          if (anchor) spec2 = { ...hit.a, at: cardPx(card, anchor) };
+          else if (hit.a.mark === 'text' || hit.a.object) {
+            // a named object that is not in the set is a description error, not something to guess at
+            if (!card.spec._warnedObjects) card.spec._warnedObjects = new Set();
+            if (!card.spec._warnedObjects.has(hit.a.object)) {
+              card.spec._warnedObjects.add(hit.a.object);
+              console.warn(`[actions] figure ${card.figName} acts on "${hit.a.object}", which this set does not declare as a named item; the hand falls back to the body. Name the item in the set or give the action an "at".`);
+            }
+          }
+        }
+
+        const act = actionFor(spec, spec2, hit.u, geo);
         if (act) {
           // the prop belongs ON THE ARM, because that is where the rig reads it: fullArm() looks at A.prop to decide
           // whether to draw the held object under the fingers. A prop parked on the state instead was accepted by every
@@ -732,6 +801,18 @@ export function buildScene(desc, opt = {}) {
           st.walk = hit.u * 4 * Math.PI;
         }
       } else { delete st.sheet; }
+      // mark:"text" is a state of the OBJECT, not of the action being live: before its span the object's lettering is
+      // blank, during the span it appears letter by letter, after it the object keeps its word. Driving it only while
+      // the action was live left the board already written before the figure reached it.
+      for (const a of actionsOf(spec)) {
+        if (a.mark !== 'text' || !a.object) continue;
+        const N = namedItems[a.object];
+        if (!N || !N.g.userData.reveal) continue;
+        const s0 = a.start ?? 0, s1 = a.end ?? s0;
+        const uu = clamp01((t - s0) / Math.max(0.001, s1 - s0));
+
+        N.g.userData.reveal(uu);
+      }
       // LIP SYNC: the mouth follows the word track the film already has, per frame, with the jaw under it
       // THE LINE THAT IS LIVE, NOT THE SPEAKER. visemes.json is keyed by line id, because one figure can speak eight
       // lines in a film and a speaker-keyed track lip-syncs one of them and leaves the other seven flat. The speaker key
