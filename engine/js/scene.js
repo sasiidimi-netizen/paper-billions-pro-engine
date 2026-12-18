@@ -557,7 +557,13 @@ export function buildScene(desc, opt = {}) {
     const dx = x1 - x0, dz = z1 - z0, len = Math.hypot(dx, dz), rot = Math.atan2(dx, dz);
     const g = new THREE.Group();
     const wallMat = w.surface ? surfaceMat(C(w.tone, 'wall'), w.surface) : mat(C(w.tone, 'wall'));
-    g.add(box(w.thick || 0.2, w.h, len, wallMat, [0, 0, 0], { center: true, outline: 0.01 }));
+    // A WALL IS THE ONE BOX THAT MUST KEEP ITS SIDES. It is rotated so its long axis runs along the wall's direction, which
+    // means the face looking into the room is the box's SIDE, not its front - and flat elevation draws only the front and
+    // the top. Without this the wall is built, placed, and never seen: measured on the wall fixture, changing every wall's
+    // tone from a grey to a saturated green moved 0.0% of the frame after flat elevation and 72.7% before it, and the dark
+    // field behind everything turned out to be the background clear colour. A wall is also the one box whose thickness
+    // carries nothing, so a full box here costs nothing that flat elevation was protecting.
+    g.add(box(w.thick || 0.2, w.h, len, wallMat, [0, 0, 0], { center: true, outline: 0.01, sides: true }));
     // a skirting: the line where the wall meets the floor is what makes it a room rather than a card
     g.add(box((w.thick || 0.2) + 0.03, 0.14, len, mat(C(w.skirt_tone || 'skirting:3', 'skirting')), [0, 0, 0], { center: true, outline: 0.006 }));
     g.position.set((x0 + x1) / 2, (gr.y || 0) + w.h / 2, (z0 + z1) / 2);
