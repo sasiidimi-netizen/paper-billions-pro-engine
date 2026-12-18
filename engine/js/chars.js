@@ -109,6 +109,37 @@ function strokeLine(g, pts, lw, color = INK) {
   else for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
   g.lineWidth = lw; g.strokeStyle = color; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke();
 }
+// A limb goes through its joint. strokeLine's three-point form draws a quadratic curve pulled toward the middle point,
+// which rounds a bend away until the limb reads as a straight rod - that is what an elbow looked like before this.
+function strokePoly(g, pts, lw, color = INK) {
+  g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
+  g.lineWidth = lw; g.strokeStyle = color; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke();
+}
+// A limb that actually narrows. The brush's own taper only softens the two ends of a stroke, so a long limb drawn in one
+// stroke keeps its width from shoulder to wrist however the taper is set - which is why the arm read as a pole. This
+// walks the limb and strokes it in short steps whose width follows it.
+function polyAt(pts, t) {
+  const segs = []; let total = 0;
+  for (let i = 1; i < pts.length; i++) { const L = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segs.push({ a: pts[i - 1], b: pts[i], L, s: total }); total += L; }
+  const d = Math.max(0, Math.min(1, t)) * total;
+  for (const s of segs) {
+    if (d <= s.s + s.L || s === segs[segs.length - 1]) {
+      const u = s.L ? Math.min(1, (d - s.s) / s.L) : 0;
+      return [s.a[0] + (s.b[0] - s.a[0]) * u, s.a[1] + (s.b[1] - s.a[1]) * u];
+    }
+  }
+  return pts[pts.length - 1];
+}
+function taperPoly(g, pts, w0, w1, color = INK, steps = 9) {
+  g.taper = [0, 0];
+  for (let i = 0; i < steps; i++) {
+    const a = polyAt(pts, i / steps), b = polyAt(pts, (i + 1) / steps);
+    g.lineWidth = Math.max(0.6, w0 + (w1 - w0) * ((i + 0.5) / steps));
+    g.strokeStyle = color; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+  }
+}
 // hands: stroke fingers. open = 4 fanned; point = 1 + thumb; fist = dot; flat = 4 parallel fingers laid along `dir` (on a head/chest);
 // grip = 3 curled fingers + thumb wrapping something held at the hand point
 function hand(g, e, h, lw, kind = 'open', dir = null, col = INK) {
@@ -582,14 +613,25 @@ export function drawPerson(g, D, S) {
     if (!A) return;
     // an arm is a form, not a line: an ink stroke a hair wider than the sleeve, then the sleeve colour over it, so the
     // limb reads at a wide framing instead of looking like a dark stripe painted on the body
+    // A LIMB IS A TAPER, NOT A ROD. Three things make an arm read as drawn rather than extruded: it narrows from
+    // shoulder to wrist, it bends at the elbow instead of running straight through it, and the sleeve is a value of
+    // its own so the upper arm does not merge into the coat behind it. The widths below are chosen so the forearm
+    // starts exactly where the sleeve ends - a step at the elbow is the other way a limb reads as two sticks.
     const aw = lw * (S.armW ?? D.armW ?? 2.3);
-    g.taper = [0.0, 0.42];
-    strokeLine(g, [sh, A.e, A.h], aw + lw * 0.55);
-    // THE SLEEVE HAS ITS OWN VALUE. Stroked in the coat colour the limb was readable only by its outline, so an arm in
-    // front of a coat read as a stripe painted on it. The upper arm is a shade step off the coat and the forearm below
-    // the elbow is bare skin, so a limb reads against the body it belongs to and against anything it crosses.
-    strokeLine(g, [sh, A.e], Math.max(lw * 0.5, aw - lw * 0.35), shade(B.color || '#888', -0.16));
-    strokeLine(g, [A.e, A.h], Math.max(lw * 0.42, aw - lw * 0.6), D.skin || '#e8b98f');
+    const sleeveW = Math.max(lw * 0.5, aw - lw * 0.15);
+    const elbowW = sleeveW * 0.80;                     // the sleeve narrows toward the elbow
+    const wristW = Math.max(lw * 0.46, aw * 0.64);     // and the forearm continues narrowing to the wrist
+    taperPoly(g, [sh, A.e, A.h], aw + lw * 0.55, aw * 0.62);          // the ink form, narrowing through the bend
+    taperPoly(g, [sh, A.e], sleeveW, elbowW, shade(B.color || '#888', -0.26));
+    // the cuff: where the sleeve stops is a line, not a colour change that fades
+    const cuf = Math.atan2(A.h[1] - A.e[1], A.h[0] - A.e[0]) + Math.PI / 2;
+    g.taper = [0, 0];
+    strokeLine(g, [[A.e[0] - Math.cos(cuf) * elbowW * 0.52, A.e[1] - Math.sin(cuf) * elbowW * 0.52],
+                   [A.e[0] + Math.cos(cuf) * elbowW * 0.52, A.e[1] + Math.sin(cuf) * elbowW * 0.52]], lw * 0.30);
+    // the forearm starts a hair inside the sleeve end: its round cap at the elbow otherwise bulges past the cuff and the
+    // joint reads as a knuckle
+    const f0 = [A.e[0] + (A.h[0] - A.e[0]) * 0.05, A.e[1] + (A.h[1] - A.e[1]) * 0.05];
+    taperPoly(g, [f0, A.h], elbowW * 0.90, wristW, D.skin || '#e8b98f');
     if (A.prop) {
       // a held object turns in the hand: an action can rotate it (turning a toy over to look at it)
       const pr = A.propRot || 0;
