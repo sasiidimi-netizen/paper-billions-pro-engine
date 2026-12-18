@@ -734,8 +734,10 @@ export function buildScene(desc, opt = {}) {
       // the elbow sits between the shoulder and the hand, below the page: an elbow outside the hand folds the arm into
       // a U that reads as a sleeve, not as a forearm reaching up to write
       out.armR = { e: elbowFor(shR, [tipX, tipY - 14], 0.18), h: [tipX, tipY - 14], hand: 'grip' };
-      // the other hand holds the page up by its near edge, its elbow outside the page on the other side
-      out.armL = { e: elbowFor(shL, [c[0] - w * 0.52, c[1] + h * 0.26], 0.18), h: [c[0] - w * 0.52, c[1] + h * 0.26], hand: 'grip' };
+      // the other hand holds the page up by its near edge - but only when there is a page. Writing on an object's own
+      // lettering has no sheet to hold, and posing the second hand at the board's near edge made the arm cross the
+      // figure's own chest as one straight diagonal. It stays in the resting pose, which has its own bend.
+      if (!onObject) out.armL = { e: elbowFor(shL, [c[0] - w * 0.52, c[1] + h * 0.26], 0.18), h: [c[0] - w * 0.52, c[1] + h * 0.26], hand: 'grip' };
       out.prop = onObject ? 'brush' : (obj === 'sheet' ? 'brush' : obj);
       out.tilt = 0.07; out.browRaise = 0.15;
     }
