@@ -127,6 +127,8 @@ const INK_W = { city: 1.4 };
 async function main() {
   const get = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(`cannot load ${u} (${r.status})`); return r.json(); };
   const [TL, P, CAST, V, VIS] = await Promise.all([get('/tl.json'), get('/project.json'), get('/cast.json'), get('/voice.json'), get('/visemes.json')]);
+  // the voice track's lines as a list (TL.lines is keyed by line id)
+  const LINES = Object.values(TL.lines || {});
   for (const f of ['80px Hand', '80px Lucky']) await document.fonts.load(f);
 
   const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
@@ -515,7 +517,9 @@ async function main() {
     // and the animation steps, which is how hand-drawn film moves; 1 is every frame.
     const stepN = Math.max(1, Math.round(P.step || 1));
     const tAnim = stepN > 1 ? Math.floor((t * (P.fps || 24)) / stepN) * stepN / (P.fps || 24) : t;
-    S.update({ T, t: tAnim, frame: f, visemes: VIS, shot: sh, cue: sh.cue || {}, camera });
+    // the line whose words are being said in this frame; the mouth is looked up by it
+    const liveLine = LINES.find((L) => T >= L.start - 0.02 && T <= L.end + 0.02);
+    S.update({ T, t: tAnim, frame: f, visemes: VIS, line: liveLine ? liveLine.id : null, shot: sh, cue: sh.cue || {}, camera });
     const tq = Math.floor(T * 15) / 15;
     for (const [name, c] of Object.entries(S.cards)) {
       c.face(camera);
@@ -719,6 +723,32 @@ async function main() {
     });
     return { frame: f, shot: sh.id, set: sh.set || null, figures, signs };
   };
+  // A FLAT MOUTH MUST BE AN ERROR, NOT A DEFAULT. A figure with talks:true and no viseme track for the line that is
+  // live in its shot draws a closed mouth in every frame, which is indistinguishable in a render log from a figure
+  // that is not speaking. This walks every shot before the first frame is drawn and refuses the project instead.
+  {
+    const bad = [];
+    const ids = (VIS && Object.keys(VIS)) || [];
+    for (const sh of TL.shots) {
+      if (!sh.set || !sh.cam) continue;
+      const figs = (P.sets?.[sh.set]?.desc?.figures) || [];
+      const live = LINES.filter((L) => L.end > sh.start && L.start < sh.end);
+      for (const f of figs) {
+        if (!f.talks) continue;
+        const mine = live.filter((L) => !L.speaker || L.speaker === f.id);
+        if (!mine.length) {
+          bad.push(`shot ${sh.id} (${sh.start.toFixed(2)}-${sh.end.toFixed(2)}s): figure "${f.id}" has talks:true but no line of the voice track falls inside the shot`
+            + ` (lines: ${LINES.map((L) => `${L.id || '?'} ${L.start.toFixed(2)}-${L.end.toFixed(2)}`).join(', ') || 'none'})`);
+          continue;
+        }
+        for (const L of mine) if (!(VIS?.[L.id] || VIS?.[f.id])) {
+          bad.push(`shot ${sh.id}: figure "${f.id}" speaks over line "${L.id}" but visemes.json has no track for that line`
+            + ` (visemes.json has: ${ids.join(', ') || 'nothing'})`);
+        }
+      }
+    }
+    if (bad.length) throw new Error('lip sync would be silent:\n  ' + bad.join('\n  '));
+  }
   window.renderFrame = renderFrame;
   window.__total = TL.total;
   window.__shots = TL.shots.map((s) => ({ id: s.id, start: s.start, end: s.end, f0: s.f0, f1: s.f1, type: s.type || 'pic', set: s.set || null, move: s.move || null }));

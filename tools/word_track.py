@@ -3,7 +3,10 @@
 
 Speak one line with edge-tts, keep its real word boundaries, and write the two files the engine reads:
   out/timeline/voice.json   lines with start/end and per-word, per-character times
-  out/timeline/visemes.json {speaker: {f0, shapes}} - one mouth shape per frame
+  out/timeline/visemes.json {lineId: {speaker, f0, shapes}} - one mouth shape per frame, keyed by LINE
+
+  Keyed by line, not by speaker: a film has many lines and one speaker can say eight of them. A speaker-keyed file
+  lip-syncs exactly one line and leaves the rest flat, which looks identical to a figure that is not speaking.
 
 The mouth shapes come from the spelling rules in tools/visemes.py, so a vowel opens the mouth and a closure (m/b/p)
 closes it, and a gap between words closes it too. No aligner is needed because edge-tts reports where every word starts.
@@ -66,6 +69,7 @@ def main():
     ap.add_argument("project")
     ap.add_argument("--text", required=True)
     ap.add_argument("--speaker", default="dot")
+    ap.add_argument("--line", default="L1", help="line id this track belongs to (the engine looks visemes up by line)")
     ap.add_argument("--voice", default="en-US-AndrewNeural")
     ap.add_argument("--start", type=float, default=0.6, help="when the line starts in the shot, seconds")
     ap.add_argument("--fps", type=int, default=24)
@@ -83,7 +87,7 @@ def main():
         chars += [{"c": c, "start": s, "end": e} for c, s, e in ct]
         shapes += shapes_for(ct)
     end = a.start + max(w["t"] + w["d"] for w in words)
-    line = {"speaker": a.speaker, "text": a.text, "start": a.start, "end": round(end, 4),
+    line = {"id": a.line, "speaker": a.speaker, "text": a.text, "start": a.start, "end": round(end, 4),
             "words": [{"w": w["w"], "start": round(a.start + w["t"], 4), "end": round(a.start + w["t"] + w["d"], 4)} for w in words],
             "chars": chars}
     json.dump({"lines": [line]}, open(os.path.join(a.project, "out", "timeline", "voice.json"), "w"), indent=1)
@@ -96,10 +100,10 @@ def main():
             i = f - f0
             if 0 <= i < len(seq):
                 seq[i] = shape
-    json.dump({a.speaker: {"f0": f0, "shapes": seq}}, open(os.path.join(a.project, "out", "timeline", "visemes.json"), "w"), indent=1)
+    json.dump({a.line: {"speaker": a.speaker, "f0": f0, "shapes": seq}}, open(os.path.join(a.project, "out", "timeline", "visemes.json"), "w"), indent=1)
     counts = {}
     for s in seq: counts[s] = counts.get(s, 0) + 1
-    print(f"line {a.start:.2f}-{end:.2f}s, {len(words)} words, {len(seq)} frames of mouth from {f0}, shapes {counts}")
+    print(f"line {a.line} ({a.speaker}) {a.start:.2f}-{end:.2f}s, {len(words)} words, {len(seq)} frames of mouth from {f0}, shapes {counts}")
 
 
 if __name__ == "__main__":

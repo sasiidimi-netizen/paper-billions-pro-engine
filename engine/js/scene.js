@@ -700,7 +700,7 @@ export function buildScene(desc, opt = {}) {
     }
   }
   let lastT = 0;
-  const update = ({ t = 0, frame = 0, visemes = null } = {}) => {
+  const update = ({ t = 0, frame = 0, visemes = null, line = null } = {}) => {
     const dt = Math.max(0, t - lastT); lastT = t;
     for (const card of figures) {
       if (!card.motion && !card.baseState) continue;
@@ -733,8 +733,12 @@ export function buildScene(desc, opt = {}) {
         }
       } else { delete st.sheet; }
       // LIP SYNC: the mouth follows the word track the film already has, per frame, with the jaw under it
-      if (spec.talks && visemes && visemes[card.figName]) {
-        const v = visemes[card.figName];
+      // THE LINE THAT IS LIVE, NOT THE SPEAKER. visemes.json is keyed by line id, because one figure can speak eight
+      // lines in a film and a speaker-keyed track lip-syncs one of them and leaves the other seven flat. The speaker key
+      // is still read as a fallback so a project made before this change keeps its mouth.
+      const vTrack = visemes && (visemes[line] || visemes[card.figName]);
+      if (spec.talks && vTrack) {
+        const v = vTrack;
         const i = frame - (v.f0 || 0);
         const shape = i >= 0 && i < v.shapes.length ? v.shapes[i] : 'X';
         st.mouth = shape;
