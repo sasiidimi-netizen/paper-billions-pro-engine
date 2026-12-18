@@ -82,16 +82,34 @@ const out = await page.evaluate(({ NOTURN }) => {
     for (let y = y0; y < y1; y++) for (let x = INNER[0]; x < INNER[1]; x++) { const i = (y * a.w + x) * 4; const k = Math.max(0, 0.45 - luma(a.data, i)); w += k; s += k * x; }
     return w > 0 ? s / w : null;
   };
+  // THE OUTLINE. A turn is carried by the silhouette, so the gate measures the silhouette: the drawn region inside the
+  // head band, above the shoulders, as a mask. Two turns in opposite directions must differ across that mask by a
+  // measurable amount, because a head that only has its features nudged inside an unchanged skull is not turning.
+  const HB = [Math.round(hy - r * 1.10), Math.round(hy + r * 0.45)];
+  const mask = (a) => { const m = new Uint8Array(a.w * (HB[1] - HB[0])); let n = 0;
+    for (let y = HB[0]; y < HB[1]; y++) for (let x = 0; x < a.w; x++) { const i = (y * a.w + x) * 4; if (a.data[i + 3] > 8) { m[(y - HB[0]) * a.w + x] = 1; n++; } }
+    return { m, n }; };
+  const symDiff = (A, B) => { let d = 0; for (let i = 0; i < A.m.length; i++) if (A.m[i] !== B.m[i]) d++; return d; };
   const at = (turn) => window.draw(design, { ...base, headTurn: NOTURN ? 0 : turn });
   const zero = at(0);
-  const rows = [20, -20, 35].map((turn) => {
+  const mZero = mask(zero);
+  const rows = [25, -25, 35].map((turn) => {
     const img = at(turn);
     const c0 = inkX(zero, EY[0], EY[1]), c1 = inkX(img, EY[0], EY[1]);
+    const mi = mask(img);
+    const sd = symDiff(mZero, mi);
     return { turn, inner: INNER, shift: (c1 === null || c0 === null) ? null : (c1 - c0), shiftPct: (c1 === null || c0 === null) ? null : (c1 - c0) / r * 100,
-      eyeBandDiff: bandDiff(zero, img, EY[0], EY[1]), shoulderDiff: bandDiff(zero, img, SH[0], SH[1]), headR: r };
+      eyeBandDiff: bandDiff(zero, img, EY[0], EY[1]), shoulderDiff: bandDiff(zero, img, SH[0], SH[1]),
+      headR: r, maskArea: mi.n, maskDiffVsZero: sd, maskDiffPct: sd / (2 * r) / (2 * r) * 100,
+      bandHeightPct: sd / (2 * r) / (2 * r) * 100 };
   });
-  return { headR: r, eyeBand: EY, shoulderBand: SH, rows };
+  // the two extremes, opposite each other: this is the comparison that has to read as two different heads
+  const plus = mask(at(25)), minus = mask(at(-25));
+  const acrossDiff = symDiff(plus, minus);
+  return { headR: r, eyeBand: EY, shoulderBand: SH, headBand: HB, rows,
+    across: { diff: acrossDiff, headWidth: 2 * r, avgBandPx: acrossDiff / (2 * r), pctOfWidth: acrossDiff / (2 * r) / (2 * r) * 100 } };
 }, { NOTURN });
+const ACROSS_MIN_PCT = 8.0;   // the two extremes must differ across the head by at least this share of the head's width
 
 // What counts as a turn: the features' centre of mass has to move by at least this share of the head radius, and the
 // direction has to follow the sign of the field. The shoulder band has to be untouched - a head turn that moves the
@@ -102,19 +120,25 @@ const rows = out.rows.map((m) => {
   const moved = m.shiftPct !== null && Math.abs(m.shiftPct) >= MIN_SHIFT_PCT;
   const rightWay = m.shiftPct !== null && Math.sign(m.shiftPct) === Math.sign(m.turn);
   const bodyStill = m.shoulderDiff === 0;
-  const ok = moved && rightWay && bodyStill;
+  const outlineMoved = m.maskDiffPct >= 1.0;   // per-turn: the outline itself changed, not just the face inside it
+  const ok = moved && rightWay && bodyStill && outlineMoved;
   if (!ok) failed = true;
-  return { ...m, moved, rightWay, bodyStill, ok };
+  return { ...m, moved, rightWay, bodyStill, outlineMoved, ok };
 });
-if (ASJSON) console.log(JSON.stringify({ noTurn: NOTURN, headR: out.headR, rows }, null, 1));
+// the headline test: +25 against -25. A head turn whose two extremes share an outline does not read as a turn, however
+// far the features slid inside it.
+const acrossOk = out.across.pctOfWidth >= ACROSS_MIN_PCT;
+if (!acrossOk) failed = true;
+if (ASJSON) console.log(JSON.stringify({ noTurn: NOTURN, headR: out.headR, across: out.across, rows }, null, 1));
 else {
   console.log(`headturncheck: the head turns, the shoulders do not${NOTURN ? '  [--no-turn: the field wired to nothing]' : ''}`);
   console.log(`  head radius ${out.headR} px, eye band y ${out.eyeBand[0]}-${out.eyeBand[1]}, shoulder band y ${out.shoulderBand[0]}-${out.shoulderBand[1]}`);
   for (const m of rows) {
-    const s = m.shiftPct === null ? 'no ink' : `${m.shiftPct >= 0 ? '+' : ''}${m.shiftPct.toFixed(1)}% of head radius`;
-    console.log(`  turn ${String(m.turn).padStart(4)} deg -> features moved ${s.padEnd(22)} ${m.moved ? 'yes' : 'NO '}${m.rightWay ? '' : ' (wrong way)'}  shoulders changed ${m.shoulderDiff.toFixed(4)} ${m.bodyStill ? 'no ' : 'YES'}`);
+    const sh = m.shiftPct === null ? 'no ink' : `${m.shiftPct >= 0 ? '+' : ''}${m.shiftPct.toFixed(1)}% of head radius`;
+    console.log(`  turn ${String(m.turn).padStart(4)} deg -> features ${sh.padEnd(20)} ${m.moved ? 'yes' : 'NO '}${m.rightWay ? '' : ' (wrong way)'}  outline changed ${m.maskDiffPct.toFixed(1)}% of head area ${m.outlineMoved ? 'yes' : 'NO '}  shoulders ${m.shoulderDiff.toFixed(4)} ${m.bodyStill ? 'still' : 'MOVED'}`);
   }
-  console.log('  a turn needs the features to move at least ' + MIN_SHIFT_PCT + '% of the head radius, the right way, with the shoulder band untouched');
+  console.log(`  +25 against -25: the two head outlines differ across ${out.across.avgBandPx.toFixed(1)} px of an average row, ${out.across.pctOfWidth.toFixed(1)}% of the head width (needs ${ACROSS_MIN_PCT}%) ${acrossOk ? 'yes' : 'NO'}`);
+  console.log('  a turn needs the features to move at least ' + MIN_SHIFT_PCT + '% of the head radius the right way, the outline to change, the two extremes to differ across the head width, and the shoulder band untouched');
   console.log((failed ? 'FAIL' : 'PASS') + ' the head turns inside the card and the shoulders stay front');
 }
 await browser.close(); srv.close();

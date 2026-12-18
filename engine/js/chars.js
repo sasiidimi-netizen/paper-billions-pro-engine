@@ -70,6 +70,28 @@ function headPath(g, cx, cy, r, jaw) {
     g.closePath();
   };
 }
+// A head that is turning. In cel animation the turn is carried by the outline, not by the features: the far side of
+// the skull comes in, the near jaw comes forward and the chin travels toward the turn. `turn` is the sine of the turn
+// angle, positive toward the figure's left (the camera's right). At turn 0 this is exactly headPath with the same jaw,
+// so a figure that does not turn is drawn by the same curve it was drawn by before.
+function headPathTurn(g, cx, cy, r, jaw, turn) {
+  const jw = 1 - 0.20 * jaw;
+  const t = Math.max(-1, Math.min(1, turn)), a = Math.abs(t);
+  const near = 1 + a * 0.12;          // the near side holds its width and comes slightly forward
+  const far = 1 - a * 0.58;           // the far cheek comes in: this is the line that makes the turn read
+  const R = t >= 0 ? near : far, L = t >= 0 ? far : near;
+  const chin = t * r * 0.30;          // the chin travels toward the side the head turns to
+  return () => {
+    g.beginPath();
+    g.moveTo(cx + chin * 0.4, cy - r);
+    g.bezierCurveTo(cx + r * 0.56 * R, cy - r, cx + r * R, cy - r * 0.58, cx + r * R, cy - r * 0.02);
+    g.bezierCurveTo(cx + r * jw * R, cy + r * 0.34, cx + r * (jw * 0.96) * R, cy + r * (0.58 + 0.06 * jaw), cx + chin + r * (jw * 0.66) * R, cy + r * (0.88 + 0.08 * jaw));
+    g.bezierCurveTo(cx + chin + r * (jw * 0.36) * R, cy + r * (1.00 + 0.06 * jaw), cx + chin - r * (jw * 0.36) * L, cy + r * (1.00 + 0.06 * jaw), cx + chin - r * (jw * 0.66) * L, cy + r * (0.88 + 0.08 * jaw));
+    g.bezierCurveTo(cx - r * (jw * 0.96) * L, cy + r * (0.58 + 0.06 * jaw), cx - r * jw * L, cy + r * 0.34, cx - r * L, cy - r * 0.02);
+    g.bezierCurveTo(cx - r * L, cy - r * 0.58, cx - r * 0.56 * L, cy - r, cx + chin * 0.4, cy - r);
+    g.closePath();
+  };
+}
 function beanPath(g, cx, top, bot, w, o = {}) {
   const h = bot - top, sh = o.shoulder ?? 0.42;
   return () => {
@@ -627,13 +649,15 @@ export function drawPerson(g, D, S) {
   const turnRad = (S.headTurn || 0) * Math.PI / 180;
   const turnSin = Math.sin(turnRad), turnSquash = Math.max(0.34, Math.cos(turnRad));
   const faceShift = turnSin * r * 0.42;   // the face travels toward the turn side
-  const hairShift = turnSin * r * 0.26;   // the hairline goes with it, but the hair's outline stays on the skull
+  const hairShift = turnSin * r * 0.10;   // the hairline drifts with the turn; travel it further and the near temple opens up
   g.save(); g.translate(hx, hy); g.rotate(S.tilt || 0);
   // D.face.sy stretches the head vertically (a long face) and keeps every feature on the skull: the whole head group
   // scales about the head centre, so hair, eyes and mouth move with it rather than drifting off it
   g.scale(S.headS || 1, (S.headS || 1) * ((D.face && D.face.sy) || 1)); g.translate(-hx, -hy);
   drawHairBack(g, hx, hy, r, D.hair, D.skin);
-  const hp = (D.face && D.face.jaw) ? headPath(g, hx, hy, r, D.face.jaw) : circlePath(g, hx, hy, r);
+  const turning = Math.abs(turnSin) > 0.001;
+  const hp = turning ? headPathTurn(g, hx, hy, r, (D.face && D.face.jaw) || 0, turnSin)
+                     : ((D.face && D.face.jaw) ? headPath(g, hx, hy, r, D.face.jaw) : circlePath(g, hx, hy, r));
   litFill(g, hp, D.skin, L, [hx - r, hy - r, hx + r, hy + r], lw, { rimW: 0.11 });
   if (!D.back) {
     // everything the turn moves: blush, eyes, glasses, mouth, and the marks beside the face. Wrapping the whole block
@@ -650,6 +674,13 @@ export function drawPerson(g, D, S) {
         g.save(); g.globalAlpha = 0.6; strokeLine(g, [[x - r * 0.12, y - r * 0.08], [x - r * 0.05, y - r * 0.15]], r * 0.025, '#ffffff'); g.restore();
       }
       { const gy = -(S.glassesUp || 0) * r * 0.2; strokeLine(g, [[hx - r * 0.06, hy - r * 0.05 + gy], [hx, hy - r * 0.08 + gy], [hx + r * 0.06, hy - r * 0.05 + gy]], r * 0.05, D.glasses); }
+      // the far arm of the spectacles comes into view as the head turns: on the turned side you see the arm running back
+      // from the far lens toward the far ear, and it is one of the lines that carries a turn
+      if (Math.abs(turnSin) > 0.06) {
+        const fs = turnSin > 0 ? -1 : 1, fa = Math.abs(turnSin);
+        const lx = hx + fs * r * (D.eyeX ?? 0.3), ly = hy - r * 0.02 - (S.glassesUp || 0) * r * 0.2;
+        strokeLine(g, [[lx + fs * r * 0.24, ly - r * 0.01], [lx + fs * (r * 0.24 + r * 0.20 * fa), ly - r * 0.14 * fa]], r * 0.045, D.glasses);
+      }
     }
     if (D.moustache) {
       mouth(g, hx, hy + r * 0.54, r, S.mouth, D, S.mouthScale || 1);
@@ -667,9 +698,12 @@ export function drawPerson(g, D, S) {
     for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + (i - 2) * 0.35; strokeLine(g, [[hx + Math.cos(a) * r * 1.2, hy + Math.sin(a) * r * 1.2], [hx + Math.cos(a) * r * (1.38 + S.shock * 0.12), hy + Math.sin(a) * r * (1.38 + S.shock * 0.12)]], lw * 1.1); }
   }
   g.save(); g.translate(hairShift, 0);
+  // the hairline is drawn inside the skull it belongs to: with the far side of the head pulled in, an unclipped fringe
+  // hangs past the cheek and leaves a detached sliver at the temple. The clip is the turned skull itself, a hair larger.
+  if (turning) { const hclip = headPathTurn(g, hx, hy, r * 1.04, (D.face && D.face.jaw) || 0, turnSin); hclip(); g.clip(); }
   drawHairFront(g, hx, hy, r, D.hair, L);
-  if (D.hat && D.hat.style) drawHat(g, hx, hy, r, D.hat, L, lw);
   g.restore();
+  if (D.hat && D.hat.style) drawHat(g, hx, hy, r, D.hat, L, lw);
   if (S.hairUp > 0.05 && D.hair.style === 'bob') { for (const k of [-1, 0, 1]) { const bx = hx + k * r * 0.28, by = hy - r * 1.08; const p = () => { g.beginPath(); g.moveTo(bx - r * 0.07, by + r * 0.08); g.quadraticCurveTo(bx + k * r * 0.12, by - r * 0.3 * S.hairUp, bx + k * r * 0.2 + r * 0.03, by - r * 0.36 * S.hairUp); g.quadraticCurveTo(bx + k * r * 0.05, by - r * 0.12 * S.hairUp, bx + r * 0.07, by + r * 0.08); g.closePath(); }; p(); g.fillStyle = D.hair.color; g.fill(); inkStroke(g, lw * 0.8); } }
   g.restore();
   // front arms (hands on the head, a mug raised to the mouth) go over the head; the right arm always comes last
