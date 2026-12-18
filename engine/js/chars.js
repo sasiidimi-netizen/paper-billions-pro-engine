@@ -563,7 +563,11 @@ export function drawPerson(g, D, S) {
     const aw = lw * (S.armW ?? D.armW ?? 2.3);
     g.taper = [0.0, 0.42];
     strokeLine(g, [sh, A.e, A.h], aw + lw * 0.55);
-    strokeLine(g, [sh, A.e, A.h], Math.max(lw * 0.5, aw - lw * 0.35), B.color || '#888');
+    // THE SLEEVE HAS ITS OWN VALUE. Stroked in the coat colour the limb was readable only by its outline, so an arm in
+    // front of a coat read as a stripe painted on it. The upper arm is a shade step off the coat and the forearm below
+    // the elbow is bare skin, so a limb reads against the body it belongs to and against anything it crosses.
+    strokeLine(g, [sh, A.e], Math.max(lw * 0.5, aw - lw * 0.35), shade(B.color || '#888', -0.16));
+    strokeLine(g, [A.e, A.h], Math.max(lw * 0.42, aw - lw * 0.6), D.skin || '#e8b98f');
     if (A.prop) {
       // a held object turns in the hand: an action can rotate it (turning a toy over to look at it)
       const pr = A.propRot || 0;
