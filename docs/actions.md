@@ -18,8 +18,9 @@ actor at the board's edge, at the end the writing starts from, and the hand trav
 
 **2. Name the object. Do not hand-place it.**
 An action says which object it acts on (`"object": "board"`). The engine measures the distance from the figure to that
-object and, if it is outside the arm's reach, moves the object to the nearest point inside it and writes the decision to
-`out/stage-report.txt`. Read that file after a render: every line is a placement you did not make.
+object's **near edge** - half the object's width closer than its centre - and, if that is outside the arm's reach, moves
+the object until the edge sits inside it, and writes the decision to `out/stage-report.txt`. Read that file after a
+render: every line is a placement you did not make, or an actor standing in front of a surface the camera reads.
 What you must not do is give the object `"fixed": true` to stop it moving. That flag means *the author has placed this
 and means it*; the reach gate then reports the conflict instead of staging, and the project stops with a message naming
 the object, the distance and the reach. If the hand is genuinely meant to miss, give the action an `at`.
@@ -129,7 +130,7 @@ Common fields:
 | `object` | string | `"mug"` | the item it acts on, by the name the set gives it |
 | `at` | `[x, y]` card pixels | resolved from `object` | where the hand goes. Omit it and the engine uses the object's own anchor |
 | `start`, `end` | seconds | 0, 0 | the span. An action with no span does not run |
-| `side` | `L`, `R` | `R` | **accepted but not yet read**: every verb drives the right arm, except `write`, which poses both when it is drawing a sheet. Leaving it in a brief changes nothing; do not rely on it to move an action to the other arm |
+| `side` | `R` | `R` | which arm. Only the right arm is driven by every verb, so `"L"` is refused with a message naming the figure and the verb; omitting it means right |
 | `mark` | `line`, `text` | `line` | `line` draws a stroke on a sheet in hand; `text` writes on the object's own lettering |
 | `text` | string | - | the word, for `mark: "text"` |
 | `sheetW`, `sheetH` | card pixels | 430, 290 | the sheet, for `mark: "line"` |
@@ -147,6 +148,8 @@ because an author should know them before writing the shot, not after the render
 | --- | --- | --- |
 | reach | an action whose object is farther than the arm reaches, and an object the set does not declare | the figure, the object, the distance, the reach, and the two ways out |
 | reach, on a `fixed` object | a fixed object outside reach: a conflict between the author's placement and the arm | the object, the distance, the reach, and the flag |
+| side | an action asking for the left arm | the figure, the verb, and both ways out |
+| actor in front of a surface (warning) | nothing - it is reported, not refused | the figure, the surface, and the share of the readable face behind the figure's body |
 | facing | a numeric facing past 55 degrees off the lens | the angle, the limit, and both ways out (billboard the card, or turn less) |
 | facing | a facing that resolves to nothing | what it looked for, and what the set has |
 | head turn | `headTurn` past 35 degrees | the figure, the value, the key it came from, and the limit |
@@ -163,7 +166,7 @@ practice - the mouth follows the part inside each shot), and the staging of a pr
 
 | file | written when | what it says |
 | --- | --- | --- |
-| `out/stage-report.txt` | an object was staged into reach | the set, the object, the distance before and after, and the verb |
+| `out/stage-report.txt` | an object was staged into reach, or a figure stands in front of a readable surface | the set, the object, the distance before and after, and the verb; or the figure, the surface and the share of the face it covers |
 | `out/facing-report.txt` | a turn was clamped | the figure, the angle asked for, and the limit |
 | `out/shot-motion.json` | every render | the camera half of the motion table |
 | `out/motion-report.txt` | the end of a complete render | per shot: frames, median frame-to-frame change, camera travel as a percentage of the distance to the subject, locked or not |

@@ -171,14 +171,61 @@ async function main() {
         const reach = (f.h || 1.65) * (1024 / 1536) * 0.5;
         const dx = it.at[0] - f.at[0], dz = it.at[2] - f.at[2];
         const d = Math.hypot(dx, dz);
-        if (d <= reach * 0.92) continue;
-        const k = (reach * 0.92) / d;
-        staged.push(`${setName}: "${it.name}" was ${d.toFixed(2)} m from figure "${f.id}" and is now ${(reach * 0.92).toFixed(2)} m, for "${a.do || a.kind}"`);
+        // A WIDE OBJECT IS STAGED BY ITS NEAR EDGE, NOT ITS CENTRE. Measuring to the centre of a two-metre board puts the
+        // board's face inside the actor's own body: the hand reaches the middle of a surface the actor is standing in
+        // front of, and the words are behind him. The surface the hand touches is half the object's width closer than
+        // its centre, so that is the distance the reach is measured against.
+        const halfW = Math.max(0.02, Math.max(it.w || 0, it.d || 0) * 0.5);
+        const dEdge = d - halfW;
+        if (dEdge <= reach * 0.92) continue;
+        const k = (reach * 0.92 + halfW) / d;
+        staged.push(`${setName}: "${it.name}" was ${d.toFixed(2)} m from figure "${f.id}" centre to centre, its near edge ${dEdge.toFixed(2)} m, and is now ${(reach * 0.92 + halfW).toFixed(2)} m centre to centre so the edge sits at ${(reach * 0.92).toFixed(2)} m, for "${a.do || a.kind}"`);
         it.at = [f.at[0] + dx * k, it.at[1], f.at[2] + dz * k];
       }
     }
   }
   if (staged.length) { console.log('[stage] ' + staged.join('; ')); window.__staged = staged; }
+  // SIDE. "R" is the default and says nothing, so it is accepted. "L" is a request for an arm the rig does not drive,
+  // and it used to be accepted and ignored - the exact defect class this engine is built to refuse. Left is an error
+  // that names the figure and the verb.
+  {
+    const bad = [];
+    for (const [setName, S] of Object.entries(P.sets || {})) {
+      for (const f of (S.desc && S.desc.figures) || []) {
+        for (const a of (f.actions || (f.action ? [f.action] : []))) {
+          const side = a && a.side;
+          if (side === undefined || side === null) continue;
+          if (String(side).toUpperCase() === 'R') continue;
+          bad.push(`set "${setName}", figure "${f.id}": action "${a.do || a.kind}" asks for side "${side}"; only the right arm is driven by every verb, so a left-hand action is not implemented. Omit "side" (right is the default), or mirror the figure so its right hand is the hand you need.`);
+        }
+      }
+    }
+    if (bad.length) throw new Error('an action asks for an arm the rig does not drive:\n  ' + bad.join('\n  '));
+  }
+  // AN ACTOR IN FRONT OF A SURFACE THE CAMERA READS. The hand can reach a board and the audience still read nothing,
+  // because the actor is standing on the word. Measured in the horizontal plane: how much of the surface's width is
+  // behind the figure's own body. Reported, not refused - a deliberate foreground figure is a legitimate composition -
+  // but written down, because a half-hidden sign is invisible in a render log.
+  {
+    const blocked = [];
+    for (const [setName, S] of Object.entries(P.sets || {})) {
+      const desc = S.desc || {};
+      const faces = (desc.items || []).filter((i) => i.name && i.text && Array.isArray(i.at) && (i.w || i.d));
+      for (const it of faces) {
+        const halfW = Math.max(it.w || 0, it.d || 0) * 0.5;
+        for (const f of desc.figures || []) {
+          const bodyHalf = (f.h || 1.65) * 0.145;                    // the card's body width in metres, half of it
+          const dx = f.at[0] - it.at[0], dz = f.at[2] - it.at[2];
+          const lateral = Math.abs(dx);
+          const cover = Math.min(1, Math.max(0, (halfW + bodyHalf - lateral) / (2 * halfW)));
+          if (cover > 0.02 && dz > -0.6) {                             // in front of the face, not behind it
+            blocked.push(`${setName}: figure "${f.id}" stands in front of about ${(cover * 100).toFixed(0)}% of the readable face of "${it.name}" - move the figure to the end the writing starts from, so the word is not written behind its own body`);
+          }
+        }
+      }
+    }
+    if (blocked.length) { console.log('[stage] ' + blocked.join('; ')); window.__staged = (window.__staged || []).concat(blocked); }
+  }
   // build the sets in the order the project lists them (order matters for identical renders)
   const sets = {};
   for (const [name, cfg] of Object.entries(P.sets || {})) {
@@ -843,7 +890,10 @@ async function main() {
           const it = named.get(a.object);
           const p = it && it.at;
           if (!Array.isArray(p) || !Array.isArray(f.at)) continue;
-          const d = Math.hypot(p[0] - f.at[0], p[2] - f.at[2]);
+          // measured to the NEAR EDGE, the same way staging measures it: a two-metre board is reachable by its edge at a
+          // distance its centre never satisfies, and a gate that measures the centre refuses what the staging accepts
+          const halfW = Math.max(0.02, Math.max(it.w || 0, it.d || 0) * 0.5);
+          const d = Math.max(0, Math.hypot(p[0] - f.at[0], p[2] - f.at[2]) - halfW);
           const reach = (f.h || 1.65) * (1024 / 1536) * 0.5;
           if (d > reach) bad.push(it.fixed
             ? `set "${setName}", figure "${f.id}": action "${a.do || a.kind}" on "${a.object}" is ${d.toFixed(2)} m away and the arm reaches ${reach.toFixed(2)} m. "${a.object}" is marked "fixed": true, so the engine did not move it - this is a conflict between the place the author fixed and the reach of the figure. Move it, clear the flag so it can be staged, or give the action an "at" if the hand is meant to miss.`
