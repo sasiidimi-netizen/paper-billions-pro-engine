@@ -69,6 +69,12 @@ BLACK_MIN_SHARE = 0.15      # the share of an interior or night picture that mus
                             # 0.362. Our own interior shot with the grade at lift 0: 0.223. The same shot with the
                             # 0.02 lift that shipped in the still path: 0.076. The floor sits 0.074 above the defect
                             # and 0.073 below our good frame - symmetric, and both sides measured rather than chosen.
+TORSO_FILL_MIN = 126.0 / 255.0  # the darkest fill a figure's torso may have. The reference's own worst frame is 126.4,
+                                # so this is their floor and not a round number chosen for comfort: across their three
+                                # frames no torso fill goes below 126, and their ink at 1/255 has 125+ units of contrast
+                                # to sit against on every side. Ours reached 81 on a brown coat and 38 on a worst frame.
+INK_MAX = 8.0 / 255.0           # the ink line is drawn after the grade at 1/255; anything at or below this is the line
+                                # and not a fill, so it cannot set the fill's minimum.
 GROUND_LIT = 0.06           # luma at or above this counts as ground that carries light
 GROUND_MIN = 0.35           # share of the ground that must carry light. Reference frames: 0.446 and 0.479. A lit figure
                             # in an unlit room: 0.243. The threshold sits in the middle of that gap, not on a principle.
@@ -232,6 +238,7 @@ def ground_stats(png, desc, cam, w, h):
     boxes = figure_boxes(desc, cam, w, h)
     mask = np.zeros(L.shape, dtype=bool)
     figvals = []
+    torsos = []
     for b in boxes:
         x0, y0, x1, y1 = [int(round(v)) for v in b["box"]]
         x0, x1 = max(0, x0), min(L.shape[1], x1)
@@ -240,6 +247,34 @@ def ground_stats(png, desc, cam, w, h):
             continue
         mask[y0:y1, x0:x1] = True
         figvals.append(float(L[y0:y1, x0:x1].mean()))
+        # THE TORSO: the middle 40% of the box width, 45-72% of its height. The coat between the arms, above the legs and
+        # below the chin. A whole-box minimum would be the hair or the trousers, which are allowed to be dark - what is
+        # not allowed is the plate a figure's body is drawn on going dark, because that is where the line has nothing to
+        # read against.
+        tw0 = x0 + int(round((x1 - x0) * 0.30)); tw1 = x0 + int(round((x1 - x0) * 0.70))
+        th0 = y0 + int(round((y1 - y0) * 0.45)); th1 = y0 + int(round((y1 - y0) * 0.72))
+        if tw1 - tw0 > 5 and th1 - th0 > 5:
+            # THE LINE IS NOT A FILL, AND NEITHER IS ITS ANTIALIASING. Excluding only pixels at or below the ink value
+            # leaves the one- and two-pixel ramp where the line meets the fill, which measured 8.0/255 on every figure
+            # and would have failed every frame in the film. So the ink is dilated by two pixels and everything inside
+            # that band is dropped before the minimum is taken.
+            t = L[th0:th1, tw0:tw1]
+            ink = t <= INK_MAX
+            grown = ink.copy()
+            for dy in range(-2, 3):
+                for dx in range(-2, 3):
+                    grown |= np.roll(np.roll(ink, dy, axis=0), dx, axis=1)
+            rest = t[~grown]
+            # THE PLATE, NOT THE REGION. A box is a billboard, and the drawn body inside it is narrower than the box, so
+            # a plain minimum over the torso band measures the background between two figures - it read 8.3/255 on a
+            # figure whose plate is at 111. What is being asserted is the plate's own darkest point, so the plate is
+            # found first: the modal luma of the region, then the minimum within 8 units of it.
+            if rest.size >= 200:
+                hist, edges = np.histogram(rest * 255.0, bins=256, range=(0, 256))
+                mode = float(np.argmax(hist))
+                plate = rest[np.abs(rest * 255.0 - mode) <= 8]
+                if plate.size >= 50:
+                    torsos.append(float(plate.min()))
     ground = L[~mask & pic].ravel() if mask.any() else L[pic].ravel()
     return {"figures": len(boxes),
             "boxes_found": len(figvals),
@@ -247,6 +282,8 @@ def ground_stats(png, desc, cam, w, h):
             "ground_mean": float(ground.mean()),
             "ground_p50": float(np.median(ground)),
             "figure_mean": (float(np.mean(figvals)) if figvals else None),
+            "torso_min": (float(min(torsos)) if torsos else None),
+            "torsos": len(torsos),
             "contrast": (float(np.mean(figvals) / max(1e-4, ground.mean())) if figvals else None)}
 
 
@@ -307,6 +344,20 @@ def check_frame(png, desc, cam, w, h):
     con = "%.2fx" % g["contrast"] if g["contrast"] is not None else "n/a"
     print("  ground  %s  coverage %.1f%% of the ground at or above %.2f luma (floor %.0f%%)   figure/ground %s "
           "(printed, not gated)" % (name, g["coverage"] * 100, GROUND_LIT, GROUND_MIN * 100, con))
+    # ---- FIGURE FILL: a figure's plate must never go dark. Dark shapes are the set; light shapes are the people.
+    # This is a gate and not a clamp on purpose: the engine can enforce the band, but it cannot decide what a character
+    # wears. A fill that is genuinely dark at source - a brown coat at 81 - cannot be fixed by nudging a palette entry,
+    # so it has to fail here, loudly, and the colour gets decided once on the side that chose it.
+    if g.get("torso_min") is None:
+        fails.append("FIGURE FILL: %s has %d figure(s) in the description but no torso could be measured inside %d of "
+                     "their boxes, so the fill cannot be certified" % (name, g["figures"], g.get("torsos", 0)))
+    else:
+        print("  fill    %s  torso minimum %.1f/255 (floor %.0f/255)" % (name, g["torso_min"] * 255, TORSO_FILL_MIN * 255))
+        if g["torso_min"] < TORSO_FILL_MIN:
+            fails.append("FIGURE FILL: the darkest torso pixel is %.0f/255 and the floor is %.0f/255. The reference never "
+                         "lets a figure's plate below that on any side, and a plate that dark gives the ink line almost "
+                         "nothing to read against. Raise the figure's body colour, or give the design a lighter tone"
+                         % (g["torso_min"] * 255, TORSO_FILL_MIN * 255))
     if g["coverage"] < GROUND_MIN:
         fails.append("GROUND: only %.1f%% of the ground carries light (at or above %.2f luma); the floor is %.0f%%. "
                      "A lit figure standing on an unlit ground is the fault this catches: light the room, do not light "
