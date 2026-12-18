@@ -57,7 +57,7 @@ class DOFPass extends BokehPass {
 // with its own defaults, and the two drifted - this one kept the old breathing width and the grey ink long after the
 // shared pass was fixed. Two copies of one rule is the failure that produced the mouths lookup bug; tools/inklinecheck.py
 // --duplicates fails if a second definition ever comes back.
-import { InkPass } from './ink.js';
+import { InkPass, INK_WIDTH } from './ink.js';
 // how far the ink reaches into each set (metres; it fades out between 55% and 100% of this) and its width in pixels.
 // A set's config can override them: "ink": { "far": 12, "width": 1.8 }, or "ink": false for no set ink.
 const INK_FAR = { city: 140, floor: 17, server: 11, rack: 3.2, desk: 6, den: 9, court: 12,
@@ -325,7 +325,11 @@ async function main() {
   // at all. The pass builds its own normal/depth target from the scene, so its position in the chain does not change
   // what it measures - only whether the line survives to the output.
   const ink = new InkPass(first.scene, camera, W, H);
-  ink.uniforms.width.value = P.ink_width ?? Math.max(2.5, Math.round(4.2 * (H / 720) * 10) / 10);
+  // THE LINE IS 2-3 px AT EVERY SIZE. The reference holds 2-3 px from a 70 px lamp base to a 230 px figure: constant in
+  // pixels, not scaling with the object. The shader samples at +-width px in four directions, so the drawn line is
+  // about 2*width; at 4.2 that was 8 px of sampling for a 4 px line, and the figure measured 6. Measured on their
+  // frames: 3 px on a small object, 2-3 px on a figure. 2.5/720p puts the line at 2.5 px.
+  ink.uniforms.width.value = P.ink_width ?? INK_WIDTH;
   // THE LENS. Depth of field is real now: a bokeh pass that respects the cut-out alpha of the figure cards, so a
   // background softens without the figures turning into soft rectangles. It is off unless a shot asks for it with
   // "dof": { focus, aperture, maxblur } or a target, because a deep-focus room is a legitimate choice.
@@ -628,7 +632,7 @@ async function main() {
     const IK = P.sets?.[sh.set]?.ink, kind = kindOf[sh.set];
     ink.enabled = IK !== false;
     ink.uniforms.inkFar.value = IK?.far ?? INK_FAR[kind] ?? 20; ink.uniforms.seed.value = (Math.floor(T * 15) % 3) * 0.37; // the line boils very slightly on twos
-    ink.uniforms.width.value = IK?.width ?? INK_W[kind] ?? 2.1;
+    ink.uniforms.width.value = IK?.width ?? INK_W[kind] ?? INK_WIDTH;
     dof.enabled = !!sh.dof;
     if (sh.dof) {
       let focus = sh.dof.focus;

@@ -4,6 +4,17 @@
 import * as THREE from 'three';
 import { Pass, FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 
+// THE ONE LINE WEIGHT. The reference holds 2-3 px from a 70 px lamp base to a 230 px figure: constant in pixels and not
+// scaling with the object, so there is no rule to write beyond a number. Our frames measured 4 px on a paper and 6 px on
+// a figure, and the film path and the still path carried two different defaults for the same line (2.1 and 4.2), which
+// is how they drifted apart on this the same way they did on the grade's lift. One constant, imported by both.
+// THE WIDTH ALONE CANNOT SET THE LINE. The detector samples four directions at +-width px and takes the max, so the
+// stroke is the union of four responses and it has a floor of its own: measured on one 480p frame, 5 px at width 2.8,
+// 4 px at 0.9, 4 px at 0.5 and 3-4 px at 0.3. A 2x normal/depth target does NOT help - the edge occupies twice the
+// texels at twice the resolution, and the measurement came back identical. So the next step is the detector's response
+// itself, measured on a native 720p render, not this constant.
+export const INK_WIDTH = 0.9;
+
 const INK_FRAG = `uniform sampler2D tColor, tNormal, tDepth; uniform vec2 res; uniform float near, far, width, inkFar, seed, strength; varying vec2 vUv;
   float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
   float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(h21(i), h21(i+vec2(1,0)), f.x), mix(h21(i+vec2(0,1)), h21(i+vec2(1,1)), f.x), f.y); }

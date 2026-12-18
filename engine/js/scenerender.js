@@ -7,7 +7,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { InkPass } from './ink.js';
+import { InkPass, INK_WIDTH } from './ink.js';
 import { buildScene, makeResolver } from './scene.js';
 import * as OV from './overlay.js';
 
@@ -46,7 +46,9 @@ async function main() {
   const ink = new InkPass(scene, camera, W, H);
   ink.uniforms.inkFar.value = desc.ink_far ?? 20;
   // one weight in output pixels, 3-4 px at a 300 px figure the way the reference draws it, scaled with the frame
-  ink.uniforms.width.value = desc.ink_width ?? Math.max(2.5, Math.round(4.2 * (H / 720) * 10) / 10);
+  // the same constant the film path uses: two copies of this default is how the line came to be 4 px in one path and
+  // 6 in the other, and how the grade's lift came to be 0 in one and 0.02 in the other.
+  ink.uniforms.width.value = desc.ink_width ?? INK_WIDTH;
   ink.uniforms.strength.value = desc.ink_strength ?? 1.0;
   // the still carries the same lens as the film: bloom so a practical glows the way it will in the film, and grain so
   // an approved still is the picture the film actually delivers. Without this the film read four points lighter than
