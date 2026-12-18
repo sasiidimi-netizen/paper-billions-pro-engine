@@ -359,7 +359,12 @@ function mouth(g, cx, my, r0, kind, D, sc = 1) {
 
 // background extras (traders, passers-by): a design generated from an index. front = facing camera with legs and a tie.
 export function bgPerson(i, front = false) {
-  const shirts = ['#7a8fb8', '#b85c4a', '#e0d6c2', '#5d7f6a', '#9a7ab0', '#c9a24a', '#d8d2c4', '#4f6d9a'], hairs = ['#2b201b', '#6b4a2f', '#1d1a1a', '#a98c5c', '#3d2b1f', '#8a8a8a'], skins = ['#f0c4a0', '#c98e66', '#8d5a3b', '#f3d0b0', '#e2a77f', '#b97a55'];
+  // THE FIGURE IS THE LIGHT THING IN THE FRAME. Measured on the reference's three frames, no figure fill goes below 126/255
+  // anywhere on a torso: their plates sit at 126-151 and their ink at 1/255 has 125-150 units of contrast to sit against on
+  // every side. Ours ran to 81 on a brown coat and 38 on the worst frame, which is nine units off the ink and therefore
+  // invisible. Dark shapes are the set; light shapes are the people. Three of these eight were below the band (110, 118,
+  // 106) and are lifted into it, keeping their hue: 110 -> 132, 118 -> 140, 106 -> 139.
+  const shirts = ['#7a8fb8', '#dc6e58', '#e0d6c2', '#6d977e', '#9a7ab0', '#c9a24a', '#d8d2c4', '#6b8fc4'], hairs = ['#2b201b', '#6b4a2f', '#1d1a1a', '#a98c5c', '#3d2b1f', '#8a8a8a'], skins = ['#f0c4a0', '#c98e66', '#8d5a3b', '#f3d0b0', '#e2a77f', '#b97a55'];
   // THE FALLBACK IS NOT A BLANK. Most described figures get this design by accident - a scene that names no cast - so it
   // has to carry the features that make a face read: spectacles, a jaw that turns into a chin, a mouth with an inside
   // and brows. Without them a figure at 200 px of head is an oval with two dots, which is what a whole film shipped as.
