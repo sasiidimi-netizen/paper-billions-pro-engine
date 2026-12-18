@@ -213,15 +213,15 @@ function buildSign(it, C, fonts) {
   const fit = OV.fitBrushText(it.text ?? '', asked, 1024, {
     field: `a sign board ${it.w}x${it.h} m (${1024}x${ch} px face)`,
   });
-  // `cut` is how many letters of the board's own word are painted: the reveal is a window over lettering that is
-  // already drawn at its own size and position, so nothing reflows and nothing is measured twice.
-  const paint = (c, cw, chh, cut = null) => {
+  const size = fit.size;
+  const wpx = OV.brushTextWidth(it.text ?? '', size);
+  const word = String(it.text ?? '');
+  // `shown` is how much of the board's own word is painted: the whole word unless a write action is revealing it, in
+  // which case the reveal is a window over lettering drawn at its own size and place, so nothing reflows.
+  const draw = (c, cw, chh, shown) => {
     c.fillStyle = boardHex; c.fillRect(0, 0, cw, chh);
     // hand lettering, not a font: the same brush alphabet the film's titles use, so the board is part of the drawing
-    const size = fit.size;
-    const wpx = OV.brushTextWidth(it.text ?? '', size);
-    const letters = [...String(it.text ?? '')];
-    const shown = cut === null ? letters.join('') : letters.slice(0, cut).join('');
+    OV.brushWord(c, shown, (cw - wpx) / 2, chh * 0.78, size, inkHex, { shadow: false });
     if (it.underline !== false) {
       const y = chh * 0.90, pad = size * 0.10;
       c.save(); c.strokeStyle = inkHex; c.lineCap = 'round';
@@ -233,12 +233,12 @@ function buildSign(it, C, fonts) {
       c.restore();
     }
   };
-  const ct = canvasTex(1024, ch, (c, cw, chh) => paint(c, cw, chh));
-  // the reveal the write action drives: u of 0 is a blank board, 1 is the finished word
+  const ct = canvasTex(1024, ch, (c, cw, chh) => draw(c, cw, chh, word));
+  // the reveal a write action drives: u of 0 is a blank board, 1 is the finished word
   g.userData.reveal = (u) => {
-    const n = [...String(it.text ?? '')].length;
-    const cut = Math.round(Math.max(0, Math.min(1, u)) * n);
-    ct.draw((c, cw, chh) => paint(c, cw, chh, cut));
+    const cut = Math.round(Math.max(0, Math.min(1, u)) * [...word].length);
+    const shown = [...word].slice(0, cut).join('');
+    ct.draw((c, cw, chh) => draw(c, cw, chh, shown));
   };
   const face = new THREE.Mesh(new THREE.PlaneGeometry(it.w * 0.96, it.h * 0.9), basic(0xffffff, { map: ct.tex }));
   face.position.set(0, it.h / 2, it.t / 2 + 0.004);
