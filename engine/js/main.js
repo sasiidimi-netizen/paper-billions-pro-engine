@@ -857,7 +857,7 @@ async function main() {
   // decision rather than the accidental default it was: four of eight shots in the film measured zero drift. Every shot
   // gets a drift unless it declares a move of its own or says "locked": true.
   {
-    const still = [];
+    const still = [], motion = [];
     for (const sh of TL.shots) {
       if (!sh.cam || !sh.set || sh.type) continue;
       placeCamera(sh, 0, sh.f0);
@@ -866,9 +866,16 @@ async function main() {
       const p1 = camera.position.clone(), z1 = camera.zoom;
       const d = Math.max(0.5, p0.distanceTo(new THREE.Vector3(...sh.cam.look)));
       const travelPct = p0.distanceTo(p1) / d * 100, zoomPct = Math.abs(z1 - z0) * 100;
-      const locked = sh.locked === true || (sh.move && sh.move.locked === true);
+      const locked = sh.locked === true || !!(sh.move && sh.move.locked === true);
+      motion.push({ id: sh.id, f0: sh.f0, f1: sh.f1, frames: sh.f1 - sh.f0 + 1,
+        travelPct: +travelPct.toFixed(2), zoomPct: +zoomPct.toFixed(2), locked,
+        cam: { pos: sh.cam.pos, look: sh.cam.look } });
       if (!locked && travelPct < 1.0 && zoomPct < 1.0) still.push(`shot ${sh.id}: camera travels ${travelPct.toFixed(2)}% of its distance to the subject, zoom changes ${zoomPct.toFixed(2)}%`);
     }
+    // the camera half of the motion report: how far each shot's camera travels, and whether the shot declares itself
+    // locked. tools/motion_report.mjs measures the picture half from the rendered frames and merges the two, so the
+    // table is printed for every film instead of being measured by hand.
+    window.__shotMotion = motion;
     if (still.length) throw new Error('shots whose camera never moves:\n  ' + still.join('\n  ')
       + '\n  A shot gets a small drift by default; this one declares a move of its own that does not move the camera. If it is meant to be locked, say so: "locked": true on the shot.');
   }
@@ -895,12 +902,15 @@ async function main() {
       }
       for (const f of figs) {
         if (!f.talks) continue;
-        const mine = live.filter((L) => !L.speaker || L.speaker === f.id);
+        // a figure mouths its own name unless it declares mouths: "someone else", so a figure can carry the narration
+        // without being renamed
+        const mouthName = f.mouths || f.id;
+        const mine = live.filter((L) => !L.speaker || L.speaker === mouthName);
         if (!mine.length) {
           const over = live.map((L) => `${L.id || '?'}${L.speaker ? ` spoken by "${L.speaker}"` : ''}`).join(', ');
-          bad.push(`shot ${sh.id} (${sh.start.toFixed(2)}-${sh.end.toFixed(2)}s): figure "${f.id}" has talks:true but no line of the voice track overlaps the shot`
+          bad.push(`shot ${sh.id} (${sh.start.toFixed(2)}-${sh.end.toFixed(2)}s): figure "${f.id}"${f.mouths ? ` (which mouths "${f.mouths}")` : ''} has talks:true but no line of the voice track overlaps the shot`
             + ` (lines overlapping this shot: ${over || 'none'})`
-            + ` - either mark the figure talks:false in this set, or give it a line that overlaps the shot.`);
+            + ` - either mark the figure talks:false in this set, give it a line that overlaps the shot, or set "mouths" to the speaker it should carry.`);
           continue;
         }
         for (const L of mine) {

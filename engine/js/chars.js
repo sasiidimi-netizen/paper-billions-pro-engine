@@ -314,9 +314,12 @@ function mouth(g, cx, my, r0, kind, D, sc = 1) {
     strokeLine(g, [[cx - w * 0.72, my + h * 2.0], [cx, my + h * 2.2], [cx + w * 0.72, my + h * 2.0]], lw * 0.7);
   }
   else if (k === 'A') {
-    g.beginPath(); g.ellipse(cx, my + r * 0.02, r * 0.1, r * 0.07, 0, 0, Math.PI * 2); g.fillStyle = dark; g.fill();
-    g.save(); g.clip(); g.beginPath(); g.ellipse(cx, my + r * 0.09, r * 0.07, r * 0.04, 0, 0, Math.PI * 2); g.fillStyle = tongue; g.fill(); g.restore();
-    g.beginPath(); g.ellipse(cx, my + r * 0.02, r * 0.1, r * 0.07, 0, 0, Math.PI * 2); inkStroke(g, lw);
+    // AN OPEN MOUTH IS WIDER THAN IT IS TALL. At 1.4 to 1 with a heavy outline the hole read as a round dark oval - surprise
+    // or singing rather than speech. A talking mouth is about two and a half to one and shallower, and the outline is
+    // lighter, so it reads as a mouth opening rather than a hole in the face.
+    g.beginPath(); g.ellipse(cx, my + r * 0.02, r * 0.135, r * 0.052, 0, 0, Math.PI * 2); g.fillStyle = dark; g.fill();
+    g.save(); g.clip(); g.beginPath(); g.ellipse(cx, my + r * 0.06, r * 0.09, r * 0.03, 0, 0, Math.PI * 2); g.fillStyle = tongue; g.fill(); g.restore();
+    g.beginPath(); g.ellipse(cx, my + r * 0.02, r * 0.135, r * 0.052, 0, 0, Math.PI * 2); inkStroke(g, lw * 0.8);
   } else if (k === 'E') {
     const w = r * 0.19, h = r * 0.085;
     const p = () => { g.beginPath(); g.moveTo(cx - w, my - h * 0.4); g.quadraticCurveTo(cx, my - h * 0.9, cx + w, my - h * 0.4); g.quadraticCurveTo(cx + w * 0.9, my + h * 1.3, cx, my + h * 1.3); g.quadraticCurveTo(cx - w * 0.9, my + h * 1.3, cx - w, my - h * 0.4); g.closePath(); };
@@ -327,7 +330,7 @@ function mouth(g, cx, my, r0, kind, D, sc = 1) {
     g.fillStyle = teeth; g.fillRect(cx - w * 0.9, my - h, w * 1.8, h * 0.9); inkStroke(g, lw * 0.6);
     strokeLine(g, [[cx - w * 1.05, my + h * 0.55], [cx, my + h * 0.2], [cx + w * 1.05, my + h * 0.55]], lw); // lower lip tucked under the teeth
   } else if (k === 'D') {
-    const w = r * 0.2, h = r * 0.24;
+    const w = r * 0.23, h = r * 0.13;   // the same rule as A: wide and shallow, not a hole
     const p = () => { g.beginPath(); g.moveTo(cx - w, my - r * 0.03); g.quadraticCurveTo(cx, my - r * 0.06, cx + w, my - r * 0.03); g.bezierCurveTo(cx + w * 0.95, my + h, cx - w * 0.95, my + h, cx - w, my - r * 0.03); g.closePath(); };
     p(); g.fillStyle = dark; g.fill(); g.save(); p(); g.clip();
     g.fillStyle = teeth; g.fillRect(cx - w, my - r * 0.08, 2 * w, r * 0.085);

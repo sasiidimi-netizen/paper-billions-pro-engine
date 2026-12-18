@@ -19,6 +19,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { buildShots } from '../engine/js/timeline.js';
 
@@ -119,6 +120,14 @@ async function session(frames, type) {
       + [...new Set(faceClamp)].map((l) => '- ' + l).join('\n') + '\n');
     console.log(`clamped ${faceClamp.length} facing(s), written to ${rep}`);
   }
+  // MOTION TABLE. The camera half of the per-shot motion report comes from the engine, which already measures each
+  // shot's travel for the drift gate; tools/motion_report.mjs measures the picture half from the frames and merges them.
+  const shotMotion = await page.evaluate(() => window.__shotMotion || []);
+  if (shotMotion.length) {
+    const mf = path.join(projDir, 'out', 'shot-motion.json');
+    fs.mkdirSync(path.dirname(mf), { recursive: true });
+    fs.writeFileSync(mf, JSON.stringify({ frames_dir: outDir, ext: type === 'jpeg' ? 'jpg' : 'png', shots: shotMotion }, null, 1));
+  }
   const total = await page.evaluate(() => window.__total);
   const made = [];
   let died = null;
@@ -180,4 +189,9 @@ while (done < todo.length) {
 }
 const next = todo[done] ?? null;
 console.log(next == null ? `DONE ${f0}..${f1 - 1} (${todo.length} frames this run)` : `PARTIAL next=${next} (${done}/${todo.length} this run)`);
+// the motion table is printed at the end of a complete render, so nobody measures it by hand again
+if (next == null) {
+  try { execFileSync(process.execPath, [path.join(HERE, 'motion_report.mjs'), '--project', projDir], { stdio: 'inherit' }); }
+  catch (e) { console.error('motion report failed (the frames are on disk and it can be run by hand): ' + e.message); }
+}
 process.exit(0);

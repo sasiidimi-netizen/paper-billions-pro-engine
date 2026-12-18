@@ -332,6 +332,10 @@ function buildFigure(f, C, camera, opt) {
                   bodyW: B.w, shY, waist, legTop,
                   browRaise: FA.browRaise ?? f.browRaise ?? 0, brows: FA.brows || 'neutral',
                   lean: f.lean || 0, tilt: f.tilt || 0, headTurn: FA.headTurn ?? f.headTurn ?? 0, light,
+                  // MOUTHS: whose voice this figure mouths. A figure keeps its own name and still mouths the narration;
+                  // without this the only way to make a figure speak someone else's line was to rename the figure, which
+                  // breaks the moment a topic has two speakers in one shot.
+                  mouths: f.mouths || f.id,
                   armL: A.armL, armR: A.armR, armsFront: PO.front ?? f.armsFront, walk: f.walk,
                   sit: !!PO.sit, sitDrop: sitD, inkScale: 1 };
   // line weight follows the framing: headPixels() is how tall the head lands in output pixels for this camera
@@ -675,6 +679,15 @@ export function buildScene(desc, opt = {}) {
     const at = a.at || [cx + B.w * 0.75, waist - 40];
     const restR = [cx + B.w * 0.50, legTop + 40], restL = [cx - B.w * 0.50, legTop + 40];
     const k = a.do || a.kind, e = easeIO(clamp01(u)), obj = a.object || 'mug';
+    // THE ELBOW SITS BETWEEN THE SHOULDER AND THE HAND. Every verb used to place its own elbow, and for a raised hand
+    // most of them placed it low - at the sheet's bottom corner, at the chest, at the waist - which drew a short sleeve
+    // hanging at the side and a long forearm going up: a limb with no shoulder. One rule for every verb: on the line
+    // from the shoulder to the hand, a little past halfway, pushed out to the side so the upper arm reads as a limb.
+    const elbowFor = (sh, h, out = 0.15, t = 0.46) => {
+      const dx = h[0] - sh[0], dy = h[1] - sh[1];
+      const side = dx === 0 ? 1 : Math.sign(dx);
+      return [sh[0] + dx * t + side * B.w * out, sh[1] + dy * t - Math.abs(dy) * 0.04];
+    };
     const out = { armR: null, armL: null, prop: null, propRot: 0, tilt: 0, browRaise: 0, sheet: null };
     if (k === 'reach' || k === 'lift' || k === 'place') {
       const grab = k === 'place' ? 1 - clamp01((u - 0.45) / 0.55) : clamp01((u - 0.30) / 0.25);
@@ -682,17 +695,18 @@ export function buildScene(desc, opt = {}) {
       const hand = k === 'lift' ? lerp2(at, up, clamp01((u - 0.45) / 0.40))
                  : k === 'place' ? lerp2(up, at, clamp01(u / 0.55))
                  : lerp2(restR, at, e);
-      out.armR = { e: [shR[0] + B.w * 0.10, (shY + hand[1]) / 2 + 20], h: hand, hand: grab > 0.5 ? 'grip' : 'open' };
+      out.armR = { e: elbowFor(shR, hand), h: hand, hand: grab > 0.5 ? 'grip' : 'open' };
       out.armL = { e: [shL[0] - B.w * 0.22, (shY + restL[1]) / 2], h: restL, hand: 'open' };
       out.prop = grab > 0.5 ? obj : null;
       out.tilt = k === 'lift' ? (u < 0.55 ? 0.06 : -0.05) : k === 'place' ? (u < 0.55 ? -0.05 : 0.06) : 0.05;
       out.browRaise = k === 'lift' ? clamp01((u - 0.6) / 0.3) * 0.5 : 0;
     } else if (k === 'turn') {
-      out.armR = { e: [shR[0] + B.w * 0.12, shY + 90], h: [cx + B.w * 0.34, shY + 130], hand: 'grip' };
+      out.armR = { e: elbowFor(shR, [cx + B.w * 0.34, shY + 130]), h: [cx + B.w * 0.34, shY + 130], hand: 'grip' };
       out.prop = obj; out.propRot = (u - 0.5) * (a.turns ?? 1.0); out.tilt = 0.05; out.browRaise = 0.3;
     } else if (k === 'point') {
       const to = a.at || [cx + B.w * 1.0, shY + 40];
-      out.armR = { e: [shR[0] + B.w * 0.16, shY + 40], h: lerp2(restR, to, e), hand: 'point' };
+      const ph = lerp2(restR, to, e);
+      out.armR = { e: elbowFor(shR, ph, 0.16), h: ph, hand: 'point' };
       out.tilt = -0.02;
     } else if (k === 'hand') {
       // the object leaves the giver's hand at the start of the span and is in the receiver's hand by the end: the giver
@@ -700,7 +714,8 @@ export function buildScene(desc, opt = {}) {
       const dir = a.dir ?? 1;                                    // +1 the receiver is to the right of the giver
       const meet = [cx + dir * B.w * 0.95, shY + 110];
       const hold = u < 0.5;
-      out.armR = { e: [shR[0] + dir * B.w * 0.12, shY + 70], h: lerp2(restR, meet, hold ? clamp01(u / 0.5) : 1), hand: hold ? 'grip' : 'open' };
+      const hh = lerp2(restR, meet, hold ? clamp01(u / 0.5) : 1);
+      out.armR = { e: elbowFor(shR, hh, 0.12), h: hh, hand: hold ? 'grip' : 'open' };
       out.prop = hold ? obj : null;
       out.tilt = 0.02; out.browRaise = 0.2;
     } else if (k === 'write') {
@@ -718,9 +733,9 @@ export function buildScene(desc, opt = {}) {
       // the paper, and a limb painted over the page it is writing on reads as a mistake rather than a hand
       // the elbow sits between the shoulder and the hand, below the page: an elbow outside the hand folds the arm into
       // a U that reads as a sleeve, not as a forearm reaching up to write
-      out.armR = { e: [c[0] + w * 0.60, c[1] + h * 0.42], h: [tipX, tipY - 14], hand: 'grip' };
+      out.armR = { e: elbowFor(shR, [tipX, tipY - 14], 0.18), h: [tipX, tipY - 14], hand: 'grip' };
       // the other hand holds the page up by its near edge, its elbow outside the page on the other side
-      out.armL = { e: [c[0] - w * 0.60, c[1] + h * 0.42], h: [c[0] - w * 0.52, c[1] + h * 0.26], hand: 'grip' };
+      out.armL = { e: elbowFor(shL, [c[0] - w * 0.52, c[1] + h * 0.26], 0.18), h: [c[0] - w * 0.52, c[1] + h * 0.26], hand: 'grip' };
       out.prop = onObject ? 'brush' : (obj === 'sheet' ? 'brush' : obj);
       out.tilt = 0.07; out.browRaise = 0.15;
     }
@@ -836,7 +851,7 @@ export function buildScene(desc, opt = {}) {
       // THE LINE THAT IS LIVE, NOT THE SPEAKER. visemes.json is keyed by line id, because one figure can speak eight
       // lines in a film and a speaker-keyed track lip-syncs one of them and leaves the other seven flat. The speaker key
       // is still read as a fallback so a project made before this change keeps its mouth.
-      const vTrack = visemes && (visemes[line] || visemes[card.figName]);
+      const vTrack = visemes && (visemes[line] || visemes[card.baseState.mouths] || visemes[card.figName]);
       if (spec.talks && vTrack) {
         const v = vTrack;
         const i = frame - (v.f0 || 0);
