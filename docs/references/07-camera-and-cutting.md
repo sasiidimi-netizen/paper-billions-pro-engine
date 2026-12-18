@@ -1,5 +1,10 @@
 # 7. Camera and cutting
 
+This file is the cold open. For a film longer than an open - the shot-length distribution, the cut grammar,
+the staging rules and what every shot must have - read `11-production-craft.md`, which measures the
+reference across a whole film and names the two constants in `pipeline/4_shot_briefs.py` that stop the engine
+producing that rhythm.
+
 ## Cutting
 
 - **One shot per clause.** Cut where the narrator starts a clause: `"start": "@cut NB onto"` = 2 frames before "onto". 64–85% of cuts should land within 0.3 s of a line or sentence start.

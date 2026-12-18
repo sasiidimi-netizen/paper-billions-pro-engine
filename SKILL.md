@@ -31,6 +31,30 @@ Read it before writing a scene. The three worked examples are `projects/toysrus/
    the size asked for. Below that it refuses, with both widths and the string, the way a hex colour refuses. A board
    that clips a word is the same defect as a board that draws the wrong word, and a font is never the answer.
 
+## The cut is a distribution, not an average
+
+The reference's rhythm is in how its shot lengths spread, not in their mean. Measured on a whole film of
+theirs (550 shots over 23:36): median 1.94 s, mean 2.58 s, 23.26 cuts a minute, **34.5% of shots under 1 s,
+41.6% under 1.4 s, 31.6% over 3 s, longest 26.94 s.** Two fifths of their film is faster than this engine
+can cut and a third is longer than it can hold, because `pipeline/4_shot_briefs.py` clamps every shot between
+`MIN_KEEP_S = 1.4` and `MAX_SHOT_S = 3.0`. That clamp leaves 26.7% of the distribution reachable, and it is
+why our films read flat: uniformly busy instead of fast, with no stillness for the fast cuts to be fast
+against.
+
+Draw each shot's length from the measured bands (34.5% 0-1 s, 16.5% 1-2 s, 28.9% 2-4 s, 16.7% 4-8 s, 3.3%
+over 8 s) and take the nearest clause boundary to the drawn length. The draw is independent, not pooled: the
+reference's short shots are spread through the film in runs of one and two - the chance of a short shot after
+a short shot is 0.98 times its chance anywhere - so a scheduler that gathers them into "fast sections"
+reproduces the counts and none of the feel.
+
+Cut on the movement, never after it: their outgoing shot is still changing faster in its last 0.30 s (46/255)
+than the cut itself changes the picture (24), and the incoming shot starts calmer (10.5). A shot that settles
+before it is cut away from reads as a mistake, not a choice.
+
+`docs/references/11-production-craft.md` has the tables, the instrument and everything it cannot measure.
+`tools/craftcheck.py` measures a film against it before the render; `tools/craft_measure.py` measures any
+finished film, ours or theirs.
+
 ## The look, as the engine now builds it
 
 Flat cel fill with an 8 to 12 percent rim on the key side is still the law. On top of it the engine draws a shadow from
