@@ -88,6 +88,44 @@ that value at all".
 - **Ground coverage**: at least 35% of the ground at or above 0.06 luma. Figure-to-ground contrast is printed and never
   gated.
 
+## The rhythm is written, not cut
+
+Measured on the reference film's 550 shots (1416.26 s): p5 0.32 s, median 1.94 s, p90 5.78 s, max 26.94 s; 41.8% of shots
+under 1.4 s, 31.6% over 3.0 s, 23.26 cuts a minute.
+
+Measured on our own script generator's beat templates, at 2.6 words/second: beats 5-21 words = 1.9-8.1 s, median 4.2 s;
+clauses split on `, ; : . ! ?` = 0.4-5.4 s, median 1.9 s.
+
+**Our clause median of 1.9 s is the reference's shot median of 1.94 s, almost exactly.** That agreement is not a
+coincidence: the reference is roughly one shot per clause, our writing already sits on its median, and the flatness of
+our films is a RANGE problem, not a cutting one. Our shortest clause is about 0.4 s and our longest about 5.4 s; theirs
+run to 0.32 s and 26.94 s. We have the right centre and none of the spread.
+
+The engine's clamps (a 3.0 s ceiling that cut long beats into equal pieces, a 1.4 s floor that folded short pieces into
+their neighbours) forbade the middle 26.6% of the distribution and were removed - but they were not the cause. A film
+whose beats are all 5-21 word sentences cannot have a 0.32 s shot or a 26.94 s one whatever the cutting does. The cut
+rate was never wrong: 25 shots in 60 s is 25 a minute against their 23.26.
+
+The recommendation, which is a writing change and not an engine one:
+
+1. **A very short register** - one to three words, for reactions and hard turns ("And then?" "Nobody came."). Three
+   seconds of film in a single line. These must NOT be pooled: in the reference the 230 shorts arrive in 137 separate
+   runs, 78 of them single, and the longest burst is five.
+2. **A long register** - either a sixty-word sentence, or a beat that is deliberately one image held while the narration
+   runs.
+
+## The response test
+
+A measurement of a surface must be paired with a response test: render once with that surface's own tone changed, and
+require the region to move. Every check in this repo that measures luminance in a rectangle assumes the rectangle contains
+the thing its name says - the black budget, the ground coverage, the torso fill, the line counter and every wall number
+all do. None of them can tell a surface from a clear colour.
+
+This is not hypothetical. Flat elevation made every wall in every set invisible, because a wall is a rotated box whose
+room-facing face is its side. The frames looked correct: the practical's bloom fell across the background clear colour and
+read as light on a wall, and a "the room is not see-through" check passed on a frame where the room was not there. The
+tone change caught it in one render - 72.7% of the frame moved before flat elevation, 0.0% after, 72.9% with the fix.
+
 ## Comparisons
 
 A number is only comparable to the reference at the same native size. `--size 1280x720` on a project whose own size is
