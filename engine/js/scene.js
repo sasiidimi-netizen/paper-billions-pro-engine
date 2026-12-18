@@ -308,7 +308,9 @@ function buildFigure(f, C, camera, opt) {
   if (PO.prop && A.armR) { A.armR.prop = PO.prop; A.armR.hand = 'grip'; }
   const FA = f.face || {};
   const MOUTH = { flat: 'flat', smile: 'smile', big: 'bigSmile', frown: 'frown', open: 'A', shock: 'E', talk: 'F', lip: 'lip' };
+  // the action vocabulary needs the rig's own geometry (shoulder line, waist, leg top, body width) in card pixels
   const state = { t: 0, mouth: MOUTH[FA.mouth] || f.mouth || def.restMouth || 'lip', look: f.look || [0, 0],
+                  bodyW: B.w, shY, waist, legTop,
                   browRaise: FA.browRaise ?? f.browRaise ?? 0, brows: FA.brows || 'neutral',
                   lean: f.lean || 0, tilt: f.tilt || 0, light,
                   armL: A.armL, armR: A.armR, armsFront: PO.front ?? f.armsFront, walk: f.walk,
@@ -572,11 +574,86 @@ export function buildScene(desc, opt = {}) {
   camera.updateMatrixWorld(true);
   // ---- figures last, because a figure faces the camera it is in
   const figures = [];
-  for (const f of desc.figures || []) { const card = buildFigure(f, C, camera, opt); scene.add(card.group); figures.push(card); }
+  const figureByName = {};
+  (desc.figures || []).forEach((f, i) => {
+    const card = buildFigure(f, C, camera, opt);
+    const name = f.id || ('fig' + i);
+    card.figName = name; card.spec = f;
+    scene.add(card.group); figures.push(card); figureByName[name] = card;
+  });
   // ---- MOTION. A description can animate itself: keys are snapshots of a figure's state, interpolated between, and
   // blink is periodic. Nothing here knows about a topic: any figure in any room can carry motion.
   const easeIO = (u) => u * u * (3 - 2 * u);
   const clamp01 = (u) => Math.max(0, Math.min(1, u));
+  // ---- ACTIONS. A figure that only stands is a tableau. An action is a named thing done WITH AN OBJECT, spread across
+  // the shot rather than snapped at the start, and it is authored in the same card space the rig draws in, so it needs
+  // no projection and cannot drift off the body. `at` is where the object is: [x, y] in card pixels.
+  const lerp2 = (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
+  // ---- ACTIONS. A figure that only stands is a tableau. An action is a named thing done WITH AN OBJECT, spread across
+  // a span of the shot rather than snapped at the start, authored in the same card space the rig draws in so it cannot
+  // drift off the body. The published shape (docs/actions.md) is a list on the figure:
+  //   "actions": [{ "do": "lift", "start": 3.2, "end": 5.6, "object": "mug", "at": [779,1215], "side": "R" }]
+  const actionsOf = (spec) => spec.actions || (spec.action ? [spec.action] : []);
+  const actionAt = (spec, t) => {
+    for (const a of actionsOf(spec)) if (t >= (a.start ?? 0) && t <= (a.end ?? 0)) return { a, u: clamp01((t - (a.start ?? 0)) / Math.max(0.001, (a.end ?? 0) - (a.start ?? 0))) };
+    return null;
+  };
+  const actionFor = (spec, a, u, geo) => {
+    const { cx, shY, waist, legTop } = geo;
+    const B = { w: typeof geo.B === 'number' ? geo.B : (geo.B && geo.B.w) || 430 };
+    const shR = [cx + B.w * 0.36, shY], shL = [cx - B.w * 0.36, shY];
+    const at = a.at || [cx + B.w * 0.75, waist - 40];
+    const restR = [cx + B.w * 0.50, legTop + 40], restL = [cx - B.w * 0.50, legTop + 40];
+    const k = a.do || a.kind, e = easeIO(clamp01(u)), obj = a.object || 'mug';
+    const out = { armR: null, armL: null, prop: null, propRot: 0, tilt: 0, browRaise: 0, sheet: null };
+    if (k === 'reach' || k === 'lift' || k === 'place') {
+      const grab = k === 'place' ? 1 - clamp01((u - 0.45) / 0.55) : clamp01((u - 0.30) / 0.25);
+      const up = [cx + B.w * 0.34, shY + 40];                    // the carried pose: at the chest, clear of the surface
+      const hand = k === 'lift' ? lerp2(at, up, clamp01((u - 0.45) / 0.40))
+                 : k === 'place' ? lerp2(up, at, clamp01(u / 0.55))
+                 : lerp2(restR, at, e);
+      out.armR = { e: [shR[0] + B.w * 0.10, (shY + hand[1]) / 2 + 20], h: hand, hand: grab > 0.5 ? 'grip' : 'open' };
+      out.armL = { e: [shL[0] - B.w * 0.22, (shY + restL[1]) / 2], h: restL, hand: 'open' };
+      out.prop = grab > 0.5 ? obj : null;
+      out.tilt = k === 'lift' ? (u < 0.55 ? 0.06 : -0.05) : k === 'place' ? (u < 0.55 ? -0.05 : 0.06) : 0.05;
+      out.browRaise = k === 'lift' ? clamp01((u - 0.6) / 0.3) * 0.5 : 0;
+    } else if (k === 'turn') {
+      out.armR = { e: [shR[0] + B.w * 0.12, shY + 90], h: [cx + B.w * 0.34, shY + 130], hand: 'grip' };
+      out.prop = obj; out.propRot = (u - 0.5) * (a.turns ?? 1.0); out.tilt = 0.05; out.browRaise = 0.3;
+    } else if (k === 'point') {
+      const to = a.at || [cx + B.w * 1.0, shY + 40];
+      out.armR = { e: [shR[0] + B.w * 0.16, shY + 40], h: lerp2(restR, to, e), hand: 'point' };
+      out.tilt = -0.02;
+    } else if (k === 'hand') {
+      // the object leaves the giver's hand at the start of the span and is in the receiver's hand by the end: the giver
+      // extends toward the receiver and releases at the midpoint, the receiver reaches and closes on it
+      const dir = a.dir ?? 1;                                    // +1 the receiver is to the right of the giver
+      const meet = [cx + dir * B.w * 0.95, shY + 110];
+      const hold = u < 0.5;
+      out.armR = { e: [shR[0] + dir * B.w * 0.12, shY + 70], h: lerp2(restR, meet, hold ? clamp01(u / 0.5) : 1), hand: hold ? 'grip' : 'open' };
+      out.prop = hold ? obj : null;
+      out.tilt = 0.02; out.browRaise = 0.2;
+    } else if (k === 'write') {
+      // A MARK APPEARS ON THE SHEET. The sheet is drawn in card space, the hand holds the brush and travels along the
+      // mark as it grows, so the action and the mark are the same motion.
+      const w = (a.sheetW ?? 430), h = (a.sheetH ?? 290);
+      const c = a.at || [cx + B.w * 0.55, waist - 60];
+      out.sheet = { x: c[0], y: c[1], w, h, u, mark: a.mark || 'line', text: a.text, rot: a.rot || 0 };
+      const tipX = c[0] - w * 0.36 + clamp01(u) * w * 0.72;
+      const tipY = c[1] - h * 0.10 + h * 0.16 + Math.sin(clamp01(u) * 9) * h * 0.05;
+      // the writing forearm rises from under the sheet: an elbow placed halfway up the chest puts the whole arm across
+      // the paper, and a limb painted over the page it is writing on reads as a mistake rather than a hand
+      // the elbow sits between the shoulder and the hand, below the page: an elbow outside the hand folds the arm into
+      // a U that reads as a sleeve, not as a forearm reaching up to write
+      out.armR = { e: [c[0] + w * 0.60, c[1] + h * 0.42], h: [tipX, tipY - 14], hand: 'grip' };
+      // the other hand holds the page up by its near edge, its elbow outside the page on the other side
+      out.armL = { e: [c[0] - w * 0.60, c[1] + h * 0.42], h: [c[0] - w * 0.52, c[1] + h * 0.26], hand: 'grip' };
+      out.prop = a.object === 'board' ? null : (obj === 'sheet' ? 'brush' : obj);
+      out.tilt = 0.07; out.browRaise = 0.15;
+    }
+    return out;
+  };
+
   const stateAt = (card, t) => {
     const base = card.baseState, m = card.motion || {};
     const keys = (m.keys || []).slice().sort((a, b) => a.t - b.t);
@@ -594,7 +671,9 @@ export function buildScene(desc, opt = {}) {
       if (Array.isArray(a.s.look) && b && Array.isArray(b.s.look)) st.look = [a.s.look[0] + (b.s.look[0] - a.s.look[0]) * e, a.s.look[1] + (b.s.look[1] - a.s.look[1]) * e];
       if (b && b.s.arm && u >= 1) { const A = card.armsFor(b.s.arm); st.armL = A.armL; st.armR = A.armR; }
     }
-    if (m.blink) { const every = m.blink.every ?? 2.6, dur = m.blink.dur ?? 0.13, ph = t % every; if (ph < dur) st.blink = true; }
+    // a blink phase that starts at zero blinks on the first frame of every shot, so every cut lands on a closed eye.
+    // The phase is offset by half the interval unless the author asks for one: the eyes are open when the shot opens.
+    if (m.blink) { const every = m.blink.every ?? 2.6, dur = m.blink.dur ?? 0.13, off = m.blink.offset ?? every * 0.5, ph = ((t + off) % every + every) % every; if (ph < dur) st.blink = true; }
     return st;
   };
 
@@ -621,9 +700,51 @@ export function buildScene(desc, opt = {}) {
     }
   }
   let lastT = 0;
-  const update = ({ t = 0 } = {}) => {
+  const update = ({ t = 0, frame = 0, visemes = null } = {}) => {
     const dt = Math.max(0, t - lastT); lastT = t;
-    for (const card of figures) if (card.motion || card.baseState) card.set(stateAt(card, t), card.tint);
+    for (const card of figures) {
+      if (!card.motion && !card.baseState) continue;
+      const st = stateAt(card, t);
+      const spec = card.spec || {};
+      // an action runs across its own span, not at the start of the shot
+      const hit = actionAt(spec, t);
+      if (hit) {
+        // B is the rig's body box: actionFor reads B.w, so the geometry has to be handed over in the same shape the
+        // rig uses. Passing the bare width made every action's elbow come out NaN, which drew an arm with no upper
+        // half - the hand and the mug were on the canvas and invisible behind the body.
+        const geo = { cx: 512, B: { w: card.baseState.bodyW || 430 }, shY: card.baseState.shY || 900, waist: card.baseState.waist || 1150, legTop: card.baseState.legTop || 1300 };
+        const act = actionFor(spec, hit.a, hit.u, geo);
+        if (act) {
+          // the prop belongs ON THE ARM, because that is where the rig reads it: fullArm() looks at A.prop to decide
+          // whether to draw the held object under the fingers. A prop parked on the state instead was accepted by every
+          // check and drawn nowhere, so a lift was a hand closing on air.
+          if (act.armR) st.armR = { ...act.armR, prop: act.prop || null, propRot: act.propRot || 0 };
+          if (act.armL) st.armL = act.armL;
+          st.prop = act.prop;
+          if (act.sheet) st.sheet = act.sheet; else delete st.sheet;
+          st.tilt = (st.tilt || 0) + act.tilt;
+          st.browRaise = Math.max(st.browRaise || 0, act.browRaise);
+        }
+        // walk: the figure moves to a world position over the span
+        if ((hit.a.do || hit.a.kind) === 'walk' && Array.isArray(hit.a.at)) {
+          const p0 = spec.at || [0, 0, 0], p1 = hit.a.at, u = easeIO(hit.u);
+          card.group.position.set(p0[0] + (p1[0] - p0[0]) * u, p0[1] + ((p1[1] ?? p0[1]) - p0[1]) * u, p0[2] + (p1[2] - p0[2]) * u);
+          st.walk = hit.u * 4 * Math.PI;
+        }
+      } else { delete st.sheet; }
+      // LIP SYNC: the mouth follows the word track the film already has, per frame, with the jaw under it
+      if (spec.talks && visemes && visemes[card.figName]) {
+        const v = visemes[card.figName];
+        const i = frame - (v.f0 || 0);
+        const shape = i >= 0 && i < v.shapes.length ? v.shapes[i] : 'X';
+        st.mouth = shape;
+        st.mouthScale = shape === 'X' ? 1 : 1.05;
+        // the jaw follows the mouth: an open vowel drops the head a couple of pixels and lifts it back on a close
+        const open = shape === 'X' ? 0 : 1;
+        st.bob = (st.bob || 0) + open * 2;
+      }
+      card.set(st, card.tint);
+    }
     for (const F of flick) F.light.intensity = F.base * (1 + F.amount * (Math.sin(t * F.rate * 6.2832) * 0.6 + Math.sin(t * F.rate * 2.37 + 1.7) * 0.4));
     for (const sp of dust) {
       sp.position.y += sp.userData.rise * dt;

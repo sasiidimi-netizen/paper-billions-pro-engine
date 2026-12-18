@@ -89,29 +89,91 @@ function strokeLine(g, pts, lw, color = INK) {
 }
 // hands: stroke fingers. open = 4 fanned; point = 1 + thumb; fist = dot; flat = 4 parallel fingers laid along `dir` (on a head/chest);
 // grip = 3 curled fingers + thumb wrapping something held at the hand point
-function hand(g, e, h, lw, kind = 'open', dir = null) {
+function hand(g, e, h, lw, kind = 'open', dir = null, col = INK) {
   const a = dir ?? Math.atan2(h[1] - e[1], h[0] - e[0]);
-  if (kind === 'fist') { g.beginPath(); g.arc(h[0], h[1], lw * 2.2, 0, Math.PI * 2); g.fillStyle = INK; g.fill(); return; }
+  if (kind === 'fist') { g.beginPath(); g.arc(h[0], h[1], lw * 2.2, 0, Math.PI * 2); g.fillStyle = col; g.fill(); return; }
   if (kind === 'flat') {
     const nx = Math.cos(a + Math.PI / 2), ny = Math.sin(a + Math.PI / 2);
-    for (let i = 0; i < 4; i++) { const o = (i - 1.5) * lw * 1.5; const p0 = [h[0] + nx * o, h[1] + ny * o]; g.taper = [0, 0.6]; strokeLine(g, [p0, [p0[0] + Math.cos(a) * lw * 3.8, p0[1] + Math.sin(a) * lw * 3.8]], lw * 1.6); }
+    for (let i = 0; i < 4; i++) { const o = (i - 1.5) * lw * 1.5; const p0 = [h[0] + nx * o, h[1] + ny * o]; g.taper = [0, 0.6]; strokeLine(g, [p0, [p0[0] + Math.cos(a) * lw * 3.8, p0[1] + Math.sin(a) * lw * 3.8]], lw * 1.6, col); }
     return;
   }
   if (kind === 'grip') {
-    for (let i = 0; i < 3; i++) { const o = (i - 1) * lw * 1.6; const nx = Math.cos(a + Math.PI / 2), ny = Math.sin(a + Math.PI / 2); const p0 = [h[0] + nx * o, h[1] + ny * o]; const p1 = [p0[0] + Math.cos(a) * lw * 2.4, p0[1] + Math.sin(a) * lw * 2.4]; const p2 = [p1[0] + Math.cos(a + 1.9) * lw * 1.6, p1[1] + Math.sin(a + 1.9) * lw * 1.6]; strokeLine(g, [p0, p1, p2], lw * 1.4); }
-    strokeLine(g, [h, [h[0] + Math.cos(a - 1.0) * lw * 2.8, h[1] + Math.sin(a - 1.0) * lw * 2.8]], lw * 1.4);
+    for (let i = 0; i < 3; i++) { const o = (i - 1) * lw * 1.6; const nx = Math.cos(a + Math.PI / 2), ny = Math.sin(a + Math.PI / 2); const p0 = [h[0] + nx * o, h[1] + ny * o]; const p1 = [p0[0] + Math.cos(a) * lw * 2.4, p0[1] + Math.sin(a) * lw * 2.4]; const p2 = [p1[0] + Math.cos(a + 1.9) * lw * 1.6, p1[1] + Math.sin(a + 1.9) * lw * 1.6]; strokeLine(g, [p0, p1, p2], lw * 1.4, col); }
+    strokeLine(g, [h, [h[0] + Math.cos(a - 1.0) * lw * 2.8, h[1] + Math.sin(a - 1.0) * lw * 2.8]], lw * 1.4, col);
     return;
   }
   const n = kind === 'point' ? 1 : 4, spread = kind === 'point' ? 0 : 0.55, len = lw * (kind === 'point' ? 6.5 : 5);
-  for (let i = 0; i < n; i++) { const t = n === 1 ? 0 : (i / (n - 1) - 0.5) * 2; const b = a + t * spread; g.taper = [0, 0.7]; strokeLine(g, [h, [h[0] + Math.cos(b) * len, h[1] + Math.sin(b) * len]], lw * 1.75); }
-  if (kind === 'point') strokeLine(g, [h, [h[0] + Math.cos(a + 1.3) * len * 0.5, h[1] + Math.sin(a + 1.3) * len * 0.5]], lw * 0.9);
+  for (let i = 0; i < n; i++) { const t = n === 1 ? 0 : (i / (n - 1) - 0.5) * 2; const b = a + t * spread; g.taper = [0, 0.7]; strokeLine(g, [h, [h[0] + Math.cos(b) * len, h[1] + Math.sin(b) * len]], lw * 1.75, col); }
+  if (kind === 'point') strokeLine(g, [h, [h[0] + Math.cos(a + 1.3) * len * 0.5, h[1] + Math.sin(a + 1.3) * len * 0.5]], lw * 0.9, col);
 }
 
 // ------------------------------------------------------------------ props held in a hand (drawn under the gripping fingers)
 // label: text printed on the prop (the drive's sticker); comes from the pose (arm.label) or the design (propLabel)
-function drawProp(g, kind, x, y, r, L, t, lw, label = '') {
+// A sheet of paper with a mark that GROWS with the action: writing is a mark appearing, not a pen waving near a sheet.
+function drawSheet(g, sh, lw) {
+  const { x, y, w, h } = sh, u = Math.max(0, Math.min(1, sh.u || 0));
+  g.save();
+  g.translate(x, y); g.rotate(sh.rot || 0);
+  g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, w * 0.03);
+  g.fillStyle = '#e6ddc9'; g.fill();
+  g.lineWidth = lw * 0.8; g.strokeStyle = INK; g.stroke();
+  // ruled lines, then the mark over them, drawn as far as the action has got
+  g.strokeStyle = 'rgba(60,55,50,0.30)'; g.lineWidth = Math.max(1, lw * 0.45);
+  for (let i = 1; i <= 3; i++) { g.beginPath(); g.moveTo(-w * 0.40, -h * 0.10 + i * h * 0.16); g.lineTo(w * 0.40, -h * 0.10 + i * h * 0.16); g.stroke(); }
+  const y0 = -h * 0.10 + h * 0.16;
+  g.strokeStyle = INK; g.lineWidth = Math.max(1.5, lw * 0.9); g.lineCap = 'round';
+  if (sh.mark === 'tick') {
+    const n = Math.floor(u * 5);
+    for (let i = 0; i < n; i++) { const px = -w * 0.36 + i * w * 0.14; g.beginPath(); g.moveTo(px, y0 + h * 0.06); g.lineTo(px + w * 0.05, y0 - h * 0.10); g.stroke(); }
+  } else if (sh.mark === 'number') {
+    g.save(); g.font = `700 ${Math.round(h * 0.30)}px "Helvetica Neue", Arial, sans-serif`;
+    g.fillStyle = INK; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const word = String(sh.text || '100000').slice(0, Math.ceil(u * String(sh.text || '100000').length));
+    g.fillText(word, 0, y0); g.restore();
+  } else {
+    // a stroke that grows left to right, with a slight wobble so it reads as drawn
+    g.beginPath(); g.moveTo(-w * 0.36, y0);
+    const steps = 24;
+    for (let i = 1; i <= steps; i++) { const p = (i / steps) * u; g.lineTo(-w * 0.36 + p * w * 0.72, y0 + Math.sin(p * 9) * h * 0.05); }
+    g.stroke();
+  }
+  g.restore();
+}
+
+function drawProp(g, kind, x, y, r, L, t, lw, label = '', u = 1) {
+  if (kind === 'brush') {
+    // a loaded brush: a wooden handle, a dark ferrule, a tip that meets the paper
+    const len = r * 0.55;
+    g.save(); g.translate(x, y); g.rotate(-0.9);
+    g.beginPath(); g.moveTo(-len * 0.1, 0); g.lineTo(len * 0.7, -r * 0.05); g.lineWidth = r * 0.07; g.strokeStyle = '#8a5a33'; g.lineCap = 'round'; g.stroke();
+    g.beginPath(); g.moveTo(len * 0.62, -r * 0.045); g.lineTo(len * 0.95, -r * 0.05); g.lineWidth = r * 0.075; g.strokeStyle = '#3a3128'; g.stroke();
+    g.beginPath(); g.moveTo(len * 0.92, -r * 0.05); g.quadraticCurveTo(len * 1.1, 0, len * 1.02, r * 0.05); g.lineTo(len * 0.9, r * 0.03); g.closePath();
+    g.fillStyle = INK; g.fill(); g.restore();
+    return;
+  }
+  if (kind === 'box') {
+    const w = r * 0.42, h = r * 0.34;
+    litFill(g, () => { g.beginPath(); g.roundRect(x - w / 2, y - h / 2, w, h, r * 0.03); }, '#c9a24a', L, [x - w / 2, y - h / 2, x + w / 2, y + h / 2], lw);
+    g.beginPath(); g.moveTo(x - w / 2, y - h * 0.1); g.lineTo(x + w / 2, y - h * 0.1); g.lineWidth = lw * 0.7; g.strokeStyle = INK; g.stroke();
+    return;
+  }
+  if (kind === 'gripper') {
+    // a jointed grabber: a body, a hinge, two jaws. u closes the jaws on what it is holding.
+    const w = r * 0.30, h = r * 0.20, open = 1 - Math.max(0, Math.min(1, u)) * 0.75;
+    g.save(); g.translate(x, y);
+    litFill(g, () => { g.beginPath(); g.roundRect(-w * 0.5, -h * 0.5, w * 0.9, h, h * 0.4); }, '#d8b23c', L, [-w * 0.5, -h * 0.5, w * 0.4, h * 0.5], lw);
+    for (const sd of [-1, 1]) {
+      const ax = w * 0.35, ay = 0;
+      const jx = ax + Math.cos(sd * 0.5 * open) * w * 0.55, jy = ay + Math.sin(sd * 0.5 * open) * w * 0.55;
+      g.beginPath(); g.moveTo(ax, ay); g.lineTo(jx, jy); g.lineWidth = lw * 1.5; g.strokeStyle = '#d8b23c'; g.lineCap = 'round'; g.stroke();
+      g.beginPath(); g.moveTo(jx, jy); g.lineTo(jx + Math.cos(sd * 0.2) * w * 0.35, jy + Math.sin(sd * 0.2) * w * 0.35); g.strokeStyle = '#b8902c'; g.stroke();
+    }
+    g.beginPath(); g.arc(0, 0, h * 0.22, 0, Math.PI * 2); g.fillStyle = INK; g.fill();
+    g.restore();
+    return;
+  }
   if (kind === 'mug') {
-    const w = r * 0.36, h = r * 0.42, mx = x - w * 0.15, my = y - h * 0.1;
+    const w = r * 0.62, h = r * 0.70, mx = x - w * 0.15, my = y - h * 0.1;
     g.beginPath(); g.arc(mx - w * 0.5, my, h * 0.22, Math.PI / 2, Math.PI * 1.5); inkStroke(g, lw * 1.3); // handle on the hand side
     litFill(g, () => { g.beginPath(); g.roundRect(mx - w / 2, my - h / 2, w, h, w * 0.14); }, '#f3efe6', L, [mx - w / 2, my - h / 2, mx + w / 2, my + h / 2], lw);
     g.fillStyle = '#c23b31'; g.fillRect(mx - w / 2 + lw * 0.6, my - h * 0.06, w - lw * 1.2, h * 0.16);
@@ -436,7 +498,7 @@ export function drawObject(g, D, S) {
     g.taper = [0.0, 0.42];
     // the person rig's own limb weight and hand size, so a coin and a person in one frame are drawn by one hand
     strokeLine(g, [sh, a.e, a.h], lw * (S.armW ?? D.armW ?? 2.3));
-    hand(g, a.e, a.h, lw * 0.88, a.hand || 'open', a.dir ?? null);
+    hand(g, a.e, a.h, lw * 0.88, a.hand || 'open', a.dir ?? null, D.skin);
   }
   g.restore();
 }
@@ -502,8 +564,15 @@ export function drawPerson(g, D, S) {
     g.taper = [0.0, 0.42];
     strokeLine(g, [sh, A.e, A.h], aw + lw * 0.55);
     strokeLine(g, [sh, A.e, A.h], Math.max(lw * 0.5, aw - lw * 0.35), B.color || '#888');
-    if (A.prop) { drawProp(g, A.prop, A.h[0], A.h[1], r, L, t, lw, A.label ?? D.propLabel ?? ''); hand(g, A.e, A.h, hu, 'grip', A.dir ?? null); }
-    else hand(g, A.e, A.h, hu, A.hand || 'open', A.dir ?? null);
+    if (A.prop) {
+      // a held object turns in the hand: an action can rotate it (turning a toy over to look at it)
+      const pr = A.propRot || 0;
+      if (pr) { g.save(); g.translate(A.h[0], A.h[1]); g.rotate(pr); g.translate(-A.h[0], -A.h[1]); }
+      drawProp(g, A.prop, A.h[0], A.h[1], r, L, t, lw, A.label ?? D.propLabel ?? '');
+      if (pr) g.restore();
+      hand(g, A.e, A.h, hu, 'grip', A.dir ?? null, D.skin);
+    }
+    else hand(g, A.e, A.h, hu, A.hand || 'open', A.dir ?? null, D.skin);
   };
   if (S.armBehind === 'L') fullArm(S.armL, shL);
   if (S.armBehind === 'R') fullArm(S.armR, shR);
@@ -539,6 +608,9 @@ export function drawPerson(g, D, S) {
     strokeLine(g, [[cx, bot - (bot - top) * 0.35], [cx, bot]], lw * 0.6, shade(B.color, -0.45));
   }
   g.restore();
+  // the sheet is under the hands, not over them: a paper drawn after the arms swallows the writing hand and the brush,
+  // and the action reads as a mark appearing on a card that nobody is holding
+  if (S.sheet) drawSheet(g, S.sheet, lw);
   if (!front && S.armBehind !== 'L') fullArm(S.armL, shL);
   // head
   const hx = cx + (S.headDx || 0), hy = D.headY + bob + sitDrop + (S.headDy || 0);

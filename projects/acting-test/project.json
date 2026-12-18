@@ -1,0 +1,379 @@
+{
+ "fps": 24,
+ "size": [
+  1280,
+  720
+ ],
+ "cast": "default",
+ "letterbox": 0.128,
+ "step": 1,
+ "palette": {
+  "ink": [
+   "2a2a30",
+   "15161b",
+   "3a2a1c",
+   "2b2420",
+   "3a3a3e",
+   "2e1a10"
+  ],
+  "wood": [
+   "6d4a34",
+   "5a3a24",
+   "d0a02f",
+   "c0392b",
+   "4a3a2a",
+   "c03a3a"
+  ],
+  "practical": [
+   "ffc070",
+   "ffb060",
+   "fff0c8",
+   "ffe0a0",
+   "ffd98a",
+   "e2bd6e"
+  ],
+  "other": [
+   "ffd34a",
+   "26334d",
+   "392620",
+   "3b3340",
+   "5b4a33",
+   "f0e6d8"
+  ],
+  "paper": [
+   "f2ece0",
+   "c8d8f0",
+   "e8e0d0",
+   "9aa4b0",
+   "9fd0ff",
+   "c0c4cc"
+  ],
+  "metal": [
+   "3a4152",
+   "6a7078",
+   "8c929c",
+   "5a5f6a",
+   "4a4a52",
+   "2a3350"
+  ],
+  "highlight": [
+   "ffffff",
+   "fbf6ea",
+   "ecebe6",
+   "e8f2ff",
+   "e8fff0"
+  ],
+  "floor": [
+   "3a5a8a",
+   "16203a",
+   "392620",
+   "4a3f2e",
+   "35332f",
+   "1a100a"
+  ],
+  "wall": [
+   "2f6fd0",
+   "2a2b33",
+   "2b241c",
+   "39352e",
+   "12201e",
+   "3f6fc4"
+  ],
+  "plant": [
+   "5ff08e",
+   "2d6a44",
+   "2f9a5a",
+   "46ff86",
+   "3f7a44",
+   "4ae08a"
+  ],
+  "window": [
+   "060b22",
+   "15203a",
+   "33302c",
+   "ffffff",
+   "2a2016",
+   "3f4f63"
+  ],
+  "skin": [
+   "c0392b",
+   "ff6a5a",
+   "e8c09a",
+   "8a7a2a",
+   "efe7d6",
+   "8a6a3a"
+  ],
+  "fabric": [
+   "4a3124",
+   "3a261c",
+   "ffffff"
+  ],
+  "skirting": [
+   "466da8",
+   "1a2746",
+   "452e27",
+   "5a4c38"
+  ]
+ },
+ "sets": {
+  "room": {
+   "kind": "scene",
+   "desc": {
+    "dark": true,
+    "mood": "night",
+    "ground": {
+     "w": 9,
+     "d": 9,
+     "tone": "floor:3",
+     "pattern": {
+      "kind": "joints",
+      "step": 1.0,
+      "tone": "skirting:3",
+      "width": 0.05
+     }
+    },
+    "walls": [
+     {
+      "from": [
+       -4.5,
+       -4.0
+      ],
+      "to": [
+       4.5,
+       -4.0
+      ],
+      "h": 3.2,
+      "tone": "wall:0",
+      "skirt_tone": "skirting:3"
+     },
+     {
+      "from": [
+       -4.5,
+       -4.0
+      ],
+      "to": [
+       -4.5,
+       4.0
+      ],
+      "h": 3.2,
+      "tone": "wall:0",
+      "skirt_tone": "skirting:3"
+     }
+    ],
+    "ambient": 0.2,
+    "key": 0.09,
+    "fill": 0.03,
+    "bounce": 0.02,
+    "key_at": [
+     -2.2,
+     2.6,
+     -1.6
+    ],
+    "items": [
+     {
+      "type": "slab",
+      "at": [
+       -0.15,
+       0.0,
+       -2.55
+      ],
+      "w": 1.15,
+      "h": 0.52,
+      "d": 0.62,
+      "tone": "wood:0"
+     },
+     {
+      "type": "slab",
+      "at": [
+       -0.15,
+       0.52,
+       -2.55
+      ],
+      "w": 1.25,
+      "h": 0.05,
+      "d": 0.72,
+      "tone": "wood:1"
+     },
+     {
+      "type": "slab",
+      "at": [
+       -0.02,
+       0.0,
+       -1.62
+      ],
+      "w": 0.34,
+      "h": 0.46,
+      "d": 0.3,
+      "tone": "wood:0"
+     }
+    ],
+    "lights": [
+     {
+      "at": [
+       -1.5,
+       2.3,
+       -1.9
+      ],
+      "tone": "practical:1",
+      "intensity": 5.6,
+      "range": 5.2,
+      "decay": 2.0,
+      "glow": 0.4,
+      "glow_opacity": 0.18
+     },
+     {
+      "at": [
+       2.4,
+       1.7,
+       -2.2
+      ],
+      "tone": "window:0",
+      "panel": [
+       0.9,
+       1.3
+      ],
+      "panel_rot": [
+       0,
+       3.0,
+       0
+      ],
+      "intensity": 0.18,
+      "range": 6.0,
+      "decay": 1.5,
+      "glow": 0.4,
+      "glow_opacity": 0.1
+     }
+    ],
+    "figures": [
+     {
+      "id": "dot",
+      "at": [
+       -0.35,
+       0,
+       -1.95
+      ],
+      "h": 1.65,
+      "pose": {
+       "arms": "rest"
+      },
+      "talks": true,
+      "motion": {
+       "keys": [
+        {
+         "t": 0.0,
+         "browRaise": 0.0,
+         "tilt": 0.0,
+         "look": [
+          0,
+          0
+         ]
+        },
+        {
+         "t": 1.6,
+         "browRaise": 0.55,
+         "tilt": -0.03,
+         "look": [
+          0,
+          -0.05
+         ]
+        },
+        {
+         "t": 2.9,
+         "browRaise": 0.1,
+         "tilt": 0.02,
+         "look": [
+          0,
+          0
+         ]
+        },
+        {
+         "t": 5.4,
+         "browRaise": 0.5,
+         "tilt": -0.05,
+         "look": [
+          0.15,
+          -0.15
+         ]
+        },
+        {
+         "t": 7.2,
+         "browRaise": 0.05,
+         "tilt": 0.0,
+         "look": [
+          0,
+          0
+         ]
+        },
+        {
+         "t": 9.6,
+         "browRaise": 0.0,
+         "tilt": 0.0,
+         "look": [
+          0,
+          0
+         ]
+        }
+       ],
+       "blink": {
+        "every": 2.4,
+        "dur": 0.14
+       }
+      },
+      "actions": [
+       {
+        "do": "lift",
+        "start": 3.2,
+        "end": 5.0,
+        "object": "mug",
+        "at": [
+         932,
+         1072
+        ],
+        "side": "R"
+       },
+       {
+        "do": "place",
+        "start": 5.2,
+        "end": 6.4,
+        "object": "mug",
+        "at": [
+         932,
+         1072
+        ],
+        "side": "R"
+       },
+       {
+        "do": "write",
+        "start": 6.8,
+        "end": 9.4,
+        "object": "sheet",
+        "at": [
+         662,
+         916
+        ],
+        "mark": "line",
+        "side": "R"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "pos": [
+      -0.3,
+      1.14,
+      0.42
+     ],
+     "look": [
+      -0.3,
+      0.8,
+      -1.95
+     ],
+     "fov": 46
+    },
+    "grade": {
+     "sat": 1.05
+    }
+   }
+  }
+ }
+}

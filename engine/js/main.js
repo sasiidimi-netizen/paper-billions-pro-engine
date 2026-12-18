@@ -481,7 +481,12 @@ async function main() {
 
   function renderFrame(f) {
     f = Math.max(0, Math.min(TL.total - 1, f));
-    const T = f / FPS, sh = shotAt(f), t = T - sh.start;
+    // THE PROJECT'S FRAME RATE, NOT THE ENGINE'S. util.js exports FPS = 30 as a fallback, but the shot list is built at
+    // P.fps, so dividing the frame number by 30 in a 24 fps film runs every action, lip shape and blink 25% slow and
+    // leaves the last frames of each shot short of its own end time. Everything that turns a frame into a second reads
+    // the project's rate.
+    const FPSP = P.fps || FPS;
+    const T = f / FPSP, sh = shotAt(f), t = T - sh.start;
     ov.clearRect(0, 0, 1920, 1080);
     if (sh.type === 'card' && !sh.set) { OV.typingCard(ov, sh.segs, T, { size: sh.size }); return { shot: sh.id }; }
     // the head boxes of everything standing in this shot, in overlay space, so a card over the picture can clear them
@@ -510,7 +515,7 @@ async function main() {
     // and the animation steps, which is how hand-drawn film moves; 1 is every frame.
     const stepN = Math.max(1, Math.round(P.step || 1));
     const tAnim = stepN > 1 ? Math.floor((t * (P.fps || 24)) / stepN) * stepN / (P.fps || 24) : t;
-    S.update({ T, t: tAnim, shot: sh, cue: sh.cue || {}, camera });
+    S.update({ T, t: tAnim, frame: f, visemes: VIS, shot: sh, cue: sh.cue || {}, camera });
     const tq = Math.floor(T * 15) / 15;
     for (const [name, c] of Object.entries(S.cards)) {
       c.face(camera);
@@ -536,7 +541,7 @@ async function main() {
         // a reaction pose can name its own resting mouth (restMouth: 'OO', 'frown', 'bigSmile', 'flat'...)
         st.mouth = vm || Pz.restMouth || (Pz.shock > 0.3 ? 'OO' : Pz.eyes === 'happy' ? (C.happyMouth || 'smile') : 'X');
       } else if (C.happyMouth) st.mouth = Pz.restMouth || (Pz.eyes === 'happy' ? C.happyMouth : 'X');
-      if (C.blink) st.blink = !speaking(name, T) && (Math.floor(T * FPS + (C.blink.offset || 0)) % 79) < 3 && Pz.eyes !== 'happy';
+      if (C.blink) st.blink = !speaking(name, T) && (Math.floor(T * FPSP + (C.blink.offset || 0)) % 79) < 3 && Pz.eyes !== 'happy';
       if (C.breath) st.bob = (Pz.bob || 0) + Math.round(Math.sin(T * C.breath.rate + (C.breath.phase || 0)) * C.breath.amp);
       // fine face detail only where the face is big enough to hold it (see GLASS_MIN_HEAD_PX)
       st.smallHead = c.headPixels(camera, H) < GLASS_MIN_HEAD_PX;
