@@ -396,6 +396,16 @@ async function main() {
   const speaking = (who, T) => V.lines.some((l) => l.speaker === who && T >= l.start && T <= l.end);
   function shotAt(f) { let s = TL.shots[0]; for (const x of TL.shots) if (x.f0 <= f) s = x; return s; }
 
+  // the default drift for a shot: deterministic from its id, about 3% of the camera's distance to its subject, mostly
+  // sideways with a little rise, so the frame breathes without the subject walking out of it
+  const driftHash = (str) => { let h = 2166136261; for (let i = 0; i < String(str).length; i++) { h ^= String(str).charCodeAt(i); h = Math.imul(h, 16777619); } return ((h >>> 0) % 1000) / 1000; };
+  function defaultDrift(sh, pos, look) {
+    const d = Math.max(0.5, pos.distanceTo(look));
+    const h = driftHash(sh.id), h2 = driftHash(sh.id + ':v');
+    const mag = d * 0.030;
+    const side = h < 0.5 ? -1 : 1;
+    return [side * mag * (0.55 + h * 0.5), (h2 - 0.5) * mag * 0.5, (h2 - 0.2) * mag * 0.35];
+  }
   function placeCamera(sh, t, f) {
     const c = sh.cam, dur = sh.end - sh.start, m = sh.move || {};
     const pos = new THREE.Vector3(...c.pos), look = new THREE.Vector3(...c.look);
@@ -406,6 +416,15 @@ async function main() {
     if (m.pan) { const u = ue - 0.5; for (const k of [0, 1, 2]) { pos.setComponent(k, pos.getComponent(k) + m.pan[k] * u); look.setComponent(k, look.getComponent(k) + m.pan[k] * u); } }
     if (m.drift) { const u = ue; for (const k of [0, 1, 2]) { pos.setComponent(k, pos.getComponent(k) + m.drift[k] * u); look.setComponent(k, look.getComponent(k) + m.drift[k] * 0.35 * u); } }
     if (m.whip) { const u = easeOf(u0, m.ease || 'in'); for (const k of [0, 1, 2]) { pos.setComponent(k, pos.getComponent(k) + m.whip[k] * u); look.setComponent(k, look.getComponent(k) + m.whip[k] * u); } }
+    // A DRIFT IS THE DEFAULT, NOT A REQUEST. The reference drifts about 5 px a frame in most shots; a shot that sits
+    // perfectly still reads as a photograph dropped into a moving film. Every shot that declares no move of its own gets
+    // a small one, in a direction fixed by its own id so the render is deterministic, scaled to the camera's distance to
+    // its subject. A shot that really wants to be locked says so: locked: true.
+    const LOCKED = sh.locked === true || m.locked === true;
+    if (!LOCKED && !m.pan && !m.drift && !m.whip && !m.push && !m.pull) {
+      const D = defaultDrift(sh, pos, look);
+      for (const k of [0, 1, 2]) { pos.setComponent(k, pos.getComponent(k) + D[k] * ue); look.setComponent(k, look.getComponent(k) + D[k] * 0.4 * ue); }
+    }
     const shaking = sh.cue?.shake && (sh.cue.awake || (sh.cue.wakeAt != null && sh.start + t > sh.cue.wakeAt));
     if (shaking) { look.x += noise1(t * 40, 1) * 0.007; look.y += noise1(t * 40, 2) * 0.007; }
     // the camera jolts while the loss board rolls (cue.rollShake: false keeps a wide shot steady while the board rolls in it)
@@ -776,7 +795,9 @@ async function main() {
         while (d > Math.PI) d -= Math.PI * 2;
         while (d < -Math.PI) d += Math.PI * 2;
         const deg = Math.abs(d) * 180 / Math.PI;
-        if (deg > LIMIT) bad.push(`shot "${sh.id}", set "${sh.set}", figure "${f.id}": facing ${(f.facing * 180 / Math.PI).toFixed(0)} deg is ${deg.toFixed(0)} deg off the lens; a card stops reading as a body past ${LIMIT} deg and is a vertical sliver at 90. Use a figure id or a named item to have the turn clamped and reported, or fix the camera.`);
+        if (deg > LIMIT) bad.push(`shot "${sh.id}", set "${sh.set}", figure "${f.id}": facing ${(f.facing * 180 / Math.PI).toFixed(0)} deg is ${deg.toFixed(0)} deg off the lens; a card stops reading as a body past ${LIMIT} deg and is a vertical sliver at 90.`
+              + ` Two ways out, either is fine: (1) billboard the card - remove "facing", or set facing: "camera", and the figure faces the lens;`
+              + ` (2) turn less - use a value within +-${LIMIT} deg of the lens for this camera, or name another figure or a named item, which clamps the turn to ${LIMIT} deg and writes the clamp to out/facing-report.txt.`);
       }
     }
     if (bad.length) throw new Error('a declared yaw is past the readable angle:\n  ' + bad.join('\n  '));
@@ -832,30 +853,75 @@ async function main() {
     }
     if (bad.length) throw new Error('an action cannot reach what it acts on:\n  ' + bad.join('\n  '));
   }
-  // A FLAT MOUTH MUST BE AN ERROR, NOT A DEFAULT. A figure with talks:true and no viseme track for the line that is
-  // live in its shot draws a closed mouth in every frame, which is indistinguishable in a render log from a figure
-  // that is not speaking. This walks every shot before the first frame is drawn and refuses the project instead.
+  // A SHOT WHOSE CAMERA NEVER MOVES IS A STILL. The reference drifts in most shots, so a locked frame has to be a
+  // decision rather than the accidental default it was: four of eight shots in the film measured zero drift. Every shot
+  // gets a drift unless it declares a move of its own or says "locked": true.
   {
-    const bad = [];
+    const still = [];
+    for (const sh of TL.shots) {
+      if (!sh.cam || !sh.set || sh.type) continue;
+      placeCamera(sh, 0, sh.f0);
+      const p0 = camera.position.clone(), z0 = camera.zoom;
+      placeCamera(sh, Math.max(0, sh.end - sh.start - 1e-3), sh.f1);
+      const p1 = camera.position.clone(), z1 = camera.zoom;
+      const d = Math.max(0.5, p0.distanceTo(new THREE.Vector3(...sh.cam.look)));
+      const travelPct = p0.distanceTo(p1) / d * 100, zoomPct = Math.abs(z1 - z0) * 100;
+      const locked = sh.locked === true || (sh.move && sh.move.locked === true);
+      if (!locked && travelPct < 1.0 && zoomPct < 1.0) still.push(`shot ${sh.id}: camera travels ${travelPct.toFixed(2)}% of its distance to the subject, zoom changes ${zoomPct.toFixed(2)}%`);
+    }
+    if (still.length) throw new Error('shots whose camera never moves:\n  ' + still.join('\n  ')
+      + '\n  A shot gets a small drift by default; this one declares a move of its own that does not move the camera. If it is meant to be locked, say so: "locked": true on the shot.');
+  }
+  // A FLAT MOUTH MUST BE AN ERROR, NOT A DEFAULT. A figure with talks:true and no viseme track for the line it is
+  // speaking draws a closed mouth in every frame, which in a render log is indistinguishable from a figure that is not
+  // speaking. This walks every shot before the first frame is drawn and refuses the project instead.
+  //
+  // A LINE THAT CROSSES A CUT IS NORMAL, and this gate used to reject it. The narration runs continuously over the
+  // picture and the cut lands mid-sentence - in a film cut to 2.4-second shots against 150 words, every line crosses at
+  // least one cut. So the test is overlap, not containment: a shot plays the part of the line that falls inside it, the
+  // mouth follows that part, and the frames are clamped to the shot. Containment is reported as a warning line, because
+  // it is useful to see at a glance which lines sit inside a shot and which run across one.
+  {
+    const bad = [], warn = [];
     const ids = (VIS && Object.keys(VIS)) || [];
+    const fps = P.fps || 24;
     for (const sh of TL.shots) {
       if (!sh.set || !sh.cam) continue;
       const figs = (P.sets?.[sh.set]?.desc?.figures) || [];
       const live = LINES.filter((L) => L.end > sh.start && L.start < sh.end);
+      for (const L of live) {
+        const inside = L.start >= sh.start - 1e-3 && L.end <= sh.end + 1e-3;
+        if (!inside) warn.push(`shot ${sh.id} (${sh.start.toFixed(2)}-${sh.end.toFixed(2)}s): line "${L.id}" crosses a cut (line ${L.start.toFixed(2)}-${L.end.toFixed(2)}s); the mouth follows the part inside this shot`);
+      }
       for (const f of figs) {
         if (!f.talks) continue;
         const mine = live.filter((L) => !L.speaker || L.speaker === f.id);
         if (!mine.length) {
-          bad.push(`shot ${sh.id} (${sh.start.toFixed(2)}-${sh.end.toFixed(2)}s): figure "${f.id}" has talks:true but no line of the voice track falls inside the shot`
-            + ` (lines: ${LINES.map((L) => `${L.id || '?'} ${L.start.toFixed(2)}-${L.end.toFixed(2)}`).join(', ') || 'none'})`);
+          const over = live.map((L) => `${L.id || '?'}${L.speaker ? ` spoken by "${L.speaker}"` : ''}`).join(', ');
+          bad.push(`shot ${sh.id} (${sh.start.toFixed(2)}-${sh.end.toFixed(2)}s): figure "${f.id}" has talks:true but no line of the voice track overlaps the shot`
+            + ` (lines overlapping this shot: ${over || 'none'})`
+            + ` - either mark the figure talks:false in this set, or give it a line that overlaps the shot.`);
           continue;
         }
-        for (const L of mine) if (!(VIS?.[L.id] || VIS?.[f.id])) {
-          bad.push(`shot ${sh.id}: figure "${f.id}" speaks over line "${L.id}" but visemes.json has no track for that line`
-            + ` (visemes.json has: ${ids.join(', ') || 'nothing'})`);
+        for (const L of mine) {
+          const track = VIS?.[L.id] || VIS?.[f.id];
+          if (!track) {
+            bad.push(`shot ${sh.id}: figure "${f.id}" speaks over line "${L.id}" but visemes.json has no track for that line`
+              + ` (visemes.json has: ${ids.join(', ') || 'nothing'})`);
+            continue;
+          }
+          // the track has to cover the stretch of the line this shot actually plays, or the mouth is flat for part of it
+          const want0 = Math.round(Math.max(L.start, sh.start) * fps), want1 = Math.round(Math.min(L.end, sh.end) * fps);
+          const have0 = track.f0 || 0, have1 = have0 + Math.max(0, (track.shapes?.length || 0) - 1);
+          if (want0 < have0 - 1 || want1 > have1 + 1) {
+            bad.push(`shot ${sh.id}: the viseme track for line "${L.id}" covers frames ${have0}-${have1}, but this shot plays that line over frames ${want0}-${want1}`
+              + ` - the mouth would be flat for ${Math.max(0, have0 - want0)} frames at the start and ${Math.max(0, want1 - have1)} at the end.`
+              + ` Generate the track for the whole line, not for one shot.`);
+          }
         }
       }
     }
+    if (warn.length) console.warn('[lip sync] ' + warn.join('\n  '));
     if (bad.length) throw new Error('lip sync would be silent:\n  ' + bad.join('\n  '));
   }
   window.renderFrame = renderFrame;
