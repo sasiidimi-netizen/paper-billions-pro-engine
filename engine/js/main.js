@@ -153,6 +153,32 @@ async function main() {
   // cast designs: a design can be literal, or {"bgPerson": [index, front]} for a generated extra
   const design = (id) => { const d = CAST[id].design; return d.bgPerson ? { ...bgPerson(...d.bgPerson), ...(d.override || {}) } : d; };
   const ctx = { cast: CAST, design };
+  // STAGE TO REACH. A description says what a figure does and with what, not where the prop has to sit for a hand to
+  // touch it. Before any set is built, every action that names an object is measured against its figure's reach - half
+  // a card width - and an object staged outside it is MOVED to the nearest point inside it. The prop moves, not the
+  // arm: the rig, the ink weight and the flat fill are all card-space and stay that way. An item marked "fixed": true
+  // is the author's deliberate place, so it is never moved and the reach check in the gate reports the conflict.
+  const staged = [];
+  for (const [setName, S] of Object.entries(P.sets || {})) {
+    const desc = S.desc || {};
+    const items = (desc.items || []).filter((i) => i.name && Array.isArray(i.at));
+    for (const f of desc.figures || []) {
+      const acts = f.actions || (f.action ? [f.action] : []);
+      for (const a of acts) {
+        if (!a || !a.object || Array.isArray(a.at)) continue;
+        const it = items.find((i) => i.name === a.object);
+        if (!it || it.fixed) continue;
+        const reach = (f.h || 1.65) * (1024 / 1536) * 0.5;
+        const dx = it.at[0] - f.at[0], dz = it.at[2] - f.at[2];
+        const d = Math.hypot(dx, dz);
+        if (d <= reach * 0.92) continue;
+        const k = (reach * 0.92) / d;
+        staged.push(`${setName}: "${it.name}" was ${d.toFixed(2)} m from figure "${f.id}" and is now ${(reach * 0.92).toFixed(2)} m, for "${a.do || a.kind}"`);
+        it.at = [f.at[0] + dx * k, it.at[1], f.at[2] + dz * k];
+      }
+    }
+  }
+  if (staged.length) { console.log('[stage] ' + staged.join('; ')); window.__staged = staged; }
   // build the sets in the order the project lists them (order matters for identical renders)
   const sets = {};
   for (const [name, cfg] of Object.entries(P.sets || {})) {
@@ -733,7 +759,7 @@ async function main() {
     for (const [setName, S] of Object.entries(P.sets || {})) {
       const desc = S.desc || {};
       const items = (desc.items || []).filter((i) => i.name);
-      const named = new Map(items.map((i) => [i.name, i.at]));
+      const named = new Map(items.map((i) => [i.name, i]));
       for (const f of desc.figures || []) {
         const acts = f.actions || (f.action ? [f.action] : []);
         for (const a of acts) {
@@ -742,11 +768,14 @@ async function main() {
             bad.push(`set "${setName}", figure "${f.id}": action "${a.do || a.kind}" acts on "${a.object}", which the set does not declare as a named item (it has: ${[...named.keys()].join(', ') || 'none'})`);
             continue;
           }
-          const p = named.get(a.object);
+          const it = named.get(a.object);
+          const p = it && it.at;
           if (!Array.isArray(p) || !Array.isArray(f.at)) continue;
           const d = Math.hypot(p[0] - f.at[0], p[2] - f.at[2]);
           const reach = (f.h || 1.65) * (1024 / 1536) * 0.5;
-          if (d > reach) bad.push(`set "${setName}", figure "${f.id}": action "${a.do || a.kind}" on "${a.object}" is ${d.toFixed(2)} m away and the arm reaches ${reach.toFixed(2)} m (half a card width for a ${(f.h || 1.65).toFixed(2)} m figure). Stage the object within reach, or give the action an "at" if it is meant to miss.`);
+          if (d > reach) bad.push(it.fixed
+            ? `set "${setName}", figure "${f.id}": action "${a.do || a.kind}" on "${a.object}" is ${d.toFixed(2)} m away and the arm reaches ${reach.toFixed(2)} m. "${a.object}" is marked "fixed": true, so the engine did not move it - this is a conflict between the place the author fixed and the reach of the figure. Move it, clear the flag so it can be staged, or give the action an "at" if the hand is meant to miss.`
+            : `set "${setName}", figure "${f.id}": action "${a.do || a.kind}" on "${a.object}" is ${d.toFixed(2)} m away and the arm reaches ${reach.toFixed(2)} m (half a card width for a ${(f.h || 1.65).toFixed(2)} m figure). Stage the object within reach, or give the action an "at" if it is meant to miss.`);
         }
       }
     }

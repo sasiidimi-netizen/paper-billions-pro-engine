@@ -94,6 +94,20 @@ async function session(frames, type) {
   await page.waitForFunction('window.__ready === true || !!window.__error', { timeout: 600000, polling: 500 });
   const err = await page.evaluate(() => window.__error);
   if (err) { console.error('engine failed:\n' + err); await browser.close(); srv.close(); process.exit(1); }
+  // STAGE REPORT. When the engine places a prop inside a figure's reach because the description named it but did not
+  // place it, that decision is written where an author can read it. A silent placement is the same fault as a silent
+  // fallback: the film looks right, nobody knows why, and the next author's shot behaves differently for reasons that
+  // are not in the file.
+  const staged = await page.evaluate(() => window.__staged || []);
+  if (staged.length) {
+    const rep = path.join(projDir, 'out', 'stage-report.txt');
+    fs.mkdirSync(path.dirname(rep), { recursive: true });
+    fs.writeFileSync(rep, '# props the engine staged inside a figure\'s reach\n'
+      + '# (the description named the object but did not place it; half a card width is the arm\'s reach)\n'
+      + staged.map((l) => '- ' + l).join('\n') + '\n');
+    console.log(`staged ${staged.length} prop(s), written to ${rep}`);
+    for (const l of staged) console.log('  ' + l);
+  }
   const total = await page.evaluate(() => window.__total);
   const made = [];
   let died = null;
