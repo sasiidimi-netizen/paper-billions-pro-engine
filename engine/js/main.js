@@ -723,6 +723,35 @@ async function main() {
     });
     return { frame: f, shot: sh.id, set: sh.set || null, figures, signs };
   };
+  // AN ACTION THAT CANNOT REACH WHAT IT ACTS ON IS AN ERROR, NOT A FALLBACK. The arm is drawn on the figure's own
+  // 1024x1536 card, so the hand can only touch something within half a card width of the figure's centre - about
+  // 0.55 m for a 1.65 m figure, which is a person's reach. An object staged further away used to be resolved to a
+  // made-up point near the body and rendered: the box landed on his cheek, behind the table or below the frame, and
+  // every log said PASS. This walks every set before the first frame is drawn and reports the distance in metres.
+  {
+    const bad = [];
+    for (const [setName, S] of Object.entries(P.sets || {})) {
+      const desc = S.desc || {};
+      const items = (desc.items || []).filter((i) => i.name);
+      const named = new Map(items.map((i) => [i.name, i.at]));
+      for (const f of desc.figures || []) {
+        const acts = f.actions || (f.action ? [f.action] : []);
+        for (const a of acts) {
+          if (!a || !a.object || Array.isArray(a.at)) continue;   // an explicit "at" is the author's own card number
+          if (!named.has(a.object)) {
+            bad.push(`set "${setName}", figure "${f.id}": action "${a.do || a.kind}" acts on "${a.object}", which the set does not declare as a named item (it has: ${[...named.keys()].join(', ') || 'none'})`);
+            continue;
+          }
+          const p = named.get(a.object);
+          if (!Array.isArray(p) || !Array.isArray(f.at)) continue;
+          const d = Math.hypot(p[0] - f.at[0], p[2] - f.at[2]);
+          const reach = (f.h || 1.65) * (1024 / 1536) * 0.5;
+          if (d > reach) bad.push(`set "${setName}", figure "${f.id}": action "${a.do || a.kind}" on "${a.object}" is ${d.toFixed(2)} m away and the arm reaches ${reach.toFixed(2)} m (half a card width for a ${(f.h || 1.65).toFixed(2)} m figure). Stage the object within reach, or give the action an "at" if it is meant to miss.`);
+        }
+      }
+    }
+    if (bad.length) throw new Error('an action cannot reach what it acts on:\n  ' + bad.join('\n  '));
+  }
   // A FLAT MOUTH MUST BE AN ERROR, NOT A DEFAULT. A figure with talks:true and no viseme track for the line that is
   // live in its shot draws a closed mouth in every frame, which is indistinguishable in a render log from a figure
   // that is not speaking. This walks every shot before the first frame is drawn and refuses the project instead.
