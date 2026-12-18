@@ -618,20 +618,14 @@ export function drawPerson(g, D, S) {
     // its own so the upper arm does not merge into the coat behind it. The widths below are chosen so the forearm
     // starts exactly where the sleeve ends - a step at the elbow is the other way a limb reads as two sticks.
     const aw = lw * (S.armW ?? D.armW ?? 2.3);
-    const sleeveW = Math.max(lw * 0.5, aw - lw * 0.15);
-    const elbowW = sleeveW * 0.80;                     // the sleeve narrows toward the elbow
-    const wristW = Math.max(lw * 0.46, aw * 0.64);     // and the forearm continues narrowing to the wrist
-    taperPoly(g, [sh, A.e, A.h], aw + lw * 0.55, aw * 0.62);          // the ink form, narrowing through the bend
+    const sleeveW = Math.max(lw * 0.5, aw - lw * 0.12);
+    const elbowW = sleeveW * 0.72;                     // the sleeve narrows hard toward the elbow
+    const wristW = Math.max(lw * 0.42, aw * 0.50);     // and the forearm keeps narrowing all the way to the wrist
+    taperPoly(g, [sh, A.e, A.h], aw + lw * 0.55, aw * 0.55);          // the ink form, narrowing through the bend
+    // one colour change, no drawn cuff: a line at the same seam as a value change is two cues for one edge and reads as
+    // a cut. The forearm's round cap at the elbow is the same width as the sleeve's end, so the two meet without a wedge.
     taperPoly(g, [sh, A.e], sleeveW, elbowW, shade(B.color || '#888', -0.26));
-    // the cuff: where the sleeve stops is a line, not a colour change that fades
-    const cuf = Math.atan2(A.h[1] - A.e[1], A.h[0] - A.e[0]) + Math.PI / 2;
-    g.taper = [0, 0];
-    strokeLine(g, [[A.e[0] - Math.cos(cuf) * elbowW * 0.52, A.e[1] - Math.sin(cuf) * elbowW * 0.52],
-                   [A.e[0] + Math.cos(cuf) * elbowW * 0.52, A.e[1] + Math.sin(cuf) * elbowW * 0.52]], lw * 0.30);
-    // the forearm starts a hair inside the sleeve end: its round cap at the elbow otherwise bulges past the cuff and the
-    // joint reads as a knuckle
-    const f0 = [A.e[0] + (A.h[0] - A.e[0]) * 0.05, A.e[1] + (A.h[1] - A.e[1]) * 0.05];
-    taperPoly(g, [f0, A.h], elbowW * 0.90, wristW, D.skin || '#e8b98f');
+    taperPoly(g, [A.e, A.h], elbowW, wristW, D.skin || '#e8b98f', 14);
     if (A.prop) {
       // a held object turns in the hand: an action can rotate it (turning a toy over to look at it)
       const pr = A.propRot || 0;

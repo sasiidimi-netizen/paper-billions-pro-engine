@@ -314,8 +314,12 @@ function buildFigure(f, C, camera, opt) {
       default:        // 'down': the hand hangs CLEAR of the hip. At B.w * 0.50 the hand sits exactly on the body outline
                       // and the whole arm reads as a stripe of body colour, which is how a figure with arms came out
                       // looking armless. The elbow steps out and the hand sits outside the silhouette.
-        return { armL: { e: [shL[0] - B.w * 0.26, midY + 10], h: [cx - B.w * 0.64, legTop + 30 + sitD], hand: handKind },
-                 armR: { e: [shR[0] + B.w * 0.26, midY + 10], h: [cx + B.w * 0.64, legTop + 30 + sitD], hand: handKind } };
+        // THE JOINT SITS NEAR THE MIDDLE OF THE ARM. The elbow was at midY, which is a third of the way down a limb
+        // that hangs to the leg top: the upper arm came out short and the forearm nearly twice it, so every figure read
+        // long-limbed whatever the width of the stroke. An upper arm and a forearm are close to equal.
+        { const hY = legTop + 30 + sitD, eY = shY + (hY - shY) * 0.48;
+          return { armL: { e: [shL[0] - B.w * 0.26, eY], h: [cx - B.w * 0.64, hY], hand: handKind },
+                   armR: { e: [shR[0] + B.w * 0.26, eY], h: [cx + B.w * 0.64, hY], hand: handKind } }; }
     }
   };
   const A = armsFor(PO.arms || 'down');
