@@ -106,7 +106,10 @@ async function main() {
     composer.render();
     ov.clearRect(0, 0, 1920, 1080);
     for (const t of desc.text || []) {
-      const fill = css(t.fill || 'paper:0');
+      // A TAG'S FILL DEFAULTS TO WHITE IN BOTH PATHS. This read 'paper:0' here and '#ffffff' in main.js, so the same
+      // caption came out a palette cream in a still and white in the film - two copies of one rule that drifted, the
+      // fourth of those tonight. White is the film path's behaviour, so white is the rule.
+      const fill = css(t.fill || '#ffffff');
       ov.save();
       if (t.tilt) { ov.translate(t.x, t.y); ov.rotate(t.tilt); ov.translate(-t.x, -t.y); }
       if (t.style === 'tag') OV.tag(ov, t.text, 1, t.x, t.y, t.size || 48, fill);

@@ -677,6 +677,7 @@ async function main() {
     }
     if (sh.tag) {
       const tg = sh.tag, u = clamp((T - tg.t0) / Math.max(0.1, tg.t1 - tg.t0));
+      // the same default the still path uses; see the note there about the two copies of this rule drifting apart
       OV.tag(ov, tg.text, u, tg.x, tg.y, tg.size, tg.fill || '#ffffff');
       if (tg.arrow && u >= 1) { ov.save(); ov.lineCap = 'round'; ov.lineWidth = 20; ov.strokeStyle = '#141014'; const wob = Math.sin(T * 12) * 6; const p = () => { ov.beginPath(); ov.moveTo(tg.x + 60, tg.y + 30); ov.quadraticCurveTo(tg.x - 40, tg.y + 120 + wob, tg.x - 150, tg.y + 210 + wob); ov.moveTo(tg.x - 150, tg.y + 210 + wob); ov.lineTo(tg.x - 95, tg.y + 205 + wob); ov.moveTo(tg.x - 150, tg.y + 210 + wob); ov.lineTo(tg.x - 138, tg.y + 155 + wob); }; p(); ov.stroke(); ov.lineWidth = 10; ov.strokeStyle = tg.fill; p(); ov.stroke(); ov.restore(); }
     }

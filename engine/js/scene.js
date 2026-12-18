@@ -414,7 +414,11 @@ function buildItemGeom(it, C, ctx = {}) {
 // set in the brush alphabet like every other word in the film.
 function buildPage(it, C, ctx = {}) {
   const g = new THREE.Group();
+  // a page that names no tone takes paper:0, which is its own family and therefore a neutral default rather than a
+  // borrowed one - but it is recorded, because a silently defaulted page is how the film agent came to delete a tone and
+  // get a byte-identical frame. A default that leaves no trace is indistinguishable from an instruction that did nothing.
   const tone = C(it.tone || 'paper:0', 'page');
+  if (!it.tone && ctx.meta) { if (!ctx.meta.defaulted) ctx.meta.defaulted = []; ctx.meta.defaulted.push('page tone -> paper:0'); }
   const t = it.t ?? 0.004;
   // The sheet and its print have to sit in the same place. The printed face is a plane at h/2, so the sheet's box is
   // lifted by h/2 as well; centred at zero it hung half a page below its own print, which read as a blank lower half
