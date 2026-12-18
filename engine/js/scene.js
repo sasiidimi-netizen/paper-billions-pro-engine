@@ -595,10 +595,13 @@ export function buildScene(desc, opt = {}) {
   // objects; a description can put it behind a shoulder with "key_at": [-3, 3.2, -2.2] so the shadows fall into frame.
   const K = desc.key_at || [-6, 5, 5];
   const key = new THREE.DirectionalLight(0xffd9a8, desc.key ?? 2.7); key.position.set(K[0], K[1], K[2]); scene.add(key);
-  // ---- shadows: the key light casts, and only the key light. A cel frame wants one shadow direction, the same one
-  // the rim comes from; three directional lights casting would give three shadows and a muddy picture.
+  // ---- shadows: OFF unless the description asks for one.
+  // THE REFERENCE HAS NO CAST SHADOWS AT ALL. Measured across its three frames: no figure, desk, crate or lamp throws
+  // anything onto a floor or a wall. A cast shadow is also the single clearest "this is a 3D render" tell in a frame
+  // that is otherwise drawn flat, because a shadow is a fact about light travelling through space and a drawn picture
+  // does not have that. So the default is none, and a set that wants one says "shadow": {"on": true} and means it.
   const SH = desc.shadow || {};
-  if (SH.on !== false) {
+  if (SH.on === true) {
     key.castShadow = true;
     const ms = SH.mapSize ?? 2048;
     key.shadow.mapSize.set(ms, ms);

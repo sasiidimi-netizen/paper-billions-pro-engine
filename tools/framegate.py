@@ -24,9 +24,17 @@ Every rule here is generic: it names no film, no company and no topic.
      fails on a frame that was already drawn: it reads the description, not the pixels. A board whose string cannot
      fit even at the minimum lettering fails, and so does a fit check that could not run.
 
-  5. LUMA BAND.  A still's mean luma must sit inside 0.28-0.45. A beat that is genuinely night, or a genuinely
-     dark interior, may go below the floor only when its description says so: "dark": true, "mood": "night", or
-     grade.night. Nothing else exempts it. A still that cannot be read fails.
+  5. GROUND COVERAGE.  Of the ground - everything in the picture outside the figure cards - at least 35% must sit above
+     0.06 luma. The old rule here was a mean-luma band of 0.28-0.45 and it is retired: it passed the frame with the worst
+     figure-to-ground contrast and failed the two that read best, because it measures how bright a frame is on average and
+     a dark ground is exactly what it rejects - which is also what the target has. What it was trying to catch is a lit
+     figure standing in a void, and that is a fact about the ground, not the average.
+     The figure boxes come from the rig's own transform, projected to screen (a billboard of worldH at the figure's
+     position, facing the camera, 1024x1536 canvas), never from the brightest pixels in the frame: a figure in shadow is
+     not the brightest thing in its shot, and a box found that way makes the coverage number meaningless.
+     Figure-to-ground contrast is printed and NOT gated. Once every boundary carries a line, a figure separates from its
+     ground by the line rather than by being brighter than it, so a contrast gate would fail correct frames.
+     A still that cannot be read fails. A shot with no figure in it prints that it has none and coverage does not apply.
 """
 from __future__ import annotations
 import argparse, json, os, re, shutil, subprocess, sys
@@ -56,9 +64,10 @@ def workplace_in(text):
     return None
 
 
-LUMA_FLOOR = 0.28
-LUMA_CEIL = 0.45
-LUMA_DARK_FLOOR = 0.06      # a shot that declares night may go under the band, not to nothing
+GROUND_LIT = 0.06           # luma at or above this counts as ground that carries light
+GROUND_MIN = 0.35           # share of the ground that must carry light. Reference frames: 0.446 and 0.479. A lit figure
+                            # in an unlit room: 0.243. The threshold sits in the middle of that gap, not on a principle.
+CARD_ASPECT = 1024.0 / 1536.0   # the figure card's canvas, so a billboard of worldH is this wide
 LIFT_DEFAULT = 0.13         # the grade's lift default, reported (never applied) by rule 5: see the lift line
 MAX_BLACK_SEGMENT = 0.3
 MAX_BLACK_SHARE = 0.02
@@ -150,47 +159,132 @@ def declares_dark(desc):
     return False
 
 
-def check_still(png, desc_path):
-    """Rule 5. Returns a list of failures; empty means the still is inside the band."""
-    fails = []
+def figure_boxes(desc, cam, w, h):
+    """The figure cards, projected to screen pixels from the rig's own transform.
+
+    A card is a billboard of worldH standing at the figure's `at`, facing the camera, drawn on a 1024x1536 canvas, so its
+    world width is worldH * 1024/1536. Projecting its four corners through the shot's camera gives the box. Nothing here
+    reads the picture, which is the point: the brightest pixels in a shot are not the figure when the figure is in shadow,
+    and a box found that way makes the coverage number meaningless.
+    """
+    import numpy as np
+    if not desc or not cam:
+        return []
+    to_px = project_cam(cam, w, h)
+    if not to_px:
+        return []
+    pos = np.array(cam.get("pos", [0, 1.5, 3.5]), float)
+    look = np.array(cam.get("look", [0, 1.2, 0]), float)
+    fwd = look - pos
+    n = np.linalg.norm(fwd)
+    if n < 1e-6:
+        return []
+    fwd /= n
+    right = np.cross(fwd, np.array([0.0, 1.0, 0.0]))
+    rn = np.linalg.norm(right)
+    if rn < 1e-6:
+        return []
+    right /= rn
+    out = []
+    for f in (desc.get("figures") or []):
+        at = f.get("at") or [0, 0, 0]
+        H = float(f.get("h") or 1.65)
+        hw = 0.5 * H * CARD_ASPECT
+        pts = []
+        for dy in (0.0, H):
+            for dx in (-hw, hw):
+                q = to_px([at[0] + right[0] * dx, (at[1] or 0) + dy, at[2] + right[2] * dx])
+                if q:
+                    pts.append(q)
+        if len(pts) < 4:
+            continue
+        xs = [q[0] for q in pts]
+        ys = [q[1] for q in pts]
+        out.append({"id": f.get("id", "?"), "box": [min(xs), min(ys), max(xs), max(ys)]})
+    return out
+
+
+def ground_stats(png, desc, cam, w, h):
+    """Coverage of the ground and the figure/ground contrast, both measured outside the figure cards."""
+    import numpy as np
+    from PIL import Image
+    # MEASURED ON THE FULL FRAME, because the figure boxes are in full-frame pixels. The letterbox bars are then cut
+    # out of the ground by finding the picture band, not by cropping the image and leaving the boxes behind in the old
+    # coordinate space - which is what a crop plus a projection does if you are not careful, and it silently measures a
+    # box 92 px away from the figure.
+    a = np.asarray(Image.open(png).convert("RGB"), dtype=float) / 255.0
+    L = 0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]
+    rowmax = L.max(axis=1)
+    band = np.where(rowmax > 0.02)[0]
+    pic = np.zeros(L.shape, dtype=bool)
+    if len(band):
+        pic[band[0]:band[-1] + 1, :] = True
+    else:
+        pic[:, :] = True
+    boxes = figure_boxes(desc, cam, w, h)
+    mask = np.zeros(L.shape, dtype=bool)
+    figvals = []
+    for b in boxes:
+        x0, y0, x1, y1 = [int(round(v)) for v in b["box"]]
+        x0, x1 = max(0, x0), min(L.shape[1], x1)
+        y0, y1 = max(0, y0), min(L.shape[0], y1)
+        if x1 - x0 < 2 or y1 - y0 < 2:
+            continue
+        mask[y0:y1, x0:x1] = True
+        figvals.append(float(L[y0:y1, x0:x1].mean()))
+    ground = L[~mask & pic].ravel() if mask.any() else L[pic].ravel()
+    return {"figures": len(boxes),
+            "boxes_found": len(figvals),
+            "coverage": float((ground >= GROUND_LIT).mean()),
+            "ground_mean": float(ground.mean()),
+            "ground_p50": float(np.median(ground)),
+            "figure_mean": (float(np.mean(figvals)) if figvals else None),
+            "contrast": (float(np.mean(figvals) / max(1e-4, ground.mean())) if figvals else None)}
+
+
+def check_frame(png, desc, cam, w, h):
+    """Rule 5 on one frame. Ground coverage gates; figure/ground contrast is printed and does not."""
     if not os.path.exists(png):
-        return ["LUMA: cannot read %s, so the band cannot be certified" % png]
+        return ["GROUND: cannot read %s, so coverage cannot be certified" % png]
+    try:
+        g = ground_stats(png, desc, cam, w, h)
+    except Exception as e:
+        return ["GROUND: cannot measure %s (%s)" % (os.path.basename(png), e)]
+    name = os.path.basename(png)
+    if g["figures"] == 0:
+        print("  ground  %s  no figure in this shot: coverage does not apply" % name)
+        return []
+    if g["boxes_found"] == 0:
+        return ["GROUND: %s has figures in the description but not one of their boxes lands in the frame, so coverage "
+                "cannot be certified" % name]
+    con = "%.2fx" % g["contrast"] if g["contrast"] is not None else "n/a"
+    print("  ground  %s  coverage %.1f%% of the ground at or above %.2f luma (floor %.0f%%)   figure/ground %s "
+          "(printed, not gated)" % (name, g["coverage"] * 100, GROUND_LIT, GROUND_MIN * 100, con))
+    fails = []
+    if g["coverage"] < GROUND_MIN:
+        fails.append("GROUND: only %.1f%% of the ground carries light (at or above %.2f luma); the floor is %.0f%%. "
+                     "A lit figure standing on an unlit ground is the fault this catches: light the room, do not light "
+                     "the figure brighter than the room it stands in"
+                     % (g["coverage"] * 100, GROUND_LIT, GROUND_MIN * 100))
+    return fails
+
+
+def check_still(png, desc_path):
+    """Rule 5 on a still passed on the command line: the description supplies the camera and the figures."""
+    if not os.path.exists(png):
+        return ["GROUND: cannot read %s, so coverage cannot be certified" % png]
     desc = None
     if desc_path:
         try:
             desc = json.load(open(desc_path))
         except Exception as e:
-            return ["LUMA: cannot read description %s (%s), so the band cannot be certified" % (desc_path, e)]
-    m601, m709 = still_mean_luma(png, desc)
-    dark = declares_dark(desc)
-    lo = min(m601, m709)
-    hi = max(m601, m709)
-    ok = (lo >= LUMA_FLOOR or (dark and lo >= LUMA_DARK_FLOOR)) and hi <= LUMA_CEIL
-    print("  luma  %s  bt601 mean %.4f  bt709 mean %.4f  band %.2f-%.2f%s  (measured inside the letterbox)"
-          % (os.path.basename(png), m601, m709, LUMA_FLOOR, LUMA_CEIL, "  (declared dark)" if dark else ""))
-    # WHAT THE LIFT IS DOING TO THIS SHOT. The grade adds a constant to every pixel: out = lift + in * (1 - lift), with a
-    # default lift of 0.13 for any shot that has not declared night. That term alone decides whether a frame sits inside
-    # the band, so this prints the same mean with the lift taken back out: in = (out - lift) / (1 - lift). It changes no
-    # verdict. It is here so the list of shots that are compensating for the lift - and by how much - is one pass away
-    # instead of an argument. A shot whose unlifted mean is below the floor is a shot that only passes because of the
-    # lift; a shot far above the floor is one the lift is not holding up.
-    _g = desc.get("grade") if isinstance(desc, dict) else None
-    _lift = 0.0 if dark else float((_g or {}).get("lift", LIFT_DEFAULT))
-    _den = max(1e-6, 1.0 - _lift)
-    _n601, _n709 = (m601 - _lift) / _den, (m709 - _lift) / _den
-    _flag = "  <-- only inside the band because of the lift" if (not dark and min(_n601, _n709) < LUMA_FLOOR) else ""
-    print("  lift  %.3f  mean without it: bt601 %.4f  bt709 %.4f  (band %.2f-%.2f, floor missed by %.4f)%s"
-          % (_lift, _n601, _n709, LUMA_FLOOR, LUMA_CEIL, max(0.0, LUMA_FLOOR - min(_n601, _n709)), _flag))
-    if not ok:
-        if dark and lo < LUMA_DARK_FLOOR:
-            why = "declared dark but %.4f is under the dark floor %.2f - a frame with no light in it is not a night frame" % (lo, LUMA_DARK_FLOOR)
-        elif lo < LUMA_FLOOR and not dark:
-            why = "below the floor (bt709 %.4f)" % m709 if m709 < LUMA_FLOOR else "below the floor"
-        else:
-            why = "above the ceiling (bt709 %.4f)" % m709
-        fails.append("LUMA: %s is %s; the band is %.2f-%.2f unless the description declares night or a dark "
-                     "interior" % (os.path.basename(png), why, LUMA_FLOOR, LUMA_CEIL))
-    return fails
+            return ["GROUND: cannot read description %s (%s), so coverage cannot be certified" % (desc_path, e)]
+    if not desc:
+        return ["GROUND: no description was given, so the figure boxes and the camera are unknown and coverage cannot "
+                "be certified"]
+    w = int(desc.get("size", [1920, 1080])[0]) if isinstance(desc.get("size"), (list, tuple)) else 1920
+    h = int(desc.get("size", [1920, 1080])[1]) if isinstance(desc.get("size"), (list, tuple)) else 1080
+    return check_frame(png, desc, desc.get("camera"), w, h)
 
 
 def project_cam(cam, w, h):
@@ -349,8 +443,16 @@ def main():
         n601, n709 = (m601 - lift) / den, (m709 - lift) / den
         lift_rows.append({"shot": sid, "frame": pick, "mean": round(m709, 4), "lift": round(lift, 3),
                           "mean_without_lift": round(n709, 4)})
-        print("    %-8s f%05d  mean %.4f  lift %.3f  mean without it %.4f  (band floor %.2f%s)"
-              % (sid, pick, m709, lift, n709, LUMA_FLOOR, ", declared dark" if dark else ""))
+        print("    %-8s f%05d  mean %.4f  lift %.3f  mean without it %.4f%s"
+              % (sid, pick, m709, lift, n709, "  (declared dark)" if dark else ""))
+        # and rule 5 on the same frame, so one pass gives coverage beside the lift
+        st_desc = sets.get(s.get("set")) or {}
+        st_desc = st_desc.get("desc") if isinstance(st_desc, dict) else None
+        cam = (s.get("cam") or (st_desc or {}).get("camera"))
+        try:
+            errors += check_frame(have[pick], st_desc, cam, W, H)
+        except Exception as e:
+            errors.append("GROUND: cannot measure %s (%s)" % (os.path.basename(have[pick]), e))
 
     # ---- 2. coverage: a sentence that names people or a workplace has to show them
     # the gate has to say out loud what it looked at: a coverage check that silently skips every shot prints

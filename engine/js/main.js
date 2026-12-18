@@ -383,7 +383,13 @@ async function main() {
         vec3 s = vec3(0.0); for (int i = 0; i < 32; i++) { float o = (float(i) / 31.0 - 0.5) * amt; s += texture2D(tDiffuse, vUv + vec2(o, 0.0)).rgb; }
         gl_FragColor = vec4(s / 32.0, 1.0); }`,
   });
+  // THE INK IS THE LAST PASS IN THE CHAIN, AFTER EVERY ADDITIVE ONE. Bloom is additive (it adds a blurred bright field
+  // over the whole frame), the grade is additive (lift adds a constant to every pixel, grain adds noise, the flrMin floor
+  // scales blacks up), and both used to sit above the line: a lifted shot had a hard floor of 27-33/255 and the ink lay
+  // flat on that floor, so no ink colour could ever be darker than the lift. A shot declared night has lift 0, which is
+  // why the same engine drew black ink in one frame and none in another. Ink goes on last, so nothing adds light over it.
   composer.addPass(whip);
+  composer.addPass(grade);
   // THE INK IS THE LAST PASS IN THE CHAIN, AFTER EVERY ADDITIVE ONE. Bloom is additive (it adds a blurred bright field
   // over the whole frame), the grade is additive (lift adds a constant to every pixel, grain adds noise, the flrMin floor
   // scales blacks up), and both used to sit above the line: a lifted shot had a hard floor of 27-33/255 and the ink lay
