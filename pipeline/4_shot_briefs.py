@@ -17,7 +17,7 @@ generated head PNGs. Those are reported in out/timeline/briefs.json so the diffe
 usage: 4_shot_briefs.py --timeline out/timeline.json --project DIR [--size 960x540]
 """
 from __future__ import annotations
-import argparse, json, math, os, re, sys
+import argparse, json, math, os, random, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import beatnum as NUM
@@ -440,6 +440,61 @@ def _planned(cam, pic_i):
     return {"move": mv, "scale": 1.08 if mv == "push_in" else 1.0}
 
 
+# ---- SHOT LENGTHS COME FROM THE REFERENCE'S OWN DISTRIBUTION, not from a ceiling and a floor.
+# Measured over the reference film's 550 shots: p25 0.64 s, median 1.94 s, p75 3.54 s, p90 5.78 s, longest 26.94 s; 41.8%
+# of shots are under 1.4 s and 31.6% are over 3.0 s. The old pair of clamps - a 3.0 s ceiling that cut a long beat into
+# equal pieces, and a 1.4 s floor that folded a short piece into its neighbour - could between them only emit lengths from
+# the middle 26.6% of that distribution. A film that can never hold longer than three seconds has no quiet in it, and quiet
+# is what makes a fast cut read as fast.
+# So: draw a band from the measured shares, draw a length inside it, and let the beat's own boundaries be the snap - the
+# beats ARE the clause boundaries. A drawn length longer than the beat simply means the beat is one shot. Redraw rather
+# than stretch: stretching a beat to fit a drawn length is how a distribution quietly collapses back to its mean.
+# The shorts must also be SPREAD rather than pooled - in the reference the 230 shots under 1.4 s arrive in 137 separate
+# runs, 78 of them single and the longest burst five - which is why each beat draws independently and there is no
+# "fast section" anywhere in here.
+BANDS = [(0.30, 1.00, 0.345), (1.00, 2.00, 0.165), (2.00, 4.00, 0.289), (4.00, 8.00, 0.167), (8.00, 26.94, 0.033)]
+MIN_KEEP_S = 2.0 / 24.0      # two frames at 24 fps: a real limit, not an aesthetic one. A shot shorter than this is not
+                             # a shot, it is a flash the eye cannot register.
+SLIVER_S = 0.30              # a PREFERENCE, not a limit: the reference's own shortest shot is 0.30 s, so a tail shorter
+                             # than that joins the piece before it rather than becoming a two-frame flash. Nothing is
+                             # forbidden by this number; it only decides where the last cut of a beat falls.
+MAX_PIECES = 40              # a guard against a pathological span, never reached in practice
+
+
+def draw_len(rng):
+    """A length from the reference's distribution: a band by its share, then a length inside it, log-uniform so the short
+    end of a wide band is not over-represented."""
+    r, acc = rng.random(), 0.0
+    for lo, hi, share in BANDS:
+        acc += share
+        if r <= acc or (lo, hi, share) == BANDS[-1]:
+            return math.exp(rng.uniform(math.log(lo), math.log(hi)))
+    return BANDS[-1][0]
+
+
+# WHAT BOUNDS THIS. A beat's own length is the snap, so the output distribution is bounded by the clause lengths the
+# script actually has: a 1.5 s clause can only produce a shot of about 1.5 s, and no draw can put a 0.5 s shot inside it.
+# The scheduler shapes the beats that are long enough to shape, and it never stretches one to reach a band. If the output
+# distribution does not match the reference's, the first thing to check is the clause distribution going in, not this
+# function - and the second is whether the reference is one shot per clause, which its own median of 1.94 s suggests.
+def schedule_lengths(span, rng, min_keep=MIN_KEEP_S, max_pieces=MAX_PIECES):
+    """Cut one beat's span into shot lengths drawn from the reference's distribution. The tail joins the piece before it
+    when it would be shorter than a shot can be seen."""
+    lens, left = [], span
+    while left > max(min_keep, SLIVER_S) * 1.5 and len(lens) < max_pieces:
+        L = draw_len(rng)
+        if left - L < max(min_keep, SLIVER_S):   # the tail would be a sliver: this piece takes the rest
+            L = left
+        lens.append(L)
+        left -= L
+    if left > 0:
+        if lens:
+            lens[-1] += left
+        else:
+            lens = [span]
+    return lens
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--timeline", required=True)
@@ -837,26 +892,31 @@ def main(argv=None):
         cards.append({"id": f"chap_{int(ct * 100)}", "text": title, "in": ct, "out": end, "kind": "chapter"})
     shots.sort(key=lambda s: s["start"])
 
-    # ---- SHOT LENGTH CEILING. A shot longer than MAX_SHOT_S is a static hold in practice, whatever camera move it
-    # carries, so a long beat is cut into equal sub-shots that each keep the beat's own framing and grade and take a
-    # different camera move. Nothing is invented: the same beat, the same set, the same words, cut more than once.
-    MAX_SHOT_S = 3.0
-    MIN_SHOT_S = 1.2
+    # ---- SHOT LENGTHS COME FROM THE REFERENCE'S OWN DISTRIBUTION, not from a ceiling and a floor.
+    # Measured over the reference film's 550 shots: p25 0.64 s, median 1.94 s, p75 3.54 s, p90 5.78 s, longest 26.94 s;
+    # 41.8% of shots are under 1.4 s and 31.6% are over 3.0 s. The old pair of clamps - a 3.0 s ceiling that cut a long
+    # beat into equal pieces, and a 1.4 s floor that folded a short piece into its neighbour - could between them only
+    # emit lengths from the middle 26.6% of that distribution. A film that can never hold longer than three seconds has
+    # no quiet in it, and quiet is what makes a fast cut read as fast.
+    # So: draw a band from the measured shares, draw a length inside it, and let the beat's own boundaries be the snap -
+    # the beats ARE the clause boundaries. If the tail of a beat is shorter than a shot can be seen, it joins the piece
+    # before it rather than becoming a sliver, and a drawn length longer than the beat simply means the beat is one shot.
+    # Redraw rather than stretch: stretching a beat to fit a drawn length is how a distribution quietly collapses back
+    # to its mean.
     cut = []
     for sh in shots:
         start = sh.get("start", 0.0)
         nxt = next((o.get("start") for o in shots if o.get("start", 0) > start + 0.01), None)
         if nxt is None:
-            nxt = dur          # the last shot runs to the end of the film, so it can be over the ceiling too
+            nxt = dur          # the last shot runs to the end of the film
         span = nxt - start
-        if span <= MAX_SHOT_S + 1e-6 or span / 2 < MIN_SHOT_S:
+        if sh.get("type") == "chapter" or span <= 0.0:
             cut.append(sh); continue
-        # aim for pieces near the middle of his band rather than the maximum: a 3.9 s beat becomes two 1.95 s shots,
-        # not two 1.95 s ones padded out to the ceiling
-        parts = max(2, int(round(span / 2.4)))
-        for i in range(parts):
+        lens = schedule_lengths(span, lrng)
+        t = start
+        for i, L in enumerate(lens):
             piece = dict(sh)
-            piece["start"] = round(start + span * i / parts, 3)
+            piece["start"] = round(t, 3)
             if i:
                 piece["id"] = f'{sh["id"]}_{i+1}'
                 piece["split_of"] = sh["id"]
@@ -867,24 +927,8 @@ def main(argv=None):
                 piece["move"] = mv
                 if sh.get("cam"): piece["cam"] = dict(sh["cam"])
             cut.append(piece)
+            t += L
     shots = cut
-    shots.sort(key=lambda s: s["start"])
-
-    # ---- and the other direction: a very short picture shot is a flash, not a beat. If a piece is under MIN_KEEP_S and
-    # the shot before it has room under the ceiling, the short one folds into its neighbour instead of sitting there.
-    MIN_KEEP_S = 1.4
-    merged = []
-    for sh in shots:
-        if merged and sh.get("type") != "chapter":
-            prev = merged[-1]
-            nxt = next((o.get("start") for o in shots if o.get("start", 0) > sh.get("start", 0) + 0.01), None)
-            span = (nxt if nxt is not None else dur) - sh.get("start", 0)
-            pn = next((o.get("start") for o in shots if o.get("start", 0) > prev.get("start", 0) + 0.01), None)
-            pspan = (pn if pn is not None else dur) - prev.get("start", 0)
-            if span < MIN_KEEP_S and pspan + span <= MAX_SHOT_S and prev.get("type") != "chapter":
-                continue          # the neighbour's span already covers this one: the cut goes, the shot stays
-        merged.append(sh)
-    shots = merged
     shots.sort(key=lambda s: s["start"])
 
     # A film can pin a shot to a set it needs (a metaphor the narration calls for) and add sets of its own. That is
