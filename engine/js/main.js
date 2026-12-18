@@ -343,15 +343,19 @@ async function main() {
   // the picture under 0.08 - a dark void with a lit subject standing in it. A normal beat now lifts the mid-tones and
   // puts a floor under the blacks, so a room reads as a lit room. A suspense or crisis beat opts back out with its own
   // grade (lift: 0, flrMin: 0, vig: 0.5), which is the only place deep dark grading is allowed.
+  // flrMin DEFAULTS TO 0 for the same reason as the lift. It is a floor: any pixel whose brightest channel is under it is
+  // scaled up until it reaches it. It could never fire while the lift was on, and with the lift off it spends about 3% of
+  // the frame lifting the darkest pixels to roughly 19/255 - a smaller version of the same defect. Measured on an ordinary
+  // shot: flrMin 0.075 gives black<0.02 0.191, flrMin 0 gives 0.224.
   // THE LIFT DEFAULTS TO 0. It used to default to 0.13, a constant added to every pixel of every shot that had not
   // declared itself night, which put a hard floor of 33/255 under the picture and flattened the blacks everywhere.
   // Measured on an ordinary (non-night) shot with the grade in the chain: lift 0.13 gives mean 0.1831, p5 31.4,
   // black<0.02 0.019; lift 0 gives mean 0.0667, p5 1.3, black<0.02 0.191. A shot that wants a lifted, hazy look now
   // asks for it by number instead of every shot paying for it.
-  const G = { sat: 1.35, satClose: 1.45, vig: 0.26, vigClose: 0.34, warm: 0.035, lift: 0.0, flrMin: 0.075,
+  const G = { sat: 1.35, satClose: 1.45, vig: 0.26, vigClose: 0.34, warm: 0.035, lift: 0.0, flrMin: 0.0,
               scurve: 0.35, flrTint: [0.075, 0.068, 0.060], ...(P.grade || {}) };
   const grade = new ShaderPass({
-    uniforms: { tDiffuse: { value: null }, lift: { value: 0.0 }, warm: { value: 0 }, sat: { value: 1.35 }, gam: { value: 1.12 }, con: { value: 1.08 }, vig: { value: 0.26 }, flrMin: { value: 0.075 }, scurve: { value: 0.35 }, bar: { value: 0.128 }, grain: { value: 0.05 }, gtime: { value: 0 }, flrTint: { value: new THREE.Vector3(0.075, 0.068, 0.060) }, aspect: { value: W / H } },
+    uniforms: { tDiffuse: { value: null }, lift: { value: 0.0 }, warm: { value: 0 }, sat: { value: 1.35 }, gam: { value: 1.12 }, con: { value: 1.08 }, vig: { value: 0.26 }, flrMin: { value: 0.0 }, scurve: { value: 0.35 }, bar: { value: 0.128 }, grain: { value: 0.05 }, gtime: { value: 0 }, flrTint: { value: new THREE.Vector3(0.075, 0.068, 0.060) }, aspect: { value: W / H } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
     fragmentShader: `uniform sampler2D tDiffuse; uniform float lift, warm, sat, vig, aspect, gam, con, flrMin, scurve, bar, grain, gtime; uniform vec3 flrTint; varying vec2 vUv;
       vec3 shoulder(vec3 x){ float k = 0.8; vec3 s = k + (1.0 - k) * 0.78 * (1.0 - exp(-(x - k) / ((1.0 - k) * 0.78))); return mix(x, s, step(k, x)); }

@@ -590,7 +590,11 @@ export function buildScene(desc, opt = {}) {
     }
   }
   // ---- the room's base of light: the same rig the style layer uses everywhere, so a scene is lit like the film
-  scene.add(new THREE.HemisphereLight(0xd8e2f0, 0x6a5240, desc.ambient ?? 1.55));
+    // THE HEMISPHERE FILL'S DEFAULT MATCHES WHAT THE SETS ACTUALLY DECLARE. It used to default to 1.55 while every set in
+  // the repo wrote its own ambient of 0.17-0.25, so the default almost never ran - and would have run, at twice the
+  // brightness of every other set with no explanation, the first time a set omitted the line. Measured on one shot:
+  // ambient 1.55 gives mean 0.1368, 0.2 gives 0.0667, 0 gives 0.0593.
+  scene.add(new THREE.HemisphereLight(0xd8e2f0, 0x6a5240, desc.ambient ?? 0.2));
   // where the key comes from. The default is front-left-above, which throws shadows away from camera and behind the
   // objects; a description can put it behind a shoulder with "key_at": [-3, 3.2, -2.2] so the shadows fall into frame.
   const K = desc.key_at || [-6, 5, 5];
