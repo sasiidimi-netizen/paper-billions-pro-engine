@@ -797,6 +797,21 @@ export class Card {
       // only when there is nothing to resolve, and let the gate in main.js report the name that did not resolve.
       this.face(camera); return;
     }
-    this.mesh.rotation.y = Math.atan2(t.x - p.x, t.z - p.z) - this.group.rotation.y;
+    // A CARD STOPS READING AS A BODY PAST ABOUT FIFTY-FIVE DEGREES. At ninety it is a vertical sliver: a head, a strip
+    // of coat and a line. Correct, silent and unusable, so the resolved turn is clamped to the limit and the clamp is
+    // reported. An author who declares a number past the limit instead is refused at startup, because a number is a
+    // statement of intent and a name is a request.
+    const want = Math.atan2(t.x - p.x, t.z - p.z);
+    const camYaw = Math.atan2(camera.position.x - p.x, camera.position.z - p.z);
+    let d = want - camYaw;
+    while (d > Math.PI) d -= Math.PI * 2;
+    while (d < -Math.PI) d += Math.PI * 2;
+    const LIMIT = (this.yawLimit ?? 55) * Math.PI / 180;
+    if (Math.abs(d) > LIMIT) {
+      const was = Math.round(Math.abs(d) * 180 / Math.PI);
+      d = Math.sign(d) * LIMIT;
+      if (typeof window !== 'undefined') (window.__faceClamp = window.__faceClamp || []).push(`${this.figName || 'figure'}: turned to "${spec}" would be ${was} deg off the lens, clamped to ${this.yawLimit ?? 55} deg`);
+    }
+    this.mesh.rotation.y = camYaw + d - this.group.rotation.y;
   }
 }

@@ -108,6 +108,17 @@ async function session(frames, type) {
     console.log(`staged ${staged.length} prop(s), written to ${rep}`);
     for (const l of staged) console.log('  ' + l);
   }
+  // the page is loaded with nopre=1, so nothing has been drawn yet: draw the first frame of each shot before reading
+  // what the turn resolver decided, or the report is always empty
+  await page.evaluate(() => { const s = window.__shots || []; for (const sh of s) { try { window.renderFrame(sh.f0); } catch (e) {} } });
+  const faceClamp = await page.evaluate(() => window.__faceClamp || []);
+  if (faceClamp.length) {
+    const rep = path.join(projDir, 'out', 'facing-report.txt');
+    fs.mkdirSync(path.dirname(rep), { recursive: true });
+    fs.writeFileSync(rep, '# turns the engine clamped because a card stops reading as a body past 55 degrees off the lens\n'
+      + [...new Set(faceClamp)].map((l) => '- ' + l).join('\n') + '\n');
+    console.log(`clamped ${faceClamp.length} facing(s), written to ${rep}`);
+  }
   const total = await page.evaluate(() => window.__total);
   const made = [];
   let died = null;

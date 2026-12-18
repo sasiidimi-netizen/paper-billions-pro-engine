@@ -762,6 +762,25 @@ async function main() {
     });
     return { frame: f, shot: sh.id, set: sh.set || null, figures, signs };
   };
+  // A DECLARED YAW PAST THE ANGLE A CARD STOPS READING AS A BODY IS AN ERROR. A name is a request and is clamped; a
+  // number is a statement of intent, so it is refused with the angle, the limit and the shot's camera.
+  {
+    const LIMIT = 55, bad = [];
+    for (const sh of TL.shots) {
+      if (!sh.set || !sh.cam) continue;
+      const desc = P.sets?.[sh.set]?.desc || {};
+      for (const f of desc.figures || []) {
+        if (typeof f.facing !== 'number' || !Array.isArray(f.at)) continue;
+        const bearing = Math.atan2(sh.cam.pos[0] - f.at[0], sh.cam.pos[2] - f.at[2]);
+        let d = f.facing - bearing;
+        while (d > Math.PI) d -= Math.PI * 2;
+        while (d < -Math.PI) d += Math.PI * 2;
+        const deg = Math.abs(d) * 180 / Math.PI;
+        if (deg > LIMIT) bad.push(`shot "${sh.id}", set "${sh.set}", figure "${f.id}": facing ${(f.facing * 180 / Math.PI).toFixed(0)} deg is ${deg.toFixed(0)} deg off the lens; a card stops reading as a body past ${LIMIT} deg and is a vertical sliver at 90. Use a figure id or a named item to have the turn clamped and reported, or fix the camera.`);
+      }
+    }
+    if (bad.length) throw new Error('a declared yaw is past the readable angle:\n  ' + bad.join('\n  '));
+  }
   // A DECLARED FACING THAT RESOLVES TO NOTHING IS AN ERROR. "facing": "mara" is a promise that a figure called mara is in
   // the set; a name that matches nothing used to be accepted and the figure stared down the lens instead, which is the
   // same silent no-op that hid this field for the whole film. A facing that IS the camera is fine and says so.
