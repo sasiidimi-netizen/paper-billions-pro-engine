@@ -618,6 +618,16 @@ export function drawPerson(g, D, S) {
   if (!front && S.armBehind !== 'L') fullArm(S.armL, shL);
   // head
   const hx = cx + (S.headDx || 0), hy = D.headY + bob + sitDrop + (S.headDy || 0);
+  // ---- HEAD TURN: the head turns inside the card and the shoulders do not move. This is not "facing", which turns
+  // the whole body toward someone; a head turn is drawn the way a cel head turns. The skull keeps its silhouette, the
+  // features slide toward the side the head turns to, and their spacing closes by cos(turn) so the far side of the face
+  // compresses. The skull is never rotated in 3D for this: a rotated plane shears the flat fill and puts the ink
+  // outline on a diagonal, which fights the style law. Past about 35 degrees a drawn turn stops reading (the far eye
+  // would have to leave the skull), so the pose gate refuses a larger value instead of drawing something wrong.
+  const turnRad = (S.headTurn || 0) * Math.PI / 180;
+  const turnSin = Math.sin(turnRad), turnSquash = Math.max(0.34, Math.cos(turnRad));
+  const faceShift = turnSin * r * 0.42;   // the face travels toward the turn side
+  const hairShift = turnSin * r * 0.26;   // the hairline goes with it, but the hair's outline stays on the skull
   g.save(); g.translate(hx, hy); g.rotate(S.tilt || 0);
   // D.face.sy stretches the head vertically (a long face) and keeps every feature on the skull: the whole head group
   // scales about the head centre, so hair, eyes and mouth move with it rather than drifting off it
@@ -626,6 +636,9 @@ export function drawPerson(g, D, S) {
   const hp = (D.face && D.face.jaw) ? headPath(g, hx, hy, r, D.face.jaw) : circlePath(g, hx, hy, r);
   litFill(g, hp, D.skin, L, [hx - r, hy - r, hx + r, hy + r], lw, { rimW: 0.11 });
   if (!D.back) {
+    // everything the turn moves: blush, eyes, glasses, mouth, and the marks beside the face. Wrapping the whole block
+    // keeps a feature from being left behind at the old position, which is what a turn drawn feature by feature does.
+    g.save(); g.translate(faceShift, 0); g.translate(hx, hy); g.scale(turnSquash, 1); g.translate(-hx, -hy);
     if (!D.noBlush) for (const s of [-1, 1]) { g.globalAlpha = 0.2 + (S.blush || 0) * 0.4; g.beginPath(); g.ellipse(hx + s * r * 0.52, hy + r * 0.28, r * 0.13, r * 0.08, 0, 0, Math.PI * 2); g.fillStyle = '#e0605a'; g.fill(); g.globalAlpha = 1; }
     eyes(g, hx, hy, r, S, D);
     if (D.glasses && !S.smallHead) {
@@ -648,12 +661,15 @@ export function drawPerson(g, D, S) {
     if (S.sweat) { const sy2 = (S.sweat > 1 ? 0 : 0) + ((t * 1.5) % 1) * r * 0.25; const p = () => { g.beginPath(); g.moveTo(hx + r * 0.78, hy - r * 0.55 + sy2); g.quadraticCurveTo(hx + r * 0.92, hy - r * 0.3 + sy2, hx + r * 0.84, hy - r * 0.22 + sy2); g.arc(hx + r * 0.78, hy - r * 0.26 + sy2, r * 0.07, 0, Math.PI, false); g.closePath(); }; p(); g.fillStyle = '#9fd6ff'; g.fill(); inkStroke(g, lw * 0.6); }
     if (S.shock > 0.05) { for (const side of [-1, 1]) for (let i = 0; i < 3; i++) { const a = -Math.PI / 2 + side * (0.95 + i * 0.32); g.taper = [0.25, 0.85]; strokeLine(g, [[hx + Math.cos(a) * r * 1.42, hy + Math.sin(a) * r * 1.42], [hx + Math.cos(a) * r * (1.56 + S.shock * 0.3), hy + Math.sin(a) * r * (1.56 + S.shock * 0.3)]], lw * 1.6); } } // surprise marks beside the head, clear of the hair
     if (S.sparkle) { for (const [ax, ay, k] of [[0.95, -0.75, 1], [1.15, -0.35, 0.6], [-1.05, -0.6, 0.7]]) { const sx2 = hx + ax * r, sy2 = hy + ay * r, q = r * 0.12 * k * S.sparkle; g.beginPath(); g.moveTo(sx2, sy2 - q); g.quadraticCurveTo(sx2, sy2, sx2 + q, sy2); g.quadraticCurveTo(sx2, sy2, sx2, sy2 + q); g.quadraticCurveTo(sx2, sy2, sx2 - q, sy2); g.quadraticCurveTo(sx2, sy2, sx2, sy2 - q); g.fillStyle = '#fff4c2'; g.fill(); inkStroke(g, lw * 0.6); } }
+    g.restore();
   } else if (S.shock) {
     // seen from behind: shock lines still read above the head
     for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + (i - 2) * 0.35; strokeLine(g, [[hx + Math.cos(a) * r * 1.2, hy + Math.sin(a) * r * 1.2], [hx + Math.cos(a) * r * (1.38 + S.shock * 0.12), hy + Math.sin(a) * r * (1.38 + S.shock * 0.12)]], lw * 1.1); }
   }
+  g.save(); g.translate(hairShift, 0);
   drawHairFront(g, hx, hy, r, D.hair, L);
   if (D.hat && D.hat.style) drawHat(g, hx, hy, r, D.hat, L, lw);
+  g.restore();
   if (S.hairUp > 0.05 && D.hair.style === 'bob') { for (const k of [-1, 0, 1]) { const bx = hx + k * r * 0.28, by = hy - r * 1.08; const p = () => { g.beginPath(); g.moveTo(bx - r * 0.07, by + r * 0.08); g.quadraticCurveTo(bx + k * r * 0.12, by - r * 0.3 * S.hairUp, bx + k * r * 0.2 + r * 0.03, by - r * 0.36 * S.hairUp); g.quadraticCurveTo(bx + k * r * 0.05, by - r * 0.12 * S.hairUp, bx + r * 0.07, by + r * 0.08); g.closePath(); }; p(); g.fillStyle = D.hair.color; g.fill(); inkStroke(g, lw * 0.8); } }
   g.restore();
   // front arms (hands on the head, a mug raised to the mouth) go over the head; the right arm always comes last

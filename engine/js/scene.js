@@ -327,7 +327,7 @@ function buildFigure(f, C, camera, opt) {
   const state = { t: 0, mouth: MOUTH[FA.mouth] || f.mouth || def.restMouth || 'lip', look: f.look || [0, 0],
                   bodyW: B.w, shY, waist, legTop,
                   browRaise: FA.browRaise ?? f.browRaise ?? 0, brows: FA.brows || 'neutral',
-                  lean: f.lean || 0, tilt: f.tilt || 0, light,
+                  lean: f.lean || 0, tilt: f.tilt || 0, headTurn: FA.headTurn ?? f.headTurn ?? 0, light,
                   armL: A.armL, armR: A.armR, armsFront: PO.front ?? f.armsFront, walk: f.walk,
                   sit: !!PO.sit, sitDrop: sitD, inkScale: 1 };
   // line weight follows the framing: headPixels() is how tall the head lands in output pixels for this camera
@@ -348,6 +348,17 @@ function buildFigure(f, C, camera, opt) {
   // travels with the card and main.js applies it every frame instead of the lens.
   card.figName = f.id;
   card.facingSpec = f.facing;
+  // HEAD TURN. A head turn is drawn inside the card, and past about 35 degrees the far eye would have to leave the
+  // skull - so a larger value is a description error, not something to clamp. Failing here names the figure, the value
+  // and where it came from, so the author sees it before a single frame is rendered.
+  const HT_LIMIT = 35;
+  const htBad = (v, where) => {
+    if (typeof v !== 'number' || !isFinite(v)) throw new Error(`scene: figure "${f.id}" has headTurn ${JSON.stringify(v)}${where} - it must be a number of degrees, positive turning the head toward the figure's left.`);
+    if (Math.abs(v) > HT_LIMIT) throw new Error(`scene: figure "${f.id}" asks for headTurn ${v}${where}; the limit is ${HT_LIMIT} degrees each way, because past that the far eye leaves the skull and the turn stops reading. Use "facing" to turn the whole body instead.`);
+  };
+  if (f.headTurn !== undefined) htBad(f.headTurn, '');
+  if (f.face && f.face.headTurn !== undefined) htBad(f.face.headTurn, ' in face');
+  for (const k of ((f.motion && f.motion.keys) || [])) if (k.headTurn !== undefined) htBad(k.headTurn, ` at t=${k.t}`);
   card.faceTo(camera, null);
   return card;
 }
@@ -723,7 +734,7 @@ export function buildScene(desc, opt = {}) {
       const a = seq[i], b = seq[i + 1];
       const u = b ? clamp01((t - a.t) / Math.max(0.001, b.t - a.t)) : 1, e = easeIO(u);
       st = { ...a.s };
-      for (const f of ['lean', 'tilt', 'browRaise', 'dx', 'dy']) {
+      for (const f of ['lean', 'tilt', 'browRaise', 'dx', 'dy', 'headTurn']) {
         if (typeof a.s[f] === 'number' && typeof (b && b.s[f]) === 'number') st[f] = a.s[f] + (b.s[f] - a.s[f]) * e;
       }
       if (Array.isArray(a.s.look) && b && Array.isArray(b.s.look)) st.look = [a.s.look[0] + (b.s.look[0] - a.s.look[0]) * e, a.s.look[1] + (b.s.look[1] - a.s.look[1]) * e];
