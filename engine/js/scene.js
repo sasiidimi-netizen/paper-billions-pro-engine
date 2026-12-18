@@ -60,6 +60,21 @@ export function makeResolver(palette, shift) {
 // meet, tiles, or stripes, at a declared spacing in metres and in palette tones. It is a texture, so it costs the
 // description two lines and costs the renderer nothing. The base tone is painted into the texture, so a lit pattern
 // keeps the same palette role as an unpatterned floor.
+// THE SEAM IS A LINE IN THE FLOOR, NOT A GRID DRAWN ON IT. The reference's floor seams measure 3-6/255 against their
+// floor - a line you read as a joint, not as a bright grid. Our engine's own dark fixture already lands at 4. The old
+// default here was a separate palette tone (skirting:3), which on a floor at 75 landed the seam at rgb 176 137 97: a
+// contrast of 57 against a target of 3-6, and the brightest thing in the lower half of the frame. So a set that names no
+// pattern tone now gets its own floor tone shifted by a few units, and a bright grid is something a set asks for by name.
+// This re-tones every existing floor, which is normally the kind of thing not to do at seven in the morning - the reason
+// it is right is that the direction is not arbitrary: the quiet seam is correct in every set and the bright one was
+// never right anywhere.
+const SEAM_SHIFT = 7;
+function seamTone(baseHex, delta = SEAM_SHIFT) {
+  const r = (baseHex >> 16) & 255, g = (baseHex >> 8) & 255, b = baseHex & 255;
+  const sh = (v) => Math.max(0, Math.min(255, Math.round(v + delta)));
+  return (sh(r) << 16) | (sh(g) << 8) | sh(b);
+}
+
 function patternTex(p, baseHex, lineHex, w, d) {
   const S = 256, lw = Math.max(1, Math.round(S * (p.width ?? 0.05))), step = p.step || 2.5;
   const hx = (n) => '#' + n.toString(16).padStart(6, '0');
@@ -516,7 +531,9 @@ export function buildScene(desc, opt = {}) {
   };
   let ground;
   if (gr.pattern) {
-    const p = gr.pattern, ct = patternTex(p, C(gr.tone || 'floor:4', 'ground'), C(p.tone || 'skirting:3', 'ground pattern'), gr.w || 30, gr.d || 30);
+    const p = gr.pattern, gbase = C(gr.tone || 'floor:4', 'ground');
+    const gline = p.tone ? C(p.tone, 'ground pattern') : seamTone(gbase);
+    const ct = patternTex(p, gbase, gline, gr.w || 30, gr.d || 30);
     ground = floorPlane(gr.w || 30, gr.d || 30, 0xffffff, gr.y || 0, { map: ct.tex });
   } else if (gr.surface) {
     const sm = surfaceMat(C(gr.tone || 'floor:4', 'ground'), gr.surface);
@@ -529,7 +546,7 @@ export function buildScene(desc, opt = {}) {
     // a walkway laid over a patterned ground would hide the pattern where the camera is looking, so it takes the same
     // repeat at its own size: the aisle is where the floor has to read, not the strip beside the shelves.
     const wm = gr.pattern
-      ? mat(0xffffff, { map: patternTex(gr.pattern, C(gr.walkway.tone, 'walkway'), C(gr.pattern.tone || 'skirting:3', 'walkway pattern'), gr.walkway.w, gr.walkway.d).tex })
+      ? mat(0xffffff, { map: patternTex(gr.pattern, C(gr.walkway.tone, 'walkway'), gr.pattern.tone ? C(gr.pattern.tone, 'walkway pattern') : seamTone(C(gr.walkway.tone, 'walkway')), gr.walkway.w, gr.walkway.d).tex })
       : mat(C(gr.walkway.tone, 'walkway'));
     const wk = plane(gr.walkway.w, gr.walkway.d, wm, [gr.walkway.at[0], (gr.y || 0) + 0.02, gr.walkway.at[1]], [-Math.PI / 2, 0, 0]);
     scene.add(wk);
