@@ -59,6 +59,7 @@ def workplace_in(text):
 LUMA_FLOOR = 0.28
 LUMA_CEIL = 0.45
 LUMA_DARK_FLOOR = 0.06      # a shot that declares night may go under the band, not to nothing
+LIFT_DEFAULT = 0.13         # the grade's lift default, reported (never applied) by rule 5: see the lift line
 MAX_BLACK_SEGMENT = 0.3
 MAX_BLACK_SHARE = 0.02
 
@@ -167,6 +168,19 @@ def check_still(png, desc_path):
     ok = (lo >= LUMA_FLOOR or (dark and lo >= LUMA_DARK_FLOOR)) and hi <= LUMA_CEIL
     print("  luma  %s  bt601 mean %.4f  bt709 mean %.4f  band %.2f-%.2f%s  (measured inside the letterbox)"
           % (os.path.basename(png), m601, m709, LUMA_FLOOR, LUMA_CEIL, "  (declared dark)" if dark else ""))
+    # WHAT THE LIFT IS DOING TO THIS SHOT. The grade adds a constant to every pixel: out = lift + in * (1 - lift), with a
+    # default lift of 0.13 for any shot that has not declared night. That term alone decides whether a frame sits inside
+    # the band, so this prints the same mean with the lift taken back out: in = (out - lift) / (1 - lift). It changes no
+    # verdict. It is here so the list of shots that are compensating for the lift - and by how much - is one pass away
+    # instead of an argument. A shot whose unlifted mean is below the floor is a shot that only passes because of the
+    # lift; a shot far above the floor is one the lift is not holding up.
+    _g = desc.get("grade") if isinstance(desc, dict) else None
+    _lift = 0.0 if dark else float((_g or {}).get("lift", LIFT_DEFAULT))
+    _den = max(1e-6, 1.0 - _lift)
+    _n601, _n709 = (m601 - _lift) / _den, (m709 - _lift) / _den
+    _flag = "  <-- only inside the band because of the lift" if (not dark and min(_n601, _n709) < LUMA_FLOOR) else ""
+    print("  lift  %.3f  mean without it: bt601 %.4f  bt709 %.4f  (band %.2f-%.2f, floor missed by %.4f)%s"
+          % (_lift, _n601, _n709, LUMA_FLOOR, LUMA_CEIL, max(0.0, LUMA_FLOOR - min(_n601, _n709)), _flag))
     if not ok:
         if dark and lo < LUMA_DARK_FLOOR:
             why = "declared dark but %.4f is under the dark floor %.2f - a frame with no light in it is not a night frame" % (lo, LUMA_DARK_FLOOR)
@@ -299,6 +313,44 @@ def main():
         errors.append(f"black: {black_total:.2f}s of black in {total:.2f}s is {100 * black_total / total:.1f}% "
                       f"of the film (limit {int(MAX_BLACK_SHARE * 100)}%)")
     notes.append(f"black: {len(segs)} segment(s), {black_total:.2f}s of {total:.2f}s, from {src}")
+
+    # ---- 5b. THE LIFT, ON EVERY SHOT, WITH NO VERDICT ATTACHED
+    # Rule 5 has only ever run on a single still handed to it on the command line, so the film has never had this number
+    # per shot and there has been no way to ask "is it two shots or all of them". It prints here for every shot that has
+    # a frame on disk: the mean as delivered, the lift the grade applied, and the same mean with that lift taken back out
+    # ((mean - lift) / (1 - lift)). Nothing here can fail. It exists to make the list visible in one pass.
+    frdir = os.path.join(proj, "out", "frames")
+    have = {}
+    if os.path.isdir(frdir):
+        for fn in sorted(os.listdir(frdir)):
+            mm = re.match(r"f(\d+)\.(png|jpg)$", fn)
+            if mm:
+                have[int(mm.group(1))] = os.path.join(frdir, fn)
+    print("  lift: the grade's constant, per shot (no verdict changed)")
+    lift_rows = []
+    for s in shots:
+        sid = s.get("id", "?")
+        if not have:
+            print("    %-8s no frames on disk, nothing to measure" % sid)
+            continue
+        f0 = int(round(float(s.get("start", 0.0)) * fps))
+        pick = min(have, key=lambda k: abs(k - f0))
+        st = sets.get(s.get("set")) or {}
+        descp = st.get("desc") if isinstance(st, dict) else None
+        try:
+            m601, m709 = still_mean_luma(have[pick], descp)
+        except Exception as e:
+            print("    %-8s cannot read %s (%s)" % (sid, os.path.basename(have[pick]), e))
+            continue
+        dark = declares_dark(descp) or bool(s.get("dark"))
+        g = (descp or {}).get("grade") or {}
+        lift = 0.0 if dark else float(g.get("lift", LIFT_DEFAULT))
+        den = max(1e-6, 1.0 - lift)
+        n601, n709 = (m601 - lift) / den, (m709 - lift) / den
+        lift_rows.append({"shot": sid, "frame": pick, "mean": round(m709, 4), "lift": round(lift, 3),
+                          "mean_without_lift": round(n709, 4)})
+        print("    %-8s f%05d  mean %.4f  lift %.3f  mean without it %.4f  (band floor %.2f%s)"
+              % (sid, pick, m709, lift, n709, LUMA_FLOOR, ", declared dark" if dark else ""))
 
     # ---- 2. coverage: a sentence that names people or a workplace has to show them
     # the gate has to say out loud what it looked at: a coverage check that silently skips every shot prints
