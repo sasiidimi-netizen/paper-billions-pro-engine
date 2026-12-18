@@ -31,16 +31,48 @@ export function basic(color, o = {}) {
   return new THREE.MeshBasicMaterial({ color, map: o.map ?? null, transparent: !!o.transparent, opacity: o.opacity ?? 1, depthWrite: o.depthWrite ?? true, side: o.side ?? THREE.FrontSide, toneMapped: false, blending: o.add ? THREE.AdditiveBlending : THREE.NormalBlending });
 }
 
+// ---- FLAT ELEVATION. The reference is drawn as though every box faces the camera square on: a front face and a top
+// face, and no side. Ours showed a third face, and on a thin object that third face is a 3 px near-black band along the
+// bottom and right edge - the slab's own side, unlit, at 35/255 against a 252/255 top. Re-colouring it would keep the
+// perspective and only make the error quieter, so the side is not drawn at all.
+// This is per object and NOT a lens: a long lens or an orthographic camera would flatten the floor's convergence too, and
+// the reference genuinely has converging floor seams. Per object is the only version that can keep one and drop the other.
+// An object whose side carries information - a rack seen down an aisle, a stair - asks for its sides back with
+// "sides": true, so this is a default with an opt-out and not a deletion.
+function quadGeom(quads) {
+  const pos = [], nor = [], uv = [];
+  for (const q of quads) { for (const v of q.p) pos.push(...v); for (const n of q.n) nor.push(...n); for (const t of q.t) uv.push(...t); }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  return g;
+}
+export function flatBoxGeom(w, h, d, grow = 0) {
+  const hw = w / 2 + grow, hh = h / 2 + grow, hd = d / 2 + grow;
+  const z = [0, 0, 1], y = [0, 1, 0];
+  return quadGeom([
+    { p: [[-hw, -hh, hd], [hw, -hh, hd], [hw, hh, hd], [-hw, -hh, hd], [hw, hh, hd], [-hw, hh, hd]],
+      n: [z, z, z, z, z, z], t: [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]] },
+    { p: [[-hw, hh, hd], [hw, hh, hd], [hw, hh, -hd], [-hw, hh, hd], [hw, hh, -hd], [-hw, hh, -hd]],
+      n: [y, y, y, y, y, y], t: [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]] },
+  ]);
+}
+
 // box with outline. pos = centre of the bottom face unless o.center
 export function box(w, h, d, material, pos = [0, 0, 0], o = {}) {
   const g = new THREE.Group();
-  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), typeof material === 'object' && material.isMaterial ? material : mat(liftFace(material), o));
+  const sides = o.sides === true;
+  const m = new THREE.Mesh(sides ? new THREE.BoxGeometry(w, h, d) : flatBoxGeom(w, h, d),
+    typeof material === 'object' && material.isMaterial ? material : mat(liftFace(material), o));
   // a solid form casts by default: a room where nothing casts is a room of stickers. The ink hull is a slightly larger
   // copy of the same box, so it never casts (the shadow would be a bigger silhouette than the drawing).
   m.castShadow = o.cast ?? true; m.receiveShadow = o.receive ?? true;
   g.add(m);
   const t = (o.outline ?? 0.012) * 1.5;
-  if (t > 0) { const hull = new THREE.Mesh(new THREE.BoxGeometry(w + 2 * t, h + 2 * t, d + 2 * t), inkMat); hull.userData.hull = true; hull.castShadow = false; g.add(hull); }
+  // THE HULL HAS TO BE THE SAME FORM AS THE MESH. A full box hull around a front-and-top mesh draws the side's outline
+  // with nothing inside it - an outline around nothing, which is worse than the band it replaced.
+  if (t > 0) { const hull = new THREE.Mesh(sides ? new THREE.BoxGeometry(w + 2 * t, h + 2 * t, d + 2 * t) : flatBoxGeom(w, h, d, t), inkMat); hull.userData.hull = true; hull.castShadow = false; g.add(hull); }
   g.position.set(pos[0], pos[1] + (o.center ? 0 : h / 2), pos[2]);
   g.userData.mesh = m;
   return g;
