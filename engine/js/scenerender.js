@@ -60,7 +60,10 @@ async function main() {
   // out loud, not a way to sneak a dark frame past the gate.
   const dark = desc.dark === true || String(desc.mood || '').toLowerCase() === 'night' ||
                (desc.grade && desc.grade.night === true);
-  const G = { lift: dark ? 0.0 : 0.02, warm: 0.0, sat: 1.0, gam: 1.05, con: 1.1,
+  // lift 0 for EVERY shot, not just the ones that declare night: the film path (main.js) has been at 0 since e4ca7a3 and
+  // the still path was still adding 0.02 to every ordinary shot, which is a floor of 5/255 - the same number the ink
+  // gate uses as its pass mark. A still must be the film it was approved from.
+  const G = { lift: 0.0, warm: 0.0, sat: 1.0, gam: 1.05, con: 1.1,
               vig: dark ? 0.46 : 0.34, scurve: dark ? 0.50 : 0.35, flrMin: dark ? 0.0 : 0.02,
               ...(desc.grade || {}) };
   const grade = new ShaderPass({

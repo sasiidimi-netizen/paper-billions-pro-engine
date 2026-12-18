@@ -32,31 +32,39 @@ function inkStroke(g, lw) { g.lineWidth = lw; g.strokeStyle = INK; g.lineCap = '
 //  2. a soft cool SHADOW crescent on the far side (a blurred copy of the shape pushed toward the light is lit, the rest is shade),
 //  3. a warm glow spilling in from the light side.
 function litFill(g, path, base, L, box, lw, o = {}) {
-  const [x0, y0, x1, y1] = box; const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, r = Math.max(x1 - x0, y1 - y0) / 2;
-  const lx = L.x ?? -0.6, ly = L.y ?? -0.5, ln = Math.hypot(lx, ly) || 1, ux = lx / ln, uy = ly / ln;
+  // ONE FLAT TONE PER SHAPE, AND NOTHING ELSE UNLESS THE SET ASKS.
+  //
+  // This used to paint a rim band, a blurred copy of the shape offset toward the light filled with the lit tone over a
+  // shadow tone, and a radial warm glow on top - a lit 3D volume, painted by hand, before the card ever reached the
+  // scene. Measured inside one torso that is a luma spread of 24.7/255 on s2 and 41.5 on s19, against 0.8-2.3 on the
+  // reference, whose shapes are flat plates. No light change could ever have fixed it: it is paint.
+  //
+  // So a shape is one colour now. A shape that wants shading asks for exactly one crescent, by number, and gets a hard
+  // band of one darker tone - not a gradient, because a crescent with a soft edge is the thing being removed under a
+  // different name. Default flat, exception authored.
+  const [x0, y0, x1, y1] = box;
+  const w = x1 - x0, h = y1 - y0;
   const warm = L.color || '#ffe2b8';
-  const lit = shade(mix(base, warm, 0.14), 0.0);
-  const rimC = shade(mix(base, warm, 0.7), 0.3);
-  const shadowC = shade(mix(base, '#3d2f5c', 0.2), -((L.dark ?? 0.26) + 0.1));
-  // NO RIM LIGHT ON A FIGURE. The style law's 8-12% rim belongs to the set; on a character it draws a lighter band just
-  // inside the outline, which reads as a lit edge wrapping the form. The reference has none: their figures are flat fill
-  // right up to the line, and a rim on top of that fights the flat drawing it is meant to belong to.
-  const rw = 0;
-  // how far the lit disc slides off the form: at 1 the shadow is a crescent, at ~2.5 the form splits into a lit half
-  // and a half that falls away. The reference's close shots split the face, they do not rim it.
-  const so = r * (o.shadow ?? 0.36) * (L.split ?? 1);
-  const big = [x0 - 40, y0 - 40, x1 - x0 + 80, y1 - y0 + 80];
+  const lit = shade(mix(base, warm, 0.10), 0.0);
   g.save(); path(); g.clip();
-  if (rw > 0.25) {
-    g.fillStyle = rimC; g.fillRect(...big);
-    g.save(); g.translate(-ux * rw, -uy * rw); path(); g.restore(); g.clip();
+  g.fillStyle = lit; g.fillRect(x0 - 40, y0 - 40, w + 80, h + 80);
+  const cr = o.crescent;
+  if (cr && typeof cr === 'object') {
+    // the field is `edge`, not `side`: `side` already exists in the staging data, accepts "R" and is a hard error on
+    // "L", and two fields with one name in different places is a night lost to confusion. Full words, no abbreviations.
+    const edge = ['left', 'right', 'top', 'bottom'].includes(cr.edge) ? cr.edge : 'left';
+    const depth = Math.max(0.02, Math.min(0.9, cr.depth ?? 0.18));   // how far in from that edge, fraction of the short side
+    const along = Math.max(0.05, Math.min(1.0, cr.width ?? 0.35));   // how far along the edge it runs
+    const dark = Math.max(0.02, Math.min(0.80, cr.dark ?? 0.22));    // how much darker than the fill
+    g.fillStyle = shade(lit, -dark);
+    if (edge === 'left' || edge === 'right') {
+      const bw = w * depth, bh = h * along;
+      g.fillRect(edge === 'left' ? x0 : x1 - bw, y0 + (h - bh) / 2, bw, bh);
+    } else {
+      const bh = h * depth, bw = w * along;
+      g.fillRect(x0 + (w - bw) / 2, edge === 'top' ? y0 : y1 - bh, bw, bh);
+    }
   }
-  g.fillStyle = shadowC; g.fillRect(...big);
-  g.save(); g.filter = `blur(${Math.max(2, Math.round(r * 0.045))}px)`; g.translate(ux * so * 0.9, uy * so * 0.9); path(); g.fillStyle = lit; g.fill(); g.restore();
-  const gx = cx + ux * r * 0.75, gy = cy + uy * r * 0.75;
-  const gr = g.createRadialGradient(gx, gy, 0, gx, gy, r * 1.25);
-  gr.addColorStop(0, warm + '40'); gr.addColorStop(0.55, warm + '14'); gr.addColorStop(1, warm + '00');
-  g.fillStyle = gr; g.fillRect(...big);
   g.restore();
   if (lw > 0) { path(); inkStroke(g, lw); }
 }
@@ -649,7 +657,7 @@ export function drawPerson(g, D, S) {
   if (S.armBehind === 'L') fullArm(S.armL, shL);
   if (S.armBehind === 'R') fullArm(S.armR, shR);
   const bp = beanPath(g, cx, top, bot, B.w);
-  litFill(g, bp, B.color, L, [cx - B.w / 2, top, cx + B.w / 2, bot], lw);
+  litFill(g, bp, B.color, L, [cx - B.w / 2, top, cx + B.w / 2, bot], lw, { crescent: S.crescent });
   g.save(); bp(); g.clip();
   if (B.style === 'cardigan') {
     g.beginPath(); g.moveTo(cx - r * 0.42, top - 4); g.lineTo(cx, top + r * 0.55); g.lineTo(cx + r * 0.42, top - 4); g.closePath(); g.fillStyle = '#f6f1e6'; g.fill(); inkStroke(g, lw * 0.8);
@@ -704,7 +712,7 @@ export function drawPerson(g, D, S) {
   const turning = Math.abs(turnSin) > 0.001;
   const hp = turning ? headPathTurn(g, hx, hy, r, (D.face && D.face.jaw) || 0, turnSin)
                      : ((D.face && D.face.jaw) ? headPath(g, hx, hy, r, D.face.jaw) : circlePath(g, hx, hy, r));
-  litFill(g, hp, D.skin, L, [hx - r, hy - r, hx + r, hy + r], lw, { rimW: 0.11 });
+  litFill(g, hp, D.skin, L, [hx - r, hy - r, hx + r, hy + r], lw, { crescent: S.headCrescent });
   if (!D.back) {
     // everything the turn moves: blush, eyes, glasses, mouth, and the marks beside the face. Wrapping the whole block
     // keeps a feature from being left behind at the old position, which is what a turn drawn feature by feature does.

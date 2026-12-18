@@ -336,6 +336,9 @@ function buildFigure(f, C, camera, opt) {
                   // without this the only way to make a figure speak someone else's line was to rename the figure, which
                   // breaks the moment a topic has two speakers in one shot.
                   mouths: f.mouths || f.id,
+                  // ONE AUTHORED CRESCENT PER SHAPE, by number: side, depth, width, dark. No default anywhere - a shape
+                  // that does not ask for one renders flat. See litFill in chars.js.
+                  crescent: f.crescent, headCrescent: f.headCrescent,
                   armL: A.armL, armR: A.armR, armsFront: PO.front ?? f.armsFront, walk: f.walk,
                   sit: !!PO.sit, sitDrop: sitD, inkScale: 1 };
   // line weight follows the framing: headPixels() is how tall the head lands in output pixels for this camera
