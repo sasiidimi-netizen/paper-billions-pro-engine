@@ -64,11 +64,19 @@ def workplace_in(text):
     return None
 
 
+BLACK_CEIL = 0.02           # luma below this counts as black, for the budget below
+BLACK_MIN_SHARE = 0.15      # the share of an interior or night picture that must be black. Reference frames: 0.232 to
+                            # 0.362. Our own interior shot with the grade at lift 0: 0.223. The same shot with the
+                            # 0.02 lift that shipped in the still path: 0.076. The floor sits 0.074 above the defect
+                            # and 0.073 below our good frame - symmetric, and both sides measured rather than chosen.
 GROUND_LIT = 0.06           # luma at or above this counts as ground that carries light
 GROUND_MIN = 0.35           # share of the ground that must carry light. Reference frames: 0.446 and 0.479. A lit figure
                             # in an unlit room: 0.243. The threshold sits in the middle of that gap, not on a principle.
 CARD_ASPECT = 1024.0 / 1536.0   # the figure card's canvas, so a billboard of worldH is this wide
-LIFT_DEFAULT = 0.13         # the grade's lift default, reported (never applied) by rule 5: see the lift line
+LIFT_DEFAULT = 0.0          # the grade's lift default, reported (never applied) by rule 5: see the lift line.
+                            # It is 0 in the engine since 8c7984c; this number only fills in for a shot that
+                            # names no grade at all, and a gate that reports a default the engine no longer has
+                            # is a gate agreeing with itself.
 MAX_BLACK_SEGMENT = 0.3
 MAX_BLACK_SHARE = 0.02
 
@@ -242,25 +250,63 @@ def ground_stats(png, desc, cam, w, h):
             "contrast": (float(np.mean(figvals) / max(1e-4, ground.mean())) if figvals else None)}
 
 
+def black_budget(png, desc):
+    """The share of the picture below BLACK_CEIL luma, measured inside the letterbox bars."""
+    import numpy as np
+    from PIL import Image
+    img = content_box(Image.open(png).convert("RGB"), desc)
+    a = np.asarray(img, dtype=float) / 255.0
+    L = 0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]
+    return float((L < BLACK_CEIL).mean())
+
+
 def check_frame(png, desc, cam, w, h):
     """Rule 5 on one frame. Ground coverage gates; figure/ground contrast is printed and does not."""
     if not os.path.exists(png):
         return ["GROUND: cannot read %s, so coverage cannot be certified" % png]
+    name = os.path.basename(png)
+    # ---- THE INK FLOOR AS A SHARE, NOT AN EXTREME. The picture minimum is not a usable assertion: the ink line is
+    # drawn after the grade at 1/255, so there is essentially always a pixel at 1/255 whatever else the frame does, and
+    # the extreme is exactly where this bug never lives. The black budget measures how much of the picture is black,
+    # and a global floor lifts all of it at once.
+    # WHY THE PERCENTILE IS NOT THE ASSERTION: measured, the surface p1 (ink excluded) is 1.1/255 at lift 0 and 3.6 at
+    # the 0.02 lift that shipped in the still path - while the reference's own surface p1 is 3.8. No p1 threshold
+    # passes the reference and fails a 0.02 lift, because the reference is as dark as our lifted frame. So the
+    # percentile is printed and never gated.
+    # WHY THE BUDGET IS SCOPED: a shot that is legitimately bright across the whole picture - a daylight exterior -
+    # has a low black share with no lift at all, and a flat floor would fail a good frame. So it gates where a dark
+    # surface belongs (a room, or a set declared dark) and prints elsewhere. If this ever has to become one rule for
+    # every shot, the right instrument is not a pixel measure at all: it is the grade's own lift value read from the
+    # render state, which catches the parameter rather than the picture.
+    fails = []
+    try:
+        bb = black_budget(png, desc or {})
+    except Exception as e:
+        fails.append("BLACK BUDGET: cannot measure %s (%s), so the black budget cannot be certified"
+                     % (name, e))
+        bb = None
+    if bb is not None:
+        scoped = bool((desc or {}).get("walls")) or bool((desc or {}).get("dark"))
+        print("  black   %s  %.3f of the picture below %.2f luma%s"
+              % (name, bb, BLACK_CEIL, "" if scoped else "   (printed, not gated: not an interior)"))
+        if scoped and bb < BLACK_MIN_SHARE:
+            fails.append("BLACK BUDGET: only %.3f of the picture is black (below %.2f luma); the floor is %.2f for an "
+                         "interior or a night set. A floor or a lift in the grade raises every dark pixel at once, and "
+                         "this is the number that sees it. Lower the grade's lift or its floor, or declare the set "
+                         "outside the rule if it is genuinely a bright frame" % (bb, BLACK_CEIL, BLACK_MIN_SHARE))
     try:
         g = ground_stats(png, desc, cam, w, h)
     except Exception as e:
-        return ["GROUND: cannot measure %s (%s)" % (os.path.basename(png), e)]
-    name = os.path.basename(png)
+        return fails + ["GROUND: cannot measure %s (%s)" % (name, e)]
     if g["figures"] == 0:
         print("  ground  %s  no figure in this shot: coverage does not apply" % name)
-        return []
+        return fails
     if g["boxes_found"] == 0:
-        return ["GROUND: %s has figures in the description but not one of their boxes lands in the frame, so coverage "
-                "cannot be certified" % name]
+        return fails + ["GROUND: %s has figures in the description but not one of their boxes lands in the frame, so "
+                        "coverage cannot be certified" % name]
     con = "%.2fx" % g["contrast"] if g["contrast"] is not None else "n/a"
     print("  ground  %s  coverage %.1f%% of the ground at or above %.2f luma (floor %.0f%%)   figure/ground %s "
           "(printed, not gated)" % (name, g["coverage"] * 100, GROUND_LIT, GROUND_MIN * 100, con))
-    fails = []
     if g["coverage"] < GROUND_MIN:
         fails.append("GROUND: only %.1f%% of the ground carries light (at or above %.2f luma); the floor is %.0f%%. "
                      "A lit figure standing on an unlit ground is the fault this catches: light the room, do not light "
