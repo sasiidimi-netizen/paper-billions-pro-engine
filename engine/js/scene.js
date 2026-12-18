@@ -343,8 +343,12 @@ function buildFigure(f, C, camera, opt) {
   card.motion = f.motion || null;
   card.tint = f.tint ?? 1;
   card.set(state, f.tint ?? 1);
-  if (f.facing === 'camera' || f.facing === undefined) card.face(camera);
-  else card.group.rotation.y = f.facing;
+  // FACING. This used to be applied once here and then overwritten every frame by main.js calling c.face(camera), so a
+  // description could ask a figure to look at someone and get a figure staring down the lens. The declaration now
+  // travels with the card and main.js applies it every frame instead of the lens.
+  card.figName = f.id;
+  card.facingSpec = f.facing;
+  card.faceTo(camera, null);
   return card;
 }
 
@@ -841,5 +845,8 @@ export function buildScene(desc, opt = {}) {
 
   meta.palette_roles = [...new Set([...JSON.stringify(desc).matchAll(/"([a-z_]+):?\d*"/g)].map((m) => m[1]))].sort();
   meta.figures = figures.length;
-  return { scene, camera, meta, figures, update };
+  // the named items by their group, so a facing or an action can be resolved to something in the world
+  const namedGroups = {};
+  for (const [k, v] of Object.entries(namedItems)) namedGroups[k] = v.g;
+  return { scene, camera, meta, figures, update, named: namedGroups };
 }

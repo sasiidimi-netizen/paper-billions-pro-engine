@@ -782,4 +782,21 @@ export class Card {
     const p = new THREE.Vector3(); this.group.getWorldPosition(p);
     this.mesh.rotation.y = Math.atan2(camera.position.x - p.x, camera.position.z - p.z) - this.group.rotation.y;
   }
+  // faceTo: what the card's own "facing" field means. 'camera' or nothing is the lens; a number is a world yaw in
+  // radians; a string is another figure's id or a named item, resolved through the set, so a description can say
+  // "facing": "mara" and mean it. Everything is applied to the mesh, not the group, so the group keeps the figure's
+  // place and a walk still moves it.
+  faceTo(camera, resolve) {
+    const spec = this.facingSpec;
+    if (spec === undefined || spec === null || spec === 'camera') { this.face(camera); return; }
+    if (typeof spec === 'number') { this.mesh.rotation.y = spec - this.group.rotation.y; return; }
+    const p = new THREE.Vector3(); this.group.getWorldPosition(p);
+    const t = resolve ? resolve(spec) : null;
+    if (!t) {
+      // an unresolvable target is not a reason to silently stare at the lens: keep the figure where it was told to look
+      // only when there is nothing to resolve, and let the gate in main.js report the name that did not resolve.
+      this.face(camera); return;
+    }
+    this.mesh.rotation.y = Math.atan2(t.x - p.x, t.z - p.z) - this.group.rotation.y;
+  }
 }

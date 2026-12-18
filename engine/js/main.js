@@ -193,7 +193,7 @@ async function main() {
       // the shot loop asks a set for the same handful of things whatever built it: its scene, its cast cards (a
       // description's figures are already in the scene, so the card table is empty), an update hook and its anchors
       sets[name] = { scene: built.scene, camera: built.camera, figures: built.figures, fgGroups: [], cards: {}, anchors: {},
-                     update: built.update || (() => {}), fromDescription: true };
+                     named: built.named || {}, update: built.update || (() => {}), fromDescription: true };
       continue;
     }
     if (!SETS[kind]) throw new Error(`project.json: unknown set "${kind}" (sets: ${Object.keys(SETS).join(', ')})`);
@@ -547,8 +547,21 @@ async function main() {
     const liveLine = LINES.find((L) => T >= L.start - 0.02 && T <= L.end + 0.02);
     S.update({ T, t: tAnim, frame: f, visemes: VIS, line: liveLine ? liveLine.id : null, shot: sh, cue: sh.cue || {}, camera });
     const tq = Math.floor(T * 15) / 15;
+    // A DECLARED FACING IS APPLIED EVERY FRAME. This line used to be c.face(camera) for every card, which overwrote
+    // whatever the description asked for and is why no figure in the film could look at anything but the lens.
+    const resolveFacing = (name) => {
+      const w = new THREE.Vector3();
+      for (const f of (S.figures || [])) if (f.figName === name && f.group) return f.group.getWorldPosition(w);
+      const g = S.named && S.named[name];
+      if (g) return g.getWorldPosition(w);
+      return null;
+    };
+    const faceAll = () => {
+      for (const f of (S.figures || [])) if (f.faceTo) f.faceTo(camera, resolveFacing);
+      for (const [, c] of Object.entries(S.cards || {})) if (c.faceTo) c.faceTo(camera, resolveFacing); else c.face(camera);
+    };
+    faceAll();
     for (const [name, c] of Object.entries(S.cards)) {
-      c.face(camera);
       if (c.role === 'set') continue; // driven by the set itself
       if (c.role === 'bg') {
         // background traders: typing, glancing round, the odd stretch
@@ -749,6 +762,25 @@ async function main() {
     });
     return { frame: f, shot: sh.id, set: sh.set || null, figures, signs };
   };
+  // A DECLARED FACING THAT RESOLVES TO NOTHING IS AN ERROR. "facing": "mara" is a promise that a figure called mara is in
+  // the set; a name that matches nothing used to be accepted and the figure stared down the lens instead, which is the
+  // same silent no-op that hid this field for the whole film. A facing that IS the camera is fine and says so.
+  {
+    const bad = [];
+    for (const [setName, S] of Object.entries(P.sets || {})) {
+      const desc = S.desc || {};
+      const figs = desc.figures || [];
+      const ids = figs.map((f) => f.id).filter(Boolean);
+      const named = (desc.items || []).filter((i) => i.name).map((i) => i.name);
+      for (const f of figs) {
+        const sp = f.facing;
+        if (sp === undefined || sp === null || sp === 'camera' || typeof sp === 'number') continue;
+        if (ids.includes(sp) || named.includes(sp)) continue;
+        bad.push(`set "${setName}", figure "${f.id}": facing "${sp}" is neither a figure in the set (${ids.join(', ') || 'none'}) nor a named item (${named.join(', ') || 'none'}) - the figure would look down the lens`);
+      }
+    }
+    if (bad.length) throw new Error('a declared facing resolves to nothing:\n  ' + bad.join('\n  '));
+  }
   // AN ACTION THAT CANNOT REACH WHAT IT ACTS ON IS AN ERROR, NOT A FALLBACK. The arm is drawn on the figure's own
   // 1024x1536 card, so the hand can only touch something within half a card width of the figure's centre - about
   // 0.55 m for a 1.65 m figure, which is a person's reach. An object staged further away used to be resolved to a
